@@ -1,0 +1,195 @@
+# Observation by RaadMap's collector. Answers are quoted from the service
+# itself (untrusted). A contributor checks each draft before it moves into
+# db/nats.yaml with source {kind: observed, image: nats:2.10-alpine@sha256:b83efabe3e7def1e0a4a31ec6e078999bb17c80363f881df35edc70fcb6bb927}.
+image: nats:2.10-alpine@sha256:b83efabe3e7def1e0a4a31ec6e078999bb17c80363f881df35edc70fcb6bb927
+version: 'nats-server: v2.10.29'
+date: "2026-12-14"
+collector: tools/observe 0.1.0-dev
+family: nats
+setup:
+  port: 4222
+answers:
+  - probe: greeting
+    bytes: 417
+    data: INFO {"server_id":"NCAQ2XNH7GHBW7TCLVNAQDCEOTJ3WLXRJZJZETOGGIDHOGSBMI7I3P4F","server_name":"NCAQ2XNH7GHBW7TCLVNAQDCEOTJ3WLXRJZJZETOGGIDHOGSBMI7I3P4F","version":"2.10.29","proto":1,"git_commit":"f91ddd8","go":"go1.24.2","host":"0.0.0.0","port":4222,"headers":true,"max_payload":1048576,"client_id":20,"client_ip":"000.00.0.0","cluster":"my_cluster","xkey":"XCFW43RD3UZ2OU4JEXWSZI4RTBGPMH7IAQLGA3XLAGZJOCLA55BD5WBL"} \r\n
+  - probe: http-get
+    bytes: 452
+    data: INFO {"server_id":"NCAQ2XNH7GHBW7TCLVNAQDCEOTJ3WLXRJZJZETOGGIDHOGSBMI7I3P4F","server_name":"NCAQ2XNH7GHBW7TCLVNAQDCEOTJ3WLXRJZJZETOGGIDHOGSBMI7I3P4F","version":"2.10.29","proto":1,"git_commit":"f91ddd8","go":"go1.24.2","host":"0.0.0.0","port":4222,"headers":true,"max_payload":1048576,"client_id":22,"client_ip":"000.00.0.0","cluster":"my_cluster","xkey":"XCFW43RD3UZ2OU4JEXWSZI4RTBGPMH7IAQLGA3XLAGZJOCLA55BD5WBL"} \r\n-ERR 'Unknown Protocol Operation'\r\n
+  - probe: redis-info
+    bytes: 417
+    data: INFO {"server_id":"NCAQ2XNH7GHBW7TCLVNAQDCEOTJ3WLXRJZJZETOGGIDHOGSBMI7I3P4F","server_name":"NCAQ2XNH7GHBW7TCLVNAQDCEOTJ3WLXRJZJZETOGGIDHOGSBMI7I3P4F","version":"2.10.29","proto":1,"git_commit":"f91ddd8","go":"go1.24.2","host":"0.0.0.0","port":4222,"headers":true,"max_payload":1048576,"client_id":23,"client_ip":"000.00.0.0","cluster":"my_cluster","xkey":"XCFW43RD3UZ2OU4JEXWSZI4RTBGPMH7IAQLGA3XLAGZJOCLA55BD5WBL"} \r\n
+  - probe: memcached-version
+    bytes: 452
+    data: INFO {"server_id":"NCAQ2XNH7GHBW7TCLVNAQDCEOTJ3WLXRJZJZETOGGIDHOGSBMI7I3P4F","server_name":"NCAQ2XNH7GHBW7TCLVNAQDCEOTJ3WLXRJZJZETOGGIDHOGSBMI7I3P4F","version":"2.10.29","proto":1,"git_commit":"f91ddd8","go":"go1.24.2","host":"0.0.0.0","port":4222,"headers":true,"max_payload":1048576,"client_id":24,"client_ip":"000.00.0.0","cluster":"my_cluster","xkey":"XCFW43RD3UZ2OU4JEXWSZI4RTBGPMH7IAQLGA3XLAGZJOCLA55BD5WBL"} \r\n-ERR 'Unknown Protocol Operation'\r\n
+  - probe: postgres-startup
+    bytes: 452
+    data: INFO {"server_id":"NCAQ2XNH7GHBW7TCLVNAQDCEOTJ3WLXRJZJZETOGGIDHOGSBMI7I3P4F","server_name":"NCAQ2XNH7GHBW7TCLVNAQDCEOTJ3WLXRJZJZETOGGIDHOGSBMI7I3P4F","version":"2.10.29","proto":1,"git_commit":"f91ddd8","go":"go1.24.2","host":"0.0.0.0","port":4222,"headers":true,"max_payload":1048576,"client_id":25,"client_ip":"000.00.0.0","cluster":"my_cluster","xkey":"XCFW43RD3UZ2OU4JEXWSZI4RTBGPMH7IAQLGA3XLAGZJOCLA55BD5WBL"} \r\n-ERR 'Unknown Protocol Operation'\r\n
+  - probe: mqtt-connect
+    bytes: 452
+    data: INFO {"server_id":"NCAQ2XNH7GHBW7TCLVNAQDCEOTJ3WLXRJZJZETOGGIDHOGSBMI7I3P4F","server_name":"NCAQ2XNH7GHBW7TCLVNAQDCEOTJ3WLXRJZJZETOGGIDHOGSBMI7I3P4F","version":"2.10.29","proto":1,"git_commit":"f91ddd8","go":"go1.24.2","host":"0.0.0.0","port":4222,"headers":true,"max_payload":1048576,"client_id":26,"client_ip":"000.00.0.0","cluster":"my_cluster","xkey":"XCFW43RD3UZ2OU4JEXWSZI4RTBGPMH7IAQLGA3XLAGZJOCLA55BD5WBL"} \r\n-ERR 'Unknown Protocol Operation'\r\n
+  - probe: mongodb-hello
+    bytes: 452
+    data: INFO {"server_id":"NCAQ2XNH7GHBW7TCLVNAQDCEOTJ3WLXRJZJZETOGGIDHOGSBMI7I3P4F","server_name":"NCAQ2XNH7GHBW7TCLVNAQDCEOTJ3WLXRJZJZETOGGIDHOGSBMI7I3P4F","version":"2.10.29","proto":1,"git_commit":"f91ddd8","go":"go1.24.2","host":"0.0.0.0","port":4222,"headers":true,"max_payload":1048576,"client_id":27,"client_ip":"000.00.0.0","cluster":"my_cluster","xkey":"XCFW43RD3UZ2OU4JEXWSZI4RTBGPMH7IAQLGA3XLAGZJOCLA55BD5WBL"} \r\n-ERR 'Unknown Protocol Operation'\r\n
+  - probe: amqp-header
+    bytes: 452
+    data: INFO {"server_id":"NCAQ2XNH7GHBW7TCLVNAQDCEOTJ3WLXRJZJZETOGGIDHOGSBMI7I3P4F","server_name":"NCAQ2XNH7GHBW7TCLVNAQDCEOTJ3WLXRJZJZETOGGIDHOGSBMI7I3P4F","version":"2.10.29","proto":1,"git_commit":"f91ddd8","go":"go1.24.2","host":"0.0.0.0","port":4222,"headers":true,"max_payload":1048576,"client_id":28,"client_ip":"000.00.0.0","cluster":"my_cluster","xkey":"XCFW43RD3UZ2OU4JEXWSZI4RTBGPMH7IAQLGA3XLAGZJOCLA55BD5WBL"} \r\n-ERR 'Unknown Protocol Operation'\r\n
+  - probe: bolt-handshake
+    bytes: 452
+    data: INFO {"server_id":"NCAQ2XNH7GHBW7TCLVNAQDCEOTJ3WLXRJZJZETOGGIDHOGSBMI7I3P4F","server_name":"NCAQ2XNH7GHBW7TCLVNAQDCEOTJ3WLXRJZJZETOGGIDHOGSBMI7I3P4F","version":"2.10.29","proto":1,"git_commit":"f91ddd8","go":"go1.24.2","host":"0.0.0.0","port":4222,"headers":true,"max_payload":1048576,"client_id":29,"client_ip":"000.00.0.0","cluster":"my_cluster","xkey":"XCFW43RD3UZ2OU4JEXWSZI4RTBGPMH7IAQLGA3XLAGZJOCLA55BD5WBL"} \r\n-ERR 'Unknown Protocol Operation'\r\n
+  - probe: kafka-apiversions
+    bytes: 452
+    data: INFO {"server_id":"NCAQ2XNH7GHBW7TCLVNAQDCEOTJ3WLXRJZJZETOGGIDHOGSBMI7I3P4F","server_name":"NCAQ2XNH7GHBW7TCLVNAQDCEOTJ3WLXRJZJZETOGGIDHOGSBMI7I3P4F","version":"2.10.29","proto":1,"git_commit":"f91ddd8","go":"go1.24.2","host":"0.0.0.0","port":4222,"headers":true,"max_payload":1048576,"client_id":30,"client_ip":"000.00.0.0","cluster":"my_cluster","xkey":"XCFW43RD3UZ2OU4JEXWSZI4RTBGPMH7IAQLGA3XLAGZJOCLA55BD5WBL"} \r\n-ERR 'Unknown Protocol Operation'\r\n
+  - probe: zookeeper-srvr
+    bytes: 452
+    data: INFO {"server_id":"NCAQ2XNH7GHBW7TCLVNAQDCEOTJ3WLXRJZJZETOGGIDHOGSBMI7I3P4F","server_name":"NCAQ2XNH7GHBW7TCLVNAQDCEOTJ3WLXRJZJZETOGGIDHOGSBMI7I3P4F","version":"2.10.29","proto":1,"git_commit":"f91ddd8","go":"go1.24.2","host":"0.0.0.0","port":4222,"headers":true,"max_payload":1048576,"client_id":31,"client_ip":"000.00.0.0","cluster":"my_cluster","xkey":"XCFW43RD3UZ2OU4JEXWSZI4RTBGPMH7IAQLGA3XLAGZJOCLA55BD5WBL"} \r\n-ERR 'Unknown Protocol Operation'\r\n
+  - probe: ldap-rootdse
+    bytes: 452
+    data: INFO {"server_id":"NCAQ2XNH7GHBW7TCLVNAQDCEOTJ3WLXRJZJZETOGGIDHOGSBMI7I3P4F","server_name":"NCAQ2XNH7GHBW7TCLVNAQDCEOTJ3WLXRJZJZETOGGIDHOGSBMI7I3P4F","version":"2.10.29","proto":1,"git_commit":"f91ddd8","go":"go1.24.2","host":"0.0.0.0","port":4222,"headers":true,"max_payload":1048576,"client_id":32,"client_ip":"000.00.0.0","cluster":"my_cluster","xkey":"XCFW43RD3UZ2OU4JEXWSZI4RTBGPMH7IAQLGA3XLAGZJOCLA55BD5WBL"} \r\n-ERR 'Unknown Protocol Operation'\r\n
+  - probe: dns-version-bind
+    bytes: 452
+    data: INFO {"server_id":"NCAQ2XNH7GHBW7TCLVNAQDCEOTJ3WLXRJZJZETOGGIDHOGSBMI7I3P4F","server_name":"NCAQ2XNH7GHBW7TCLVNAQDCEOTJ3WLXRJZJZETOGGIDHOGSBMI7I3P4F","version":"2.10.29","proto":1,"git_commit":"f91ddd8","go":"go1.24.2","host":"0.0.0.0","port":4222,"headers":true,"max_payload":1048576,"client_id":33,"client_ip":"000.00.0.0","cluster":"my_cluster","xkey":"XCFW43RD3UZ2OU4JEXWSZI4RTBGPMH7IAQLGA3XLAGZJOCLA55BD5WBL"} \r\n-ERR 'Unknown Protocol Operation'\r\n
+  - probe: smb-negotiate
+    bytes: 452
+    data: INFO {"server_id":"NCAQ2XNH7GHBW7TCLVNAQDCEOTJ3WLXRJZJZETOGGIDHOGSBMI7I3P4F","server_name":"NCAQ2XNH7GHBW7TCLVNAQDCEOTJ3WLXRJZJZETOGGIDHOGSBMI7I3P4F","version":"2.10.29","proto":1,"git_commit":"f91ddd8","go":"go1.24.2","host":"0.0.0.0","port":4222,"headers":true,"max_payload":1048576,"client_id":34,"client_ip":"000.00.0.0","cluster":"my_cluster","xkey":"XCFW43RD3UZ2OU4JEXWSZI4RTBGPMH7IAQLGA3XLAGZJOCLA55BD5WBL"} \r\n-ERR 'Unknown Protocol Operation'\r\n
+matches: []
+drafts:
+  - id: nats-draft-0
+    service: nats
+    probe: greeting
+    match: INFO \{"server_id":"NCAQ2XNH7GHBW7TCLVNAQDCEOTJ3WLXRJZJZETOGGIDHOGSBMI7I3P4F","server_name":"NCAQ2XNH7GHBW7TCLVNAQDCEOTJ3WLXRJZJZETOGGIDHOGSBMI7I3P4F","version":"(\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: nats:2.10-alpine@sha256:b83efabe3e7def1e0a4a31ec6e078999bb17c80363f881df35edc70fcb6bb927
+      detail: draft from tools/observe; review before merging
+  - id: nats-draft-1
+    service: http
+    probe: http-get
+    match: INFO \{"server_id":"NCAQ2XNH7GHBW7TCLVNAQDCEOTJ3WLXRJZJZETOGGIDHOGSBMI7I3P4F","server_name":"NCAQ2XNH7GHBW7TCLVNAQDCEOTJ3WLXRJZJZETOGGIDHOGSBMI7I3P4F","version":"(\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: nats:2.10-alpine@sha256:b83efabe3e7def1e0a4a31ec6e078999bb17c80363f881df35edc70fcb6bb927
+      detail: draft from tools/observe; review before merging
+  - id: nats-draft-2
+    service: redis
+    probe: redis-info
+    match: INFO \{"server_id":"NCAQ2XNH7GHBW7TCLVNAQDCEOTJ3WLXRJZJZETOGGIDHOGSBMI7I3P4F","server_name":"NCAQ2XNH7GHBW7TCLVNAQDCEOTJ3WLXRJZJZETOGGIDHOGSBMI7I3P4F","version":"(\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: nats:2.10-alpine@sha256:b83efabe3e7def1e0a4a31ec6e078999bb17c80363f881df35edc70fcb6bb927
+      detail: draft from tools/observe; review before merging
+  - id: nats-draft-3
+    service: memcached
+    probe: memcached-version
+    match: INFO \{"server_id":"NCAQ2XNH7GHBW7TCLVNAQDCEOTJ3WLXRJZJZETOGGIDHOGSBMI7I3P4F","server_name":"NCAQ2XNH7GHBW7TCLVNAQDCEOTJ3WLXRJZJZETOGGIDHOGSBMI7I3P4F","version":"(\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: nats:2.10-alpine@sha256:b83efabe3e7def1e0a4a31ec6e078999bb17c80363f881df35edc70fcb6bb927
+      detail: draft from tools/observe; review before merging
+  - id: nats-draft-4
+    service: postgresql
+    probe: postgres-startup
+    match: INFO \{"server_id":"NCAQ2XNH7GHBW7TCLVNAQDCEOTJ3WLXRJZJZETOGGIDHOGSBMI7I3P4F","server_name":"NCAQ2XNH7GHBW7TCLVNAQDCEOTJ3WLXRJZJZETOGGIDHOGSBMI7I3P4F","version":"(\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: nats:2.10-alpine@sha256:b83efabe3e7def1e0a4a31ec6e078999bb17c80363f881df35edc70fcb6bb927
+      detail: draft from tools/observe; review before merging
+  - id: nats-draft-5
+    service: mqtt
+    probe: mqtt-connect
+    match: INFO \{"server_id":"NCAQ2XNH7GHBW7TCLVNAQDCEOTJ3WLXRJZJZETOGGIDHOGSBMI7I3P4F","server_name":"NCAQ2XNH7GHBW7TCLVNAQDCEOTJ3WLXRJZJZETOGGIDHOGSBMI7I3P4F","version":"(\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: nats:2.10-alpine@sha256:b83efabe3e7def1e0a4a31ec6e078999bb17c80363f881df35edc70fcb6bb927
+      detail: draft from tools/observe; review before merging
+  - id: nats-draft-6
+    service: mongodb
+    probe: mongodb-hello
+    match: INFO \{"server_id":"NCAQ2XNH7GHBW7TCLVNAQDCEOTJ3WLXRJZJZETOGGIDHOGSBMI7I3P4F","server_name":"NCAQ2XNH7GHBW7TCLVNAQDCEOTJ3WLXRJZJZETOGGIDHOGSBMI7I3P4F","version":"(\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: nats:2.10-alpine@sha256:b83efabe3e7def1e0a4a31ec6e078999bb17c80363f881df35edc70fcb6bb927
+      detail: draft from tools/observe; review before merging
+  - id: nats-draft-7
+    service: amqp
+    probe: amqp-header
+    match: INFO \{"server_id":"NCAQ2XNH7GHBW7TCLVNAQDCEOTJ3WLXRJZJZETOGGIDHOGSBMI7I3P4F","server_name":"NCAQ2XNH7GHBW7TCLVNAQDCEOTJ3WLXRJZJZETOGGIDHOGSBMI7I3P4F","version":"(\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: nats:2.10-alpine@sha256:b83efabe3e7def1e0a4a31ec6e078999bb17c80363f881df35edc70fcb6bb927
+      detail: draft from tools/observe; review before merging
+  - id: nats-draft-8
+    service: bolt
+    probe: bolt-handshake
+    match: INFO \{"server_id":"NCAQ2XNH7GHBW7TCLVNAQDCEOTJ3WLXRJZJZETOGGIDHOGSBMI7I3P4F","server_name":"NCAQ2XNH7GHBW7TCLVNAQDCEOTJ3WLXRJZJZETOGGIDHOGSBMI7I3P4F","version":"(\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: nats:2.10-alpine@sha256:b83efabe3e7def1e0a4a31ec6e078999bb17c80363f881df35edc70fcb6bb927
+      detail: draft from tools/observe; review before merging
+  - id: nats-draft-9
+    service: kafka
+    probe: kafka-apiversions
+    match: INFO \{"server_id":"NCAQ2XNH7GHBW7TCLVNAQDCEOTJ3WLXRJZJZETOGGIDHOGSBMI7I3P4F","server_name":"NCAQ2XNH7GHBW7TCLVNAQDCEOTJ3WLXRJZJZETOGGIDHOGSBMI7I3P4F","version":"(\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: nats:2.10-alpine@sha256:b83efabe3e7def1e0a4a31ec6e078999bb17c80363f881df35edc70fcb6bb927
+      detail: draft from tools/observe; review before merging
+  - id: nats-draft-10
+    service: zookeeper
+    probe: zookeeper-srvr
+    match: INFO \{"server_id":"NCAQ2XNH7GHBW7TCLVNAQDCEOTJ3WLXRJZJZETOGGIDHOGSBMI7I3P4F","server_name":"NCAQ2XNH7GHBW7TCLVNAQDCEOTJ3WLXRJZJZETOGGIDHOGSBMI7I3P4F","version":"(\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: nats:2.10-alpine@sha256:b83efabe3e7def1e0a4a31ec6e078999bb17c80363f881df35edc70fcb6bb927
+      detail: draft from tools/observe; review before merging
+  - id: nats-draft-11
+    service: ldap
+    probe: ldap-rootdse
+    match: INFO \{"server_id":"NCAQ2XNH7GHBW7TCLVNAQDCEOTJ3WLXRJZJZETOGGIDHOGSBMI7I3P4F","server_name":"NCAQ2XNH7GHBW7TCLVNAQDCEOTJ3WLXRJZJZETOGGIDHOGSBMI7I3P4F","version":"(\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: nats:2.10-alpine@sha256:b83efabe3e7def1e0a4a31ec6e078999bb17c80363f881df35edc70fcb6bb927
+      detail: draft from tools/observe; review before merging
+  - id: nats-draft-12
+    service: dns
+    probe: dns-version-bind
+    match: INFO \{"server_id":"NCAQ2XNH7GHBW7TCLVNAQDCEOTJ3WLXRJZJZETOGGIDHOGSBMI7I3P4F","server_name":"NCAQ2XNH7GHBW7TCLVNAQDCEOTJ3WLXRJZJZETOGGIDHOGSBMI7I3P4F","version":"(\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: nats:2.10-alpine@sha256:b83efabe3e7def1e0a4a31ec6e078999bb17c80363f881df35edc70fcb6bb927
+      detail: draft from tools/observe; review before merging
+  - id: nats-draft-13
+    service: smb
+    probe: smb-negotiate
+    match: INFO \{"server_id":"NCAQ2XNH7GHBW7TCLVNAQDCEOTJ3WLXRJZJZETOGGIDHOGSBMI7I3P4F","server_name":"NCAQ2XNH7GHBW7TCLVNAQDCEOTJ3WLXRJZJZETOGGIDHOGSBMI7I3P4F","version":"(\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: nats:2.10-alpine@sha256:b83efabe3e7def1e0a4a31ec6e078999bb17c80363f881df35edc70fcb6bb927
+      detail: draft from tools/observe; review before merging

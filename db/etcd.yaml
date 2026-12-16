@@ -1,0 +1,29 @@
+# etcd, identified from GET /version on the client port, which the etcd
+# upgrade guides use to read the server version
+# (https://etcd.io/docs/v3.5/upgrades/upgrade_3_2/). GET / alone answers a
+# bare "404 page not found", so this entry relies on the HTTP follow-up.
+# Observed: etcd 3.5.17 and 3.6.6 (see db/observations/etcd-*.yaml).
+family: etcd
+observed:
+  - image: gcr.io/etcd-development/etcd:v3.5.17@sha256:15b1882f07aeaf357a48fbbcf35a566ae3ea110395704711488ea263fa86838d
+    version: etcd 3.5.17
+    date: "2026-12-14"
+    notes: the image has no shell, so the version comes from the server's own /version answer
+  - image: gcr.io/etcd-development/etcd:v3.6.6@sha256:60a30b5d81b2217555e2cfb9537f655b7ba97220b99c39ee2e162a7127225890
+    version: etcd 3.6.6
+    date: "2026-12-14"
+    notes: the image has no shell, so the version comes from the server's own /version answer
+fingerprints:
+  - id: etcd-version
+    service: http
+    probe: http-get-version
+    match: '(?s)^HTTP/1\.[01] 200 .*?\r\n\r\n\{"etcdserver":"([0-9][0-9.]*)"'
+    product: etcd
+    version: $1
+    details:
+      - match: '"etcdcluster":"([0-9][0-9A-Za-z.+-]*)"'
+        text: cluster version $1
+    source:
+      kind: observed
+      image: gcr.io/etcd-development/etcd:v3.5.17@sha256:15b1882f07aeaf357a48fbbcf35a566ae3ea110395704711488ea263fa86838d
+      detail: '{"etcdserver":"3.5.17","etcdcluster":"3.5.0"}; "3.6.6" on gcr.io/etcd-development/etcd:v3.6.6@sha256:60a30b5d81b2217555e2cfb9537f655b7ba97220b99c39ee2e162a7127225890.'

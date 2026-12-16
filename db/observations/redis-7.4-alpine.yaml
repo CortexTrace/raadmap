@@ -1,0 +1,31 @@
+# Observation by RaadMap's collector. Answers are quoted from the service
+# itself (untrusted). A contributor checks each draft before it moves into
+# db/redis.yaml with source {kind: observed, image: redis:7.4-alpine@sha256:7aec734b2bb298a1d769fd8729f13b8514a41bf90fcdd1f38ec52267fbaa8ee6}.
+image: redis:7.4-alpine@sha256:7aec734b2bb298a1d769fd8729f13b8514a41bf90fcdd1f38ec52267fbaa8ee6
+version: Redis server v=7.4.8 sha=00000000:0 malloc=jemalloc-5.3.0 bits=64 build=ccfd955b9fce8f87
+date: "2026-12-14"
+collector: tools/observe 0.1.0-dev
+family: redis
+answers:
+  - probe: redis-info
+    bytes: 629
+    data: $621\r\n# Server\r\nredis_version:7.4.8\r\nredis_git_sha1:00000000\r\nredis_git_dirty:0\r\nredis_build_id:ccfd955b9fce8f87\r\nredis_mode:standalone\r\nos:Linux 6.12.67-linuxkit aarch64\r\narch_bits:64\r\nmonotonic_clock:POSIX clock_gettime\r\nmultiplexing_api:epoll\r\natomicvar_api:c11-builtin\r\ngcc_version:14.2.0\r\nprocess_id:1\r\nprocess_supervised:no\r\nrun_id:47c2d78f20f7712a1a2aabf1277298e735d1cd01\r\ntcp_port:6379\r\nserver_time_usec:1797251612385747\r\nuptime_in_seconds:19\r\nuptime_in_days:0\r\nhz:10\r\nconfigured_hz:10\r\nlru_clock:2089500\r\nexecutable:/data/redis-server\r\nconfig_file:\r\nio_threads_active:0\r\nlistener0:name=tcp,bind=*,bind=-::*,port=6379\r\n\r\n
+  - probe: memcached-version
+    bytes: 60
+    data: '-ERR unknown command ''version'', with args beginning with: \r\n'
+matches:
+  - probe: redis-info
+    fingerprint_id: redis-info
+    product: Redis
+    version: 7.4.8
+drafts:
+  - id: redis-draft-3
+    service: memcached
+    probe: memcached-version
+    match: ^-ERR unknown
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: redis:7.4-alpine@sha256:7aec734b2bb298a1d769fd8729f13b8514a41bf90fcdd1f38ec52267fbaa8ee6
+      detail: draft from tools/observe; review before merging

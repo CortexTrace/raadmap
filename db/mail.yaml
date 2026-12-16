@@ -1,0 +1,72 @@
+# Generic mail protocols, identified from the greeting each server sends
+# first. Product families (Dovecot, Postfix) have their own files and win
+# over these entries.
+family: mail
+fingerprints:
+  - id: imap-generic-greeting
+    service: imap
+    probe: greeting
+    match: '^\* (?:OK|PREAUTH) '
+    product: IMAP server
+    generic: true
+    # Capabilities, which a server lists in its greeting or, failing that,
+    # in reply to the CAPABILITY command RaadMap then sends (RFC 3501 s7.1,
+    # s7.2.1 and s6.2.1): STARTTLS, LOGINDISABLED (the LOGIN command is
+    # refused until TLS is on) and the SASL mechanisms, each "AUTH=<name>".
+    details:
+      - match: '(?m)^\* (?:(?:OK|PREAUTH) \[)?CAPABILITY [^\]\r\n]*\bSTARTTLS\b'
+        text: STARTTLS offered
+      - match: '(?m)^\* (?:(?:OK|PREAUTH) \[)?CAPABILITY [^\]\r\n]*\bLOGINDISABLED\b'
+        text: plain-text sign-in refused until TLS
+      - match: '(?m)^\* (?:(?:OK|PREAUTH) \[)?CAPABILITY [^\]\r\n]*?\bAUTH=([A-Z0-9_-]{1,40})'
+        text: offers sign-in with $1
+    source:
+      kind: rfc
+      rfc: 9051
+      detail: Section 7.1 (server greeting is an untagged OK, PREAUTH or BYE).
+  - id: pop3-generic-greeting
+    service: pop3
+    probe: greeting
+    match: '^\+OK[ \r]'
+    product: POP3 server
+    generic: true
+    # What the server lists in reply to CAPA, which RaadMap sends after
+    # the greeting (RFC 2449 s5): STLS (RFC 2595), the SASL mechanisms
+    # (RFC 5034) and USER, the plain user name and password sign-in.
+    details:
+      - match: '(?m)^STLS\r?$'
+        text: STLS offered
+      - match: '(?m)^SASL ([A-Z0-9][A-Z0-9 _-]{0,60})\r?$'
+        text: sign-in mechanisms $1
+      - match: '(?m)^USER\r?$'
+        text: USER and PASS sign-in offered
+    source:
+      kind: rfc
+      rfc: 1939
+      detail: Section 4 (the server issues a positive greeting on connection).
+  - id: smtp-generic-greeting
+    service: smtp
+    probe: greeting
+    match: '^220[ -][^\r\n]*\bE?SMTP\b'
+    product: SMTP server
+    generic: true
+    # The domain a server gives for itself in its greeting (RFC 5321 s4.2),
+    # then the extensions it lists in reply to EHLO, which RaadMap sends
+    # after the greeting: STARTTLS (RFC 3207), the sign-in mechanisms
+    # (RFC 4954), the largest message accepted (RFC 1870) and VRFY, which
+    # confirms whether a mailbox exists (RFC 5321 s3.5).
+    details:
+      - match: '^220[ -]([A-Za-z0-9](?:[A-Za-z0-9.-]{0,62}[A-Za-z0-9])?) '
+        text: host name $1
+      - match: '(?m)^250[- ]STARTTLS\r?$'
+        text: STARTTLS offered
+      - match: '(?m)^250[- ]AUTH[ =]([A-Z0-9][A-Z0-9 _-]{0,60})\r?$'
+        text: sign-in mechanisms $1
+      - match: '(?m)^250[- ]SIZE ([0-9]{1,15})\r?$'
+        text: message size limit $1 bytes
+      - match: '(?m)^250[- ]VRFY\r?$'
+        text: VRFY offered
+    source:
+      kind: rfc
+      rfc: 5321
+      detail: Section 3.1 (session initiation with a 220 greeting) and section 4.2 (reply codes); naming SMTP or ESMTP in the greeting is common practice, not a requirement.

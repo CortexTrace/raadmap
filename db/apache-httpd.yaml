@@ -1,0 +1,33 @@
+# Apache HTTP Server, identified from the Server header of the answer to
+# GET /. Observed: 2.4.49 and 2.4.25 (see db/observations/httpd-*.yaml).
+family: apache-httpd
+observed:
+  - image: httpd:2.4.49@sha256:dcba0d12e2362fb0c50ec524ae8aa1cca4a4ba7216617a57e7bbca20767e79cc
+    version: Apache httpd 2.4.49
+    date: "2026-12-14"
+  - image: httpd:2.4.25@sha256:8f58a3ef340038615498cead8b83fa3b31e4fe5c16961c6c3635e973ac9303ed
+    version: Apache httpd 2.4.25
+    date: "2026-12-14"
+fingerprints:
+  # The default ServerTokens setting ("Full") adds the OS family in brackets.
+  - id: apache-httpd-server-header
+    service: http
+    probe: http-get
+    match: '(?im)^Server: Apache/([0-9][0-9.]*)(?: \(([A-Za-z][^)\r\n]*)\))?'
+    product: Apache httpd
+    version: $1
+    os: $2
+    source:
+      kind: observed
+      image: httpd:2.4.49@sha256:dcba0d12e2362fb0c50ec524ae8aa1cca4a4ba7216617a57e7bbca20767e79cc
+      detail: 'Server: Apache/2.4.49 (Unix); the same layout on httpd:2.4.25.'
+  # "ServerTokens Prod" reduces the header to the product name alone.
+  - id: apache-httpd-server-header-no-version
+    service: http
+    probe: http-get
+    match: '(?im)^Server: Apache\r?$'
+    product: Apache httpd
+    source:
+      kind: vendor-docs
+      url: https://httpd.apache.org/docs/2.4/mod/core.html#servertokens
+      detail: 'ServerTokens Prod sends "Server: Apache".'

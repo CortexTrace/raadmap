@@ -1,0 +1,203 @@
+{
+  "resultsPerPage": 7,
+  "startIndex": 0,
+  "totalResults": 7,
+  "format": "NVD_CVE",
+  "version": "2.0",
+  "timestamp": "2099-01-02T03:04:05.678",
+  "vulnerabilities": [
+    {
+      "cve": {
+        "id": "CVE-2099-20001",
+        "published": "2099-09-01T00:00:00.000",
+        "vulnStatus": "Analyzed",
+        "descriptions": [{"lang": "en", "value": "A made-up path fault in two releases of the example web server."}],
+        "metrics": {
+          "cvssMetricV31": [
+            {"source": "nvd@nist.gov", "type": "Primary", "cvssData": {"version": "3.1", "baseScore": 7.5, "baseSeverity": "HIGH"}}
+          ]
+        },
+        "configurations": [
+          {
+            "nodes": [
+              {
+                "operator": "OR",
+                "negate": false,
+                "cpeMatch": [
+                  {"vulnerable": true, "criteria": "cpe:2.3:a:apache:http_server:2.4.49:*:*:*:*:*:*:*", "matchCriteriaId": "00000000-0000-4000-8000-000000000101"},
+                  {"vulnerable": true, "criteria": "cpe:2.3:a:apache:http_server:2.4.50:*:*:*:*:*:*:*", "matchCriteriaId": "00000000-0000-4000-8000-000000000102"}
+                ]
+              }
+            ]
+          }
+        ],
+        "cisaExploitAdd": "2099-09-03",
+        "cisaActionDue": "2099-09-24",
+        "cisaRequiredAction": "Apply updates per vendor instructions.",
+        "cisaVulnerabilityName": "Example Web Server Path Fault",
+        "references": []
+      }
+    },
+    {
+      "cve": {
+        "id": "CVE-2099-20002",
+        "published": "2099-10-01T00:00:00.000",
+        "vulnStatus": "Analyzed",
+        "descriptions": [{"lang": "en", "value": "A made-up fault with no score yet."}],
+        "metrics": {},
+        "configurations": [
+          {
+            "nodes": [
+              {
+                "operator": "OR",
+                "negate": false,
+                "cpeMatch": [
+                  {"vulnerable": true, "criteria": "cpe:2.3:a:apache:http_server:*:*:*:*:*:*:*:*", "versionStartIncluding": "2.4.0", "versionEndExcluding": "2.4.70", "matchCriteriaId": "00000000-0000-4000-8000-000000000103"}
+                ]
+              }
+            ]
+          }
+        ],
+        "references": []
+      }
+    },
+    {
+      "cve": {
+        "id": "CVE-2099-10001",
+        "published": "2099-01-01T10:15:06.467",
+        "vulnStatus": "Analyzed",
+        "descriptions": [{"lang": "en", "value": "A made-up race in the example server lets a remote client run code before sign-in. A second sentence gives detail that the summary leaves out."}],
+        "metrics": {
+          "cvssMetricV31": [
+            {"source": "nvd@nist.gov", "type": "Primary", "cvssData": {"version": "3.1", "baseScore": 8.1, "baseSeverity": "HIGH"}}
+          ]
+        },
+        "configurations": [
+          {
+            "nodes": [
+              {
+                "operator": "OR",
+                "negate": false,
+                "cpeMatch": [
+                  {"vulnerable": true, "criteria": "cpe:2.3:a:openbsd:openssh:*:*:*:*:*:*:*:*", "versionStartIncluding": "8.5", "versionEndExcluding": "9.8", "matchCriteriaId": "00000000-0000-4000-8000-000000000001"},
+                  {"vulnerable": true, "criteria": "cpe:2.3:a:apache:http_server:2.4.1:*:*:*:*:*:*:*", "matchCriteriaId": "00000000-0000-4000-8000-000000000104"}
+                ]
+              }
+            ]
+          }
+        ],
+        "references": []
+      }
+    },
+    {
+      "cve": {
+        "id": "CVE-2099-20003",
+        "published": "2099-11-01T00:00:00.000",
+        "vulnStatus": "Analyzed",
+        "descriptions": [{"lang": "en", "value": "A made-up fault in the enterprise edition only."}],
+        "metrics": {
+          "cvssMetricV31": [
+            {"source": "nvd@nist.gov", "type": "Primary", "cvssData": {"version": "3.1", "baseScore": 9.1, "baseSeverity": "CRITICAL"}}
+          ]
+        },
+        "configurations": [
+          {
+            "nodes": [
+              {
+                "operator": "OR",
+                "negate": false,
+                "cpeMatch": [
+                  {"vulnerable": true, "criteria": "cpe:2.3:a:apache:http_server:*:*:*:*:enterprise:*:*:*", "versionEndExcluding": "2.4.70", "matchCriteriaId": "00000000-0000-4000-8000-000000000300"}
+                ]
+              }
+            ]
+          }
+        ],
+        "references": []
+      }
+    },
+    {
+      "cve": {
+        "id": "CVE-2099-20004",
+        "published": "2099-11-02T00:00:00.000",
+        "vulnStatus": "Analyzed",
+        "descriptions": [{"lang": "en", "value": "A made-up fault in a plug-in for another program that is filed under the same name."}],
+        "metrics": {
+          "cvssMetricV31": [
+            {"source": "nvd@nist.gov", "type": "Primary", "cvssData": {"version": "3.1", "baseScore": 8.8, "baseSeverity": "HIGH"}}
+          ]
+        },
+        "configurations": [
+          {
+            "nodes": [
+              {
+                "operator": "OR",
+                "negate": false,
+                "cpeMatch": [
+                  {"vulnerable": true, "criteria": "cpe:2.3:a:apache:http_server:*:*:*:*:*:otherprogram:*:*", "matchCriteriaId": "00000000-0000-4000-8000-000000000400"}
+                ]
+              }
+            ]
+          }
+        ],
+        "references": []
+      }
+    },
+    {
+      "cve": {
+        "id": "CVE-2099-20005",
+        "published": "2099-11-03T00:00:00.000",
+        "vulnStatus": "Analyzed",
+        "descriptions": [{"lang": "en", "value": "A made-up fault fixed earlier in the plain build than in the enterprise edition."}],
+        "metrics": {
+          "cvssMetricV31": [
+            {"source": "nvd@nist.gov", "type": "Primary", "cvssData": {"version": "3.1", "baseScore": 6.5, "baseSeverity": "MEDIUM"}}
+          ]
+        },
+        "configurations": [
+          {
+            "nodes": [
+              {
+                "operator": "OR",
+                "negate": false,
+                "cpeMatch": [
+                  {"vulnerable": true, "criteria": "cpe:2.3:a:apache:http_server:*:*:*:*:*:*:*:*", "versionEndExcluding": "2.4.10", "matchCriteriaId": "00000000-0000-4000-8000-000000000500"},
+                  {"vulnerable": true, "criteria": "cpe:2.3:a:apache:http_server:*:*:*:*:enterprise:*:*:*", "versionEndExcluding": "2.4.60", "matchCriteriaId": "00000000-0000-4000-8000-000000000501"}
+                ]
+              }
+            ]
+          }
+        ],
+        "references": []
+      }
+    },
+    {
+      "cve": {
+        "id": "CVE-2099-20006",
+        "published": "2099-11-04T00:00:00.000",
+        "vulnStatus": "Analyzed",
+        "descriptions": [{"lang": "en", "value": "A made-up fault with a statement for each edition."}],
+        "metrics": {
+          "cvssMetricV31": [
+            {"source": "nvd@nist.gov", "type": "Primary", "cvssData": {"version": "3.1", "baseScore": 5.3, "baseSeverity": "MEDIUM"}}
+          ]
+        },
+        "configurations": [
+          {
+            "nodes": [
+              {
+                "operator": "OR",
+                "negate": false,
+                "cpeMatch": [
+                  {"vulnerable": true, "criteria": "cpe:2.3:a:apache:http_server:*:*:*:*:community:*:*:*", "versionStartIncluding": "2.4.51", "versionEndExcluding": "2.4.58", "matchCriteriaId": "00000000-0000-4000-8000-000000000600"},
+                  {"vulnerable": true, "criteria": "cpe:2.3:a:apache:http_server:*:*:*:*:enterprise:*:*:*", "versionStartIncluding": "2.4.51", "versionEndExcluding": "2.4.55", "matchCriteriaId": "00000000-0000-4000-8000-000000000601"}
+                ]
+              }
+            ]
+          }
+        ],
+        "references": []
+      }
+    }
+  ]
+}

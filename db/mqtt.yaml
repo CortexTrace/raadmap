@@ -1,0 +1,25 @@
+# Generic MQTT. A CONNACK packet answers RaadMap's CONNECT whatever the
+# broker, so these entries name the protocol when no product entry matches.
+# Packet layout: OASIS MQTT Version 3.1.1, section 3.2 (CONNACK).
+family: mqtt
+fingerprints:
+  - id: mqtt-connack-accepted
+    service: mqtt
+    probe: mqtt-connect
+    match: '^\x20\x02[\x00\x01]\x00'
+    product: MQTT broker
+    generic: true
+    source:
+      kind: vendor-docs
+      url: https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/os/mqtt-v3.1.1-os.html
+      detail: Section 3.2, CONNACK with return code 0 (connection accepted).
+  - id: mqtt-connack-refused
+    service: mqtt
+    probe: mqtt-connect
+    match: '^\x20\x02\x00[\x01-\x05]'
+    product: MQTT broker (connection refused)
+    generic: true
+    source:
+      kind: vendor-docs
+      url: https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/os/mqtt-v3.1.1-os.html
+      detail: Section 3.2.2.3, return codes 1 to 5, for example 5 (not authorised).

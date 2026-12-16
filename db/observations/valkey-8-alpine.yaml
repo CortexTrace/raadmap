@@ -1,0 +1,31 @@
+# Observation by RaadMap's collector. Answers are quoted from the service
+# itself (untrusted). A contributor checks each draft before it moves into
+# db/redis.yaml with source {kind: observed, image: valkey/valkey:8-alpine@sha256:1cb6b20b70d927560cc4cc5397b5f045e74aa603ff7696274778880bb6fadc75}.
+image: valkey/valkey:8-alpine@sha256:1cb6b20b70d927560cc4cc5397b5f045e74aa603ff7696274778880bb6fadc75
+version: Valkey server v=8.1.6 sha=00000000:0 malloc=jemalloc-5.3.0 bits=64 build=60be429551f07d75
+date: "2026-12-14"
+collector: tools/observe 0.1.0-dev
+family: redis
+answers:
+  - probe: redis-info
+    bytes: 706
+    data: $698\r\n# Server\r\nredis_version:7.2.4\r\nserver_name:valkey\r\nvalkey_version:8.1.6\r\nvalkey_release_stage:ga\r\nredis_git_sha1:00000000\r\nredis_git_dirty:0\r\nredis_build_id:60be429551f07d75\r\nserver_mode:standalone\r\nos:Linux 6.12.67-linuxkit aarch64\r\narch_bits:64\r\nmonotonic_clock:POSIX clock_gettime\r\nmultiplexing_api:epoll\r\ngcc_version:15.2.0\r\nprocess_id:1\r\nprocess_supervised:no\r\nrun_id:f0602461790fc56257e310500f896570c538d3c9\r\ntcp_port:6379\r\nserver_time_usec:1797251664036760\r\nuptime_in_seconds:19\r\nuptime_in_days:0\r\nhz:10\r\nconfigured_hz:10\r\nclients_hz:10\r\nlru_clock:2089551\r\nexecutable:/data/valkey-server\r\nconfig_file:\r\nio_threads_active:0\r\navailability_zone:\r\nlistener0:name=tcp,bind=*,bind=-::*,port=6379\r\n\r\n
+  - probe: memcached-version
+    bytes: 60
+    data: '-ERR unknown command ''version'', with args beginning with: \r\n'
+matches:
+  - probe: redis-info
+    fingerprint_id: valkey-info
+    product: Valkey
+    version: 8.1.6
+drafts:
+  - id: redis-draft-3
+    service: memcached
+    probe: memcached-version
+    match: ^-ERR unknown
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: valkey/valkey:8-alpine@sha256:1cb6b20b70d927560cc4cc5397b5f045e74aa603ff7696274778880bb6fadc75
+      detail: draft from tools/observe; review before merging

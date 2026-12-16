@@ -1,0 +1,113 @@
+# Observation by RaadMap's collector. Answers are quoted from the service
+# itself (untrusted). A contributor checks each draft before it moves into
+# db/etcd.yaml with source {kind: observed, image: gcr.io/etcd-development/etcd:v3.5.17@sha256:15b1882f07aeaf357a48fbbcf35a566ae3ea110395704711488ea263fa86838d}.
+image: gcr.io/etcd-development/etcd:v3.5.17@sha256:15b1882f07aeaf357a48fbbcf35a566ae3ea110395704711488ea263fa86838d
+date: "2026-12-14"
+collector: tools/observe 0.1.0-dev
+family: etcd
+setup:
+  port: 2379
+  command:
+    - /usr/local/bin/etcd
+    - --listen-client-urls
+    - http://0.0.0.0:2379
+    - --advertise-client-urls
+    - http://127.0.0.1:2379
+answers:
+  - probe: http-get
+    bytes: 357
+    data: 'HTTP/1.1 404 Not Found\r\nAccess-Control-Allow-Headers: accept, content-type, authorization\r\nAccess-Control-Allow-Methods: POST, GET, OPTIONS, PUT, DELETE\r\nAccess-Control-Allow-Origin: *\r\nContent-Type: text/plain; charset=utf-8\r\nX-Content-Type-Options: nosniff\r\nDate: Mon, 14 Dec 2026 13:11:08 GMT\r\nContent-Length: 19\r\nConnection: close\r\n\r\n404 page not found\n'
+  - probe: http-get-version
+    bytes: 334
+    data: 'HTTP/1.1 200 OK\r\nAccess-Control-Allow-Headers: accept, content-type, authorization\r\nAccess-Control-Allow-Methods: POST, GET, OPTIONS, PUT, DELETE\r\nAccess-Control-Allow-Origin: *\r\nContent-Type: application/json\r\nDate: Mon, 14 Dec 2026 13:11:08 GMT\r\nContent-Length: 45\r\nConnection: close\r\n\r\n{"etcdserver":"3.5.17","etcdcluster":"3.5.0"}'
+  - probe: http-get-api-health
+    bytes: 357
+    data: 'HTTP/1.1 404 Not Found\r\nAccess-Control-Allow-Headers: accept, content-type, authorization\r\nAccess-Control-Allow-Methods: POST, GET, OPTIONS, PUT, DELETE\r\nAccess-Control-Allow-Origin: *\r\nContent-Type: text/plain; charset=utf-8\r\nX-Content-Type-Options: nosniff\r\nDate: Mon, 14 Dec 2026 13:11:08 GMT\r\nContent-Length: 19\r\nConnection: close\r\n\r\n404 page not found\n'
+  - probe: http-get-api-version
+    bytes: 357
+    data: 'HTTP/1.1 404 Not Found\r\nAccess-Control-Allow-Headers: accept, content-type, authorization\r\nAccess-Control-Allow-Methods: POST, GET, OPTIONS, PUT, DELETE\r\nAccess-Control-Allow-Origin: *\r\nContent-Type: text/plain; charset=utf-8\r\nX-Content-Type-Options: nosniff\r\nDate: Mon, 14 Dec 2026 13:11:08 GMT\r\nContent-Length: 19\r\nConnection: close\r\n\r\n404 page not found\n'
+  - probe: http-get-api-v1-version
+    bytes: 357
+    data: 'HTTP/1.1 404 Not Found\r\nAccess-Control-Allow-Headers: accept, content-type, authorization\r\nAccess-Control-Allow-Methods: POST, GET, OPTIONS, PUT, DELETE\r\nAccess-Control-Allow-Origin: *\r\nContent-Type: text/plain; charset=utf-8\r\nX-Content-Type-Options: nosniff\r\nDate: Mon, 14 Dec 2026 13:11:08 GMT\r\nContent-Length: 19\r\nConnection: close\r\n\r\n404 page not found\n'
+  - probe: http-get-vault-health
+    bytes: 357
+    data: 'HTTP/1.1 404 Not Found\r\nAccess-Control-Allow-Headers: accept, content-type, authorization\r\nAccess-Control-Allow-Methods: POST, GET, OPTIONS, PUT, DELETE\r\nAccess-Control-Allow-Origin: *\r\nContent-Type: text/plain; charset=utf-8\r\nX-Content-Type-Options: nosniff\r\nDate: Mon, 14 Dec 2026 13:11:08 GMT\r\nContent-Length: 19\r\nConnection: close\r\n\r\n404 page not found\n'
+  - probe: http-get-consul-version
+    bytes: 357
+    data: 'HTTP/1.1 404 Not Found\r\nAccess-Control-Allow-Headers: accept, content-type, authorization\r\nAccess-Control-Allow-Methods: POST, GET, OPTIONS, PUT, DELETE\r\nAccess-Control-Allow-Origin: *\r\nContent-Type: text/plain; charset=utf-8\r\nX-Content-Type-Options: nosniff\r\nDate: Mon, 14 Dec 2026 13:11:08 GMT\r\nContent-Length: 19\r\nConnection: close\r\n\r\n404 page not found\n'
+matches:
+  - probe: http-get
+    fingerprint_id: http-generic
+    product: HTTP server
+    generic: true
+drafts:
+  - id: etcd-draft-1
+    service: http
+    probe: http-get
+    match: ^HTTP/1\.1 404
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: gcr.io/etcd-development/etcd:v3.5.17@sha256:15b1882f07aeaf357a48fbbcf35a566ae3ea110395704711488ea263fa86838d
+      detail: draft from tools/observe; review before merging
+  - id: etcd-draft-2
+    service: http
+    probe: http-get-version
+    match: \{"etcdserver":"(\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: gcr.io/etcd-development/etcd:v3.5.17@sha256:15b1882f07aeaf357a48fbbcf35a566ae3ea110395704711488ea263fa86838d
+      detail: draft from tools/observe; review before merging
+  - id: etcd-draft-3
+    service: http
+    probe: http-get-api-health
+    match: ^HTTP/1\.1 404
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: gcr.io/etcd-development/etcd:v3.5.17@sha256:15b1882f07aeaf357a48fbbcf35a566ae3ea110395704711488ea263fa86838d
+      detail: draft from tools/observe; review before merging
+  - id: etcd-draft-4
+    service: http
+    probe: http-get-api-version
+    match: ^HTTP/1\.1 404
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: gcr.io/etcd-development/etcd:v3.5.17@sha256:15b1882f07aeaf357a48fbbcf35a566ae3ea110395704711488ea263fa86838d
+      detail: draft from tools/observe; review before merging
+  - id: etcd-draft-5
+    service: http
+    probe: http-get-api-v1-version
+    match: ^HTTP/1\.1 404
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: gcr.io/etcd-development/etcd:v3.5.17@sha256:15b1882f07aeaf357a48fbbcf35a566ae3ea110395704711488ea263fa86838d
+      detail: draft from tools/observe; review before merging
+  - id: etcd-draft-6
+    service: http
+    probe: http-get-vault-health
+    match: ^HTTP/1\.1 404
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: gcr.io/etcd-development/etcd:v3.5.17@sha256:15b1882f07aeaf357a48fbbcf35a566ae3ea110395704711488ea263fa86838d
+      detail: draft from tools/observe; review before merging
+  - id: etcd-draft-7
+    service: http
+    probe: http-get-consul-version
+    match: ^HTTP/1\.1 404
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: gcr.io/etcd-development/etcd:v3.5.17@sha256:15b1882f07aeaf357a48fbbcf35a566ae3ea110395704711488ea263fa86838d
+      detail: draft from tools/observe; review before merging

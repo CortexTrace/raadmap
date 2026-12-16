@@ -1,0 +1,327 @@
+# Product identifiers.
+#
+# This table maps every product name the fingerprint database reports, and
+# the operating system names services state, to the vendor and product
+# spelling of its CPE 2.3 name (NIST Interagency Report 7695). Vulnerability
+# records are filed under these names, so the table is what lets a scan
+# result be matched against them.
+#
+# Every spelling below was checked against the Official CPE Dictionary of
+# the US National Vulnerability Database through its products API
+# (https://services.nvd.nist.gov/rest/json/cpes/2.0) on the date given under
+# "dictionary". docs/VULNERABILITIES.md, "Adding a product", shows how.
+#
+# A row is one of:
+#
+#   - product: <the product value exactly as a db/*.yaml file writes it>
+#     cpe: [a:<vendor>:<product>, ...]
+#     match_also: [a:<vendor>:<product>, ...]   # optional
+#     editions: [<word>, ...]                   # optional
+#
+#   - product: <...>
+#     none: <the reason the product has no identifier>
+#
+# "cpe" lists the names the dictionary files the product under today; when
+# there are two, the first is the one more of its releases are filed under.
+# These are what a scan reports. "match_also" lists other spellings that
+# vulnerability records still use although the dictionary has retired them,
+# files only old releases under them or never listed them; they are searched
+# for vulnerabilities and never reported. Each one was confirmed to appear
+# in at least one vulnerability record on the date checked.
+#
+# "editions" lists the edition and build words, spelt as vulnerability
+# records spell them, that are true of every service the row identifies.
+# Some records are limited to one edition or build of a product (the
+# enterprise edition, a plug-in for another program filed under the same
+# name, one hardware platform). Such a record is applied only when its limit
+# is listed here; otherwise it is counted and left out. A value may be one
+# capture-group reference from the product value, such as $2, when the
+# service states its edition in its name. Leave "editions" out when the
+# service does not say which edition it is.
+#
+# This file is not a fingerprint family: the fingerprint loader skips it and
+# internal/cpe reads it. The test suite fails when a fingerprint reports a
+# product that has no row here.
+dictionary:
+  name: Official CPE Dictionary, US National Vulnerability Database
+  url: https://nvd.nist.gov/products/cpe
+  checked: "2026-12-15"
+
+products:
+  # Products with an identifier.
+  - product: Apache CouchDB
+    cpe: [a:apache:couchdb]
+  - product: Apache httpd
+    cpe: [a:apache:http_server]
+  - product: Apache Tomcat
+    cpe: [a:apache:tomcat]
+  - product: Apache ZooKeeper
+    cpe: [a:apache:zookeeper]
+  - product: Caddy
+    cpe: [a:caddyserver:caddy]
+  - product: CoreDNS
+    cpe: [a:coredns.io:coredns]
+  - product: Dovecot
+    cpe: [a:dovecot:dovecot]
+  - product: Dropbear SSH
+    cpe: [a:dropbear_ssh_project:dropbear_ssh]
+    note: The older name matt_johnston:dropbear_ssh_server is retired and no vulnerability record uses it.
+  - product: Eclipse Jetty
+    cpe: [a:eclipse:jetty]
+  - product: Eclipse Mosquitto
+    cpe: [a:eclipse:mosquitto]
+  - product: Elasticsearch
+    cpe: [a:elastic:elasticsearch]
+    match_also: [a:elasticsearch:elasticsearch]
+    note: The dictionary also files releases 1.1.1 to 1.6.0 under elasticsearch:elasticsearch.
+  - product: Envoy
+    cpe: [a:envoyproxy:envoy]
+  - product: etcd
+    cpe: [a:etcd:etcd]
+    match_also: [a:redhat:etcd]
+    note: The dictionary also files releases up to 3.4.0 under redhat:etcd.
+  - product: Express
+    cpe: [a:openjsf:express]
+    editions: [node.js]
+    note: Express runs on Node.js only, and vulnerability records name it as built for node.js. The older name expressjs:express is retired and no vulnerability record uses it.
+  - product: Gitea
+    cpe: [a:gitea:gitea]
+  - product: Grafana
+    cpe: [a:grafana:grafana]
+  - product: gunicorn
+    cpe: [a:gunicorn:gunicorn]
+  - product: HAProxy
+    cpe: [a:haproxy:haproxy]
+  - product: HashiCorp Consul
+    cpe: [a:hashicorp:consul]
+  - product: HashiCorp Vault
+    cpe: [a:hashicorp:vault]
+  - product: InfluxDB
+    cpe: [a:influxdata:influxdb]
+  - product: ISC BIND
+    cpe: [a:isc:bind]
+  - product: Jenkins
+    cpe: [a:jenkins:jenkins]
+    match_also: [a:cloudbees:jenkins]
+    note: The dictionary has retired cloudbees:jenkins except for the enterprise product of that vendor, but vulnerability records of 2012 and 2013 still use it. The X-Jenkins header does not say whether a release is a weekly or a long-term support one, so records limited to the lts edition are left out unless a record covers the version under both lines.
+  - product: lighttpd
+    cpe: [a:lighttpd:lighttpd]
+  - product: MariaDB
+    cpe: [a:mariadb:mariadb]
+  - product: memcached
+    cpe: [a:memcached:memcached]
+  - product: MinIO
+    cpe: [a:minio:minio]
+    note: The Server header names the product without its release, so a scan reports the identifier and matches no vulnerability.
+  - product: MinIO Console
+    cpe: [a:minio:console, a:min:minio_console]
+    note: The dictionary files the console's releases under both names, and each has a vulnerability record of its own.
+  - product: MongoDB
+    cpe: [a:mongodb:mongodb]
+  - product: MySQL
+    cpe: [a:oracle:mysql, a:oracle:mysql_server]
+    match_also: [a:mysql:mysql]
+    note: The dictionary files releases under both oracle names, and vulnerability records use both; mysql:mysql is retired but older records still use it.
+  - product: NATS Server
+    cpe: [a:linuxfoundation:nats-server]
+    note: The older name nats:nats_server is retired and no vulnerability record uses it.
+  - product: Neo4j
+    cpe: [a:neo4j:neo4j]
+  - product: Neo4j ($2 edition)
+    cpe: [a:neo4j:neo4j]
+    editions: [$2]
+    note: The service states its edition (community or enterprise) in the words vulnerability records use, so records limited to the other edition are left out.
+  - product: nginx
+    cpe: [a:f5:nginx, a:f5:nginx_open_source]
+    match_also: [a:nginx:nginx]
+    editions: [open_source]
+    note: The dictionary files releases under both f5 names, and vulnerability records use both; nginx:nginx is retired but two records still use it. igor_sysoev:nginx is retired and no record uses it. The version in a Server header is the open-source release number, so records limited to the open_source edition apply; records for the plus edition are numbered differently and do not.
+  - product: OpenLDAP
+    cpe: [a:openldap:openldap]
+  - product: OpenSSH
+    cpe: [a:openbsd:openssh]
+  - product: Portainer
+    cpe: [a:portainer:portainer]
+    note: The dictionary files each release once for the community edition and once for the business edition. Portainer does not state its edition where its version is read, so a record limited to one of them is left out unless it covers the version under both.
+  - product: Postfix
+    cpe: [a:postfix:postfix]
+  - product: PostgreSQL
+    cpe: [a:postgresql:postgresql]
+  - product: Prometheus
+    cpe: [a:prometheus:prometheus]
+  - product: RabbitMQ
+    cpe: [a:broadcom:rabbitmq_server]
+    match_also: [a:vmware:rabbitmq, a:pivotal_software:rabbitmq]
+    note: Older vulnerability records keep the vendor name of their day.
+  - product: RabbitMQ management interface
+    cpe: [a:broadcom:rabbitmq_server]
+    match_also: [a:vmware:rabbitmq, a:pivotal_software:rabbitmq]
+    note: The management interface ships with the server and has no identifier of its own.
+  - product: Redis
+    cpe: [a:redis:redis]
+    match_also: [a:redislabs:redis]
+    note: The dictionary also files releases up to 6.2.6 under redislabs:redis.
+  - product: Squid
+    cpe: [a:squid-cache:squid]
+  - product: Traefik
+    cpe: [a:traefik:traefik]
+  - product: uvicorn
+    cpe: [a:encode:uvicorn]
+  - product: Valkey
+    cpe: [a:lfprojects:valkey]
+  - product: vsftpd
+    cpe: [a:vsftpd_project:vsftpd]
+    match_also: [a:beasts:vsftpd]
+    note: beasts:vsftpd is not in the dictionary, but two vulnerability records are filed under it.
+
+  # Answers that leave the product open.
+  - product: Apache Kafka or a Kafka-compatible broker
+    none: The answer does not tell Apache Kafka from the brokers that speak its protocol.
+  - product: Redis or Valkey
+    none: Both products refuse an unauthenticated command with the same words.
+
+  # Products the dictionary does not list.
+  - product: OWASP Juice Shop
+    none: The dictionary has no entry for it (searched by keyword and under owasp:juice_shop on the date checked). It is a training application that is vulnerable by design.
+
+  # Protocol-level entries: they name what the port speaks, not who wrote it.
+  - product: AMQP 0-9-1 broker
+    none: Names a protocol, not a product.
+  - product: Bolt server
+    none: Names a protocol, not a product.
+  - product: Container image registry
+    none: Names the registry API the port speaks (the OCI Distribution specification); several products answer it alike.
+  - product: DNS server
+    none: Names a protocol, not a product.
+  - product: FTP server
+    none: Names a protocol, not a product.
+  - product: Go net/http server
+    none: Names the standard library of a language, recognised by its plain not-found answer; many unrelated products are built on it and answer alike.
+  - product: HTTP server
+    none: Names a protocol, not a product.
+  - product: IMAP server
+    none: Names a protocol, not a product.
+  - product: LDAP server
+    none: Names a protocol, not a product.
+  - product: MQTT broker
+    none: Names a protocol, not a product.
+  - product: MQTT broker (connection refused)
+    none: Names a protocol, not a product.
+  - product: POP3 server
+    none: Names a protocol, not a product.
+  - product: SMB server (dialect 2.0.2)
+    none: Names a protocol dialect; Samba and Windows answer alike.
+  - product: SMB server (dialect 2.1)
+    none: Names a protocol dialect; Samba and Windows answer alike.
+  - product: SMB server (dialect 3.0)
+    none: Names a protocol dialect; Samba and Windows answer alike.
+  - product: SMB server (dialect 3.0.2)
+    none: Names a protocol dialect; Samba and Windows answer alike.
+  - product: SMB server (dialect 3.1.1)
+    none: Names a protocol dialect; Samba and Windows answer alike.
+  - product: SMB2 server
+    none: Names a protocol, not a product.
+  - product: SMTP server
+    none: Names a protocol, not a product.
+  - product: TLS endpoint
+    none: Names a protocol, not a product.
+  - product: VNC server (RFB $1.$2)
+    none: Names a protocol version, which every VNC server sends alike.
+
+  # Free text: the generic entries quote whatever the service calls itself.
+  - product: $1
+    none: Free text from the service's Server header; it is not a name the database assigns.
+  - product: $2
+    none: Free text from the service's SSH software field; it is not a name the database assigns.
+
+# Operating system names, as services state them: the word in brackets in
+# an Apache httpd Server header, the first word of the "os" line Redis and
+# Valkey report, and the distribution an SSH server names after its version.
+# A name that ends in a release number ("Debian 12") is looked up without the
+# number, so a distribution has one row for all its releases. A name with no
+# row here is reported without an identifier.
+#
+# "family" groups the systems that can be told apart only by their release:
+# every Linux distribution, and the kernel they share, is of the family
+# "linux". A row without it is a family of its own (each BSD, Solaris,
+# Windows). The vulnerability matcher uses it for one thing: a record
+# published as applying only on one system is ruled out when the address's
+# services state a system of another family, and never by a system of the
+# same family, because one distribution is often built from another and
+# shares its faults. The families are our own statement of what is commonly
+# known; they are not read from the dictionary.
+operating_systems:
+  - os: Linux
+    cpe: [o:linux:linux_kernel]
+    family: linux
+  - os: Debian
+    cpe: [o:debian:debian_linux]
+    family: linux
+  - os: Ubuntu
+    cpe: [o:canonical:ubuntu_linux]
+    family: linux
+  - os: CentOS
+    cpe: [o:centos:centos]
+    family: linux
+  - os: Red Hat Enterprise Linux
+    cpe: [o:redhat:enterprise_linux]
+    family: linux
+  - os: Red Hat
+    cpe: [o:redhat:enterprise_linux]
+    family: linux
+  - os: Fedora
+    cpe: [o:fedoraproject:fedora]
+    family: linux
+  - os: AlmaLinux
+    cpe: [o:almalinux:almalinux]
+    family: linux
+  - os: Rocky Linux
+    cpe: [o:rockylinux:rocky_linux]
+    family: linux
+  - os: Oracle Linux Server
+    cpe: [o:oracle:linux]
+    family: linux
+  - os: Oracle Linux
+    cpe: [o:oracle:linux]
+    family: linux
+  - os: Amazon Linux
+    cpe: [o:amazon:amazon_linux]
+    family: linux
+  - os: Amazon
+    cpe: [o:amazon:amazon_linux]
+    family: linux
+  - os: Alpine
+    cpe: [o:alpinelinux:alpine_linux]
+    family: linux
+  - os: Gentoo
+    cpe: [o:gentoo:linux]
+    family: linux
+  - os: Arch Linux
+    cpe: [o:archlinux:arch_linux]
+    family: linux
+  - os: FreeBSD
+    cpe: [o:freebsd:freebsd]
+  - os: OpenBSD
+    cpe: [o:openbsd:openbsd]
+  - os: NetBSD
+    cpe: [o:netbsd:netbsd]
+  - os: DragonFly
+    cpe: [o:dragonflybsd:dragonflybsd]
+  - os: Solaris
+    cpe: [o:oracle:solaris]
+  - os: Windows
+    cpe: [o:microsoft:windows]
+  - os: Win64
+    cpe: [o:microsoft:windows]
+  - os: Win32
+    cpe: [o:microsoft:windows]
+  - os: Unix
+    none: A family of systems, not one product.
+  - os: Darwin
+    none: The kernel of several Apple systems; the dictionary has no entry under that name.
+  - os: SunOS
+    none: Oracle Solaris and the illumos systems both report it.
+  - os: SUSE
+    none: SUSE Linux Enterprise and openSUSE both state it.
+  - os: Raspbian
+    none: The dictionary has no entry for it.

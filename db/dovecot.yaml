@@ -1,0 +1,52 @@
+# Dovecot, identified from its IMAP greeting, which names the product and
+# hides the version by default. Over TLS (port 993 or the image's 31993)
+# RaadMap reads the same greeting inside the TLS session.
+# The POP3 greeting names the product the same way. Observed: Dovecot
+# 2.4.5, IMAP in plain text, IMAP over TLS, and POP3 (enabled with
+# tools/observe/recipes/dovecot/pop3.conf) (see db/observations/dovecot-*.yaml).
+family: dovecot
+observed:
+  - image: dovecot/dovecot:latest@sha256:2564985c2ab4ed7e6390256ce6ecbe771c9a346241bc9e56f7d10585c7b51aa4
+    version: Dovecot 2.4.5 (0cbb641)
+    date: "2026-12-14"
+    notes: the image's default configuration; IMAP on 31143, IMAP over TLS on 31993 (TLS 1.3, X25519MLKEM768), POP3 on 31110 with a drop-in enabling it
+fingerprints:
+  - id: dovecot-imap-greeting
+    service: imap
+    probe: greeting
+    match: '^\* OK (?:\[CAPABILITY [^\]\r\n]*\] )?Dovecot(?: \([A-Za-z ]+\))? ready\.\r\n'
+    product: Dovecot
+    # Capabilities, which a server lists in its greeting or, failing that,
+    # in reply to the CAPABILITY command RaadMap then sends (RFC 3501 s7.1,
+    # s7.2.1 and s6.2.1): STARTTLS, LOGINDISABLED (the LOGIN command is
+    # refused until TLS is on) and the SASL mechanisms, each "AUTH=<name>".
+    details:
+      - match: '(?m)^\* (?:(?:OK|PREAUTH) \[)?CAPABILITY [^\]\r\n]*\bSTARTTLS\b'
+        text: STARTTLS offered
+      - match: '(?m)^\* (?:(?:OK|PREAUTH) \[)?CAPABILITY [^\]\r\n]*\bLOGINDISABLED\b'
+        text: plain-text sign-in refused until TLS
+      - match: '(?m)^\* (?:(?:OK|PREAUTH) \[)?CAPABILITY [^\]\r\n]*?\bAUTH=([A-Z0-9_-]{1,40})'
+        text: offers sign-in with $1
+    source:
+      kind: observed
+      image: dovecot/dovecot:latest@sha256:2564985c2ab4ed7e6390256ce6ecbe771c9a346241bc9e56f7d10585c7b51aa4
+      detail: '"* OK [CAPABILITY IMAP4rev1 IMAP4rev2 ... STARTTLS LOGINDISABLED] Dovecot ready."; with AUTH=PLAIN instead of STARTTLS inside TLS.'
+  - id: dovecot-pop3-greeting
+    service: pop3
+    probe: greeting
+    match: '^\+OK Dovecot(?: \([A-Za-z ]+\))? ready\.\r\n'
+    product: Dovecot
+    # What the server lists in reply to CAPA, which RaadMap sends after
+    # the greeting (RFC 2449 s5): STLS (RFC 2595), the SASL mechanisms
+    # (RFC 5034) and USER, the plain user name and password sign-in.
+    details:
+      - match: '(?m)^STLS\r?$'
+        text: STLS offered
+      - match: '(?m)^SASL ([A-Z0-9][A-Z0-9 _-]{0,60})\r?$'
+        text: sign-in mechanisms $1
+      - match: '(?m)^USER\r?$'
+        text: USER and PASS sign-in offered
+    source:
+      kind: observed
+      image: dovecot/dovecot:latest@sha256:2564985c2ab4ed7e6390256ce6ecbe771c9a346241bc9e56f7d10585c7b51aa4
+      detail: '"+OK Dovecot ready." on POP3.'

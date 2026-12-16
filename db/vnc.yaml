@@ -1,0 +1,22 @@
+# VNC, identified from the RFB ProtocolVersion message the server sends
+# first, "RFB xxx.yyy\n" (RFC 6143 section 7.1.1). The message names the
+# protocol version, not the product. Observed: TigerVNC 1.13.1 (Xvnc,
+# installed with apk into the official Alpine image at start), which
+# answers "RFB 003.008" and, once too many clients fail its handshake,
+# "RFB 003.003" followed by a refusal (see db/observations/tigervnc-*.yaml).
+family: vnc
+observed:
+  - image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+    version: TigerVNC 1.13.1 (Alpine package tigervnc-1.13.1-r5)
+    date: "2026-12-14"
+    notes: Xvnc :0 with -SecurityTypes None; no session opened
+fingerprints:
+  - id: rfb-protocol-version
+    service: vnc
+    probe: greeting
+    match: '^RFB ([0-9]{3})\.([0-9]{3})\n'
+    product: VNC server (RFB $1.$2)
+    source:
+      kind: rfc
+      rfc: 6143
+      detail: 'Section 7.1.1 (ProtocolVersion); observed as "RFB 003.008" from alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc.'

@@ -1,0 +1,17 @@
+# Observation by RaadMap's collector. Answers are quoted from the service
+# itself (untrusted). A contributor checks each draft before it moves into
+# db/postgresql.yaml with source {kind: observed, image: postgres:16-alpine@sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea}.
+image: postgres:16-alpine@sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea
+version: postgres (PostgreSQL) 16.15
+date: "2026-12-14"
+collector: tools/observe 0.1.0-dev
+family: postgresql
+answers:
+  - probe: postgres-startup
+    bytes: 24
+    data: R\x00\x00\x00\x17\x00\x00\x00\nSCRAM-SHA-256\x00\x00
+matches:
+  - probe: postgres-startup
+    fingerprint_id: postgresql-auth-sasl
+    product: PostgreSQL
+drafts: []

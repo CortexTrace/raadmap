@@ -1,0 +1,49 @@
+# Neo4j, on both of its ports. The HTTP port answers GET / with a discovery
+# document naming the version and edition. The Bolt port, after the version
+# handshake, answers HELLO (which carries no credentials from Bolt 5.1)
+# with SUCCESS and a "server" agent string
+# (https://neo4j.com/docs/bolt/current/bolt/message/#messages-hello).
+# Observed: Neo4j 5.26.35 Community, HTTP and Bolt
+# (see db/observations/neo4j-5-*.yaml).
+family: neo4j
+observed:
+  - image: neo4j:5-community@sha256:11840c0d05d796e092205eea604aec64d447e3f259fb7bde105d0adc14c8dd4f
+    version: Neo4j 5.26.35 Community
+    date: "2026-12-14"
+    notes: authentication enabled with a random password; nothing signed in
+fingerprints:
+  - id: neo4j-http-discovery
+    service: http
+    probe: http-get
+    match: '(?s)^HTTP/1\.[01] 200 .*?\r\n\r\n\{.*?"neo4j_version":"([0-9][0-9.]*)","neo4j_edition":"([a-z]+)"'
+    product: Neo4j ($2 edition)
+    version: $1
+    source:
+      kind: observed
+      image: neo4j:5-community@sha256:11840c0d05d796e092205eea604aec64d447e3f259fb7bde105d0adc14c8dd4f
+      detail: 'Discovery document with "neo4j_version":"5.26.35","neo4j_edition":"community".'
+  # Handshake answer: Bolt 5.x chosen ([0, 0, minor, major]), then one
+  # chunk holding SUCCESS (tiny struct 0xB1, signature 0x70) whose map has
+  # "server" as a PackStream string.
+  - id: neo4j-bolt-hello
+    service: bolt
+    probe: bolt-handshake
+    match: '(?s)^\x00\x00[\x00-\x09]\x05.{2}\xb1\x70.*?\x86server(?:[\x80-\x8f]|\xd0.)Neo4j/([0-9][0-9.]*)'
+    product: Neo4j
+    version: $1
+    source:
+      kind: observed
+      image: neo4j:5-community@sha256:11840c0d05d796e092205eea604aec64d447e3f259fb7bde105d0adc14c8dd4f
+      detail: 'Handshake chose Bolt 5.4; HELLO SUCCESS with server "Neo4j/5.26.35" and connection_id "bolt-36".'
+  # A server that chose a version but where HELLO was not sent (Bolt 4.x or
+  # 5.0) answers the handshake with four bytes only.
+  - id: bolt-handshake-only
+    service: bolt
+    probe: bolt-handshake
+    match: '^\x00\x00[\x00-\x09][\x03-\x05]\z'
+    product: Bolt server
+    generic: true
+    source:
+      kind: vendor-docs
+      url: https://neo4j.com/docs/bolt/current/bolt/handshake/
+      detail: The server answers the handshake with the chosen version, four bytes [0, 0, minor, major].

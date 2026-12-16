@@ -1,0 +1,140 @@
+# Observation by RaadMap's collector. Answers are quoted from the service
+# itself (untrusted). A contributor checks each draft before it moves into
+# db/gunicorn.yaml with source {kind: observed, image: python:3.12-alpine@sha256:1b668429b3511ab407d8e00648891631b0b1a4d7e15e3ca70f38ab5b91ad4ab4}.
+image: python:3.12-alpine@sha256:1b668429b3511ab407d8e00648891631b0b1a4d7e15e3ca70f38ab5b91ad4ab4
+version: gunicorn (version 20.1.0)
+date: "2026-12-14"
+collector: tools/observe 0.1.0-dev
+family: gunicorn
+setup:
+  port: 8000
+  command:
+    - sh
+    - -c
+    - pip install --quiet --root-user-action=ignore gunicorn==20.1.0 setuptools==75.6.0 && exec gunicorn -b 0.0.0.0:8000 --chdir /recipe wsgi:app
+  mounts:
+    - /recipe
+answers:
+  - probe: http-get
+    bytes: 159
+    data: 'HTTP/1.1 200 OK\r\nServer: gunicorn\r\nDate: Mon, 14 Dec 2026 13:36:53 GMT\r\nConnection: close\r\nTransfer-Encoding: chunked\r\nContent-Type: text/plain\r\n\r\n2\r\nok\r\n0\r\n\r\n'
+  - probe: http-get-version
+    bytes: 159
+    data: 'HTTP/1.1 200 OK\r\nServer: gunicorn\r\nDate: Mon, 14 Dec 2026 13:36:53 GMT\r\nConnection: close\r\nTransfer-Encoding: chunked\r\nContent-Type: text/plain\r\n\r\n2\r\nok\r\n0\r\n\r\n'
+  - probe: http-get-api-health
+    bytes: 159
+    data: 'HTTP/1.1 200 OK\r\nServer: gunicorn\r\nDate: Mon, 14 Dec 2026 13:36:53 GMT\r\nConnection: close\r\nTransfer-Encoding: chunked\r\nContent-Type: text/plain\r\n\r\n2\r\nok\r\n0\r\n\r\n'
+  - probe: http-get-api-version
+    bytes: 159
+    data: 'HTTP/1.1 200 OK\r\nServer: gunicorn\r\nDate: Mon, 14 Dec 2026 13:36:53 GMT\r\nConnection: close\r\nTransfer-Encoding: chunked\r\nContent-Type: text/plain\r\n\r\n2\r\nok\r\n0\r\n\r\n'
+  - probe: http-get-api-v1-version
+    bytes: 159
+    data: 'HTTP/1.1 200 OK\r\nServer: gunicorn\r\nDate: Mon, 14 Dec 2026 13:36:53 GMT\r\nConnection: close\r\nTransfer-Encoding: chunked\r\nContent-Type: text/plain\r\n\r\n2\r\nok\r\n0\r\n\r\n'
+  - probe: http-get-vault-health
+    bytes: 159
+    data: 'HTTP/1.1 200 OK\r\nServer: gunicorn\r\nDate: Mon, 14 Dec 2026 13:36:53 GMT\r\nConnection: close\r\nTransfer-Encoding: chunked\r\nContent-Type: text/plain\r\n\r\n2\r\nok\r\n0\r\n\r\n'
+  - probe: http-get-consul-version
+    bytes: 159
+    data: 'HTTP/1.1 200 OK\r\nServer: gunicorn\r\nDate: Mon, 14 Dec 2026 13:36:53 GMT\r\nConnection: close\r\nTransfer-Encoding: chunked\r\nContent-Type: text/plain\r\n\r\n2\r\nok\r\n0\r\n\r\n'
+  - probe: redis-info
+    bytes: 297
+    data: 'HTTP/1.1 400 Bad Request\r\nConnection: close\r\nContent-Type: text/html\r\nContent-Length: 204\r\n\r\n<html>\n  <head>\n    <title>Bad Request</title>\n  </head>\n  <body>\n    <h1><p>Bad Request</p></h1>\n    Invalid Request Line &#x27;Invalid HTTP request line: &#x27;INFO server&#x27;&#x27;\n  </body>\n</html>\n'
+  - probe: memcached-version
+    bytes: 293
+    data: 'HTTP/1.1 400 Bad Request\r\nConnection: close\r\nContent-Type: text/html\r\nContent-Length: 200\r\n\r\n<html>\n  <head>\n    <title>Bad Request</title>\n  </head>\n  <body>\n    <h1><p>Bad Request</p></h1>\n    Invalid Request Line &#x27;Invalid HTTP request line: &#x27;version&#x27;&#x27;\n  </body>\n</html>\n'
+matches:
+  - probe: http-get
+    fingerprint_id: http-generic-server-header
+    product: gunicorn
+    generic: true
+drafts:
+  - id: gunicorn-draft-1
+    service: http
+    probe: http-get
+    match: ^HTTP/1\.1 200
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: python:3.12-alpine@sha256:1b668429b3511ab407d8e00648891631b0b1a4d7e15e3ca70f38ab5b91ad4ab4
+      detail: draft from tools/observe; review before merging
+  - id: gunicorn-draft-2
+    service: http
+    probe: http-get-version
+    match: ^HTTP/1\.1 200
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: python:3.12-alpine@sha256:1b668429b3511ab407d8e00648891631b0b1a4d7e15e3ca70f38ab5b91ad4ab4
+      detail: draft from tools/observe; review before merging
+  - id: gunicorn-draft-3
+    service: http
+    probe: http-get-api-health
+    match: ^HTTP/1\.1 200
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: python:3.12-alpine@sha256:1b668429b3511ab407d8e00648891631b0b1a4d7e15e3ca70f38ab5b91ad4ab4
+      detail: draft from tools/observe; review before merging
+  - id: gunicorn-draft-4
+    service: http
+    probe: http-get-api-version
+    match: ^HTTP/1\.1 200
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: python:3.12-alpine@sha256:1b668429b3511ab407d8e00648891631b0b1a4d7e15e3ca70f38ab5b91ad4ab4
+      detail: draft from tools/observe; review before merging
+  - id: gunicorn-draft-5
+    service: http
+    probe: http-get-api-v1-version
+    match: ^HTTP/1\.1 200
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: python:3.12-alpine@sha256:1b668429b3511ab407d8e00648891631b0b1a4d7e15e3ca70f38ab5b91ad4ab4
+      detail: draft from tools/observe; review before merging
+  - id: gunicorn-draft-6
+    service: http
+    probe: http-get-vault-health
+    match: ^HTTP/1\.1 200
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: python:3.12-alpine@sha256:1b668429b3511ab407d8e00648891631b0b1a4d7e15e3ca70f38ab5b91ad4ab4
+      detail: draft from tools/observe; review before merging
+  - id: gunicorn-draft-7
+    service: http
+    probe: http-get-consul-version
+    match: ^HTTP/1\.1 200
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: python:3.12-alpine@sha256:1b668429b3511ab407d8e00648891631b0b1a4d7e15e3ca70f38ab5b91ad4ab4
+      detail: draft from tools/observe; review before merging
+  - id: gunicorn-draft-8
+    service: redis
+    probe: redis-info
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: python:3.12-alpine@sha256:1b668429b3511ab407d8e00648891631b0b1a4d7e15e3ca70f38ab5b91ad4ab4
+      detail: draft from tools/observe; review before merging
+  - id: gunicorn-draft-9
+    service: memcached
+    probe: memcached-version
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: python:3.12-alpine@sha256:1b668429b3511ab407d8e00648891631b0b1a4d7e15e3ca70f38ab5b91ad4ab4
+      detail: draft from tools/observe; review before merging

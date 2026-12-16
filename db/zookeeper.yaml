@@ -1,0 +1,39 @@
+# Apache ZooKeeper, identified from the answer to the "srvr" four-letter
+# command, which the official image allows by default
+# (https://zookeeper.apache.org/doc/current/zookeeperAdmin.html#sc_4lw).
+# Observed: ZooKeeper 3.9.7 and 3.8.8 (see db/observations/zookeeper-*.yaml).
+family: zookeeper
+observed:
+  - image: zookeeper:3.9@sha256:3b6f2194309c5db3314a1c3a27ac6698b3e1145679983782a9402510b8789086
+    version: Apache ZooKeeper 3.9.7
+    date: "2026-12-14"
+  - image: zookeeper:3.8@sha256:75f962c14e5739ba19969ae56a20d3cfce74a519353121b18c16891ef41298b0
+    version: Apache ZooKeeper 3.8.8
+    date: "2026-12-14"
+fingerprints:
+  - id: zookeeper-srvr
+    service: zookeeper
+    probe: zookeeper-srvr
+    match: '^Zookeeper version: ([0-9][0-9.]*)'
+    product: Apache ZooKeeper
+    version: $1
+    details:
+      - match: '(?m)^Mode: ([a-z]+)$'
+        text: mode $1
+      - match: '^Zookeeper'
+        text: four-letter commands answered without sign-in
+    source:
+      kind: observed
+      image: zookeeper:3.9@sha256:3b6f2194309c5db3314a1c3a27ac6698b3e1145679983782a9402510b8789086
+      detail: '"Zookeeper version: 3.9.7-<commit>, built on ..."; "3.8.8-<commit>" on zookeeper:3.8@sha256:75f962c14e5739ba19969ae56a20d3cfce74a519353121b18c16891ef41298b0.'
+  # A server that has "srvr" removed from 4lw.commands.whitelist names the
+  # refused command instead.
+  - id: zookeeper-srvr-refused
+    service: zookeeper
+    probe: zookeeper-srvr
+    match: '^srvr is not executed because it is not in the whitelist\.'
+    product: Apache ZooKeeper
+    source:
+      kind: vendor-docs
+      url: https://zookeeper.apache.org/doc/current/zookeeperAdmin.html#sc_4lw
+      detail: 4lw.commands.whitelist; the refusal text names the command.

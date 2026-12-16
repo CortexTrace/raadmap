@@ -1,0 +1,160 @@
+# Observation by RaadMap's collector. Answers are quoted from the service
+# itself (untrusted). A contributor checks each draft before it moves into
+# db/gitea.yaml with source {kind: observed, image: gitea/gitea:1.21@sha256:0056032dc8c6ab70583e4a105b9ee0dc72dce4f4fbc8022c98bcec46b0273883}.
+image: gitea/gitea:1.21@sha256:0056032dc8c6ab70583e4a105b9ee0dc72dce4f4fbc8022c98bcec46b0273883
+version: 'Gitea version 1.21.11 built with GNU Make 4.4.1, go1.21.9 : bindata, timetzdata, sqlite, sqlite_unlock_notify'
+date: "2026-12-14"
+collector: tools/observe 0.1.0-dev
+family: gitea
+setup:
+  port: 3000
+answers:
+  - probe: http-get
+    bytes: 16384
+    data: 'HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nSet-Cookie: i_like_gitea=af89e09a39e54f1d; Path=/; HttpOnly; SameSite=Lax\r\nDate: Mon, 14 Dec 2026 13:41:54 GMT\r\nConnection: close\r\nTransfer-Encoding: chunked\r\n\r\n800\r\n<!DOCTYPE html>\n<html lang="en-US" class="theme-auto">\n<head>\n\t<meta name="viewport" content="width=device-width, initial-scale=1">\n\t<title>Installation - Gitea: Git with a cup of tea</title>\n\t\n\t<meta name="author" content="Gitea - Git with a cup of tea">\n\t<meta name="description" content="Gitea (Git with a cup of tea) is a painless self-hosted Git service written in Go">\n\t<meta name="keywords" content="go,git,self-hosted,gitea">\n\t<meta name="referrer" content="no-referrer">\n\n\n\t<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">\n\t<link rel="alternate icon" href="/assets/img/favicon.png" type="image/png">\n\t\n<script>\n\t\n\twindow.addEventListener(''error'', function(e) {window._globalHandlerErrors=window._globalHandlerErrors||[]; window._globalHandlerErrors.push(e);});\n\twindow.ad'
+  - probe: http-get-version
+    bytes: 282
+    data: 'HTTP/1.1 404 Not Found\r\nContent-Type: text/html; charset=utf-8\r\nRefresh: 1; url=/\r\nSet-Cookie: i_like_gitea=74f23b944d785e4e; Path=/; HttpOnly; SameSite=Lax\r\nDate: Mon, 14 Dec 2026 13:41:54 GMT\r\nContent-Length: 46\r\nConnection: close\r\n\r\nNot Found. <a href="/">Go to default page</a>.'
+  - probe: http-get-api-health
+    bytes: 282
+    data: 'HTTP/1.1 404 Not Found\r\nContent-Type: text/html; charset=utf-8\r\nRefresh: 1; url=/\r\nSet-Cookie: i_like_gitea=4f1e6c364266e90d; Path=/; HttpOnly; SameSite=Lax\r\nDate: Mon, 14 Dec 2026 13:41:54 GMT\r\nContent-Length: 46\r\nConnection: close\r\n\r\nNot Found. <a href="/">Go to default page</a>.'
+  - probe: http-get-api-version
+    bytes: 282
+    data: 'HTTP/1.1 404 Not Found\r\nContent-Type: text/html; charset=utf-8\r\nRefresh: 1; url=/\r\nSet-Cookie: i_like_gitea=d5b25c4afe0b492c; Path=/; HttpOnly; SameSite=Lax\r\nDate: Mon, 14 Dec 2026 13:41:54 GMT\r\nContent-Length: 46\r\nConnection: close\r\n\r\nNot Found. <a href="/">Go to default page</a>.'
+  - probe: http-get-api-v1-version
+    bytes: 282
+    data: 'HTTP/1.1 404 Not Found\r\nContent-Type: text/html; charset=utf-8\r\nRefresh: 1; url=/\r\nSet-Cookie: i_like_gitea=508803b8bc4ea160; Path=/; HttpOnly; SameSite=Lax\r\nDate: Mon, 14 Dec 2026 13:41:54 GMT\r\nContent-Length: 46\r\nConnection: close\r\n\r\nNot Found. <a href="/">Go to default page</a>.'
+  - probe: http-get-vault-health
+    bytes: 282
+    data: 'HTTP/1.1 404 Not Found\r\nContent-Type: text/html; charset=utf-8\r\nRefresh: 1; url=/\r\nSet-Cookie: i_like_gitea=6c50b0601c5c5074; Path=/; HttpOnly; SameSite=Lax\r\nDate: Mon, 14 Dec 2026 13:41:54 GMT\r\nContent-Length: 46\r\nConnection: close\r\n\r\nNot Found. <a href="/">Go to default page</a>.'
+  - probe: http-get-consul-version
+    bytes: 282
+    data: 'HTTP/1.1 404 Not Found\r\nContent-Type: text/html; charset=utf-8\r\nRefresh: 1; url=/\r\nSet-Cookie: i_like_gitea=32cdd093b09ee969; Path=/; HttpOnly; SameSite=Lax\r\nDate: Mon, 14 Dec 2026 13:41:54 GMT\r\nContent-Length: 46\r\nConnection: close\r\n\r\nNot Found. <a href="/">Go to default page</a>.'
+  - probe: redis-info
+    bytes: 103
+    data: 'HTTP/1.1 400 Bad Request\r\nContent-Type: text/plain; charset=utf-8\r\nConnection: close\r\n\r\n400 Bad Request'
+  - probe: memcached-version
+    bytes: 103
+    data: 'HTTP/1.1 400 Bad Request\r\nContent-Type: text/plain; charset=utf-8\r\nConnection: close\r\n\r\n400 Bad Request'
+  - probe: ldap-rootdse
+    bytes: 103
+    data: 'HTTP/1.1 400 Bad Request\r\nContent-Type: text/plain; charset=utf-8\r\nConnection: close\r\n\r\n400 Bad Request'
+  - probe: smb-negotiate
+    bytes: 103
+    data: 'HTTP/1.1 400 Bad Request\r\nContent-Type: text/plain; charset=utf-8\r\nConnection: close\r\n\r\n400 Bad Request'
+matches:
+  - probe: http-get
+    fingerprint_id: http-generic
+    product: HTTP server
+    generic: true
+drafts:
+  - id: gitea-draft-1
+    service: http
+    probe: http-get
+    match: '\x09\x09assetVersionEncoded: encodeURIComponent\(''(\d+(?:\.\d+)+)'
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: gitea/gitea:1.21@sha256:0056032dc8c6ab70583e4a105b9ee0dc72dce4f4fbc8022c98bcec46b0273883
+      detail: draft from tools/observe; review before merging
+  - id: gitea-draft-2
+    service: http
+    probe: http-get-version
+    match: ^HTTP/1\.1 404
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: gitea/gitea:1.21@sha256:0056032dc8c6ab70583e4a105b9ee0dc72dce4f4fbc8022c98bcec46b0273883
+      detail: draft from tools/observe; review before merging
+  - id: gitea-draft-3
+    service: http
+    probe: http-get-api-health
+    match: ^HTTP/1\.1 404
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: gitea/gitea:1.21@sha256:0056032dc8c6ab70583e4a105b9ee0dc72dce4f4fbc8022c98bcec46b0273883
+      detail: draft from tools/observe; review before merging
+  - id: gitea-draft-4
+    service: http
+    probe: http-get-api-version
+    match: ^HTTP/1\.1 404
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: gitea/gitea:1.21@sha256:0056032dc8c6ab70583e4a105b9ee0dc72dce4f4fbc8022c98bcec46b0273883
+      detail: draft from tools/observe; review before merging
+  - id: gitea-draft-5
+    service: http
+    probe: http-get-api-v1-version
+    match: ^HTTP/1\.1 404
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: gitea/gitea:1.21@sha256:0056032dc8c6ab70583e4a105b9ee0dc72dce4f4fbc8022c98bcec46b0273883
+      detail: draft from tools/observe; review before merging
+  - id: gitea-draft-6
+    service: http
+    probe: http-get-vault-health
+    match: ^HTTP/1\.1 404
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: gitea/gitea:1.21@sha256:0056032dc8c6ab70583e4a105b9ee0dc72dce4f4fbc8022c98bcec46b0273883
+      detail: draft from tools/observe; review before merging
+  - id: gitea-draft-7
+    service: http
+    probe: http-get-consul-version
+    match: ^HTTP/1\.1 404
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: gitea/gitea:1.21@sha256:0056032dc8c6ab70583e4a105b9ee0dc72dce4f4fbc8022c98bcec46b0273883
+      detail: draft from tools/observe; review before merging
+  - id: gitea-draft-8
+    service: redis
+    probe: redis-info
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: gitea/gitea:1.21@sha256:0056032dc8c6ab70583e4a105b9ee0dc72dce4f4fbc8022c98bcec46b0273883
+      detail: draft from tools/observe; review before merging
+  - id: gitea-draft-9
+    service: memcached
+    probe: memcached-version
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: gitea/gitea:1.21@sha256:0056032dc8c6ab70583e4a105b9ee0dc72dce4f4fbc8022c98bcec46b0273883
+      detail: draft from tools/observe; review before merging
+  - id: gitea-draft-17
+    service: ldap
+    probe: ldap-rootdse
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: gitea/gitea:1.21@sha256:0056032dc8c6ab70583e4a105b9ee0dc72dce4f4fbc8022c98bcec46b0273883
+      detail: draft from tools/observe; review before merging
+  - id: gitea-draft-19
+    service: smb
+    probe: smb-negotiate
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: gitea/gitea:1.21@sha256:0056032dc8c6ab70583e4a105b9ee0dc72dce4f4fbc8022c98bcec46b0273883
+      detail: draft from tools/observe; review before merging

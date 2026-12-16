@@ -1,0 +1,31 @@
+# Observation by RaadMap's collector. Answers are quoted from the service
+# itself (untrusted). A contributor checks each draft before it moves into
+# db/memcached.yaml with source {kind: observed, image: memcached:1.5-alpine@sha256:6627e971255440a1bd789ca709d8c6c767b98ad4ba0b29d49c7949ba3275cbf9}.
+image: memcached:1.5-alpine@sha256:6627e971255440a1bd789ca709d8c6c767b98ad4ba0b29d49c7949ba3275cbf9
+version: memcached 1.5.22
+date: "2026-12-14"
+collector: tools/observe 0.1.0-dev
+family: memcached
+answers:
+  - probe: redis-info
+    bytes: 7
+    data: ERROR\r\n
+  - probe: memcached-version
+    bytes: 16
+    data: VERSION 1.5.22\r\n
+matches:
+  - probe: memcached-version
+    fingerprint_id: memcached-version
+    product: memcached
+    version: 1.5.22
+drafts:
+  - id: memcached-draft-2
+    service: redis
+    probe: redis-info
+    match: ^ERROR\x0d\x0a
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: memcached:1.5-alpine@sha256:6627e971255440a1bd789ca709d8c6c767b98ad4ba0b29d49c7949ba3275cbf9
+      detail: draft from tools/observe; review before merging

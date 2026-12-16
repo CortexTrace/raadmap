@@ -1,0 +1,194 @@
+# Observation by RaadMap's collector. Answers are quoted from the service
+# itself (untrusted). A contributor checks each draft before it moves into
+# db/postfix.yaml with source {kind: observed, image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc}.
+image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+version: 3.9.11
+date: "2026-12-15"
+collector: tools/observe 0.1.0-dev
+family: postfix
+setup:
+  port: 25
+  command:
+    - sh
+    - -c
+    - apk add --no-cache -q postfix && postconf -e inet_interfaces=all myhostname=mail.tracemap.test maillog_file=/dev/stdout && newaliases && exec postfix start-fg
+detail:
+  info: host name mail.tracemap.test
+answers:
+  - probe: greeting
+    bytes: 193
+    data: 220 mail.tracemap.test ESMTP Postfix\r\n250-mail.tracemap.test\r\n250-PIPELINING\r\n250-SIZE 10240000\r\n250-VRFY\r\n250-ETRN\r\n250-ENHANCEDSTATUSCODES\r\n250-8BITMIME\r\n250-DSN\r\n250-SMTPUTF8\r\n250 CHUNKING\r\n
+  - probe: http-get
+    bytes: 48
+    data: '554 5.5.0 Error: SMTP protocol synchronization\r\n'
+  - probe: redis-info
+    bytes: 48
+    data: '554 5.5.0 Error: SMTP protocol synchronization\r\n'
+  - probe: memcached-version
+    bytes: 48
+    data: '554 5.5.0 Error: SMTP protocol synchronization\r\n'
+  - probe: postgres-startup
+    bytes: 48
+    data: '554 5.5.0 Error: SMTP protocol synchronization\r\n'
+  - probe: mqtt-connect
+    bytes: 48
+    data: '554 5.5.0 Error: SMTP protocol synchronization\r\n'
+  - probe: mongodb-hello
+    bytes: 48
+    data: '554 5.5.0 Error: SMTP protocol synchronization\r\n'
+  - probe: amqp-header
+    bytes: 48
+    data: '554 5.5.0 Error: SMTP protocol synchronization\r\n'
+  - probe: bolt-handshake
+    bytes: 48
+    data: '554 5.5.0 Error: SMTP protocol synchronization\r\n'
+  - probe: kafka-apiversions
+    bytes: 48
+    data: '554 5.5.0 Error: SMTP protocol synchronization\r\n'
+  - probe: zookeeper-srvr
+    bytes: 48
+    data: '554 5.5.0 Error: SMTP protocol synchronization\r\n'
+  - probe: ldap-rootdse
+    bytes: 48
+    data: '554 5.5.0 Error: SMTP protocol synchronization\r\n'
+  - probe: dns-version-bind
+    bytes: 48
+    data: '554 5.5.0 Error: SMTP protocol synchronization\r\n'
+  - probe: smb-negotiate
+    bytes: 48
+    data: '554 5.5.0 Error: SMTP protocol synchronization\r\n'
+matches:
+  - probe: greeting
+    fingerprint_id: postfix-greeting
+    product: Postfix
+drafts:
+  - id: postfix-draft-1
+    service: http
+    probe: http-get
+    match: 554 (\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+      detail: draft from tools/observe; review before merging
+  - id: postfix-draft-2
+    service: redis
+    probe: redis-info
+    match: 554 (\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+      detail: draft from tools/observe; review before merging
+  - id: postfix-draft-3
+    service: memcached
+    probe: memcached-version
+    match: 554 (\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+      detail: draft from tools/observe; review before merging
+  - id: postfix-draft-4
+    service: postgresql
+    probe: postgres-startup
+    match: 554 (\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+      detail: draft from tools/observe; review before merging
+  - id: postfix-draft-5
+    service: mqtt
+    probe: mqtt-connect
+    match: 554 (\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+      detail: draft from tools/observe; review before merging
+  - id: postfix-draft-6
+    service: mongodb
+    probe: mongodb-hello
+    match: 554 (\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+      detail: draft from tools/observe; review before merging
+  - id: postfix-draft-7
+    service: amqp
+    probe: amqp-header
+    match: 554 (\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+      detail: draft from tools/observe; review before merging
+  - id: postfix-draft-8
+    service: bolt
+    probe: bolt-handshake
+    match: 554 (\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+      detail: draft from tools/observe; review before merging
+  - id: postfix-draft-9
+    service: kafka
+    probe: kafka-apiversions
+    match: 554 (\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+      detail: draft from tools/observe; review before merging
+  - id: postfix-draft-10
+    service: zookeeper
+    probe: zookeeper-srvr
+    match: 554 (\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+      detail: draft from tools/observe; review before merging
+  - id: postfix-draft-11
+    service: ldap
+    probe: ldap-rootdse
+    match: 554 (\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+      detail: draft from tools/observe; review before merging
+  - id: postfix-draft-12
+    service: dns
+    probe: dns-version-bind
+    match: 554 (\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+      detail: draft from tools/observe; review before merging
+  - id: postfix-draft-13
+    service: smb
+    probe: smb-negotiate
+    match: 554 (\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+      detail: draft from tools/observe; review before merging

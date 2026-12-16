@@ -1,0 +1,26 @@
+# Observation by RaadMap's collector. Answers are quoted from the service
+# itself (untrusted). A contributor checks each draft before it moves into
+# db/zookeeper.yaml with source {kind: observed, image: zookeeper:3.9@sha256:3b6f2194309c5db3314a1c3a27ac6698b3e1145679983782a9402510b8789086}.
+image: zookeeper:3.9@sha256:3b6f2194309c5db3314a1c3a27ac6698b3e1145679983782a9402510b8789086
+version: /apache-zookeeper-3.9.7-bin
+date: "2026-12-14"
+collector: tools/observe 0.1.0-dev
+family: zookeeper
+setup:
+  port: 2181
+answers:
+  - probe: zookeeper-srvr
+    bytes: 217
+    data: 'Zookeeper version: 3.9.7-0cc8919035e246f6a6e3ebb4ef1df15c4243bce7, built on 2026-10-22 14:12 UTC\nLatency min/avg/max: 0/0.0/0\nReceived: 5\nSent: 1\nConnections: 1\nOutstanding: 0\nZxid: 0x0\nMode: standalone\nNode count: 5\n'
+matches: []
+drafts:
+  - id: zookeeper-draft-10
+    service: zookeeper
+    probe: zookeeper-srvr
+    match: 'Zookeeper version: (\d+(?:\.\d+)+)'
+    product: version
+    version: $1
+    source:
+      kind: observed
+      image: zookeeper:3.9@sha256:3b6f2194309c5db3314a1c3a27ac6698b3e1145679983782a9402510b8789086
+      detail: draft from tools/observe; review before merging

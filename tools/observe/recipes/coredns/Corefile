@@ -1,0 +1,6 @@
+# CoreDNS for observation with the chaos plugin, which answers
+# version.bind CH TXT with the CoreDNS version (https://coredns.io/plugins/chaos/).
+.:53 {
+    chaos
+    whoami
+}

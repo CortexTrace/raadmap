@@ -1,0 +1,26 @@
+# Apache Kafka, identified from the ApiVersions response: the size, the
+# correlation ID RaadMap sent ("TRMP"), an error code (0, or 35
+# UNSUPPORTED_VERSION with the same table), then the table of supported
+# APIs starting with key 0, Produce (https://kafka.apache.org/protocol).
+# The response never states the broker version, so the product only is
+# reported, and any broker that speaks the Kafka protocol answers alike.
+# Observed: Apache Kafka 3.9.0 and 4.1.1 in KRaft mode
+# (see db/observations/kafka-*.yaml).
+family: kafka
+observed:
+  - image: apache/kafka:3.9.0@sha256:fbc7d7c428e3755cf36518d4976596002477e4c052d1f80b5b9eafd06d0fff2f
+    version: Apache Kafka 3.9.0 (kafka_2.13-3.9.0.jar)
+    date: "2026-12-14"
+  - image: apache/kafka:4.1.1@sha256:0bc1bb2478f45b6cea78864df86acdc11e8df2c5172477819a4d12942cbe5d40
+    version: Apache Kafka 4.1.1 (kafka_2.13-4.1.1.jar)
+    date: "2026-12-14"
+fingerprints:
+  - id: kafka-apiversions
+    service: kafka
+    probe: kafka-apiversions
+    match: '(?s)^\x00\x00.{2}TRMP\x00[\x00\x23]\x00\x00.{2}\x00\x00'
+    product: Apache Kafka or a Kafka-compatible broker
+    source:
+      kind: observed
+      image: apache/kafka:3.9.0@sha256:fbc7d7c428e3755cf36518d4976596002477e4c052d1f80b5b9eafd06d0fff2f
+      detail: ApiVersions v0 answered with error 0 and 61 API entries; 73 entries on apache/kafka:4.1.1@sha256:0bc1bb2478f45b6cea78864df86acdc11e8df2c5172477819a4d12942cbe5d40.

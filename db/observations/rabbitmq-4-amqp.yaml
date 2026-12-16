@@ -1,0 +1,169 @@
+# Observation by RaadMap's collector. Answers are quoted from the service
+# itself (untrusted). A contributor checks each draft before it moves into
+# db/rabbitmq.yaml with source {kind: observed, image: rabbitmq:4-management-alpine@sha256:e9c134e8b52728c318298028ece105cee663df795de370155869843fcdd04a1a}.
+image: rabbitmq:4-management-alpine@sha256:e9c134e8b52728c318298028ece105cee663df795de370155869843fcdd04a1a
+version: 4.4.1
+date: "2026-12-14"
+collector: tools/observe 0.1.0-dev
+family: rabbitmq
+setup:
+  port: 5672
+answers:
+  - probe: http-get
+    bytes: 8
+    data: AMQP\x03\x01\x00\x00
+  - probe: redis-info
+    bytes: 8
+    data: AMQP\x03\x01\x00\x00
+  - probe: memcached-version
+    bytes: 8
+    data: AMQP\x03\x01\x00\x00
+  - probe: postgres-startup
+    bytes: 8
+    data: AMQP\x03\x01\x00\x00
+  - probe: mqtt-connect
+    bytes: 8
+    data: AMQP\x03\x01\x00\x00
+  - probe: mongodb-hello
+    bytes: 8
+    data: AMQP\x03\x01\x00\x00
+  - probe: amqp-header
+    bytes: 554
+    data: '\x01\x00\x00\x00\x00\x02"\x00\n\x00\n\x00\t\x00\x00\x01\xf3\x0ccapabilitiesF\x00\x00\x00\xe3\x12publisher_confirmst\x01\x1aexchange_exchange_bindingst\x01\nbasic.nackt\x01\x16consumer_cancel_notifyt\x01\x12connection.blockedt\x01\x13consumer_prioritiest\x01\x1cauthentication_failure_closet\x01\x10per_consumer_qost\x01\x0fdirect_reply_tot\x01\x19accept_consumer_cancel_okt\x01\x0ccluster_nameS\x00\x00\x00\x13rabbit@89e66fb2a0a8\tcopyrightS\x00\x00\x00<Copyright (c) 2007-2026 Broadcom Inc and/or its subsidiaries\x0binformationS\x00\x00\x009Licensed under the MPL 2.0. Website: https://rabbitmq.com\x08platformS\x00\x00\x00\x0fErlang/OTP 29.2\x07productS\x00\x00\x00\x08RabbitMQ\x07versionS\x00\x00\x00\x054.4.1\x00\x00\x00\x18AMQPLAIN ANONYMOUS PLAIN\x00\x00\x00\x05en_US\xce'
+  - probe: bolt-handshake
+    bytes: 8
+    data: AMQP\x03\x01\x00\x00
+  - probe: kafka-apiversions
+    bytes: 8
+    data: AMQP\x03\x01\x00\x00
+  - probe: ldap-rootdse
+    bytes: 8
+    data: AMQP\x03\x01\x00\x00
+  - probe: dns-version-bind
+    bytes: 8
+    data: AMQP\x03\x01\x00\x00
+  - probe: smb-negotiate
+    bytes: 8
+    data: AMQP\x03\x01\x00\x00
+matches: []
+drafts:
+  - id: rabbitmq-draft-1
+    service: http
+    probe: http-get
+    match: ^AMQP\x03\x01\x00\x00
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: rabbitmq:4-management-alpine@sha256:e9c134e8b52728c318298028ece105cee663df795de370155869843fcdd04a1a
+      detail: draft from tools/observe; review before merging
+  - id: rabbitmq-draft-2
+    service: redis
+    probe: redis-info
+    match: ^AMQP\x03\x01\x00\x00
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: rabbitmq:4-management-alpine@sha256:e9c134e8b52728c318298028ece105cee663df795de370155869843fcdd04a1a
+      detail: draft from tools/observe; review before merging
+  - id: rabbitmq-draft-3
+    service: memcached
+    probe: memcached-version
+    match: ^AMQP\x03\x01\x00\x00
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: rabbitmq:4-management-alpine@sha256:e9c134e8b52728c318298028ece105cee663df795de370155869843fcdd04a1a
+      detail: draft from tools/observe; review before merging
+  - id: rabbitmq-draft-4
+    service: postgresql
+    probe: postgres-startup
+    match: ^AMQP\x03\x01\x00\x00
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: rabbitmq:4-management-alpine@sha256:e9c134e8b52728c318298028ece105cee663df795de370155869843fcdd04a1a
+      detail: draft from tools/observe; review before merging
+  - id: rabbitmq-draft-5
+    service: mqtt
+    probe: mqtt-connect
+    match: ^AMQP\x03\x01\x00\x00
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: rabbitmq:4-management-alpine@sha256:e9c134e8b52728c318298028ece105cee663df795de370155869843fcdd04a1a
+      detail: draft from tools/observe; review before merging
+  - id: rabbitmq-draft-6
+    service: mongodb
+    probe: mongodb-hello
+    match: ^AMQP\x03\x01\x00\x00
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: rabbitmq:4-management-alpine@sha256:e9c134e8b52728c318298028ece105cee663df795de370155869843fcdd04a1a
+      detail: draft from tools/observe; review before merging
+  - id: rabbitmq-draft-7
+    service: amqp
+    probe: amqp-header
+    match: basic\.nackt\x01\x16consumer_cancel_notifyt\x01\x12connection\.blockedt\x01\x13consumer_prioritiest\x01\x1cauthentication_failure_closet\x01\x10per_consumer_qost\x01\x0fdirect_reply_tot\x01\x19accept_consumer_cancel_okt\x01\x0ccluster_nameS\x00\x00\x00\x13rabbit@89e66fb2a0a8\x09copyrightS\x00\x00\x00<Copyright \(c\) 2007-2026 Broadcom Inc and/or its subsidiaries\x0binformationS\x00\x00\x009Licensed under the MPL (\d+(?:\.\d+)+)
+    product: MPL
+    version: $1
+    source:
+      kind: observed
+      image: rabbitmq:4-management-alpine@sha256:e9c134e8b52728c318298028ece105cee663df795de370155869843fcdd04a1a
+      detail: draft from tools/observe; review before merging
+  - id: rabbitmq-draft-8
+    service: bolt
+    probe: bolt-handshake
+    match: ^AMQP\x03\x01\x00\x00
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: rabbitmq:4-management-alpine@sha256:e9c134e8b52728c318298028ece105cee663df795de370155869843fcdd04a1a
+      detail: draft from tools/observe; review before merging
+  - id: rabbitmq-draft-9
+    service: kafka
+    probe: kafka-apiversions
+    match: ^AMQP\x03\x01\x00\x00
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: rabbitmq:4-management-alpine@sha256:e9c134e8b52728c318298028ece105cee663df795de370155869843fcdd04a1a
+      detail: draft from tools/observe; review before merging
+  - id: rabbitmq-draft-11
+    service: ldap
+    probe: ldap-rootdse
+    match: ^AMQP\x03\x01\x00\x00
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: rabbitmq:4-management-alpine@sha256:e9c134e8b52728c318298028ece105cee663df795de370155869843fcdd04a1a
+      detail: draft from tools/observe; review before merging
+  - id: rabbitmq-draft-12
+    service: dns
+    probe: dns-version-bind
+    match: ^AMQP\x03\x01\x00\x00
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: rabbitmq:4-management-alpine@sha256:e9c134e8b52728c318298028ece105cee663df795de370155869843fcdd04a1a
+      detail: draft from tools/observe; review before merging
+  - id: rabbitmq-draft-13
+    service: smb
+    probe: smb-negotiate
+    match: ^AMQP\x03\x01\x00\x00
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: rabbitmq:4-management-alpine@sha256:e9c134e8b52728c318298028ece105cee663df795de370155869843fcdd04a1a
+      detail: draft from tools/observe; review before merging

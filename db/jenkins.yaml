@@ -1,0 +1,35 @@
+# Jenkins, the automation server. Every answer it sends, including the
+# 403 an anonymous visitor gets when sign-in is required, carries the
+# header "X-Jenkins: <version>", which Jenkins documents for clients that
+# need to find an instance and learn its version:
+# https://www.jenkins.io/doc/book/using/remote-access-api/
+# The servlet container that carries it (Jetty, bundled with Jenkins)
+# names itself in the Server header, so a record names Jenkins as the
+# product and keeps Jetty, with its version, as the server in front.
+# Observed: Jenkins 2.479.3 and 2.440.3 (long-term support releases) from
+# the project's official image, at first start with sign-in required
+# (see db/observations/jenkins-*.yaml).
+family: jenkins
+observed:
+  - image: jenkins/jenkins:2.479.3-lts@sha256:dc56634cc8fa476f36eba16d7db6c6bc1f5e3c7062432256738a008a339ee95c
+    version: Jenkins 2.479.3 (bundled Jetty 12.0.16)
+    date: "2026-12-15"
+  - image: jenkins/jenkins:2.440.3-lts@sha256:de4fea113221ab9e67567da3248abcb731dbe407056d0cab28cfa88bad9ae536
+    version: Jenkins 2.440.3 (bundled Jetty 10.0.20)
+    date: "2026-12-15"
+fingerprints:
+  - id: jenkins-version-header
+    service: http
+    probe: http-get
+    part: header:X-Jenkins
+    layer: application
+    match: '^([0-9][0-9A-Za-z.+-]*)$'
+    product: Jenkins
+    version: $1
+    details:
+      - match: '(?s)^HTTP/1\.[01] 403 .*?\r\n\r\n.*?\nAuthentication required\n'
+        text: sign-in required
+    source:
+      kind: observed
+      image: jenkins/jenkins:2.479.3-lts@sha256:dc56634cc8fa476f36eba16d7db6c6bc1f5e3c7062432256738a008a339ee95c
+      detail: '"X-Jenkins: 2.479.3" on the 403 "Authentication required" answer to GET /; "X-Jenkins: 2.440.3" on jenkins/jenkins:2.440.3-lts@sha256:de4fea113221ab9e67567da3248abcb731dbe407056d0cab28cfa88bad9ae536.'

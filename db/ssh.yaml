@@ -1,0 +1,15 @@
+# Generic SSH. Any SSH server opens with an identification string
+# (RFC 4253 section 4.2), so this entry names the protocol and quotes the
+# software version field when no product entry matches.
+family: ssh
+fingerprints:
+  - id: ssh-generic-banner
+    service: ssh
+    probe: greeting
+    match: '^SSH-([0-9]\.[0-9]+)-([!-,.-~]+)'
+    product: $2
+    generic: true
+    source:
+      kind: rfc
+      rfc: 4253
+      detail: Section 4.2, protocol version exchange; softwareversion is printable US-ASCII without spaces or minus signs.

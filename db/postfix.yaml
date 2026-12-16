@@ -1,0 +1,40 @@
+# Postfix, identified from its SMTP greeting. The default smtpd_banner is
+# "$myhostname ESMTP $mail_name", so the product is named but not its
+# version (https://www.postfix.org/postconf.5.html#smtpd_banner). Postfix
+# has no official image: it was installed with apk into the official
+# Alpine image at start. Observed: Postfix 3.9.11 and 3.8.13
+# (see db/observations/postfix-*.yaml).
+family: postfix
+observed:
+  - image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+    version: Postfix 3.9.11 (mail_version)
+    date: "2026-12-14"
+  - image: alpine:3.19@sha256:6baf43584bcb78f2e5847d1de515f23499913ac9f12bdf834811a3145eb11ca1
+    version: Postfix 3.8.13 (mail_version)
+    date: "2026-12-14"
+fingerprints:
+  - id: postfix-greeting
+    service: smtp
+    probe: greeting
+    match: '^220[ -][^\r\n]* ESMTP Postfix(?: \([^)\r\n]*\))?\r\n'
+    product: Postfix
+    # The domain a server gives for itself in its greeting (RFC 5321 s4.2),
+    # then the extensions it lists in reply to EHLO, which RaadMap sends
+    # after the greeting: STARTTLS (RFC 3207), the sign-in mechanisms
+    # (RFC 4954), the largest message accepted (RFC 1870) and VRFY, which
+    # confirms whether a mailbox exists (RFC 5321 s3.5).
+    details:
+      - match: '^220[ -]([A-Za-z0-9](?:[A-Za-z0-9.-]{0,62}[A-Za-z0-9])?) '
+        text: host name $1
+      - match: '(?m)^250[- ]STARTTLS\r?$'
+        text: STARTTLS offered
+      - match: '(?m)^250[- ]AUTH[ =]([A-Z0-9][A-Z0-9 _-]{0,60})\r?$'
+        text: sign-in mechanisms $1
+      - match: '(?m)^250[- ]SIZE ([0-9]{1,15})\r?$'
+        text: message size limit $1 bytes
+      - match: '(?m)^250[- ]VRFY\r?$'
+        text: VRFY offered
+    source:
+      kind: observed
+      image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+      detail: '"220 mail.tracemap.test ESMTP Postfix"; identical on alpine:3.19@sha256:6baf43584bcb78f2e5847d1de515f23499913ac9f12bdf834811a3145eb11ca1.'

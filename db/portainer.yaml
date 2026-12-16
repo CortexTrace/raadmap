@@ -1,0 +1,44 @@
+# Portainer, the web interface for managing container hosts. It sends no
+# Server header; the title of its page names it. The version comes from
+# the status address of its API, which its documentation marks "Access
+# policy: public" (the sign-in page itself reads it):
+# https://docs.portainer.io/api/docs (operation systemStatus; the
+# annotation is in the project's source, which is under the zlib licence:
+# https://github.com/portainer/portainer/blob/develop/api/http/handler/system/status.go)
+# That address is asked only once the title has named Portainer.
+# Observed: Portainer Community Edition 2.21.5 and 2.19.5 from the vendor's
+# image, before any administrator account was created
+# (see db/observations/portainer-*.yaml).
+family: portainer
+observed:
+  - image: portainer/portainer-ce:2.21.5@sha256:bd8f7a6d98e2a512e18272c38914abd1e92d663451f3c925d502a8557a3b92d7
+    version: Portainer CE 2.21.5
+    date: "2026-12-15"
+    notes: version from the application's own /api/system/status answer; the image has no shell to ask in
+  - image: portainer/portainer-ce:2.19.5@sha256:4a1ceadd7f7898d9190ee0a6d22234c4323aefd80e796e84f5e57127f74370f1
+    version: Portainer CE 2.19.5
+    date: "2026-12-15"
+    notes: version from the application's own /api/system/status answer; the image has no shell to ask in
+fingerprints:
+  - id: portainer-system-status
+    service: http
+    probe: http-get-portainer-status
+    layer: application
+    match: '(?s)^HTTP/1\.[01] 200 .*?\r\n\r\n\{"Version":"([0-9][0-9A-Za-z.+-]*)","InstanceID":"[0-9a-f-]*"'
+    product: Portainer
+    version: $1
+    source:
+      kind: observed
+      image: portainer/portainer-ce:2.21.5@sha256:bd8f7a6d98e2a512e18272c38914abd1e92d663451f3c925d502a8557a3b92d7
+      detail: '{"Version":"2.21.5","InstanceID":"<uuid>",...}; "2.19.5" on portainer/portainer-ce:2.19.5@sha256:4a1ceadd7f7898d9190ee0a6d22234c4323aefd80e796e84f5e57127f74370f1.'
+  - id: portainer-title
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: '^Portainer$'
+    product: Portainer
+    source:
+      kind: observed
+      image: portainer/portainer-ce:2.21.5@sha256:bd8f7a6d98e2a512e18272c38914abd1e92d663451f3c925d502a8557a3b92d7
+      detail: '<title>Portainer</title> on GET /; the same on 2.19.5.'

@@ -1,0 +1,37 @@
+# Gitea. Every page sets the session cookie "i_like_gitea", which names
+# the product, including the installer an unconfigured instance shows.
+# Once installed, the REST API answers GET /api/v1/version without
+# sign-in (operation getVersion; https://docs.gitea.com/development/api-usage).
+# Observed: Gitea 1.22.6 and 1.21.11, both unconfigured (installer) and
+# installed (GITEA__security__INSTALL_LOCK=true with the defaults)
+# (see db/observations/gitea-*.yaml).
+family: gitea
+observed:
+  - image: gitea/gitea:1.22@sha256:538658de667c5d098a274f2f63aa6ec891d88f670cdd5282cf27221ba747dda4
+    version: Gitea 1.22.6
+    date: "2026-12-14"
+    notes: unconfigured and with INSTALL_LOCK=true
+  - image: gitea/gitea:1.21@sha256:0056032dc8c6ab70583e4a105b9ee0dc72dce4f4fbc8022c98bcec46b0273883
+    version: Gitea 1.21.11
+    date: "2026-12-14"
+    notes: unconfigured and with INSTALL_LOCK=true
+fingerprints:
+  - id: gitea-api-version
+    service: http
+    probe: http-get-api-v1-version
+    match: '(?s)^HTTP/1\.[01] 200 .*?\r\n\r\n\{"version":"([0-9][0-9A-Za-z.+-]*)"\}'
+    product: Gitea
+    version: $1
+    source:
+      kind: observed
+      image: gitea/gitea:1.22@sha256:538658de667c5d098a274f2f63aa6ec891d88f670cdd5282cf27221ba747dda4
+      detail: '{"version":"1.22.6"}; {"version":"1.21.11"} on gitea/gitea:1.21@sha256:0056032dc8c6ab70583e4a105b9ee0dc72dce4f4fbc8022c98bcec46b0273883. The installer answers this path with 404.'
+  - id: gitea-cookie
+    service: http
+    probe: http-get
+    match: '(?im)^Set-Cookie: i_like_gitea='
+    product: Gitea
+    source:
+      kind: observed
+      image: gitea/gitea:1.22@sha256:538658de667c5d098a274f2f63aa6ec891d88f670cdd5282cf27221ba747dda4
+      detail: Session cookie i_like_gitea on the home page and on the installer page of 1.22.6 and 1.21.11.

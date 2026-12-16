@@ -1,0 +1,147 @@
+# Observation by RaadMap's collector. Answers are quoted from the service
+# itself (untrusted). A contributor checks each draft before it moves into
+# db/grafana.yaml with source {kind: observed, image: grafana/grafana-oss:11.4.0@sha256:d8ea37798ccc41061a62ab080f2676dda6bf7815558499f901bdb0f533a456fb}.
+image: grafana/grafana-oss:11.4.0@sha256:d8ea37798ccc41061a62ab080f2676dda6bf7815558499f901bdb0f533a456fb
+version: 'Deprecation warning: The standalone ''grafana-server'' program is deprecated and will be removed in the future. Please update all uses of ''grafana-server'' to ''grafana server'''
+date: "2026-12-14"
+collector: tools/observe 0.1.0-dev
+family: grafana
+setup:
+  port: 3000
+answers:
+  - probe: http-get
+    bytes: 299
+    data: 'HTTP/1.1 302 Found\r\nCache-Control: no-store\r\nContent-Type: text/html; charset=utf-8\r\nLocation: /login\r\nX-Content-Type-Options: nosniff\r\nX-Frame-Options: deny\r\nX-Xss-Protection: 1; mode=block\r\nDate: Mon, 14 Dec 2026 13:38:11 GMT\r\nContent-Length: 29\r\nConnection: close\r\n\r\n<a href="/login">Found</a>.\n\n'
+  - probe: http-get-version
+    bytes: 367
+    data: 'HTTP/1.1 302 Found\r\nCache-Control: no-store\r\nContent-Type: text/html; charset=utf-8\r\nLocation: /login\r\nSet-Cookie: redirect_to=%2Fversion; Path=/; HttpOnly; SameSite=Lax\r\nX-Content-Type-Options: nosniff\r\nX-Frame-Options: deny\r\nX-Xss-Protection: 1; mode=block\r\nDate: Mon, 14 Dec 2026 13:38:11 GMT\r\nContent-Length: 29\r\nConnection: close\r\n\r\n<a href="/login">Found</a>.\n\n'
+  - probe: http-get-api-health
+    bytes: 358
+    data: 'HTTP/1.1 200 OK\r\nCache-Control: no-store\r\nContent-Type: application/json; charset=UTF-8\r\nX-Content-Type-Options: nosniff\r\nX-Frame-Options: deny\r\nX-Xss-Protection: 1; mode=block\r\nDate: Mon, 14 Dec 2026 13:38:11 GMT\r\nContent-Length: 101\r\nConnection: close\r\n\r\n{\n  "database": "ok",\n  "version": "11.4.0",\n  "commit": "b58701869e1a11b696010a6f28bd96b68a2cf0d0"\n}'
+  - probe: http-get-api-version
+    bytes: 369
+    data: 'HTTP/1.1 401 Unauthorized\r\nCache-Control: no-store\r\nContent-Type: application/json; charset=UTF-8\r\nX-Content-Type-Options: nosniff\r\nX-Frame-Options: deny\r\nX-Xss-Protection: 1; mode=block\r\nDate: Mon, 14 Dec 2026 13:38:11 GMT\r\nContent-Length: 102\r\nConnection: close\r\n\r\n{"extra":null,"message":"Unauthorized","messageId":"auth.unauthorized","statusCode":401,"traceID":""}\n'
+  - probe: http-get-api-v1-version
+    bytes: 369
+    data: 'HTTP/1.1 401 Unauthorized\r\nCache-Control: no-store\r\nContent-Type: application/json; charset=UTF-8\r\nX-Content-Type-Options: nosniff\r\nX-Frame-Options: deny\r\nX-Xss-Protection: 1; mode=block\r\nDate: Mon, 14 Dec 2026 13:38:11 GMT\r\nContent-Length: 102\r\nConnection: close\r\n\r\n{"extra":null,"message":"Unauthorized","messageId":"auth.unauthorized","statusCode":401,"traceID":""}\n'
+  - probe: http-get-vault-health
+    bytes: 377
+    data: 'HTTP/1.1 302 Found\r\nCache-Control: no-store\r\nContent-Type: text/html; charset=utf-8\r\nLocation: /login\r\nSet-Cookie: redirect_to=%2Fv1%2Fsys%2Fhealth; Path=/; HttpOnly; SameSite=Lax\r\nX-Content-Type-Options: nosniff\r\nX-Frame-Options: deny\r\nX-Xss-Protection: 1; mode=block\r\nDate: Mon, 14 Dec 2026 13:38:11 GMT\r\nContent-Length: 29\r\nConnection: close\r\n\r\n<a href="/login">Found</a>.\n\n'
+  - probe: http-get-consul-version
+    bytes: 380
+    data: 'HTTP/1.1 302 Found\r\nCache-Control: no-store\r\nContent-Type: text/html; charset=utf-8\r\nLocation: /login\r\nSet-Cookie: redirect_to=%2Fv1%2Fagent%2Fversion; Path=/; HttpOnly; SameSite=Lax\r\nX-Content-Type-Options: nosniff\r\nX-Frame-Options: deny\r\nX-Xss-Protection: 1; mode=block\r\nDate: Mon, 14 Dec 2026 13:38:11 GMT\r\nContent-Length: 29\r\nConnection: close\r\n\r\n<a href="/login">Found</a>.\n\n'
+  - probe: redis-info
+    bytes: 103
+    data: 'HTTP/1.1 400 Bad Request\r\nContent-Type: text/plain; charset=utf-8\r\nConnection: close\r\n\r\n400 Bad Request'
+  - probe: memcached-version
+    bytes: 103
+    data: 'HTTP/1.1 400 Bad Request\r\nContent-Type: text/plain; charset=utf-8\r\nConnection: close\r\n\r\n400 Bad Request'
+  - probe: ldap-rootdse
+    bytes: 103
+    data: 'HTTP/1.1 400 Bad Request\r\nContent-Type: text/plain; charset=utf-8\r\nConnection: close\r\n\r\n400 Bad Request'
+matches:
+  - probe: http-get
+    fingerprint_id: http-generic
+    product: HTTP server
+    generic: true
+drafts:
+  - id: grafana-draft-1
+    service: http
+    probe: http-get
+    match: ^HTTP/1\.1 302
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: grafana/grafana-oss:11.4.0@sha256:d8ea37798ccc41061a62ab080f2676dda6bf7815558499f901bdb0f533a456fb
+      detail: draft from tools/observe; review before merging
+  - id: grafana-draft-2
+    service: http
+    probe: http-get-version
+    match: ^HTTP/1\.1 302
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: grafana/grafana-oss:11.4.0@sha256:d8ea37798ccc41061a62ab080f2676dda6bf7815558499f901bdb0f533a456fb
+      detail: draft from tools/observe; review before merging
+  - id: grafana-draft-3
+    service: http
+    probe: http-get-api-health
+    match: '  "version": "(\d+(?:\.\d+)+)'
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: grafana/grafana-oss:11.4.0@sha256:d8ea37798ccc41061a62ab080f2676dda6bf7815558499f901bdb0f533a456fb
+      detail: draft from tools/observe; review before merging
+  - id: grafana-draft-4
+    service: http
+    probe: http-get-api-version
+    match: ^HTTP/1\.1 401
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: grafana/grafana-oss:11.4.0@sha256:d8ea37798ccc41061a62ab080f2676dda6bf7815558499f901bdb0f533a456fb
+      detail: draft from tools/observe; review before merging
+  - id: grafana-draft-5
+    service: http
+    probe: http-get-api-v1-version
+    match: ^HTTP/1\.1 401
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: grafana/grafana-oss:11.4.0@sha256:d8ea37798ccc41061a62ab080f2676dda6bf7815558499f901bdb0f533a456fb
+      detail: draft from tools/observe; review before merging
+  - id: grafana-draft-6
+    service: http
+    probe: http-get-vault-health
+    match: ^HTTP/1\.1 302
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: grafana/grafana-oss:11.4.0@sha256:d8ea37798ccc41061a62ab080f2676dda6bf7815558499f901bdb0f533a456fb
+      detail: draft from tools/observe; review before merging
+  - id: grafana-draft-7
+    service: http
+    probe: http-get-consul-version
+    match: ^HTTP/1\.1 302
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: grafana/grafana-oss:11.4.0@sha256:d8ea37798ccc41061a62ab080f2676dda6bf7815558499f901bdb0f533a456fb
+      detail: draft from tools/observe; review before merging
+  - id: grafana-draft-8
+    service: redis
+    probe: redis-info
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: grafana/grafana-oss:11.4.0@sha256:d8ea37798ccc41061a62ab080f2676dda6bf7815558499f901bdb0f533a456fb
+      detail: draft from tools/observe; review before merging
+  - id: grafana-draft-9
+    service: memcached
+    probe: memcached-version
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: grafana/grafana-oss:11.4.0@sha256:d8ea37798ccc41061a62ab080f2676dda6bf7815558499f901bdb0f533a456fb
+      detail: draft from tools/observe; review before merging
+  - id: grafana-draft-17
+    service: ldap
+    probe: ldap-rootdse
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: grafana/grafana-oss:11.4.0@sha256:d8ea37798ccc41061a62ab080f2676dda6bf7815558499f901bdb0f533a456fb
+      detail: draft from tools/observe; review before merging

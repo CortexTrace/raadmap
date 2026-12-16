@@ -1,0 +1,195 @@
+# Observation by RaadMap's collector. Answers are quoted from the service
+# itself (untrusted). A contributor checks each draft before it moves into
+# db/nats.yaml with source {kind: observed, image: nats:2.15.2@sha256:b6c40dcfe5ae9174dcafa9c43f800afb93b8b0ffcde02ac00efc6b66031d9a50}.
+image: nats:2.15.2@sha256:b6c40dcfe5ae9174dcafa9c43f800afb93b8b0ffcde02ac00efc6b66031d9a50
+date: "2026-12-15"
+collector: tools/observe 0.1.0-dev
+family: nats
+setup:
+  port: 4222
+  command:
+    - -c
+    - /recipe/auth.conf
+  env_keys:
+    - NATS_OBSERVATION_TOKEN
+  mounts:
+    - /recipe
+answers:
+  - probe: greeting
+    bytes: 442
+    data: INFO {"server_id":"NDEW6UO6OFNYDZYVCJY46IZUA4VTB45P4FF75NQ7TR3MSOJ34NVY56RE","server_name":"NDEW6UO6OFNYDZYVCJY46IZUA4VTB45P4FF75NQ7TR3MSOJ34NVY56RE","version":"2.15.2","proto":1,"git_commit":"5a815f1","go":"go1.27.3","host":"0.0.0.0","port":4222,"headers":true,"auth_required":true,"max_payload":1048576,"jetstream":true,"client_id":7,"client_ip":"000.00.0.0","api_lvl":5,"xkey":"XD4IU2MO7GUXCJKO6OJJQZPYROUNYPAIEVZR3S635CKJHV5YZY6TKVMX"} \r\n
+  - probe: http-get
+    bytes: 474
+    data: INFO {"server_id":"NDEW6UO6OFNYDZYVCJY46IZUA4VTB45P4FF75NQ7TR3MSOJ34NVY56RE","server_name":"NDEW6UO6OFNYDZYVCJY46IZUA4VTB45P4FF75NQ7TR3MSOJ34NVY56RE","version":"2.15.2","proto":1,"git_commit":"5a815f1","go":"go1.27.3","host":"0.0.0.0","port":4222,"headers":true,"auth_required":true,"max_payload":1048576,"jetstream":true,"client_id":9,"client_ip":"000.00.0.0","api_lvl":5,"xkey":"XD4IU2MO7GUXCJKO6OJJQZPYROUNYPAIEVZR3S635CKJHV5YZY6TKVMX"} \r\n-ERR 'Authorization Violation'\r\n
+  - probe: redis-info
+    bytes: 475
+    data: INFO {"server_id":"NDEW6UO6OFNYDZYVCJY46IZUA4VTB45P4FF75NQ7TR3MSOJ34NVY56RE","server_name":"NDEW6UO6OFNYDZYVCJY46IZUA4VTB45P4FF75NQ7TR3MSOJ34NVY56RE","version":"2.15.2","proto":1,"git_commit":"5a815f1","go":"go1.27.3","host":"0.0.0.0","port":4222,"headers":true,"auth_required":true,"max_payload":1048576,"jetstream":true,"client_id":10,"client_ip":"000.00.0.0","api_lvl":5,"xkey":"XD4IU2MO7GUXCJKO6OJJQZPYROUNYPAIEVZR3S635CKJHV5YZY6TKVMX"} \r\n-ERR 'Authorization Violation'\r\n
+  - probe: memcached-version
+    bytes: 475
+    data: INFO {"server_id":"NDEW6UO6OFNYDZYVCJY46IZUA4VTB45P4FF75NQ7TR3MSOJ34NVY56RE","server_name":"NDEW6UO6OFNYDZYVCJY46IZUA4VTB45P4FF75NQ7TR3MSOJ34NVY56RE","version":"2.15.2","proto":1,"git_commit":"5a815f1","go":"go1.27.3","host":"0.0.0.0","port":4222,"headers":true,"auth_required":true,"max_payload":1048576,"jetstream":true,"client_id":11,"client_ip":"000.00.0.0","api_lvl":5,"xkey":"XD4IU2MO7GUXCJKO6OJJQZPYROUNYPAIEVZR3S635CKJHV5YZY6TKVMX"} \r\n-ERR 'Authorization Violation'\r\n
+  - probe: postgres-startup
+    bytes: 475
+    data: INFO {"server_id":"NDEW6UO6OFNYDZYVCJY46IZUA4VTB45P4FF75NQ7TR3MSOJ34NVY56RE","server_name":"NDEW6UO6OFNYDZYVCJY46IZUA4VTB45P4FF75NQ7TR3MSOJ34NVY56RE","version":"2.15.2","proto":1,"git_commit":"5a815f1","go":"go1.27.3","host":"0.0.0.0","port":4222,"headers":true,"auth_required":true,"max_payload":1048576,"jetstream":true,"client_id":12,"client_ip":"000.00.0.0","api_lvl":5,"xkey":"XD4IU2MO7GUXCJKO6OJJQZPYROUNYPAIEVZR3S635CKJHV5YZY6TKVMX"} \r\n-ERR 'Authorization Violation'\r\n
+  - probe: mqtt-connect
+    bytes: 475
+    data: INFO {"server_id":"NDEW6UO6OFNYDZYVCJY46IZUA4VTB45P4FF75NQ7TR3MSOJ34NVY56RE","server_name":"NDEW6UO6OFNYDZYVCJY46IZUA4VTB45P4FF75NQ7TR3MSOJ34NVY56RE","version":"2.15.2","proto":1,"git_commit":"5a815f1","go":"go1.27.3","host":"0.0.0.0","port":4222,"headers":true,"auth_required":true,"max_payload":1048576,"jetstream":true,"client_id":13,"client_ip":"000.00.0.0","api_lvl":5,"xkey":"XD4IU2MO7GUXCJKO6OJJQZPYROUNYPAIEVZR3S635CKJHV5YZY6TKVMX"} \r\n-ERR 'Authorization Violation'\r\n
+  - probe: mongodb-hello
+    bytes: 475
+    data: INFO {"server_id":"NDEW6UO6OFNYDZYVCJY46IZUA4VTB45P4FF75NQ7TR3MSOJ34NVY56RE","server_name":"NDEW6UO6OFNYDZYVCJY46IZUA4VTB45P4FF75NQ7TR3MSOJ34NVY56RE","version":"2.15.2","proto":1,"git_commit":"5a815f1","go":"go1.27.3","host":"0.0.0.0","port":4222,"headers":true,"auth_required":true,"max_payload":1048576,"jetstream":true,"client_id":14,"client_ip":"000.00.0.0","api_lvl":5,"xkey":"XD4IU2MO7GUXCJKO6OJJQZPYROUNYPAIEVZR3S635CKJHV5YZY6TKVMX"} \r\n-ERR 'Authorization Violation'\r\n
+  - probe: amqp-header
+    bytes: 475
+    data: INFO {"server_id":"NDEW6UO6OFNYDZYVCJY46IZUA4VTB45P4FF75NQ7TR3MSOJ34NVY56RE","server_name":"NDEW6UO6OFNYDZYVCJY46IZUA4VTB45P4FF75NQ7TR3MSOJ34NVY56RE","version":"2.15.2","proto":1,"git_commit":"5a815f1","go":"go1.27.3","host":"0.0.0.0","port":4222,"headers":true,"auth_required":true,"max_payload":1048576,"jetstream":true,"client_id":15,"client_ip":"000.00.0.0","api_lvl":5,"xkey":"XD4IU2MO7GUXCJKO6OJJQZPYROUNYPAIEVZR3S635CKJHV5YZY6TKVMX"} \r\n-ERR 'Authorization Violation'\r\n
+  - probe: bolt-handshake
+    bytes: 475
+    data: INFO {"server_id":"NDEW6UO6OFNYDZYVCJY46IZUA4VTB45P4FF75NQ7TR3MSOJ34NVY56RE","server_name":"NDEW6UO6OFNYDZYVCJY46IZUA4VTB45P4FF75NQ7TR3MSOJ34NVY56RE","version":"2.15.2","proto":1,"git_commit":"5a815f1","go":"go1.27.3","host":"0.0.0.0","port":4222,"headers":true,"auth_required":true,"max_payload":1048576,"jetstream":true,"client_id":16,"client_ip":"000.00.0.0","api_lvl":5,"xkey":"XD4IU2MO7GUXCJKO6OJJQZPYROUNYPAIEVZR3S635CKJHV5YZY6TKVMX"} \r\n-ERR 'Authorization Violation'\r\n
+  - probe: kafka-apiversions
+    bytes: 475
+    data: INFO {"server_id":"NDEW6UO6OFNYDZYVCJY46IZUA4VTB45P4FF75NQ7TR3MSOJ34NVY56RE","server_name":"NDEW6UO6OFNYDZYVCJY46IZUA4VTB45P4FF75NQ7TR3MSOJ34NVY56RE","version":"2.15.2","proto":1,"git_commit":"5a815f1","go":"go1.27.3","host":"0.0.0.0","port":4222,"headers":true,"auth_required":true,"max_payload":1048576,"jetstream":true,"client_id":17,"client_ip":"000.00.0.0","api_lvl":5,"xkey":"XD4IU2MO7GUXCJKO6OJJQZPYROUNYPAIEVZR3S635CKJHV5YZY6TKVMX"} \r\n-ERR 'Authorization Violation'\r\n
+  - probe: zookeeper-srvr
+    bytes: 475
+    data: INFO {"server_id":"NDEW6UO6OFNYDZYVCJY46IZUA4VTB45P4FF75NQ7TR3MSOJ34NVY56RE","server_name":"NDEW6UO6OFNYDZYVCJY46IZUA4VTB45P4FF75NQ7TR3MSOJ34NVY56RE","version":"2.15.2","proto":1,"git_commit":"5a815f1","go":"go1.27.3","host":"0.0.0.0","port":4222,"headers":true,"auth_required":true,"max_payload":1048576,"jetstream":true,"client_id":18,"client_ip":"000.00.0.0","api_lvl":5,"xkey":"XD4IU2MO7GUXCJKO6OJJQZPYROUNYPAIEVZR3S635CKJHV5YZY6TKVMX"} \r\n-ERR 'Authorization Violation'\r\n
+  - probe: ldap-rootdse
+    bytes: 475
+    data: INFO {"server_id":"NDEW6UO6OFNYDZYVCJY46IZUA4VTB45P4FF75NQ7TR3MSOJ34NVY56RE","server_name":"NDEW6UO6OFNYDZYVCJY46IZUA4VTB45P4FF75NQ7TR3MSOJ34NVY56RE","version":"2.15.2","proto":1,"git_commit":"5a815f1","go":"go1.27.3","host":"0.0.0.0","port":4222,"headers":true,"auth_required":true,"max_payload":1048576,"jetstream":true,"client_id":19,"client_ip":"000.00.0.0","api_lvl":5,"xkey":"XD4IU2MO7GUXCJKO6OJJQZPYROUNYPAIEVZR3S635CKJHV5YZY6TKVMX"} \r\n-ERR 'Authorization Violation'\r\n
+  - probe: dns-version-bind
+    bytes: 475
+    data: INFO {"server_id":"NDEW6UO6OFNYDZYVCJY46IZUA4VTB45P4FF75NQ7TR3MSOJ34NVY56RE","server_name":"NDEW6UO6OFNYDZYVCJY46IZUA4VTB45P4FF75NQ7TR3MSOJ34NVY56RE","version":"2.15.2","proto":1,"git_commit":"5a815f1","go":"go1.27.3","host":"0.0.0.0","port":4222,"headers":true,"auth_required":true,"max_payload":1048576,"jetstream":true,"client_id":20,"client_ip":"000.00.0.0","api_lvl":5,"xkey":"XD4IU2MO7GUXCJKO6OJJQZPYROUNYPAIEVZR3S635CKJHV5YZY6TKVMX"} \r\n-ERR 'Authorization Violation'\r\n
+  - probe: smb-negotiate
+    bytes: 475
+    data: INFO {"server_id":"NDEW6UO6OFNYDZYVCJY46IZUA4VTB45P4FF75NQ7TR3MSOJ34NVY56RE","server_name":"NDEW6UO6OFNYDZYVCJY46IZUA4VTB45P4FF75NQ7TR3MSOJ34NVY56RE","version":"2.15.2","proto":1,"git_commit":"5a815f1","go":"go1.27.3","host":"0.0.0.0","port":4222,"headers":true,"auth_required":true,"max_payload":1048576,"jetstream":true,"client_id":21,"client_ip":"000.00.0.0","api_lvl":5,"xkey":"XD4IU2MO7GUXCJKO6OJJQZPYROUNYPAIEVZR3S635CKJHV5YZY6TKVMX"} \r\n-ERR 'Authorization Violation'\r\n
+matches:
+  - probe: greeting
+    fingerprint_id: nats-info
+    product: NATS Server
+    version: 2.15.2
+drafts:
+  - id: nats-draft-1
+    service: http
+    probe: http-get
+    match: INFO \{"server_id":"NDEW6UO6OFNYDZYVCJY46IZUA4VTB45P4FF75NQ7TR3MSOJ34NVY56RE","server_name":"NDEW6UO6OFNYDZYVCJY46IZUA4VTB45P4FF75NQ7TR3MSOJ34NVY56RE","version":"(\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: nats:2.15.2@sha256:b6c40dcfe5ae9174dcafa9c43f800afb93b8b0ffcde02ac00efc6b66031d9a50
+      detail: draft from tools/observe; review before merging
+  - id: nats-draft-2
+    service: redis
+    probe: redis-info
+    match: INFO \{"server_id":"NDEW6UO6OFNYDZYVCJY46IZUA4VTB45P4FF75NQ7TR3MSOJ34NVY56RE","server_name":"NDEW6UO6OFNYDZYVCJY46IZUA4VTB45P4FF75NQ7TR3MSOJ34NVY56RE","version":"(\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: nats:2.15.2@sha256:b6c40dcfe5ae9174dcafa9c43f800afb93b8b0ffcde02ac00efc6b66031d9a50
+      detail: draft from tools/observe; review before merging
+  - id: nats-draft-3
+    service: memcached
+    probe: memcached-version
+    match: INFO \{"server_id":"NDEW6UO6OFNYDZYVCJY46IZUA4VTB45P4FF75NQ7TR3MSOJ34NVY56RE","server_name":"NDEW6UO6OFNYDZYVCJY46IZUA4VTB45P4FF75NQ7TR3MSOJ34NVY56RE","version":"(\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: nats:2.15.2@sha256:b6c40dcfe5ae9174dcafa9c43f800afb93b8b0ffcde02ac00efc6b66031d9a50
+      detail: draft from tools/observe; review before merging
+  - id: nats-draft-4
+    service: postgresql
+    probe: postgres-startup
+    match: INFO \{"server_id":"NDEW6UO6OFNYDZYVCJY46IZUA4VTB45P4FF75NQ7TR3MSOJ34NVY56RE","server_name":"NDEW6UO6OFNYDZYVCJY46IZUA4VTB45P4FF75NQ7TR3MSOJ34NVY56RE","version":"(\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: nats:2.15.2@sha256:b6c40dcfe5ae9174dcafa9c43f800afb93b8b0ffcde02ac00efc6b66031d9a50
+      detail: draft from tools/observe; review before merging
+  - id: nats-draft-5
+    service: mqtt
+    probe: mqtt-connect
+    match: INFO \{"server_id":"NDEW6UO6OFNYDZYVCJY46IZUA4VTB45P4FF75NQ7TR3MSOJ34NVY56RE","server_name":"NDEW6UO6OFNYDZYVCJY46IZUA4VTB45P4FF75NQ7TR3MSOJ34NVY56RE","version":"(\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: nats:2.15.2@sha256:b6c40dcfe5ae9174dcafa9c43f800afb93b8b0ffcde02ac00efc6b66031d9a50
+      detail: draft from tools/observe; review before merging
+  - id: nats-draft-6
+    service: mongodb
+    probe: mongodb-hello
+    match: INFO \{"server_id":"NDEW6UO6OFNYDZYVCJY46IZUA4VTB45P4FF75NQ7TR3MSOJ34NVY56RE","server_name":"NDEW6UO6OFNYDZYVCJY46IZUA4VTB45P4FF75NQ7TR3MSOJ34NVY56RE","version":"(\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: nats:2.15.2@sha256:b6c40dcfe5ae9174dcafa9c43f800afb93b8b0ffcde02ac00efc6b66031d9a50
+      detail: draft from tools/observe; review before merging
+  - id: nats-draft-7
+    service: amqp
+    probe: amqp-header
+    match: INFO \{"server_id":"NDEW6UO6OFNYDZYVCJY46IZUA4VTB45P4FF75NQ7TR3MSOJ34NVY56RE","server_name":"NDEW6UO6OFNYDZYVCJY46IZUA4VTB45P4FF75NQ7TR3MSOJ34NVY56RE","version":"(\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: nats:2.15.2@sha256:b6c40dcfe5ae9174dcafa9c43f800afb93b8b0ffcde02ac00efc6b66031d9a50
+      detail: draft from tools/observe; review before merging
+  - id: nats-draft-8
+    service: bolt
+    probe: bolt-handshake
+    match: INFO \{"server_id":"NDEW6UO6OFNYDZYVCJY46IZUA4VTB45P4FF75NQ7TR3MSOJ34NVY56RE","server_name":"NDEW6UO6OFNYDZYVCJY46IZUA4VTB45P4FF75NQ7TR3MSOJ34NVY56RE","version":"(\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: nats:2.15.2@sha256:b6c40dcfe5ae9174dcafa9c43f800afb93b8b0ffcde02ac00efc6b66031d9a50
+      detail: draft from tools/observe; review before merging
+  - id: nats-draft-9
+    service: kafka
+    probe: kafka-apiversions
+    match: INFO \{"server_id":"NDEW6UO6OFNYDZYVCJY46IZUA4VTB45P4FF75NQ7TR3MSOJ34NVY56RE","server_name":"NDEW6UO6OFNYDZYVCJY46IZUA4VTB45P4FF75NQ7TR3MSOJ34NVY56RE","version":"(\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: nats:2.15.2@sha256:b6c40dcfe5ae9174dcafa9c43f800afb93b8b0ffcde02ac00efc6b66031d9a50
+      detail: draft from tools/observe; review before merging
+  - id: nats-draft-10
+    service: zookeeper
+    probe: zookeeper-srvr
+    match: INFO \{"server_id":"NDEW6UO6OFNYDZYVCJY46IZUA4VTB45P4FF75NQ7TR3MSOJ34NVY56RE","server_name":"NDEW6UO6OFNYDZYVCJY46IZUA4VTB45P4FF75NQ7TR3MSOJ34NVY56RE","version":"(\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: nats:2.15.2@sha256:b6c40dcfe5ae9174dcafa9c43f800afb93b8b0ffcde02ac00efc6b66031d9a50
+      detail: draft from tools/observe; review before merging
+  - id: nats-draft-11
+    service: ldap
+    probe: ldap-rootdse
+    match: INFO \{"server_id":"NDEW6UO6OFNYDZYVCJY46IZUA4VTB45P4FF75NQ7TR3MSOJ34NVY56RE","server_name":"NDEW6UO6OFNYDZYVCJY46IZUA4VTB45P4FF75NQ7TR3MSOJ34NVY56RE","version":"(\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: nats:2.15.2@sha256:b6c40dcfe5ae9174dcafa9c43f800afb93b8b0ffcde02ac00efc6b66031d9a50
+      detail: draft from tools/observe; review before merging
+  - id: nats-draft-12
+    service: dns
+    probe: dns-version-bind
+    match: INFO \{"server_id":"NDEW6UO6OFNYDZYVCJY46IZUA4VTB45P4FF75NQ7TR3MSOJ34NVY56RE","server_name":"NDEW6UO6OFNYDZYVCJY46IZUA4VTB45P4FF75NQ7TR3MSOJ34NVY56RE","version":"(\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: nats:2.15.2@sha256:b6c40dcfe5ae9174dcafa9c43f800afb93b8b0ffcde02ac00efc6b66031d9a50
+      detail: draft from tools/observe; review before merging
+  - id: nats-draft-13
+    service: smb
+    probe: smb-negotiate
+    match: INFO \{"server_id":"NDEW6UO6OFNYDZYVCJY46IZUA4VTB45P4FF75NQ7TR3MSOJ34NVY56RE","server_name":"NDEW6UO6OFNYDZYVCJY46IZUA4VTB45P4FF75NQ7TR3MSOJ34NVY56RE","version":"(\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: nats:2.15.2@sha256:b6c40dcfe5ae9174dcafa9c43f800afb93b8b0ffcde02ac00efc6b66031d9a50
+      detail: draft from tools/observe; review before merging

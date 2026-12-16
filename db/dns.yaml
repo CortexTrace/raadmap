@@ -1,0 +1,57 @@
+# DNS servers over TCP, identified from the answer to a version.bind TXT
+# query in class CH (RFC 1035 s4.2.2 framing). Every answer echoes the
+# query ID RaadMap sends ("TM") with the QR bit set. A TXT answer carries
+# the software as the server chooses to state it: CoreDNS's chaos plugin
+# answers "CoreDNS-<version>", BIND answers its bare version by default.
+# Observed: CoreDNS 1.12.0 and 1.11.4 with the chaos plugin
+# (tools/observe/recipes/coredns), CoreDNS 1.12.0 with its default
+# configuration, and BIND 9.20.31 (an amd64-only image run under
+# emulation) (see db/observations/coredns-*.yaml and bind9-*.yaml).
+family: dns
+observed:
+  - image: coredns/coredns:1.12.0@sha256:40384aa1f5ea6bfdc77997d243aec73da05f27aed0c5e9d65bfa98933c519d97
+    version: CoreDNS 1.12.0
+    date: "2026-12-14"
+    notes: with the chaos plugin; also observed with the default configuration, which refuses the query
+  - image: coredns/coredns:1.11.4@sha256:4190b960ea90e017631e3e1a38eea28e98e057ab60d57d47b3db6e5cf77436f7
+    version: CoreDNS 1.11.4
+    date: "2026-12-14"
+    notes: with the chaos plugin
+  - image: internetsystemsconsortium/bind9:9.20@sha256:978201d91548ec63c3b1c1befd5e6a3c9fa127f79f9058fd82d8e3493fe90ce1
+    version: BIND 9.20.31 (Stable Release)
+    date: "2026-12-14"
+    notes: linux/amd64 image run under emulation; default configuration
+fingerprints:
+  - id: coredns-version-bind
+    service: dns
+    probe: dns-version-bind
+    match: '(?s)^.{2}TM[\x80-\xff].{9}\x07version\x04bind\x00\x00\x10\x00\x03.*?CoreDNS-([0-9][0-9.]*)'
+    product: CoreDNS
+    version: $1
+    source:
+      kind: observed
+      image: coredns/coredns:1.12.0@sha256:40384aa1f5ea6bfdc77997d243aec73da05f27aed0c5e9d65bfa98933c519d97
+      detail: 'TXT "CoreDNS-1.12.0" from the chaos plugin; "CoreDNS-1.11.4" on coredns/coredns:1.11.4@sha256:4190b960ea90e017631e3e1a38eea28e98e057ab60d57d47b3db6e5cf77436f7.'
+  # Answer: the owner name as a compression pointer (0xC00C) or written
+  # out, type TXT (16), class CH (3), TTL, RDLENGTH, then one string whose
+  # length byte precedes a bare version number.
+  - id: bind-version-bind
+    service: dns
+    probe: dns-version-bind
+    match: '(?s)^.{2}TM[\x80-\xff].{9}\x07version\x04bind\x00\x00\x10\x00\x03(?:\xc0\x0c|\x07version\x04bind\x00)\x00\x10\x00\x03.{6}.([0-9]+\.[0-9]+\.[0-9]+)(?:[-.][0-9A-Za-z.+~-]*)?'
+    product: ISC BIND
+    version: $1
+    source:
+      kind: observed
+      image: internetsystemsconsortium/bind9:9.20@sha256:978201d91548ec63c3b1c1befd5e6a3c9fa127f79f9058fd82d8e3493fe90ce1
+      detail: 'TXT "9.20.31" for version.bind CH, authoritative answer with an NS record in the authority section.'
+  - id: dns-response
+    service: dns
+    probe: dns-version-bind
+    match: '(?s)^.{2}TM[\x80-\xff]'
+    product: DNS server
+    generic: true
+    source:
+      kind: rfc
+      rfc: 1035
+      detail: Section 4.1.1 (header, QR bit) and section 4.2.2 (TCP length prefix); observed as REFUSED from CoreDNS 1.12.0 without the chaos plugin.

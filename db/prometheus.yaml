@@ -1,0 +1,44 @@
+# Prometheus, the monitoring system and time series database. It sends no
+# Server header. GET / redirects to its query page ("/query" on version 3,
+# "/graph" on version 2), whose title names it; RaadMap follows that
+# redirect because it stays on the port being scanned. The version comes
+# from the HTTP API's build information address, which the project
+# documents and which needs no sign-in:
+# https://prometheus.io/docs/prometheus/latest/querying/api/#build-information
+# That address is asked only once the title has named Prometheus.
+# Observed: Prometheus 3.0.1 and 2.55.1 from the project's official image
+# (see db/observations/prometheus-*.yaml).
+family: prometheus
+observed:
+  - image: prom/prometheus:v3.0.1@sha256:565ee86501224ebbb98fc10b332fa54440b100469924003359edf49cbce374bd
+    version: Prometheus 3.0.1
+    date: "2026-12-15"
+  - image: prom/prometheus:v2.55.1@sha256:2659f4c2ebb718e7695cb9b25ffa7d6be64db013daba13e05c875451cf51b0d3
+    version: Prometheus 2.55.1
+    date: "2026-12-15"
+fingerprints:
+  - id: prometheus-buildinfo
+    service: http
+    probe: http-get-prometheus-buildinfo
+    layer: application
+    match: '(?s)^HTTP/1\.[01] 200 .*?\r\n\r\n\{"status":"success","data":\{"version":"([0-9][0-9A-Za-z.+-]*)","revision":"[0-9a-f]*","branch":"[^"]*","buildUser":"[^"]*","buildDate":"[^"]*","goVersion":"[^"]*"\}\}'
+    product: Prometheus
+    version: $1
+    details:
+      - match: '"goVersion":"go([0-9][0-9A-Za-z.]*)"'
+        text: built with Go $1
+    source:
+      kind: observed
+      image: prom/prometheus:v3.0.1@sha256:565ee86501224ebbb98fc10b332fa54440b100469924003359edf49cbce374bd
+      detail: '{"status":"success","data":{"version":"3.0.1",...,"goVersion":"go1.23.3"}}; "2.55.1" and "go1.23.2" on prom/prometheus:v2.55.1@sha256:2659f4c2ebb718e7695cb9b25ffa7d6be64db013daba13e05c875451cf51b0d3.'
+  - id: prometheus-title
+    service: http
+    probe: http-get-redirect
+    part: title
+    layer: application
+    match: '^Prometheus Time Series Collection and Processing Server$'
+    product: Prometheus
+    source:
+      kind: observed
+      image: prom/prometheus:v3.0.1@sha256:565ee86501224ebbb98fc10b332fa54440b100469924003359edf49cbce374bd
+      detail: 'GET / answered 302 to /query, whose page has this title; 302 to /graph with the same title on 2.55.1.'

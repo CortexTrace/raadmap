@@ -1,0 +1,27 @@
+# Grafana, identified from its Health API, GET /api/health, which answers
+# without authentication with the database status and the version
+# (https://grafana.com/docs/grafana/latest/developers/http_api/other/).
+# GET / only redirects to /login, so this entry relies on the HTTP
+# follow-up. Observed: Grafana OSS 11.4.0 and 10.4.0
+# (see db/observations/grafana-*.yaml).
+family: grafana
+observed:
+  - image: grafana/grafana-oss:11.4.0@sha256:d8ea37798ccc41061a62ab080f2676dda6bf7815558499f901bdb0f533a456fb
+    version: Grafana 11.4.0
+    date: "2026-12-14"
+    notes: version from the server's own /api/health answer; the in-container command printed only a deprecation notice
+  - image: grafana/grafana-oss:10.4.0@sha256:f9811e4e687ffecf1a43adb9b64096c50bc0d7a782f8608530f478b6542de7d5
+    version: Grafana 10.4.0
+    date: "2026-12-14"
+    notes: version from the server's own /api/health answer; the in-container command printed only a deprecation notice
+fingerprints:
+  - id: grafana-api-health
+    service: http
+    probe: http-get-api-health
+    match: '(?s)^HTTP/1\.[01] 200 .*?\r\n\r\n\{[^}]*"database":\s*"[^"]*"[^}]*"version":\s*"([0-9][0-9A-Za-z.+-]*)"'
+    product: Grafana
+    version: $1
+    source:
+      kind: observed
+      image: grafana/grafana-oss:11.4.0@sha256:d8ea37798ccc41061a62ab080f2676dda6bf7815558499f901bdb0f533a456fb
+      detail: '{"database": "ok", "version": "11.4.0", "commit": ...}; "10.4.0" on grafana/grafana-oss:10.4.0@sha256:f9811e4e687ffecf1a43adb9b64096c50bc0d7a782f8608530f478b6542de7d5.'

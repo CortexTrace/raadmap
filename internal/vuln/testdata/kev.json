@@ -1,0 +1,41 @@
+{
+  "title": "CISA Catalog of Known Exploited Vulnerabilities",
+  "catalogVersion": "2099.01.02",
+  "dateReleased": "2099-01-02T12:00:00.000Z",
+  "count": 3,
+  "vulnerabilities": [
+    {
+      "cveID": "CVE-2099-10001",
+      "vendorProject": "Example",
+      "product": "Example Server",
+      "vulnerabilityName": "Example Server Race Condition Vulnerability",
+      "dateAdded": "2099-01-02",
+      "shortDescription": "A made-up entry for the tests.",
+      "requiredAction": "Apply mitigations per vendor instructions.",
+      "dueDate": "2099-01-23",
+      "knownRansomwareCampaignUse": "Unknown",
+      "notes": "",
+      "cwes": ["CWE-362"]
+    },
+    {
+      "cveID": "CVE-2099-99999",
+      "vendorProject": "Other",
+      "product": "Other Product",
+      "vulnerabilityName": "A made-up entry for a product the index does not hold",
+      "dateAdded": "2099-01-01",
+      "shortDescription": "A made-up entry for the tests.",
+      "requiredAction": "Apply mitigations per vendor instructions.",
+      "dueDate": "2099-01-22"
+    },
+    {
+      "cveID": "not-an-identifier",
+      "vendorProject": "Bad",
+      "product": "Bad",
+      "vulnerabilityName": "A malformed entry the reader must skip",
+      "dateAdded": "2099-01-01",
+      "shortDescription": "A made-up entry for the tests.",
+      "requiredAction": "None.",
+      "dueDate": "2099-01-22"
+    }
+  ]
+}

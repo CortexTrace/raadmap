@@ -1,0 +1,70 @@
+# MySQL and MariaDB, identified from the Initial Handshake packet (protocol
+# version 10) that the server sends before any authentication: a 3-byte
+# length, sequence id 0, the byte 0x0a, then the server version as a
+# NUL-terminated string (MySQL client/server protocol documentation,
+# https://dev.mysql.com/doc/dev/mysql-server/latest/page_protocol_connection_phase_packets_protocol_handshake_v10.html).
+# Observed: MySQL 8.4.13 and 8.0.46, MariaDB 11.4.14 and 10.11.20
+# (see db/observations/mysql-*.yaml and mariadb-*.yaml).
+family: mysql
+observed:
+  - image: mysql:8.4@sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b41e7362c378
+    version: MySQL 8.4.13
+    date: "2026-12-14"
+  - image: mysql:8.0@sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b
+    version: MySQL 8.0.46
+    date: "2026-12-14"
+  - image: mariadb:11.4@sha256:221c31c85c2243416cd7067326bc803694243bcf1d1edd3e655bee3e3124a476
+    version: MariaDB 11.4.14 (build tag ubu2404)
+    date: "2026-12-14"
+  - image: mariadb:10.11@sha256:aed943ea1f5904cc600bc1459fb25fe09b1a4cf76b6c1ef9a65af57a8b9f1738
+    version: MariaDB 10.11.20 (build tag ubu2204)
+    date: "2026-12-14"
+fingerprints:
+  # MariaDB 10.x prefixes its version with "5.5.5-" for old clients; 11.x
+  # does not. Both carry "-MariaDB", so this entry sits above MySQL.
+  - id: mariadb-handshake
+    service: mysql
+    probe: greeting
+    match: '(?s)^.{3}\x00\x0a(?:5\.5\.5-)?([0-9]+\.[0-9]+\.[0-9]+)-MariaDB[^\x00]*\x00'
+    product: MariaDB
+    version: $1
+    # What the handshake states beyond the version (MySQL's own protocol
+    # documentation, Protocol::HandshakeV10): the protocol version byte, the
+    # capability flags, where bit 0x0800 (CLIENT_SSL) says the server will
+    # switch the connection to TLS on request, and the name of the default
+    # authentication plugin, which ends the packet.
+    details:
+      - match: '(?s)^.{3}\x00\x0a'
+        text: protocol 10
+      - match: '(?s)^.{3}\x00\x0a[^\x00]*\x00.{4}.{8}\x00.[\x08-\x0f\x18-\x1f\x28-\x2f\x38-\x3f\x48-\x4f\x58-\x5f\x68-\x6f\x78-\x7f\x88-\x8f\x98-\x9f\xa8-\xaf\xb8-\xbf\xc8-\xcf\xd8-\xdf\xe8-\xef\xf8-\xff]'
+        text: TLS offered
+        otherwise: TLS not offered
+      - match: '\x00([a-z][a-z0-9_]{2,40})\x00$'
+        text: authentication plugin $1
+    source:
+      kind: observed
+      image: mariadb:11.4@sha256:221c31c85c2243416cd7067326bc803694243bcf1d1edd3e655bee3e3124a476
+      detail: '"11.4.14-MariaDB-ubu2404"; "5.5.5-10.11.20-MariaDB-ubu2204" on mariadb:10.11@sha256:aed943ea1f5904cc600bc1459fb25fe09b1a4cf76b6c1ef9a65af57a8b9f1738.'
+  - id: mysql-handshake
+    service: mysql
+    probe: greeting
+    match: '(?s)^.{3}\x00\x0a([0-9]+\.[0-9]+\.[0-9]+)(?:-[!-~]*)?\x00'
+    product: MySQL
+    version: $1
+    # What the handshake states beyond the version (MySQL's own protocol
+    # documentation, Protocol::HandshakeV10): the protocol version byte, the
+    # capability flags, where bit 0x0800 (CLIENT_SSL) says the server will
+    # switch the connection to TLS on request, and the name of the default
+    # authentication plugin, which ends the packet.
+    details:
+      - match: '(?s)^.{3}\x00\x0a'
+        text: protocol 10
+      - match: '(?s)^.{3}\x00\x0a[^\x00]*\x00.{4}.{8}\x00.[\x08-\x0f\x18-\x1f\x28-\x2f\x38-\x3f\x48-\x4f\x58-\x5f\x68-\x6f\x78-\x7f\x88-\x8f\x98-\x9f\xa8-\xaf\xb8-\xbf\xc8-\xcf\xd8-\xdf\xe8-\xef\xf8-\xff]'
+        text: TLS offered
+        otherwise: TLS not offered
+      - match: '\x00([a-z][a-z0-9_]{2,40})\x00$'
+        text: authentication plugin $1
+    source:
+      kind: observed
+      image: mysql:8.4@sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b41e7362c378
+      detail: '"8.4.13" then caching_sha2_password; "8.0.46" on mysql:8.0@sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b. Servers that speak the MySQL protocol under another name and send no product marker also match here.'

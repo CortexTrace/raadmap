@@ -1,0 +1,179 @@
+# Observation by RaadMap's collector. Answers are quoted from the service
+# itself (untrusted). A contributor checks each draft before it moves into
+# db/uvicorn.yaml with source {kind: observed, image: python:3.12-alpine@sha256:1b668429b3511ab407d8e00648891631b0b1a4d7e15e3ca70f38ab5b91ad4ab4}.
+image: python:3.12-alpine@sha256:1b668429b3511ab407d8e00648891631b0b1a4d7e15e3ca70f38ab5b91ad4ab4
+version: Running uvicorn 0.34.0 with CPython 3.12.15 on Linux
+date: "2026-12-14"
+collector: tools/observe 0.1.0-dev
+family: uvicorn
+setup:
+  port: 8000
+  command:
+    - sh
+    - -c
+    - pip install --quiet --root-user-action=ignore uvicorn==0.34.0 && exec uvicorn --app-dir /recipe app:app --host 0.0.0.0 --port 8000
+  mounts:
+    - /recipe
+answers:
+  - probe: http-get
+    bytes: 158
+    data: 'HTTP/1.1 200 OK\r\ndate: Mon, 14 Dec 2026 13:33:39 GMT\r\nserver: uvicorn\r\ncontent-type: text/plain\r\nTransfer-Encoding: chunked\r\nConnection: close\r\n\r\n2\r\nok\r\n0\r\n\r\n'
+  - probe: http-get-version
+    bytes: 158
+    data: 'HTTP/1.1 200 OK\r\ndate: Mon, 14 Dec 2026 13:33:39 GMT\r\nserver: uvicorn\r\ncontent-type: text/plain\r\nTransfer-Encoding: chunked\r\nConnection: close\r\n\r\n2\r\nok\r\n0\r\n\r\n'
+  - probe: http-get-api-health
+    bytes: 158
+    data: 'HTTP/1.1 200 OK\r\ndate: Mon, 14 Dec 2026 13:33:39 GMT\r\nserver: uvicorn\r\ncontent-type: text/plain\r\nTransfer-Encoding: chunked\r\nConnection: close\r\n\r\n2\r\nok\r\n0\r\n\r\n'
+  - probe: http-get-api-version
+    bytes: 158
+    data: 'HTTP/1.1 200 OK\r\ndate: Mon, 14 Dec 2026 13:33:39 GMT\r\nserver: uvicorn\r\ncontent-type: text/plain\r\nTransfer-Encoding: chunked\r\nConnection: close\r\n\r\n2\r\nok\r\n0\r\n\r\n'
+  - probe: http-get-api-v1-version
+    bytes: 158
+    data: 'HTTP/1.1 200 OK\r\ndate: Mon, 14 Dec 2026 13:33:39 GMT\r\nserver: uvicorn\r\ncontent-type: text/plain\r\nTransfer-Encoding: chunked\r\nConnection: close\r\n\r\n2\r\nok\r\n0\r\n\r\n'
+  - probe: http-get-vault-health
+    bytes: 158
+    data: 'HTTP/1.1 200 OK\r\ndate: Mon, 14 Dec 2026 13:33:39 GMT\r\nserver: uvicorn\r\ncontent-type: text/plain\r\nTransfer-Encoding: chunked\r\nConnection: close\r\n\r\n2\r\nok\r\n0\r\n\r\n'
+  - probe: http-get-consul-version
+    bytes: 158
+    data: 'HTTP/1.1 200 OK\r\ndate: Mon, 14 Dec 2026 13:33:39 GMT\r\nserver: uvicorn\r\ncontent-type: text/plain\r\nTransfer-Encoding: chunked\r\nConnection: close\r\n\r\n2\r\nok\r\n0\r\n\r\n'
+  - probe: postgres-startup
+    bytes: 118
+    data: 'HTTP/1.1 400 Bad Request\r\ncontent-type: text/plain; charset=utf-8\r\nConnection: close\r\n\r\nInvalid HTTP request received.'
+  - probe: mqtt-connect
+    bytes: 118
+    data: 'HTTP/1.1 400 Bad Request\r\ncontent-type: text/plain; charset=utf-8\r\nConnection: close\r\n\r\nInvalid HTTP request received.'
+  - probe: kafka-apiversions
+    bytes: 118
+    data: 'HTTP/1.1 400 Bad Request\r\ncontent-type: text/plain; charset=utf-8\r\nConnection: close\r\n\r\nInvalid HTTP request received.'
+  - probe: dns-version-bind
+    bytes: 118
+    data: 'HTTP/1.1 400 Bad Request\r\ncontent-type: text/plain; charset=utf-8\r\nConnection: close\r\n\r\nInvalid HTTP request received.'
+  - probe: smb-negotiate
+    bytes: 118
+    data: 'HTTP/1.1 400 Bad Request\r\ncontent-type: text/plain; charset=utf-8\r\nConnection: close\r\n\r\nInvalid HTTP request received.'
+matches:
+  - probe: http-get
+    fingerprint_id: http-generic-server-header
+    product: uvicorn
+    generic: true
+drafts:
+  - id: uvicorn-draft-1
+    service: http
+    probe: http-get
+    match: ^HTTP/1\.1 200
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: python:3.12-alpine@sha256:1b668429b3511ab407d8e00648891631b0b1a4d7e15e3ca70f38ab5b91ad4ab4
+      detail: draft from tools/observe; review before merging
+  - id: uvicorn-draft-2
+    service: http
+    probe: http-get-version
+    match: ^HTTP/1\.1 200
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: python:3.12-alpine@sha256:1b668429b3511ab407d8e00648891631b0b1a4d7e15e3ca70f38ab5b91ad4ab4
+      detail: draft from tools/observe; review before merging
+  - id: uvicorn-draft-3
+    service: http
+    probe: http-get-api-health
+    match: ^HTTP/1\.1 200
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: python:3.12-alpine@sha256:1b668429b3511ab407d8e00648891631b0b1a4d7e15e3ca70f38ab5b91ad4ab4
+      detail: draft from tools/observe; review before merging
+  - id: uvicorn-draft-4
+    service: http
+    probe: http-get-api-version
+    match: ^HTTP/1\.1 200
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: python:3.12-alpine@sha256:1b668429b3511ab407d8e00648891631b0b1a4d7e15e3ca70f38ab5b91ad4ab4
+      detail: draft from tools/observe; review before merging
+  - id: uvicorn-draft-5
+    service: http
+    probe: http-get-api-v1-version
+    match: ^HTTP/1\.1 200
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: python:3.12-alpine@sha256:1b668429b3511ab407d8e00648891631b0b1a4d7e15e3ca70f38ab5b91ad4ab4
+      detail: draft from tools/observe; review before merging
+  - id: uvicorn-draft-6
+    service: http
+    probe: http-get-vault-health
+    match: ^HTTP/1\.1 200
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: python:3.12-alpine@sha256:1b668429b3511ab407d8e00648891631b0b1a4d7e15e3ca70f38ab5b91ad4ab4
+      detail: draft from tools/observe; review before merging
+  - id: uvicorn-draft-7
+    service: http
+    probe: http-get-consul-version
+    match: ^HTTP/1\.1 200
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: python:3.12-alpine@sha256:1b668429b3511ab407d8e00648891631b0b1a4d7e15e3ca70f38ab5b91ad4ab4
+      detail: draft from tools/observe; review before merging
+  - id: uvicorn-draft-10
+    service: postgresql
+    probe: postgres-startup
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: python:3.12-alpine@sha256:1b668429b3511ab407d8e00648891631b0b1a4d7e15e3ca70f38ab5b91ad4ab4
+      detail: draft from tools/observe; review before merging
+  - id: uvicorn-draft-11
+    service: mqtt
+    probe: mqtt-connect
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: python:3.12-alpine@sha256:1b668429b3511ab407d8e00648891631b0b1a4d7e15e3ca70f38ab5b91ad4ab4
+      detail: draft from tools/observe; review before merging
+  - id: uvicorn-draft-15
+    service: kafka
+    probe: kafka-apiversions
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: python:3.12-alpine@sha256:1b668429b3511ab407d8e00648891631b0b1a4d7e15e3ca70f38ab5b91ad4ab4
+      detail: draft from tools/observe; review before merging
+  - id: uvicorn-draft-18
+    service: dns
+    probe: dns-version-bind
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: python:3.12-alpine@sha256:1b668429b3511ab407d8e00648891631b0b1a4d7e15e3ca70f38ab5b91ad4ab4
+      detail: draft from tools/observe; review before merging
+  - id: uvicorn-draft-19
+    service: smb
+    probe: smb-negotiate
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: python:3.12-alpine@sha256:1b668429b3511ab407d8e00648891631b0b1a4d7e15e3ca70f38ab5b91ad4ab4
+      detail: draft from tools/observe; review before merging

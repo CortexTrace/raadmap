@@ -1,0 +1,147 @@
+# Observation by RaadMap's collector. Answers are quoted from the service
+# itself (untrusted). A contributor checks each draft before it moves into
+# db/influxdb.yaml with source {kind: observed, image: influxdb:1.11-alpine@sha256:09ec3f849a8d4a7e4c0f4fc013f95c0abe54106c12def5a2047316d437457a34}.
+image: influxdb:1.11-alpine@sha256:09ec3f849a8d4a7e4c0f4fc013f95c0abe54106c12def5a2047316d437457a34
+version: 'InfluxDB v1.11.8 (git: unknown 199a607e1c7a5a687f96a636bb3bab9a61e4ae31)'
+date: "2026-12-14"
+collector: tools/observe 0.1.0-dev
+family: influxdb
+setup:
+  port: 8086
+answers:
+  - probe: http-get
+    bytes: 247
+    data: 'HTTP/1.1 404 Not Found\r\nContent-Type: text/plain; charset=utf-8\r\nX-Content-Type-Options: nosniff\r\nX-Influxdb-Build: OSS\r\nX-Influxdb-Version: v1.11.8\r\nDate: Mon, 14 Dec 2026 13:09:59 GMT\r\nContent-Length: 19\r\nConnection: close\r\n\r\n404 page not found\n'
+  - probe: http-get-version
+    bytes: 247
+    data: 'HTTP/1.1 404 Not Found\r\nContent-Type: text/plain; charset=utf-8\r\nX-Content-Type-Options: nosniff\r\nX-Influxdb-Build: OSS\r\nX-Influxdb-Version: v1.11.8\r\nDate: Mon, 14 Dec 2026 13:09:59 GMT\r\nContent-Length: 19\r\nConnection: close\r\n\r\n404 page not found\n'
+  - probe: http-get-api-health
+    bytes: 247
+    data: 'HTTP/1.1 404 Not Found\r\nContent-Type: text/plain; charset=utf-8\r\nX-Content-Type-Options: nosniff\r\nX-Influxdb-Build: OSS\r\nX-Influxdb-Version: v1.11.8\r\nDate: Mon, 14 Dec 2026 13:09:59 GMT\r\nContent-Length: 19\r\nConnection: close\r\n\r\n404 page not found\n'
+  - probe: http-get-api-version
+    bytes: 247
+    data: 'HTTP/1.1 404 Not Found\r\nContent-Type: text/plain; charset=utf-8\r\nX-Content-Type-Options: nosniff\r\nX-Influxdb-Build: OSS\r\nX-Influxdb-Version: v1.11.8\r\nDate: Mon, 14 Dec 2026 13:09:59 GMT\r\nContent-Length: 19\r\nConnection: close\r\n\r\n404 page not found\n'
+  - probe: http-get-api-v1-version
+    bytes: 247
+    data: 'HTTP/1.1 404 Not Found\r\nContent-Type: text/plain; charset=utf-8\r\nX-Content-Type-Options: nosniff\r\nX-Influxdb-Build: OSS\r\nX-Influxdb-Version: v1.11.8\r\nDate: Mon, 14 Dec 2026 13:09:59 GMT\r\nContent-Length: 19\r\nConnection: close\r\n\r\n404 page not found\n'
+  - probe: http-get-vault-health
+    bytes: 247
+    data: 'HTTP/1.1 404 Not Found\r\nContent-Type: text/plain; charset=utf-8\r\nX-Content-Type-Options: nosniff\r\nX-Influxdb-Build: OSS\r\nX-Influxdb-Version: v1.11.8\r\nDate: Mon, 14 Dec 2026 13:09:59 GMT\r\nContent-Length: 19\r\nConnection: close\r\n\r\n404 page not found\n'
+  - probe: http-get-consul-version
+    bytes: 247
+    data: 'HTTP/1.1 404 Not Found\r\nContent-Type: text/plain; charset=utf-8\r\nX-Content-Type-Options: nosniff\r\nX-Influxdb-Build: OSS\r\nX-Influxdb-Version: v1.11.8\r\nDate: Mon, 14 Dec 2026 13:09:59 GMT\r\nContent-Length: 19\r\nConnection: close\r\n\r\n404 page not found\n'
+  - probe: redis-info
+    bytes: 103
+    data: 'HTTP/1.1 400 Bad Request\r\nContent-Type: text/plain; charset=utf-8\r\nConnection: close\r\n\r\n400 Bad Request'
+  - probe: memcached-version
+    bytes: 103
+    data: 'HTTP/1.1 400 Bad Request\r\nContent-Type: text/plain; charset=utf-8\r\nConnection: close\r\n\r\n400 Bad Request'
+  - probe: ldap-rootdse
+    bytes: 103
+    data: 'HTTP/1.1 400 Bad Request\r\nContent-Type: text/plain; charset=utf-8\r\nConnection: close\r\n\r\n400 Bad Request'
+matches:
+  - probe: http-get
+    fingerprint_id: http-generic
+    product: HTTP server
+    generic: true
+drafts:
+  - id: influxdb-draft-1
+    service: http
+    probe: http-get
+    match: 'X-Influxdb-Version: v(\d+(?:\.\d+)+)'
+    product: X-Influxdb-Version
+    version: $1
+    source:
+      kind: observed
+      image: influxdb:1.11-alpine@sha256:09ec3f849a8d4a7e4c0f4fc013f95c0abe54106c12def5a2047316d437457a34
+      detail: draft from tools/observe; review before merging
+  - id: influxdb-draft-2
+    service: http
+    probe: http-get-version
+    match: 'X-Influxdb-Version: v(\d+(?:\.\d+)+)'
+    product: X-Influxdb-Version
+    version: $1
+    source:
+      kind: observed
+      image: influxdb:1.11-alpine@sha256:09ec3f849a8d4a7e4c0f4fc013f95c0abe54106c12def5a2047316d437457a34
+      detail: draft from tools/observe; review before merging
+  - id: influxdb-draft-3
+    service: http
+    probe: http-get-api-health
+    match: 'X-Influxdb-Version: v(\d+(?:\.\d+)+)'
+    product: X-Influxdb-Version
+    version: $1
+    source:
+      kind: observed
+      image: influxdb:1.11-alpine@sha256:09ec3f849a8d4a7e4c0f4fc013f95c0abe54106c12def5a2047316d437457a34
+      detail: draft from tools/observe; review before merging
+  - id: influxdb-draft-4
+    service: http
+    probe: http-get-api-version
+    match: 'X-Influxdb-Version: v(\d+(?:\.\d+)+)'
+    product: X-Influxdb-Version
+    version: $1
+    source:
+      kind: observed
+      image: influxdb:1.11-alpine@sha256:09ec3f849a8d4a7e4c0f4fc013f95c0abe54106c12def5a2047316d437457a34
+      detail: draft from tools/observe; review before merging
+  - id: influxdb-draft-5
+    service: http
+    probe: http-get-api-v1-version
+    match: 'X-Influxdb-Version: v(\d+(?:\.\d+)+)'
+    product: X-Influxdb-Version
+    version: $1
+    source:
+      kind: observed
+      image: influxdb:1.11-alpine@sha256:09ec3f849a8d4a7e4c0f4fc013f95c0abe54106c12def5a2047316d437457a34
+      detail: draft from tools/observe; review before merging
+  - id: influxdb-draft-6
+    service: http
+    probe: http-get-vault-health
+    match: 'X-Influxdb-Version: v(\d+(?:\.\d+)+)'
+    product: X-Influxdb-Version
+    version: $1
+    source:
+      kind: observed
+      image: influxdb:1.11-alpine@sha256:09ec3f849a8d4a7e4c0f4fc013f95c0abe54106c12def5a2047316d437457a34
+      detail: draft from tools/observe; review before merging
+  - id: influxdb-draft-7
+    service: http
+    probe: http-get-consul-version
+    match: 'X-Influxdb-Version: v(\d+(?:\.\d+)+)'
+    product: X-Influxdb-Version
+    version: $1
+    source:
+      kind: observed
+      image: influxdb:1.11-alpine@sha256:09ec3f849a8d4a7e4c0f4fc013f95c0abe54106c12def5a2047316d437457a34
+      detail: draft from tools/observe; review before merging
+  - id: influxdb-draft-8
+    service: redis
+    probe: redis-info
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: influxdb:1.11-alpine@sha256:09ec3f849a8d4a7e4c0f4fc013f95c0abe54106c12def5a2047316d437457a34
+      detail: draft from tools/observe; review before merging
+  - id: influxdb-draft-9
+    service: memcached
+    probe: memcached-version
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: influxdb:1.11-alpine@sha256:09ec3f849a8d4a7e4c0f4fc013f95c0abe54106c12def5a2047316d437457a34
+      detail: draft from tools/observe; review before merging
+  - id: influxdb-draft-17
+    service: ldap
+    probe: ldap-rootdse
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: influxdb:1.11-alpine@sha256:09ec3f849a8d4a7e4c0f4fc013f95c0abe54106c12def5a2047316d437457a34
+      detail: draft from tools/observe; review before merging

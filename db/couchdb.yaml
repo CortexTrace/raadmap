@@ -1,0 +1,23 @@
+# Apache CouchDB, identified from the Server header of the answer to GET /
+# (the root endpoint returns a JSON welcome with the same version).
+# Observed: CouchDB 3.4.3 and 3.3.3 (see db/observations/couchdb-*.yaml).
+family: couchdb
+observed:
+  - image: couchdb:3.4@sha256:d9b6609989f1d47822e84005946cecc2fd49e4be5e4f35da960d4379f6c60de0
+    version: Apache CouchDB 3.4.3
+    date: "2026-12-14"
+    notes: version from the server's own GET / answer; the in-container version command returned nothing on this build
+  - image: couchdb:3.3@sha256:307a3f5276f64c0db28f226b7b5c180b8f2c851afa681cfb4fbb1b1fe7fd5587
+    version: Apache CouchDB 3.3.3
+    date: "2026-12-14"
+fingerprints:
+  - id: couchdb-server-header
+    service: http
+    probe: http-get
+    match: '(?im)^Server: CouchDB/([0-9][0-9.]*)'
+    product: Apache CouchDB
+    version: $1
+    source:
+      kind: observed
+      image: couchdb:3.4@sha256:d9b6609989f1d47822e84005946cecc2fd49e4be5e4f35da960d4379f6c60de0
+      detail: 'Server: CouchDB/3.4.3 (Erlang OTP/25); "CouchDB/3.3.3 (Erlang OTP/24)" on couchdb:3.3@sha256:307a3f5276f64c0db28f226b7b5c180b8f2c851afa681cfb4fbb1b1fe7fd5587.'

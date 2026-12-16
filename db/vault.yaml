@@ -1,0 +1,41 @@
+# HashiCorp Vault, identified from GET /v1/sys/health, which reports the
+# seal state and the version without a token
+# (https://developer.hashicorp.com/vault/api-docs/system/health). The
+# status code depends on the state (200 active, 429 standby, 501 not
+# initialised, 503 sealed), so the entry accepts any code. GET / only
+# redirects to /ui/. Observed: Vault 1.18.5 and 1.13.13 in development
+# mode (see db/observations/vault-*.yaml).
+family: vault
+observed:
+  - image: hashicorp/vault:1.18@sha256:750bb37c1638fa194ab37053a81618c61bb0491ddec6fccac87c07a8e6cd8166
+    version: Vault v1.18.5
+    date: "2026-12-14"
+    notes: server -dev with a random root token
+  - image: hashicorp/vault:1.13@sha256:829034ced146f56c8cbe4359df91aa4aec4894af70a9a2f6ce25fad3bedc1ba2
+    version: Vault v1.13.13
+    date: "2026-12-14"
+    notes: server -dev with a random root token
+fingerprints:
+  - id: vault-sys-health
+    service: http
+    probe: http-get-vault-health
+    match: '(?s)^HTTP/1\.[01] \d{3} .*?\r\n\r\n\{"initialized":(?:true|false),"sealed":(?:true|false),[^}]*?"version":"([0-9][0-9A-Za-z.+-]*)"'
+    product: HashiCorp Vault
+    version: $1
+    # The seal state, as the health address reports it. Only an
+    # initialised, unsealed server was observed; the other values are the
+    # ones the vendor's documentation gives for the same fields.
+    details:
+      - match: '"initialized":false'
+        text: not initialised
+      - match: '"sealed":true'
+        text: sealed
+        otherwise: unsealed
+      - match: '"standby":true'
+        text: standby node
+      - match: '"cluster_name":"([^"\r\n]{1,60})"'
+        text: cluster $1
+    source:
+      kind: observed
+      image: hashicorp/vault:1.18@sha256:750bb37c1638fa194ab37053a81618c61bb0491ddec6fccac87c07a8e6cd8166
+      detail: '{"initialized":true,"sealed":false,...,"version":"1.18.5",...}; "1.13.13" on hashicorp/vault:1.13@sha256:829034ced146f56c8cbe4359df91aa4aec4894af70a9a2f6ce25fad3bedc1ba2. Enterprise builds add "+ent" (vendor sample).'

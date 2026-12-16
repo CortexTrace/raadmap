@@ -1,0 +1,93 @@
+# PostgreSQL, identified from the server's answer to a StartupMessage
+# (https://www.postgresql.org/docs/current/protocol-message-formats.html).
+# PostgreSQL does not state its version before authentication, so most
+# entries identify the product only.
+# Observed: 16.15 and 16.6 with password authentication (SCRAM), and 16.15
+# with trust authentication (see db/observations/postgres-*.yaml).
+family: postgresql
+observed:
+  - image: postgres:16-alpine@sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea
+    version: PostgreSQL 16.15
+    date: "2026-12-14"
+    notes: observed with POSTGRES_PASSWORD (SCRAM) and with POSTGRES_HOST_AUTH_METHOD=trust
+  - image: postgres:16.6-alpine3.19@sha256:f49e61f7e444917a1b30caf3c232a3b79544c3b8c0a3667bc9c1feacf530e350
+    version: PostgreSQL 16.6
+    date: "2026-12-14"
+fingerprints:
+  # With trust authentication and an existing role, the server reports its
+  # version in a ParameterStatus message straight after AuthenticationOk.
+  - id: postgresql-server-version
+    service: postgresql
+    probe: postgres-startup
+    match: '(?s)^R\x00\x00\x00\x08\x00\x00\x00\x00.*?S....server_version\x00([0-9][0-9.]*)'
+    product: PostgreSQL
+    version: $1
+    details:
+      - match: '^R\x00\x00\x00\x08\x00\x00\x00\x00'
+        text: signed in without a password (trust authentication)
+    source:
+      kind: vendor-docs
+      url: https://www.postgresql.org/docs/current/protocol-flow.html#PROTOCOL-ASYNC
+      detail: ParameterStatus reports server_version at start-up; message layout per protocol-message-formats.
+  - id: postgresql-auth-sasl
+    service: postgresql
+    probe: postgres-startup
+    match: '(?s)^R\x00\x00\x00.\x00\x00\x00\x0aSCRAM-SHA-256'
+    product: PostgreSQL
+    details:
+      - match: 'SCRAM-SHA-256'
+        text: asks for SCRAM-SHA-256 sign-in
+    source:
+      kind: observed
+      image: postgres:16-alpine@sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea
+      detail: AuthenticationSASL offering SCRAM-SHA-256; identical on postgres:16.6-alpine3.19.
+  - id: postgresql-auth-ok-then-error
+    service: postgresql
+    probe: postgres-startup
+    match: '(?s)^R\x00\x00\x00\x08\x00\x00\x00\x00E....SFATAL\x00'
+    product: PostgreSQL
+    details:
+      - match: '^R\x00\x00\x00\x08\x00\x00\x00\x00'
+        text: asks for no password (trust authentication)
+      - match: '\x00M([^\x00]{1,200})\x00'
+        text: 'then refused: $1'
+    source:
+      kind: observed
+      image: postgres:16-alpine@sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea
+      detail: Trust authentication, then a FATAL ErrorResponse because the role does not exist.
+  - id: postgresql-auth-md5
+    service: postgresql
+    probe: postgres-startup
+    match: '(?s)^R\x00\x00\x00\x0c\x00\x00\x00\x05'
+    product: PostgreSQL
+    details:
+      - match: '^R'
+        text: asks for an MD5-hashed password
+    source:
+      kind: vendor-docs
+      url: https://www.postgresql.org/docs/current/protocol-message-formats.html
+      detail: AuthenticationMD5Password, Int32(12) then Int32(5).
+  - id: postgresql-auth-cleartext
+    service: postgresql
+    probe: postgres-startup
+    match: '^R\x00\x00\x00\x08\x00\x00\x00\x03'
+    product: PostgreSQL
+    details:
+      - match: '^R'
+        text: asks for a clear-text password
+    source:
+      kind: vendor-docs
+      url: https://www.postgresql.org/docs/current/protocol-message-formats.html
+      detail: AuthenticationCleartextPassword, Int32(8) then Int32(3).
+  - id: postgresql-error
+    service: postgresql
+    probe: postgres-startup
+    match: '(?s)^E....S(?:FATAL|ERROR|PANIC)\x00'
+    product: PostgreSQL
+    details:
+      - match: '\x00M([^\x00]{1,200})\x00'
+        text: 'refused: $1'
+    source:
+      kind: vendor-docs
+      url: https://www.postgresql.org/docs/current/protocol-error-fields.html
+      detail: ErrorResponse before authentication, for example when no pg_hba.conf entry matches; field S is the severity.

@@ -1,0 +1,56 @@
+# Observation by RaadMap's collector. Answers are quoted from the service
+# itself (untrusted). A contributor checks each draft before it moves into
+# db/coredns.yaml with source {kind: observed, image: coredns/coredns:1.12.0@sha256:40384aa1f5ea6bfdc77997d243aec73da05f27aed0c5e9d65bfa98933c519d97}.
+image: coredns/coredns:1.12.0@sha256:40384aa1f5ea6bfdc77997d243aec73da05f27aed0c5e9d65bfa98933c519d97
+date: "2026-12-14"
+collector: tools/observe 0.1.0-dev
+family: coredns
+setup:
+  port: 53
+  command:
+    - -conf
+    - /recipe/Corefile
+  mounts:
+    - /recipe
+answers:
+  - probe: kafka-apiversions
+    bytes: 14
+    data: \x00\x0c\x00\x12\x80\x01\x00\x00\x00\x00\x00\x00\x00\x00
+  - probe: dns-version-bind
+    bytes: 71
+    data: \x00ETM\x80\x00\x00\x01\x00\x01\x00\x00\x00\x00\x07version\x04bind\x00\x00\x10\x00\x03\x07version\x04bind\x00\x00\x10\x00\x03\x00\x00\x00\x00\x00\x0f\x0eCoreDNS-1.12.0
+  - probe: smb-negotiate
+    bytes: 14
+    data: \x00\x0c\xfeS\xc9\x04\x00\x00\x00\x00\x00\x00\x00\x00
+matches: []
+drafts:
+  - id: coredns-draft-9
+    service: kafka
+    probe: kafka-apiversions
+    match: ^\x00\x0c\x00\x12\x80\x01\x00\x00\x00\x00\x00\x00
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: coredns/coredns:1.12.0@sha256:40384aa1f5ea6bfdc77997d243aec73da05f27aed0c5e9d65bfa98933c519d97
+      detail: draft from tools/observe; review before merging
+  - id: coredns-draft-12
+    service: dns
+    probe: dns-version-bind
+    match: \x00ETM\x80\x00\x00\x01\x00\x01\x00\x00\x00\x00\x07version\x04bind\x00\x00\x10\x00\x03\x07version\x04bind\x00\x00\x10\x00\x03\x00\x00\x00\x00\x00\x0f\x0eCoreDNS-(\d+(?:\.\d+)+)
+    product: CoreDNS-
+    version: $1
+    source:
+      kind: observed
+      image: coredns/coredns:1.12.0@sha256:40384aa1f5ea6bfdc77997d243aec73da05f27aed0c5e9d65bfa98933c519d97
+      detail: draft from tools/observe; review before merging
+  - id: coredns-draft-13
+    service: smb
+    probe: smb-negotiate
+    match: ^\x00\x0c\xfeS\xc9\x04\x00\x00\x00\x00\x00\x00
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: coredns/coredns:1.12.0@sha256:40384aa1f5ea6bfdc77997d243aec73da05f27aed0c5e9d65bfa98933c519d97
+      detail: draft from tools/observe; review before merging

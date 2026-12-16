@@ -1,0 +1,25 @@
+# Eclipse Mosquitto, identified from the read-only $SYS/broker/version topic
+# (documented in mosquitto(8), "Broker Status"), which the MQTT probe reads
+# when the broker accepts an anonymous session. Observed: 2.0.23 and 1.6.15
+# (see db/observations/mosquitto-*.yaml).
+family: mosquitto
+observed:
+  - image: eclipse-mosquitto:2.0@sha256:6a332cc7a8dbe011cbc076180cbb76b37c6f0f55809682ea08e7980ef0112ad9
+    version: Mosquitto 2.0.23
+    date: "2026-12-14"
+    notes: run with the image's /mosquitto-no-auth.conf, which allows anonymous clients on all interfaces
+  - image: eclipse-mosquitto:1.6@sha256:c9007ecf0e35a14035ef2ad8209aa589bfbd2c67d77b94daf97e98fd2e5ec571
+    version: Mosquitto 1.6.15
+    date: "2026-12-14"
+    notes: default configuration
+fingerprints:
+  - id: mosquitto-sys-version
+    service: mqtt
+    probe: mqtt-connect
+    match: '(?s)^\x20\x02[\x00\x01]\x00.*?\$SYS/broker/versionmosquitto version ([0-9][0-9.]*)'
+    product: Eclipse Mosquitto
+    version: $1
+    source:
+      kind: observed
+      image: eclipse-mosquitto:2.0@sha256:6a332cc7a8dbe011cbc076180cbb76b37c6f0f55809682ea08e7980ef0112ad9
+      detail: CONNACK accepted, SUBACK, then the retained version message; same layout on eclipse-mosquitto:1.6.

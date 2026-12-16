@@ -1,0 +1,21 @@
+# Envoy proxy, identified from the "server: envoy" header it adds to the
+# answers it generates itself (and, by default, to proxied answers). Envoy
+# does not send its version there; the version is served only on the
+# administration interface, which is usually not exposed.
+# Observed: Envoy 1.32.13 with one listener returning a direct 404
+# (tools/observe/recipes/envoy; see db/observations/envoy-1.32.yaml).
+family: envoy
+observed:
+  - image: envoyproxy/envoy:v1.32-latest@sha256:6bf0d37dd5e8eac4b37effe89a1aec4760f7f2ce860d1fd6af22147eb87a5058
+    version: Envoy 1.32.13 (Clean/RELEASE/BoringSSL)
+    date: "2026-12-14"
+fingerprints:
+  - id: envoy-server-header
+    service: http
+    probe: http-get
+    match: '(?im)^server: envoy\r?$'
+    product: Envoy
+    source:
+      kind: observed
+      image: envoyproxy/envoy:v1.32-latest@sha256:6bf0d37dd5e8eac4b37effe89a1aec4760f7f2ce860d1fd6af22147eb87a5058
+      detail: '"server: envoy" in lower case on a direct 404 response.'

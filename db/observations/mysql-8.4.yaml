@@ -1,0 +1,197 @@
+# Observation by RaadMap's collector. Answers are quoted from the service
+# itself (untrusted). A contributor checks each draft before it moves into
+# db/mysql.yaml with source {kind: observed, image: mysql:8.4@sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b41e7362c378}.
+image: mysql:8.4@sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b41e7362c378
+version: /usr/sbin/mysqld  Ver 8.4.13 for Linux on aarch64 (MySQL Community Server - GPL)
+date: "2026-12-14"
+collector: tools/observe 0.1.0-dev
+family: mysql
+setup:
+  port: 3306
+  env_keys:
+    - MYSQL_RANDOM_ROOT_PASSWORD
+answers:
+  - probe: greeting
+    bytes: 78
+    data: J\x00\x00\x00\n8.4.13\x00\x17\x00\x00\x00lPQ0x\x1eK\x10\x00\xff\xff\xff\x02\x00\xff\xdf\x15\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00aq\x07F\rAqao\x08^`\x00caching_sha2_password\x00
+  - probe: http-get
+    bytes: 115
+    data: J\x00\x00\x00\n8.4.13\x00\x19\x00\x00\x00uL\x01\x1d\x05\x170H\x00\xff\xff\xff\x02\x00\xff\xdf\x15\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x193<- B_?Zi\x0e\x0f\x00caching_sha2_password\x00!\x00\x00\x01\xff\x84\x04#08S01Got packets out of order
+  - probe: redis-info
+    bytes: 115
+    data: J\x00\x00\x00\n8.4.13\x00\x1a\x00\x00\x00\x04:LWP*q:\x00\xff\xff\xff\x02\x00\xff\xdf\x15\x00\x00\x00\x00\x00\x00\x00\x00\x00\x004U^\x08s\x0f\x02\x10\x18:F\x7f\x00caching_sha2_password\x00!\x00\x00\x01\xff\x84\x04#08S01Got packets out of order
+  - probe: memcached-version
+    bytes: 115
+    data: J\x00\x00\x00\n8.4.13\x00\x1b\x00\x00\x00x\\em\r:\\\x18\x00\xff\xff\xff\x02\x00\xff\xdf\x15\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00-8|\x01j\x18;n e\x11S\x00caching_sha2_password\x00!\x00\x00\x01\xff\x84\x04#08S01Got packets out of order
+  - probe: postgres-startup
+    bytes: 115
+    data: J\x00\x00\x00\n8.4.13\x00\x1c\x00\x00\x00L6[q\x0f<7[\x00\xff\xff\xff\x02\x00\xff\xdf\x15\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00j;\x7f\nc%Lfgmy\n\x00caching_sha2_password\x00!\x00\x00\x01\xff\x84\x04#08S01Got packets out of order
+  - probe: mqtt-connect
+    bytes: 115
+    data: J\x00\x00\x00\n8.4.13\x00\x1d\x00\x00\x00\x13\x02KU<\r\x15}\x00\xff\xff\xff\x02\x00\xff\xdf\x15\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00M4T>~&~Z'H\x19`\x00caching_sha2_password\x00!\x00\x00\x01\xff\x84\x04#08S01Got packets out of order
+  - probe: mongodb-hello
+    bytes: 115
+    data: J\x00\x00\x00\n8.4.13\x00\x1e\x00\x00\x00w\x13;%\x19\x1a?J\x00\xff\xff\xff\x02\x00\xff\xdf\x15\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x0efRS\x01>\x1au(n|#\x00caching_sha2_password\x00!\x00\x00\x01\xff\x84\x04#08S01Got packets out of order
+  - probe: amqp-header
+    bytes: 115
+    data: J\x00\x00\x00\n8.4.13\x00\x1f\x00\x00\x00\x066^\x11Anlq\x00\xff\xff\xff\x02\x00\xff\xdf\x15\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00s?TIJ\\0%\x03\x0b\x01|\x00caching_sha2_password\x00!\x00\x00\x01\xff\x84\x04#08S01Got packets out of order
+  - probe: bolt-handshake
+    bytes: 115
+    data: J\x00\x00\x00\n8.4.13\x00 \x00\x00\x00cEqN\x0f?\x01@\x00\xff\xff\xff\x02\x00\xff\xdf\x15\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00m\x17\x0bg\x14a\x1c\x0f?\x02\x1e1\x00caching_sha2_password\x00!\x00\x00\x01\xff\x84\x04#08S01Got packets out of order
+  - probe: kafka-apiversions
+    bytes: 115
+    data: J\x00\x00\x00\n8.4.13\x00!\x00\x00\x008\x03h1\x1dr\x0cI\x00\xff\xff\xff\x02\x00\xff\xdf\x15\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x17BXNmA\x10.HG\t<\x00caching_sha2_password\x00!\x00\x00\x01\xff\x84\x04#08S01Got packets out of order
+  - probe: zookeeper-srvr
+    bytes: 115
+    data: J\x00\x00\x00\n8.4.13\x00"\x00\x00\x00HRc#\x19'\n!\x00\xff\xff\xff\x02\x00\xff\xdf\x15\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00&1\x05a\\5\x07%}k7s\x00caching_sha2_password\x00!\x00\x00\x01\xff\x84\x04#08S01Got packets out of order
+  - probe: ldap-rootdse
+    bytes: 78
+    data: J\x00\x00\x00\n8.4.13\x00#\x00\x00\x007:\x032AZ`\x10\x00\xff\xff\xff\x02\x00\xff\xdf\x15\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x1e1L 7\x1e(\x17!\x11-\x1d\x00caching_sha2_password\x00
+  - probe: dns-version-bind
+    bytes: 115
+    data: J\x00\x00\x00\n8.4.13\x00$\x00\x00\x00C_,w\x01\x13\x143\x00\xff\xff\xff\x02\x00\xff\xdf\x15\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01^\x11\x04P\x01\x0c_\x14\x12Qb\x00caching_sha2_password\x00!\x00\x00\x01\xff\x84\x04#08S01Got packets out of order
+  - probe: smb-negotiate
+    bytes: 115
+    data: J\x00\x00\x00\n8.4.13\x00%\x00\x00\x00+}\x14I*o>"\x00\xff\xff\xff\x02\x00\xff\xdf\x15\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00_!62#I\x04Ll`v\x1d\x00caching_sha2_password\x00!\x00\x00\x01\xff\x84\x04#08S01Got packets out of order
+matches: []
+drafts:
+  - id: mysql-draft-0
+    service: unknown
+    probe: greeting
+    match: (\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: mysql:8.4@sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b41e7362c378
+      detail: draft from tools/observe; review before merging
+  - id: mysql-draft-1
+    service: http
+    probe: http-get
+    match: (\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: mysql:8.4@sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b41e7362c378
+      detail: draft from tools/observe; review before merging
+  - id: mysql-draft-2
+    service: redis
+    probe: redis-info
+    match: (\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: mysql:8.4@sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b41e7362c378
+      detail: draft from tools/observe; review before merging
+  - id: mysql-draft-3
+    service: memcached
+    probe: memcached-version
+    match: (\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: mysql:8.4@sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b41e7362c378
+      detail: draft from tools/observe; review before merging
+  - id: mysql-draft-4
+    service: postgresql
+    probe: postgres-startup
+    match: (\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: mysql:8.4@sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b41e7362c378
+      detail: draft from tools/observe; review before merging
+  - id: mysql-draft-5
+    service: mqtt
+    probe: mqtt-connect
+    match: (\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: mysql:8.4@sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b41e7362c378
+      detail: draft from tools/observe; review before merging
+  - id: mysql-draft-6
+    service: mongodb
+    probe: mongodb-hello
+    match: (\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: mysql:8.4@sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b41e7362c378
+      detail: draft from tools/observe; review before merging
+  - id: mysql-draft-7
+    service: amqp
+    probe: amqp-header
+    match: (\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: mysql:8.4@sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b41e7362c378
+      detail: draft from tools/observe; review before merging
+  - id: mysql-draft-8
+    service: bolt
+    probe: bolt-handshake
+    match: (\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: mysql:8.4@sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b41e7362c378
+      detail: draft from tools/observe; review before merging
+  - id: mysql-draft-9
+    service: kafka
+    probe: kafka-apiversions
+    match: (\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: mysql:8.4@sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b41e7362c378
+      detail: draft from tools/observe; review before merging
+  - id: mysql-draft-10
+    service: zookeeper
+    probe: zookeeper-srvr
+    match: (\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: mysql:8.4@sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b41e7362c378
+      detail: draft from tools/observe; review before merging
+  - id: mysql-draft-11
+    service: ldap
+    probe: ldap-rootdse
+    match: (\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: mysql:8.4@sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b41e7362c378
+      detail: draft from tools/observe; review before merging
+  - id: mysql-draft-12
+    service: dns
+    probe: dns-version-bind
+    match: (\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: mysql:8.4@sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b41e7362c378
+      detail: draft from tools/observe; review before merging
+  - id: mysql-draft-13
+    service: smb
+    probe: smb-negotiate
+    match: (\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: mysql:8.4@sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b41e7362c378
+      detail: draft from tools/observe; review before merging

@@ -1,0 +1,10 @@
+# Issues are for faults, fingerprints and features. A vulnerability in RaadMap
+# is never reported in an issue: SECURITY.md says how to report one privately.
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability in RaadMap
+    url: https://github.com/cortextrace/raadmap/security/policy
+    about: Do not open an issue. Follow SECURITY.md and report it privately, by email or with GitHub private vulnerability reporting.
+  - name: Report a code of conduct concern
+    url: https://github.com/cortextrace/raadmap/blob/main/CODE_OF_CONDUCT.md
+    about: Do not open an issue. Write to the address the code of conduct gives.

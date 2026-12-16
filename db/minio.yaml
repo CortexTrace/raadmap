@@ -1,0 +1,37 @@
+# MinIO, the S3-compatible object store. Its S3 API port (9000 by default)
+# answers an unsigned GET / with an S3 "AccessDenied" error and the header
+# "Server: MinIO"; its web console (a separate port, set with
+# --console-address) sends "Server: MinIO Console" and a page of that
+# title. Neither states a version.
+# Observed: MinIO RELEASE.2025-09-07T16-13-09Z from the vendor's image,
+# API port and console port (see db/observations/minio-*.yaml). Only one
+# release could be observed: the vendor stopped publishing images, and its
+# registry no longer serves the older tags.
+family: minio
+observed:
+  - image: quay.io/minio/minio:latest@sha256:14cea493d9a34af32f524e538b8346cf79f3321eff8e708c1e2960462bd8936e
+    version: MinIO RELEASE.2025-09-07T16-13-09Z
+    date: "2026-12-15"
+    notes: API port 9000 and console port 9001 (server /data --console-address :9001)
+fingerprints:
+  - id: minio-console-server-header
+    service: http
+    probe: http-get
+    match: '(?im)^Server: MinIO Console\r?$'
+    product: MinIO Console
+    source:
+      kind: observed
+      image: quay.io/minio/minio:latest@sha256:14cea493d9a34af32f524e538b8346cf79f3321eff8e708c1e2960462bd8936e
+      detail: '"Server: MinIO Console" on the console port, with the page title "MinIO Console".'
+  - id: minio-server-header
+    service: http
+    probe: http-get
+    match: '(?im)^Server: MinIO\r?$'
+    product: MinIO
+    details:
+      - match: '<Error><Code>AccessDenied</Code>'
+        text: S3 API; unsigned requests refused
+    source:
+      kind: observed
+      image: quay.io/minio/minio:latest@sha256:14cea493d9a34af32f524e538b8346cf79f3321eff8e708c1e2960462bd8936e
+      detail: '"Server: MinIO" on the S3 API port; GET / answered 403 with an S3 AccessDenied error document.'

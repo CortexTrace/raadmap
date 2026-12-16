@@ -1,0 +1,53 @@
+# FTP, identified from the 220 greeting the server sends first
+# (RFC 959 section 5.4). vsftpd states its version there by default
+# (ftpd_banner overrides it). vsftpd has no official image: it was
+# installed with apk into the official Alpine image at start; Alpine 3.20
+# and 3.19 both ship 3.0.5 (see db/observations/vsftpd-*.yaml).
+family: ftp
+observed:
+  - image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+    version: vsftpd 3.0.5 (Alpine package vsftpd-3.0.5-r2)
+    date: "2026-12-14"
+    notes: local users enabled, anonymous access disabled; no sign-in attempted
+  - image: alpine:3.19@sha256:6baf43584bcb78f2e5847d1de515f23499913ac9f12bdf834811a3145eb11ca1
+    version: vsftpd 3.0.5 (Alpine package vsftpd-3.0.5-r2)
+    date: "2026-12-14"
+fingerprints:
+  - id: vsftpd-banner
+    service: ftp
+    probe: greeting
+    match: '^220 \(vsFTPd ([0-9][0-9.]*)\)\r\n'
+    product: vsftpd
+    version: $1
+    # What the server lists in reply to FEAT, which RaadMap sends after
+    # the greeting (RFC 2389 s3): each feature on a line of its own that
+    # starts with a space. "AUTH TLS" is the offer to switch the control
+    # connection to TLS (RFC 4217 s6).
+    details:
+      - match: '(?m)^ AUTH (?:TLS|SSL)\b'
+        text: TLS offered (AUTH TLS)
+      - match: '(?m)^211-[^\r\n]*\r?\n ([^\r\n]{1,30}(?:\r?\n [^\r\n]{1,30}){0,29})\r?\n211 '
+        text: features $1
+    source:
+      kind: observed
+      image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+      detail: '"220 (vsFTPd 3.0.5)" on both Alpine branches.'
+  - id: ftp-generic-greeting
+    service: ftp
+    probe: greeting
+    match: '(?i)^220[ -][^\r\n]*ftp'
+    product: FTP server
+    generic: true
+    # What the server lists in reply to FEAT, which RaadMap sends after
+    # the greeting (RFC 2389 s3): each feature on a line of its own that
+    # starts with a space. "AUTH TLS" is the offer to switch the control
+    # connection to TLS (RFC 4217 s6).
+    details:
+      - match: '(?m)^ AUTH (?:TLS|SSL)\b'
+        text: TLS offered (AUTH TLS)
+      - match: '(?m)^211-[^\r\n]*\r?\n ([^\r\n]{1,30}(?:\r?\n [^\r\n]{1,30}){0,29})\r?\n211 '
+        text: features $1
+    source:
+      kind: rfc
+      rfc: 959
+      detail: Section 5.4 (220 Service ready for new user); naming FTP in the text is common practice, not a requirement.

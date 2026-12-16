@@ -1,0 +1,22 @@
+# Eclipse Jetty, identified from the Server header, which the official
+# images send with the version ("Jetty(12.0.42)").
+# Observed: Jetty 12.0.42 and 9.4.58 (see db/observations/jetty-*.yaml).
+family: jetty
+observed:
+  - image: jetty:12.0-jre21@sha256:733058fc3fcd817b3216ddc720f2578b81760f43ad159c3b89ed2af3a59a0442
+    version: Jetty 12.0.42 (jetty-server-12.0.42.jar)
+    date: "2026-12-14"
+  - image: jetty:9.4-jre11@sha256:4ce403cf2e243edf1df193ab7aedaac00d89844e6028791fddd9d438a3928014
+    version: Jetty 9.4.58.v20250814 (jetty-server-9.4.58.v20250814.jar)
+    date: "2026-12-14"
+fingerprints:
+  - id: jetty-server-header
+    service: http
+    probe: http-get
+    match: '(?im)^Server: Jetty\(([0-9][0-9.]*?)(?:\.v[0-9]+)?\)'
+    product: Eclipse Jetty
+    version: $1
+    source:
+      kind: observed
+      image: jetty:12.0-jre21@sha256:733058fc3fcd817b3216ddc720f2578b81760f43ad159c3b89ed2af3a59a0442
+      detail: '"Server: Jetty(12.0.42)"; "Jetty(9.4.58.v20250814)" on jetty:9.4-jre11@sha256:4ce403cf2e243edf1df193ab7aedaac00d89844e6028791fddd9d438a3928014, reported as 9.4.58.'

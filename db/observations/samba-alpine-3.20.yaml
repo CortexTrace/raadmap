@@ -1,0 +1,32 @@
+# Observation by RaadMap's collector. Answers are quoted from the service
+# itself (untrusted). A contributor checks each draft before it moves into
+# db/samba.yaml with source {kind: observed, image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc}.
+image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+version: Version 4.19.9
+date: "2026-12-14"
+collector: tools/observe 0.1.0-dev
+family: samba
+setup:
+  port: 445
+  command:
+    - sh
+    - -c
+    - apk add --no-cache -q samba-server && exec smbd --foreground --no-process-group --debug-stdout -s /recipe/smb.conf
+  mounts:
+    - /recipe
+answers:
+  - probe: smb-negotiate
+    bytes: 258
+    data: \x00\x00\x00\xfe\xfeSMB@\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00A\x00\x01\x00\x11\x03\x01\x00c889277632f0\x00\x00\x00\x00\x07\x00\x00\x00\x00\x00\x80\x00\x00\x00\x80\x00\x00\x00\x80\x00\xb6\xabg%\xd3\x8b\xdd\x01\x00\x00\x00\x00\x00\x00\x00\x00\x80\x00J\x00\xd0\x00\x00\x00`H\x06\x06+\x06\x01\x05\x05\x02\xa0>0<\xa0\x0e0\x0c\x06\n+\x06\x01\x04\x01\x827\x02\x02\n\xa3*0(\xa0&\x1b$not_defined_in_RFC4178@please_ignore\x00\x00\x00\x00\x00\x00\x01\x00&\x00\x00\x00\x00\x00\x01\x00 \x00\x01\x00\x90\xac,\xfe\t\xf1%\x18$\x1d\xaec\x00t6\xe0\xf3\x8f\r\xb4\xc7\xdf\xf2a\xe0:\x14\x16\xd0x\xc6\x19
+matches: []
+drafts:
+  - id: samba-draft-13
+    service: smb
+    probe: smb-negotiate
+    match: ^\x00\x00\x00\xfe\xfeSMB@\x00\x00\x00
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+      detail: draft from tools/observe; review before merging

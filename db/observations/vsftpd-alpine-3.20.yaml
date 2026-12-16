@@ -1,0 +1,193 @@
+# Observation by RaadMap's collector. Answers are quoted from the service
+# itself (untrusted). A contributor checks each draft before it moves into
+# db/ftp.yaml with source {kind: observed, image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc}.
+image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+version: vsftpd-3.0.5-r2
+date: "2026-12-15"
+collector: tools/observe 0.1.0-dev
+family: ftp
+setup:
+  port: 21
+  command:
+    - sh
+    - -c
+    - apk add --no-cache -q vsftpd && exec vsftpd -obackground=NO -olisten=YES -olisten_ipv6=NO -oanonymous_enable=NO -olocal_enable=YES -oseccomp_sandbox=NO
+answers:
+  - probe: greeting
+    bytes: 107
+    data: 220 (vsFTPd 3.0.5)\r\n211-Features:\r\n EPRT\r\n EPSV\r\n MDTM\r\n PASV\r\n REST STREAM\r\n SIZE\r\n TVFS\r\n UTF8\r\n211 End\r\n
+  - probe: http-get
+    bytes: 61
+    data: 220 (vsFTPd 3.0.5)\r\n500 HTTP protocol commands not allowed.\r\n
+  - probe: redis-info
+    bytes: 58
+    data: 220 (vsFTPd 3.0.5)\r\n530 Please login with USER and PASS.\r\n
+  - probe: memcached-version
+    bytes: 58
+    data: 220 (vsFTPd 3.0.5)\r\n530 Please login with USER and PASS.\r\n
+  - probe: postgres-startup
+    bytes: 20
+    data: 220 (vsFTPd 3.0.5)\r\n
+  - probe: mqtt-connect
+    bytes: 20
+    data: 220 (vsFTPd 3.0.5)\r\n
+  - probe: mongodb-hello
+    bytes: 20
+    data: 220 (vsFTPd 3.0.5)\r\n
+  - probe: amqp-header
+    bytes: 20
+    data: 220 (vsFTPd 3.0.5)\r\n
+  - probe: bolt-handshake
+    bytes: 20
+    data: 220 (vsFTPd 3.0.5)\r\n
+  - probe: kafka-apiversions
+    bytes: 20
+    data: 220 (vsFTPd 3.0.5)\r\n
+  - probe: zookeeper-srvr
+    bytes: 20
+    data: 220 (vsFTPd 3.0.5)\r\n
+  - probe: ldap-rootdse
+    bytes: 96
+    data: 220 (vsFTPd 3.0.5)\r\n530 Please login with USER and PASS.\r\n530 Please login with USER and PASS.\r\n
+  - probe: dns-version-bind
+    bytes: 20
+    data: 220 (vsFTPd 3.0.5)\r\n
+  - probe: smb-negotiate
+    bytes: 58
+    data: 220 (vsFTPd 3.0.5)\r\n530 Please login with USER and PASS.\r\n
+matches:
+  - probe: greeting
+    fingerprint_id: vsftpd-banner
+    product: vsftpd
+    version: 3.0.5
+drafts:
+  - id: ftp-draft-1
+    service: http
+    probe: http-get
+    match: 220 \(vsFTPd (\d+(?:\.\d+)+)
+    product: vsFTPd
+    version: $1
+    source:
+      kind: observed
+      image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+      detail: draft from tools/observe; review before merging
+  - id: ftp-draft-2
+    service: redis
+    probe: redis-info
+    match: 220 \(vsFTPd (\d+(?:\.\d+)+)
+    product: vsFTPd
+    version: $1
+    source:
+      kind: observed
+      image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+      detail: draft from tools/observe; review before merging
+  - id: ftp-draft-3
+    service: memcached
+    probe: memcached-version
+    match: 220 \(vsFTPd (\d+(?:\.\d+)+)
+    product: vsFTPd
+    version: $1
+    source:
+      kind: observed
+      image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+      detail: draft from tools/observe; review before merging
+  - id: ftp-draft-4
+    service: postgresql
+    probe: postgres-startup
+    match: 220 \(vsFTPd (\d+(?:\.\d+)+)
+    product: vsFTPd
+    version: $1
+    source:
+      kind: observed
+      image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+      detail: draft from tools/observe; review before merging
+  - id: ftp-draft-5
+    service: mqtt
+    probe: mqtt-connect
+    match: 220 \(vsFTPd (\d+(?:\.\d+)+)
+    product: vsFTPd
+    version: $1
+    source:
+      kind: observed
+      image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+      detail: draft from tools/observe; review before merging
+  - id: ftp-draft-6
+    service: mongodb
+    probe: mongodb-hello
+    match: 220 \(vsFTPd (\d+(?:\.\d+)+)
+    product: vsFTPd
+    version: $1
+    source:
+      kind: observed
+      image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+      detail: draft from tools/observe; review before merging
+  - id: ftp-draft-7
+    service: amqp
+    probe: amqp-header
+    match: 220 \(vsFTPd (\d+(?:\.\d+)+)
+    product: vsFTPd
+    version: $1
+    source:
+      kind: observed
+      image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+      detail: draft from tools/observe; review before merging
+  - id: ftp-draft-8
+    service: bolt
+    probe: bolt-handshake
+    match: 220 \(vsFTPd (\d+(?:\.\d+)+)
+    product: vsFTPd
+    version: $1
+    source:
+      kind: observed
+      image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+      detail: draft from tools/observe; review before merging
+  - id: ftp-draft-9
+    service: kafka
+    probe: kafka-apiversions
+    match: 220 \(vsFTPd (\d+(?:\.\d+)+)
+    product: vsFTPd
+    version: $1
+    source:
+      kind: observed
+      image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+      detail: draft from tools/observe; review before merging
+  - id: ftp-draft-10
+    service: zookeeper
+    probe: zookeeper-srvr
+    match: 220 \(vsFTPd (\d+(?:\.\d+)+)
+    product: vsFTPd
+    version: $1
+    source:
+      kind: observed
+      image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+      detail: draft from tools/observe; review before merging
+  - id: ftp-draft-11
+    service: ldap
+    probe: ldap-rootdse
+    match: 220 \(vsFTPd (\d+(?:\.\d+)+)
+    product: vsFTPd
+    version: $1
+    source:
+      kind: observed
+      image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+      detail: draft from tools/observe; review before merging
+  - id: ftp-draft-12
+    service: dns
+    probe: dns-version-bind
+    match: 220 \(vsFTPd (\d+(?:\.\d+)+)
+    product: vsFTPd
+    version: $1
+    source:
+      kind: observed
+      image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+      detail: draft from tools/observe; review before merging
+  - id: ftp-draft-13
+    service: smb
+    probe: smb-negotiate
+    match: 220 \(vsFTPd (\d+(?:\.\d+)+)
+    product: vsFTPd
+    version: $1
+    source:
+      kind: observed
+      image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+      detail: draft from tools/observe; review before merging

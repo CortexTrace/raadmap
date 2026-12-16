@@ -1,0 +1,22 @@
+# InfluxDB, identified from the X-Influxdb-Version header that both the
+# 1.x and 2.x HTTP APIs add to every answer, including GET /.
+# Observed: InfluxDB 2.7.12 and 1.11.8 (see db/observations/influxdb-*.yaml).
+family: influxdb
+observed:
+  - image: influxdb:2.7-alpine@sha256:991673dc2d237bd79b15d6627410d72de111387e7dac673dbb92cf3333ffcc8c
+    version: InfluxDB v2.7.12
+    date: "2026-12-14"
+  - image: influxdb:1.11-alpine@sha256:09ec3f849a8d4a7e4c0f4fc013f95c0abe54106c12def5a2047316d437457a34
+    version: InfluxDB v1.11.8
+    date: "2026-12-14"
+fingerprints:
+  - id: influxdb-version-header
+    service: http
+    probe: http-get
+    match: '(?im)^X-Influxdb-Version: v?([0-9][0-9A-Za-z.+-]*)\r?$'
+    product: InfluxDB
+    version: $1
+    source:
+      kind: observed
+      image: influxdb:2.7-alpine@sha256:991673dc2d237bd79b15d6627410d72de111387e7dac673dbb92cf3333ffcc8c
+      detail: '"X-Influxdb-Version: v2.7.12" with X-Influxdb-Build OSS on a 200 answer; "v1.11.8" on a 404 answer from influxdb:1.11-alpine@sha256:09ec3f849a8d4a7e4c0f4fc013f95c0abe54106c12def5a2047316d437457a34.'

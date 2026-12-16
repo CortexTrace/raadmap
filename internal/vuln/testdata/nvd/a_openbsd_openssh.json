@@ -1,0 +1,265 @@
+{
+  "resultsPerPage": 8,
+  "startIndex": 0,
+  "totalResults": 8,
+  "format": "NVD_CVE",
+  "version": "2.0",
+  "timestamp": "2099-01-02T03:04:05.678",
+  "vulnerabilities": [
+    {
+      "cve": {
+        "id": "CVE-2099-10001",
+        "sourceIdentifier": "cna@example.org",
+        "published": "2099-01-01T10:15:06.467",
+        "lastModified": "2099-01-02T15:17:12.687",
+        "vulnStatus": "Analyzed",
+        "cveTags": [],
+        "descriptions": [
+          {"lang": "es", "value": "Texto de ejemplo en otro idioma."},
+          {"lang": "en", "value": "A made-up race in the example server lets a remote client run code before sign-in. A second sentence gives detail that the summary leaves out."}
+        ],
+        "metrics": {
+          "cvssMetricV31": [
+            {
+              "source": "nvd@nist.gov",
+              "type": "Primary",
+              "cvssData": {"version": "3.1", "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H", "baseScore": 8.1, "baseSeverity": "HIGH"},
+              "exploitabilityScore": 2.2,
+              "impactScore": 5.9
+            }
+          ]
+        },
+        "weaknesses": [{"source": "nvd@nist.gov", "type": "Primary", "description": [{"lang": "en", "value": "CWE-362"}]}],
+        "configurations": [
+          {
+            "nodes": [
+              {
+                "operator": "OR",
+                "negate": false,
+                "cpeMatch": [
+                  {"vulnerable": true, "criteria": "cpe:2.3:a:openbsd:openssh:*:*:*:*:*:*:*:*", "versionStartIncluding": "8.5", "versionEndExcluding": "9.8", "matchCriteriaId": "00000000-0000-4000-8000-000000000001"}
+                ]
+              }
+            ]
+          }
+        ],
+        "references": [{"url": "https://example.org/advisory/1", "source": "cna@example.org"}]
+      }
+    },
+    {
+      "cve": {
+        "id": "CVE-2099-10002",
+        "sourceIdentifier": "cna@example.org",
+        "published": "2099-02-01T00:00:00.000",
+        "lastModified": "2099-02-02T00:00:00.000",
+        "vulnStatus": "Analyzed",
+        "descriptions": [{"lang": "en", "value": "A made-up fault in one release only."}],
+        "metrics": {
+          "cvssMetricV31": [
+            {"source": "nvd@nist.gov", "type": "Primary", "cvssData": {"version": "3.1", "baseScore": 9.8, "baseSeverity": "CRITICAL"}}
+          ]
+        },
+        "configurations": [
+          {
+            "nodes": [
+              {
+                "operator": "OR",
+                "negate": false,
+                "cpeMatch": [
+                  {"vulnerable": true, "criteria": "cpe:2.3:a:openbsd:openssh:9.6:p1:*:*:*:*:*:*", "matchCriteriaId": "00000000-0000-4000-8000-000000000002"},
+                  {"vulnerable": true, "criteria": "cpe:2.3:a:openbsd:openssh:9.5:-:*:*:*:*:*:*", "matchCriteriaId": "00000000-0000-4000-8000-000000000003"}
+                ]
+              }
+            ]
+          }
+        ],
+        "references": []
+      }
+    },
+    {
+      "cve": {
+        "id": "CVE-2099-10003",
+        "published": "2098-03-01T00:00:00.000",
+        "vulnStatus": "Modified",
+        "descriptions": [{"lang": "en", "value": "A made-up fault that ended with an older release."}],
+        "metrics": {
+          "cvssMetricV30": [
+            {"source": "nvd@nist.gov", "type": "Primary", "cvssData": {"version": "3.0", "baseScore": 7.0, "baseSeverity": "HIGH"}}
+          ]
+        },
+        "configurations": [
+          {
+            "nodes": [
+              {
+                "operator": "OR",
+                "negate": false,
+                "cpeMatch": [
+                  {"vulnerable": true, "criteria": "cpe:2.3:a:openbsd:openssh:*:*:*:*:*:*:*:*", "versionEndIncluding": "9.5", "matchCriteriaId": "00000000-0000-4000-8000-000000000004"}
+                ]
+              }
+            ]
+          }
+        ],
+        "references": []
+      }
+    },
+    {
+      "cve": {
+        "id": "CVE-2099-10004",
+        "published": "2099-04-01T00:00:00.000",
+        "vulnStatus": "Analyzed",
+        "descriptions": [{"lang": "en", "value": "A made-up fault in one distribution's build only."}],
+        "metrics": {
+          "cvssMetricV31": [
+            {"source": "nvd@nist.gov", "type": "Primary", "cvssData": {"version": "3.1", "baseScore": 5.3, "baseSeverity": "MEDIUM"}}
+          ]
+        },
+        "configurations": [
+          {
+            "operator": "AND",
+            "nodes": [
+              {
+                "operator": "OR",
+                "negate": false,
+                "cpeMatch": [
+                  {"vulnerable": true, "criteria": "cpe:2.3:a:openbsd:openssh:*:*:*:*:*:*:*:*", "versionEndIncluding": "9.7", "matchCriteriaId": "00000000-0000-4000-8000-000000000005"}
+                ]
+              },
+              {
+                "operator": "OR",
+                "negate": false,
+                "cpeMatch": [
+                  {"vulnerable": false, "criteria": "cpe:2.3:o:debian:debian_linux:12.0:*:*:*:*:*:*:*", "matchCriteriaId": "00000000-0000-4000-8000-000000000006"}
+                ]
+              }
+            ]
+          }
+        ],
+        "references": []
+      }
+    },
+    {
+      "cve": {
+        "id": "CVE-2099-10005",
+        "published": "2099-05-01T00:00:00.000",
+        "vulnStatus": "Analyzed",
+        "descriptions": [{"lang": "en", "value": "A made-up fault in an appliance, for which the server is only the platform."}],
+        "metrics": {
+          "cvssMetricV31": [
+            {"source": "nvd@nist.gov", "type": "Primary", "cvssData": {"version": "3.1", "baseScore": 9.9, "baseSeverity": "CRITICAL"}}
+          ]
+        },
+        "configurations": [
+          {
+            "operator": "AND",
+            "nodes": [
+              {
+                "operator": "OR",
+                "negate": false,
+                "cpeMatch": [
+                  {"vulnerable": true, "criteria": "cpe:2.3:o:example:appliance_firmware:*:*:*:*:*:*:*:*", "versionEndExcluding": "3.0", "matchCriteriaId": "00000000-0000-4000-8000-000000000007"}
+                ]
+              },
+              {
+                "operator": "OR",
+                "negate": false,
+                "cpeMatch": [
+                  {"vulnerable": false, "criteria": "cpe:2.3:a:openbsd:openssh:*:*:*:*:*:*:*:*", "matchCriteriaId": "00000000-0000-4000-8000-000000000008"}
+                ]
+              }
+            ]
+          }
+        ],
+        "references": []
+      }
+    },
+    {
+      "cve": {
+        "id": "CVE-2099-10006",
+        "published": "2099-06-01T00:00:00.000",
+        "vulnStatus": "Rejected",
+        "descriptions": [{"lang": "en", "value": "Rejected reason: this made-up record was withdrawn."}],
+        "metrics": {},
+        "configurations": [
+          {
+            "nodes": [
+              {
+                "operator": "OR",
+                "negate": false,
+                "cpeMatch": [
+                  {"vulnerable": true, "criteria": "cpe:2.3:a:openbsd:openssh:*:*:*:*:*:*:*:*", "matchCriteriaId": "00000000-0000-4000-8000-000000000009"}
+                ]
+              }
+            ]
+          }
+        ],
+        "references": []
+      }
+    },
+    {
+      "cve": {
+        "id": "CVE-2099-10007",
+        "published": "2097-07-01T00:00:00.000",
+        "vulnStatus": "Modified",
+        "descriptions": [{"lang": "en", "value": "A made-up old fault in every release,\u001b[31m with\u0007 control\r\ncharacters\u0000 in its text."}],
+        "metrics": {
+          "cvssMetricV2": [
+            {
+              "source": "nvd@nist.gov",
+              "type": "Primary",
+              "cvssData": {"version": "2.0", "vectorString": "AV:L/AC:L/Au:N/C:P/I:N/A:N", "baseScore": 2.1},
+              "baseSeverity": "LOW",
+              "exploitabilityScore": 3.9,
+              "impactScore": 2.9
+            }
+          ]
+        },
+        "configurations": [
+          {
+            "nodes": [
+              {
+                "operator": "OR",
+                "negate": false,
+                "cpeMatch": [
+                  {"vulnerable": true, "criteria": "cpe:2.3:a:openbsd:openssh:*:*:*:*:*:*:*:*", "matchCriteriaId": "00000000-0000-4000-8000-00000000000a"}
+                ]
+              }
+            ]
+          }
+        ],
+        "references": []
+      }
+    },
+    {
+      "cve": {
+        "id": "CVE-2099-10008",
+        "published": "2099-08-01T00:00:00.000",
+        "vulnStatus": "Analyzed",
+        "descriptions": [{"lang": "en", "value": "A made-up fault scored by two sources."}],
+        "metrics": {
+          "cvssMetricV40": [
+            {"source": "cna@example.org", "type": "Secondary", "cvssData": {"version": "4.0", "baseScore": 9.3, "baseSeverity": "CRITICAL"}}
+          ],
+          "cvssMetricV31": [
+            {"source": "nvd@nist.gov", "type": "Primary", "cvssData": {"version": "3.1", "baseScore": 7.5, "baseSeverity": "HIGH"}}
+          ]
+        },
+        "configurations": [
+          {
+            "nodes": [
+              {
+                "operator": "OR",
+                "negate": false,
+                "cpeMatch": [
+                  {"vulnerable": true, "criteria": "cpe:2.3:a:openbsd:openssh:*:*:*:*:*:*:*:*", "versionStartExcluding": "9.5", "versionEndIncluding": "9.6", "matchCriteriaId": "00000000-0000-4000-8000-00000000000b"}
+                ]
+              }
+            ]
+          }
+        ],
+        "cisaExploitAdd": "",
+        "references": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+RaadMap
+Copyright 2026 CortexTrace
+
+Made by Hassan A., Security Engineer, CortexTrace, and the CortexTrace
+team. Contact: info@cortextrace.com
+
+RaadMap is licensed under the Apache License, Version 2.0. See LICENSE.
+
+A compiled copy of RaadMap contains the code below besides RaadMap's own.
+Each licence asks that its notice goes with every copy, so the notices are
+given here. THIRD_PARTY.md gives the version of each component and where
+its licence was checked. The full text of each licence is in the module or
+the Go release named, and goes with every released copy of the program.
+
+go.yaml.in/yaml/v3 (MIT and Apache License 2.0)
+    Copyright (c) 2006-2010 Kirill Simonov
+    Copyright (c) 2006-2011 Kirill Simonov
+    Copyright (c) 2011-2019 Canonical Ltd
+    Copyright 2011-2016 Canonical Ltd.
+
+golang.org/x/net (BSD-3-Clause, with the Go project's patent grant)
+    Copyright 2009 The Go Authors.
+
+golang.org/x/sys (BSD-3-Clause, with the Go project's patent grant)
+    Copyright 2009 The Go Authors.
+
+The Go standard library and runtime (BSD-3-Clause, with the Go project's
+patent grant)
+    Copyright 2009 The Go Authors.

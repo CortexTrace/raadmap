@@ -1,0 +1,45 @@
+# Generic HTTP. These entries identify the protocol from the status line that
+# RFC 9112 section 4 defines, and quote the Server header (RFC 9110 s10.2.4)
+# when the response has one. Product-specific HTTP servers have their own
+# family files and always win over these generic entries.
+family: http
+observed:
+  - image: traefik:v3.3@sha256:2cd5cc75530c8d07ae0587c743d23eb30cae2436d07017a5ff78498b1a43d09f
+    version: Traefik 3.3.7 (ordinary entry point; a Go server's default not-found page)
+    date: "2026-12-14"
+fingerprints:
+  - id: http-generic-server-header
+    service: http
+    probe: http-get
+    match: '(?is)^HTTP/1\.[01] \d{3}[^\r\n]*\r\n(?:[^\r\n]+\r\n)*?server:[ \t]*([^\r\n]+)\r\n'
+    product: $1
+    generic: true
+    source:
+      kind: rfc
+      rfc: 9110
+      detail: Section 10.2.4 (Server); status line per RFC 9112 section 4.
+  # The answer Go's standard library gives for a path nothing handles
+  # (net/http, NotFound: plain text "404 page not found" with a nosniff
+  # header). It names the language the server is written in, not a
+  # product, so it is generic: any entry that names a product wins, and a
+  # Server header, when there is one, is quoted in preference.
+  - id: http-go-not-found
+    service: http
+    probe: http-error-page
+    match: '(?s)^HTTP/1\.[01] 404 Not Found\r\n(?:[^\r\n]+\r\n)*?Content-Type: text/plain; charset=utf-8\r\n(?:[^\r\n]+\r\n)*?X-Content-Type-Options: nosniff\r\n(?:[^\r\n]+\r\n)*?\r\n404 page not found\n$'
+    product: Go net/http server
+    generic: true
+    source:
+      kind: observed
+      image: traefik:v3.3@sha256:2cd5cc75530c8d07ae0587c743d23eb30cae2436d07017a5ff78498b1a43d09f
+      detail: 'Traefik 3.3.7 and 2.11.66 (ordinary entry point), etcd 3.5.17 and 3.6.6, InfluxDB 1.11.8 and Consul answered GET / or an unknown path with this page (db/observations/traefik-*-web.yaml, etcd-*.yaml, influxdb-1.11.yaml). All are written in Go; the page is the one https://pkg.go.dev/net/http#NotFound documents.'
+  - id: http-generic
+    service: http
+    probe: http-get
+    match: '^HTTP/1\.[01] \d{3}'
+    product: HTTP server
+    generic: true
+    source:
+      kind: rfc
+      rfc: 9112
+      detail: Section 4 (status line).

@@ -1,0 +1,11 @@
+# RaadMap 0.1.0-dev scan started Tue Dec 15 07:20:00 2026 as: raadmap --local-network 192.0.2.1-5
+Host: 192.0.2.1 (gateway.lab.test)	Status: Up
+Host: 192.0.2.1 (gateway.lab.test)	Hardware Address: 00:00:5e:00:53:01 (Example Networks)	Found By: echo; neighbour-table
+Host: 192.0.2.2 ()	Status: Up
+Host: 192.0.2.2 ()	Hardware Address: 02:00:5e:00:53:2a ()	Found By: neighbour-table
+Host: 192.0.2.3 ()	Status: Up
+Host: 192.0.2.3 ()	Hardware Address: 00:00:5e:00:53:03 (Example Networks)	Found By: datagram; neighbour-table
+Host: 192.0.2.4 ()	Status: Down
+Host: 192.0.2.4 ()	Hardware Address: 00:00:5e:00:53:04 (Example Networks)	Found By: neighbour-cache
+Host: 192.0.2.5 ()	Status: Down
+# RaadMap done at Tue Dec 15 07:20:12 2026 -- 5 addresses (3 up) scanned in 12.34 seconds

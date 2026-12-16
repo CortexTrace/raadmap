@@ -1,0 +1,37 @@
+# LDAP, identified from the answer to an anonymous read of the root DSE
+# (RFC 4512 section 5.1). OpenLDAP lists its own object class,
+# OpenLDAProotDSE, there; it does not publish its version. OpenLDAP has no
+# official image: it was installed with apk into the official Alpine
+# image at start (tools/observe/recipes/openldap).
+# Observed: OpenLDAP 2.6.8 and 2.6.6 (see db/observations/openldap-*.yaml).
+family: ldap
+observed:
+  - image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+    version: OpenLDAP 2.6.8 (Alpine package openldap-2.6.8-r0)
+    date: "2026-12-14"
+  - image: alpine:3.19@sha256:6baf43584bcb78f2e5847d1de515f23499913ac9f12bdf834811a3145eb11ca1
+    version: OpenLDAP 2.6.6 (Alpine package openldap-2.6.6-r1)
+    date: "2026-12-14"
+fingerprints:
+  - id: openldap-rootdse
+    service: ldap
+    probe: ldap-rootdse
+    match: '(?s)^\x30.{1,4}\x02\x01\x01\x64.*?\x04\x0fOpenLDAProotDSE'
+    product: OpenLDAP
+    source:
+      kind: observed
+      image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+      detail: SearchResultEntry for the root DSE with objectClass and structuralObjectClass OpenLDAProotDSE; the same on alpine:3.19@sha256:6baf43584bcb78f2e5847d1de515f23499913ac9f12bdf834811a3145eb11ca1.
+  # Any LDAP server answers the SearchRequest with message ID 1 and a
+  # SearchResultEntry ([APPLICATION 4], 0x64) or SearchResultDone
+  # ([APPLICATION 5], 0x65).
+  - id: ldap-search-response
+    service: ldap
+    probe: ldap-rootdse
+    match: '(?s)^\x30(?:[\x00-\x7f]|\x81.|\x82..|\x84....)\x02\x01\x01[\x64\x65]'
+    product: LDAP server
+    generic: true
+    source:
+      kind: rfc
+      rfc: 4511
+      detail: Section 4.2 (LDAPMessage envelope) and section 4.5.2 (search result); BER encoding per X.690.

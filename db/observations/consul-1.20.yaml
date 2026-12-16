@@ -1,0 +1,165 @@
+# Observation by RaadMap's collector. Answers are quoted from the service
+# itself (untrusted). A contributor checks each draft before it moves into
+# db/consul.yaml with source {kind: observed, image: hashicorp/consul:1.20@sha256:200471c74bc0965cd20c81eacc31a209873d5d9e599fe637ceb856b0cbbc518d}.
+image: hashicorp/consul:1.20@sha256:200471c74bc0965cd20c81eacc31a209873d5d9e599fe637ceb856b0cbbc518d
+version: Consul v1.20.6
+date: "2026-12-14"
+collector: tools/observe 0.1.0-dev
+family: consul
+setup:
+  port: 8500
+  command:
+    - agent
+    - -dev
+    - -client
+    - 0.0.0.0
+answers:
+  - probe: http-get
+    bytes: 205
+    data: 'HTTP/1.1 301 Moved Permanently\r\nContent-Type: text/html; charset=utf-8\r\nLocation: /ui/\r\nDate: Mon, 14 Dec 2026 13:43:05 GMT\r\nContent-Length: 39\r\nConnection: close\r\n\r\n<a href="/ui/">Moved Permanently</a>.\n\n'
+  - probe: http-get-version
+    bytes: 231
+    data: 'HTTP/1.1 404 Not Found\r\nDate: Mon, 14 Dec 2026 13:43:05 GMT\r\nContent-Length: 88\r\nContent-Type: text/plain; charset=utf-8\r\nConnection: close\r\n\r\nInvalid URL path: if attempting to use the HTTP API, ensure the path starts with ''/v1/''\n'
+  - probe: http-get-api-health
+    bytes: 195
+    data: 'HTTP/1.1 404 Not Found\r\nContent-Type: text/plain; charset=utf-8\r\nX-Content-Type-Options: nosniff\r\nDate: Mon, 14 Dec 2026 13:43:05 GMT\r\nContent-Length: 19\r\nConnection: close\r\n\r\n404 page not found\n'
+  - probe: http-get-api-version
+    bytes: 195
+    data: 'HTTP/1.1 404 Not Found\r\nContent-Type: text/plain; charset=utf-8\r\nX-Content-Type-Options: nosniff\r\nDate: Mon, 14 Dec 2026 13:43:05 GMT\r\nContent-Length: 19\r\nConnection: close\r\n\r\n404 page not found\n'
+  - probe: http-get-api-v1-version
+    bytes: 195
+    data: 'HTTP/1.1 404 Not Found\r\nContent-Type: text/plain; charset=utf-8\r\nX-Content-Type-Options: nosniff\r\nDate: Mon, 14 Dec 2026 13:43:05 GMT\r\nContent-Length: 19\r\nConnection: close\r\n\r\n404 page not found\n'
+  - probe: http-get-vault-health
+    bytes: 196
+    data: 'HTTP/1.1 404 Not Found\r\nDate: Mon, 14 Dec 2026 13:43:05 GMT\r\nContent-Length: 53\r\nContent-Type: text/plain; charset=utf-8\r\nConnection: close\r\n\r\nInvalid URL path: not a recognized HTTP API endpoint\n'
+  - probe: http-get-consul-version
+    bytes: 299
+    data: 'HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nVary: Accept-Encoding\r\nX-Consul-Default-Acl-Policy: allow\r\nDate: Mon, 14 Dec 2026 13:43:05 GMT\r\nContent-Length: 112\r\nConnection: close\r\n\r\n{\n    "SHA": "a343c51a",\n    "BuildDate": "2025-04-24T19:49:42Z",\n    "HumanVersion": "1.20.6",\n    "FIPS": ""\n}'
+  - probe: redis-info
+    bytes: 103
+    data: 'HTTP/1.1 400 Bad Request\r\nContent-Type: text/plain; charset=utf-8\r\nConnection: close\r\n\r\n400 Bad Request'
+  - probe: memcached-version
+    bytes: 103
+    data: 'HTTP/1.1 400 Bad Request\r\nContent-Type: text/plain; charset=utf-8\r\nConnection: close\r\n\r\n400 Bad Request'
+  - probe: ldap-rootdse
+    bytes: 103
+    data: 'HTTP/1.1 400 Bad Request\r\nContent-Type: text/plain; charset=utf-8\r\nConnection: close\r\n\r\n400 Bad Request'
+  - probe: smb-negotiate
+    bytes: 103
+    data: 'HTTP/1.1 400 Bad Request\r\nContent-Type: text/plain; charset=utf-8\r\nConnection: close\r\n\r\n400 Bad Request'
+matches:
+  - probe: http-get
+    fingerprint_id: http-generic
+    product: HTTP server
+    generic: true
+drafts:
+  - id: consul-draft-1
+    service: http
+    probe: http-get
+    match: ^HTTP/1\.1 301
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: hashicorp/consul:1.20@sha256:200471c74bc0965cd20c81eacc31a209873d5d9e599fe637ceb856b0cbbc518d
+      detail: draft from tools/observe; review before merging
+  - id: consul-draft-2
+    service: http
+    probe: http-get-version
+    match: ^HTTP/1\.1 404
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: hashicorp/consul:1.20@sha256:200471c74bc0965cd20c81eacc31a209873d5d9e599fe637ceb856b0cbbc518d
+      detail: draft from tools/observe; review before merging
+  - id: consul-draft-3
+    service: http
+    probe: http-get-api-health
+    match: ^HTTP/1\.1 404
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: hashicorp/consul:1.20@sha256:200471c74bc0965cd20c81eacc31a209873d5d9e599fe637ceb856b0cbbc518d
+      detail: draft from tools/observe; review before merging
+  - id: consul-draft-4
+    service: http
+    probe: http-get-api-version
+    match: ^HTTP/1\.1 404
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: hashicorp/consul:1.20@sha256:200471c74bc0965cd20c81eacc31a209873d5d9e599fe637ceb856b0cbbc518d
+      detail: draft from tools/observe; review before merging
+  - id: consul-draft-5
+    service: http
+    probe: http-get-api-v1-version
+    match: ^HTTP/1\.1 404
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: hashicorp/consul:1.20@sha256:200471c74bc0965cd20c81eacc31a209873d5d9e599fe637ceb856b0cbbc518d
+      detail: draft from tools/observe; review before merging
+  - id: consul-draft-6
+    service: http
+    probe: http-get-vault-health
+    match: ^HTTP/1\.1 404
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: hashicorp/consul:1.20@sha256:200471c74bc0965cd20c81eacc31a209873d5d9e599fe637ceb856b0cbbc518d
+      detail: draft from tools/observe; review before merging
+  - id: consul-draft-7
+    service: http
+    probe: http-get-consul-version
+    match: '    "HumanVersion": "(\d+(?:\.\d+)+)'
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: hashicorp/consul:1.20@sha256:200471c74bc0965cd20c81eacc31a209873d5d9e599fe637ceb856b0cbbc518d
+      detail: draft from tools/observe; review before merging
+  - id: consul-draft-8
+    service: redis
+    probe: redis-info
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: hashicorp/consul:1.20@sha256:200471c74bc0965cd20c81eacc31a209873d5d9e599fe637ceb856b0cbbc518d
+      detail: draft from tools/observe; review before merging
+  - id: consul-draft-9
+    service: memcached
+    probe: memcached-version
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: hashicorp/consul:1.20@sha256:200471c74bc0965cd20c81eacc31a209873d5d9e599fe637ceb856b0cbbc518d
+      detail: draft from tools/observe; review before merging
+  - id: consul-draft-17
+    service: ldap
+    probe: ldap-rootdse
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: hashicorp/consul:1.20@sha256:200471c74bc0965cd20c81eacc31a209873d5d9e599fe637ceb856b0cbbc518d
+      detail: draft from tools/observe; review before merging
+  - id: consul-draft-19
+    service: smb
+    probe: smb-negotiate
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: hashicorp/consul:1.20@sha256:200471c74bc0965cd20c81eacc31a209873d5d9e599fe637ceb856b0cbbc518d
+      detail: draft from tools/observe; review before merging

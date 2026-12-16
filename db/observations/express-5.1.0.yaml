@@ -1,0 +1,270 @@
+# Observation by RaadMap's collector. Answers are quoted from the service
+# itself (untrusted). A contributor checks each draft before it moves into
+# db/express.yaml with source {kind: observed, image: node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498}.
+image: node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498
+version: '"version": "5.1.0",'
+date: "2026-12-14"
+collector: tools/observe 0.1.0-dev
+family: express
+setup:
+  port: 3000
+  command:
+    - sh
+    - -c
+    - mkdir -p /app && cd /app && npm install --no-audit --no-fund --silent express@5.1.0 && cp /recipe/app.js . && exec node app.js
+  mounts:
+    - /recipe
+answers:
+  - probe: http-get
+    bytes: 383
+    data: 'HTTP/1.1 404 Not Found\r\nX-Powered-By: Express\r\nContent-Security-Policy: default-src ''none''\r\nX-Content-Type-Options: nosniff\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: 139\r\nDate: Mon, 14 Dec 2026 14:07:58 GMT\r\nConnection: close\r\n\r\n<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /</pre>\n</body>\n</html>\n'
+  - probe: http-get-version
+    bytes: 390
+    data: 'HTTP/1.1 404 Not Found\r\nX-Powered-By: Express\r\nContent-Security-Policy: default-src ''none''\r\nX-Content-Type-Options: nosniff\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: 146\r\nDate: Mon, 14 Dec 2026 14:07:58 GMT\r\nConnection: close\r\n\r\n<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /version</pre>\n</body>\n</html>\n'
+  - probe: http-get-api-health
+    bytes: 393
+    data: 'HTTP/1.1 404 Not Found\r\nX-Powered-By: Express\r\nContent-Security-Policy: default-src ''none''\r\nX-Content-Type-Options: nosniff\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: 149\r\nDate: Mon, 14 Dec 2026 14:07:58 GMT\r\nConnection: close\r\n\r\n<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api/health</pre>\n</body>\n</html>\n'
+  - probe: http-get-api-version
+    bytes: 394
+    data: 'HTTP/1.1 404 Not Found\r\nX-Powered-By: Express\r\nContent-Security-Policy: default-src ''none''\r\nX-Content-Type-Options: nosniff\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: 150\r\nDate: Mon, 14 Dec 2026 14:07:58 GMT\r\nConnection: close\r\n\r\n<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api/version</pre>\n</body>\n</html>\n'
+  - probe: http-get-api-v1-version
+    bytes: 397
+    data: 'HTTP/1.1 404 Not Found\r\nX-Powered-By: Express\r\nContent-Security-Policy: default-src ''none''\r\nX-Content-Type-Options: nosniff\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: 153\r\nDate: Mon, 14 Dec 2026 14:07:58 GMT\r\nConnection: close\r\n\r\n<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api/v1/version</pre>\n</body>\n</html>\n'
+  - probe: http-get-vault-health
+    bytes: 396
+    data: 'HTTP/1.1 404 Not Found\r\nX-Powered-By: Express\r\nContent-Security-Policy: default-src ''none''\r\nX-Content-Type-Options: nosniff\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: 152\r\nDate: Mon, 14 Dec 2026 14:07:58 GMT\r\nConnection: close\r\n\r\n<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /v1/sys/health</pre>\n</body>\n</html>\n'
+  - probe: http-get-consul-version
+    bytes: 399
+    data: 'HTTP/1.1 404 Not Found\r\nX-Powered-By: Express\r\nContent-Security-Policy: default-src ''none''\r\nX-Content-Type-Options: nosniff\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: 155\r\nDate: Mon, 14 Dec 2026 14:07:58 GMT\r\nConnection: close\r\n\r\n<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /v1/agent/version</pre>\n</body>\n</html>\n'
+  - probe: redis-info
+    bytes: 47
+    data: 'HTTP/1.1 400 Bad Request\r\nConnection: close\r\n\r\n'
+  - probe: memcached-version
+    bytes: 47
+    data: 'HTTP/1.1 400 Bad Request\r\nConnection: close\r\n\r\n'
+  - probe: postgres-startup
+    bytes: 47
+    data: 'HTTP/1.1 400 Bad Request\r\nConnection: close\r\n\r\n'
+  - probe: mqtt-connect
+    bytes: 47
+    data: 'HTTP/1.1 400 Bad Request\r\nConnection: close\r\n\r\n'
+  - probe: mongodb-hello
+    bytes: 47
+    data: 'HTTP/1.1 400 Bad Request\r\nConnection: close\r\n\r\n'
+  - probe: amqp-header
+    bytes: 47
+    data: 'HTTP/1.1 400 Bad Request\r\nConnection: close\r\n\r\n'
+  - probe: bolt-handshake
+    bytes: 47
+    data: 'HTTP/1.1 400 Bad Request\r\nConnection: close\r\n\r\n'
+  - probe: kafka-apiversions
+    bytes: 47
+    data: 'HTTP/1.1 400 Bad Request\r\nConnection: close\r\n\r\n'
+  - probe: zookeeper-srvr
+    bytes: 47
+    data: 'HTTP/1.1 400 Bad Request\r\nConnection: close\r\n\r\n'
+  - probe: ldap-rootdse
+    bytes: 47
+    data: 'HTTP/1.1 400 Bad Request\r\nConnection: close\r\n\r\n'
+  - probe: dns-version-bind
+    bytes: 47
+    data: 'HTTP/1.1 400 Bad Request\r\nConnection: close\r\n\r\n'
+  - probe: smb-negotiate
+    bytes: 47
+    data: 'HTTP/1.1 400 Bad Request\r\nConnection: close\r\n\r\n'
+matches:
+  - probe: http-get
+    fingerprint_id: http-generic
+    product: HTTP server
+    generic: true
+drafts:
+  - id: express-draft-1
+    service: http
+    probe: http-get
+    match: ^HTTP/1\.1 404
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498
+      detail: draft from tools/observe; review before merging
+  - id: express-draft-2
+    service: http
+    probe: http-get-version
+    match: ^HTTP/1\.1 404
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498
+      detail: draft from tools/observe; review before merging
+  - id: express-draft-3
+    service: http
+    probe: http-get-api-health
+    match: ^HTTP/1\.1 404
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498
+      detail: draft from tools/observe; review before merging
+  - id: express-draft-4
+    service: http
+    probe: http-get-api-version
+    match: ^HTTP/1\.1 404
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498
+      detail: draft from tools/observe; review before merging
+  - id: express-draft-5
+    service: http
+    probe: http-get-api-v1-version
+    match: ^HTTP/1\.1 404
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498
+      detail: draft from tools/observe; review before merging
+  - id: express-draft-6
+    service: http
+    probe: http-get-vault-health
+    match: ^HTTP/1\.1 404
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498
+      detail: draft from tools/observe; review before merging
+  - id: express-draft-7
+    service: http
+    probe: http-get-consul-version
+    match: ^HTTP/1\.1 404
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498
+      detail: draft from tools/observe; review before merging
+  - id: express-draft-8
+    service: redis
+    probe: redis-info
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498
+      detail: draft from tools/observe; review before merging
+  - id: express-draft-9
+    service: memcached
+    probe: memcached-version
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498
+      detail: draft from tools/observe; review before merging
+  - id: express-draft-10
+    service: postgresql
+    probe: postgres-startup
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498
+      detail: draft from tools/observe; review before merging
+  - id: express-draft-11
+    service: mqtt
+    probe: mqtt-connect
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498
+      detail: draft from tools/observe; review before merging
+  - id: express-draft-12
+    service: mongodb
+    probe: mongodb-hello
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498
+      detail: draft from tools/observe; review before merging
+  - id: express-draft-13
+    service: amqp
+    probe: amqp-header
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498
+      detail: draft from tools/observe; review before merging
+  - id: express-draft-14
+    service: bolt
+    probe: bolt-handshake
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498
+      detail: draft from tools/observe; review before merging
+  - id: express-draft-15
+    service: kafka
+    probe: kafka-apiversions
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498
+      detail: draft from tools/observe; review before merging
+  - id: express-draft-16
+    service: zookeeper
+    probe: zookeeper-srvr
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498
+      detail: draft from tools/observe; review before merging
+  - id: express-draft-17
+    service: ldap
+    probe: ldap-rootdse
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498
+      detail: draft from tools/observe; review before merging
+  - id: express-draft-18
+    service: dns
+    probe: dns-version-bind
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498
+      detail: draft from tools/observe; review before merging
+  - id: express-draft-19
+    service: smb
+    probe: smb-negotiate
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498
+      detail: draft from tools/observe; review before merging

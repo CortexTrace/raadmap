@@ -1,0 +1,8 @@
+# RaadMap 0.1.0-dev scan started Tue Dec 15 07:20:00 2026 as: raadmap -ports top1000 -user-agent 'lab scan' localhost ::1 127.0.0.2
+Host: 127.0.0.1 (localhost)	Status: Up
+Host: 127.0.0.1 (localhost)	Ports: 22/open/tcp//ssh//OpenSSH 9.6p1 Debian 4 (protocol 2.0; Linux)/, 23/closed/tcp//telnet?///, 25/filtered/tcp//smtp?///, 80/open/tcp//http//nginx/, 111/filtered/tcp//unknown///, 443/open/tcp//ssl|http//Grafana 11.4.0/, 3000/open/tcp//http//HTTP server/, 5000/open/tcp//upnp?///, 8443/open/tcp//tls///	Ignored State: closed (991)	OS: Debian; Linux
+Host: ::1 (ip6-localhost)	Status: Up
+Host: ::1 (ip6-localhost)	Ports: 6379/open/tcp//redis//Redis 7.4.11 (Linux)/	Ignored State: closed (999)	OS: Linux	Hardware Address: 00:00:5e:00:53:07 (Example Networks)	Found By: connection; neighbour-table; echo; multicast; datagram
+Host: 127.0.0.2 ()	Status: Down
+Host: 127.0.0.2 ()	Ignored State: filtered (1000)
+# RaadMap done at Tue Dec 15 07:20:12 2026 -- 3 addresses (2 up) scanned in 12.34 seconds

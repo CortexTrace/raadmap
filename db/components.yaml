@@ -1,0 +1,295 @@
+# Components of a product.
+#
+# This table lists, for a product, the names of its parts: the programs that
+# serve, the programs a person runs, the named parts every installation has
+# (or has unless it was deliberately built without them), the modules a
+# server may or may not load, and the modules its project's documentation
+# says neither of. The vulnerability matcher reads a vulnerability's own
+# published description against these names to see where the description
+# places the fault (internal/components, Product.Scope):
+#
+#   - a description that names only "client" programs, and nothing under
+#     "server", "core", "modules" or "unstated", gives the vulnerability the
+#     scope "client": it concerns the people who run those programs, not
+#     the service that answered on a port;
+#   - a description that names one or more "modules", nothing under "core"
+#     or "unstated" and no "client" program gives it the scope
+#     "module:<name>": it applies only where that module is loaded. A
+#     "server" program named beside the module does not change this, because
+#     a module runs inside the server;
+#   - every other description gives no scope.
+#
+# A scope never hides a match known to be exploited: those are listed first
+# whatever their scope and no limit cuts them. The other scoped matches are
+# listed after the unscoped ones. A limit on a long list keeps the highest
+# scores whatever the scope, and the readable report, the JSON lines and
+# the XML say how many matched in all. A product with no row here is never
+# given a scope. docs/VULNERABILITIES.md, "Scope", explains this for a
+# reader of a report.
+#
+# A row is:
+#
+#   - id: <vendor>:<product>     # as db/cpe.yaml spells it, without the part
+#     name: <the product's name>
+#     server: [<group>, ...]     # optional, as are the four below
+#     client: [<group>, ...]
+#     core: [<group>, ...]
+#     modules: [<group>, ...]
+#     unstated: [<group>, ...]
+#
+# and a group is a list of names with the page they were read from:
+#
+#     - names: [<name>, ...]
+#       source: <the page of the project's own documentation>
+#       read: "<the date it was read, YYYY-MM-DD>"
+#
+# Rules for a row:
+#
+#   - Take names only from the project's own documentation of its programs
+#     and modules, read at the source, and record the page and the date
+#     here. Never from another scanner (CLEAN_ROOM.md).
+#   - Write a name exactly as the project writes it. Names are matched as
+#     whole words with their capitals as written, so "ssh" (the program) is
+#     not found in "SSH" (the protocol) or in "ssh-agent".
+#   - File a program where the project's own page places it. When the page
+#     does not say, leave the program out: an unlisted name changes nothing.
+#   - A module is filed under "modules" only when the project's own
+#     documentation says it is not compiled in or loaded by default. A
+#     module the documentation says is there by default is filed under
+#     "core".
+#   - A module the project documents and says neither of is filed under
+#     "unstated". That list claims nothing about the default. A description
+#     that names such a module alone is given no scope, exactly as if the
+#     name were not listed. A description that names it beside a module
+#     under "modules" is given no scope either: it also places the fault in
+#     a part that may be loaded everywhere, so the match stays in the main
+#     list. Leave a module out altogether when the project does not
+#     document it (a third-party module, or one sold with another edition).
+#   - A client or module name gives a scope, so it must not be a name a
+#     description could use by chance. Loading the table refuses one that is
+#     shorter than three characters or an ordinary English word, unless its
+#     list says why it is safe:
+#
+#       safe:
+#         <name>: "<why a chance use cannot be read as the program>"
+#
+#     (Under "server", "core" or "unstated" a chance use only withholds a
+#     scope.)
+#
+# How a description is read (internal/components/mention.go): a name under
+# "server", "core", "modules" or "unstated" counts wherever it appears as a
+# word. A name under "client" is often the protocol's name too, so it counts
+# only where it stands on its own (not inside a path, a file name or an
+# address with a scheme) and not in a phrase about the protocol in general,
+# such as "an ssh connection" or "scp requests".
+#
+# A row may also say what a scan can see of a module at work:
+#
+#     shows:
+#       - feature: <tls or http2>
+#         modules: [<a name under "modules">, ...]
+#         source: <the page that says the module provides the feature>
+#         read: "<YYYY-MM-DD>"
+#
+# When the scan observed the feature on a port (it answered over TLS; it
+# chose HTTP/2 when offered it), the scan has seen those modules loaded
+# there, so a match that needs only them is listed with the unscoped ones.
+# The features a record can show are named in internal/components
+# (FeatureTLS, FeatureHTTP2); which module each one shows is said here.
+#
+# This file is not a fingerprint family: the fingerprint loader skips it and
+# internal/components reads it.
+products:
+  - id: openbsd:openssh
+    name: OpenSSH
+    # The project's home page sorts the suite into three groups: the
+    # programs for remote operations, the programs for key management, and
+    # the service side. The first two are what a person runs and are filed
+    # under "client"; the third is filed under "server" as the page has it,
+    # ssh-agent included, so a description that names ssh-agent is never
+    # given the scope "client". Each list below is located on the page by
+    # the few words that open it.
+    server:
+      - names: [sshd, sftp-server, ssh-agent]
+        source: https://www.openssh.com/ ("The service side consists of")
+        read: "2026-12-15"
+      - names: [sshd-session]
+        source: https://www.openssh.com/txt/release-9.8 (the server split into a listener, sshd, and a per-session binary)
+        read: "2026-12-15"
+      - names: [sshd-auth]
+        source: https://www.openssh.com/txt/release-10.0 (the sign-in phase moved from sshd-session to a new binary)
+        read: "2026-12-15"
+    client:
+      - names: [ssh, scp, sftp]
+        source: https://www.openssh.com/ ("Remote operations are done using")
+        read: "2026-12-15"
+      - names: [ssh-add, ssh-keysign, ssh-keyscan, ssh-keygen]
+        source: https://www.openssh.com/ ("Key management with")
+        read: "2026-12-15"
+
+  - id: apache:http_server
+    name: Apache HTTP Server
+    # The programs page describes httpd as the server and apachectl as its
+    # control interface. Its benchmarking tool is a client of a web server,
+    # but its name is two letters, which a description could use by chance,
+    # so it is not listed. The tools an administrator runs on the server's
+    # own machine (htpasswd, htdigest, htdbm, dbmmanage and the log tools)
+    # are on neither side of a connection and are not listed.
+    server:
+      - names: [httpd, apachectl]
+        source: https://httpd.apache.org/docs/2.4/programs/ (Server and Supporting Programs)
+        read: "2026-12-15"
+    # Every module's own page gives its status, and the page "Terms Used to
+    # Describe Modules" says what each status means. A "Base" module is
+    # compiled and loaded into the server by default, so it is filed here
+    # beside the core. An "Extension" module is not normally compiled and
+    # loaded, so it is filed under "modules". Two statuses say nothing
+    # about the default: "Experimental" (the page says such a module is in
+    # the kit and is not necessarily supported) and "Deprecated" (still
+    # available, its use discouraged). The modules that carry them are
+    # filed under "unstated", which claims neither that they are loaded by
+    # default nor that they are left out: alone such a module gives no
+    # scope, and beside an "Extension" module it withholds that module's.
+    #
+    # The multi-processing modules (status "MPM") are a choice every server
+    # makes one of and are left out. Every status was read again on each
+    # module's own page on 2026-12-16.
+    core:
+      - names: [core]
+        source: https://httpd.apache.org/docs/2.4/mod/ (Module Index, "Core Features and Multi-Processing Modules")
+        read: "2026-12-15"
+      - names: [
+          mod_actions, mod_alias, mod_asis, mod_auth_basic, mod_auth_form,
+          mod_authn_core, mod_authn_file, mod_authn_socache, mod_authz_core,
+          mod_authz_groupfile, mod_authz_host, mod_authz_user, mod_autoindex,
+          mod_cgi, mod_cgid, mod_dir, mod_env, mod_filter, mod_include,
+          mod_isapi, mod_log_config, mod_macro, mod_mime, mod_negotiation,
+          mod_nw_ssl, mod_proxy_html, mod_reflector, mod_remoteip,
+          mod_request, mod_setenvif, mod_status, mod_unixd, mod_userdir,
+          mod_watchdog, mod_xml2enc
+        ]
+        source: https://httpd.apache.org/docs/2.4/mod/ (the 35 modules whose own page gives the status "Base"; https://httpd.apache.org/docs/2.4/mod/module-dict.html says what each status means)
+        read: "2026-12-16"
+      - names: [mod_authn_default, mod_authz_default]
+        source: https://httpd.apache.org/docs/2.2/mod/ (modules only release 2.2 has, whose own page gives the status "Base")
+        read: "2026-12-16"
+    modules:
+      - names: [
+          mod_auth_digest, mod_authn_anon, mod_authn_dbd, mod_authn_dbm,
+          mod_authnz_fcgi, mod_authnz_ldap, mod_authz_dbd, mod_authz_dbm,
+          mod_authz_owner, mod_brotli, mod_buffer, mod_cache, mod_cache_disk,
+          mod_cache_socache, mod_charset_lite, mod_data, mod_dav, mod_dav_fs,
+          mod_dav_lock, mod_dbd, mod_deflate, mod_dumpio, mod_expires,
+          mod_ext_filter, mod_headers, mod_http2, mod_ident, mod_info,
+          mod_lbmethod_bybusyness, mod_lbmethod_byrequests,
+          mod_lbmethod_bytraffic, mod_ldap, mod_log_forensic, mod_logio,
+          mod_lua, mod_mime_magic, mod_proxy, mod_proxy_ajp,
+          mod_proxy_balancer, mod_proxy_connect, mod_proxy_express,
+          mod_proxy_fcgi, mod_proxy_fdpass, mod_proxy_ftp, mod_proxy_hcheck,
+          mod_proxy_http, mod_proxy_http2, mod_proxy_scgi, mod_proxy_uwsgi,
+          mod_ratelimit, mod_reqtimeout, mod_rewrite, mod_session,
+          mod_session_cookie, mod_session_dbd, mod_slotmem_plain,
+          mod_slotmem_shm, mod_so, mod_socache_dbm, mod_socache_dc,
+          mod_socache_memcache, mod_socache_redis, mod_socache_shmcb,
+          mod_speling, mod_ssl, mod_substitute, mod_suexec, mod_systemd,
+          mod_unique_id, mod_usertrack, mod_version, mod_vhost_alias
+        ]
+        source: https://httpd.apache.org/docs/2.4/mod/ (the 72 modules whose own page gives the status "Extension")
+        read: "2026-12-16"
+      - names: [mod_authn_alias, mod_disk_cache, mod_mem_cache]
+        source: https://httpd.apache.org/docs/2.2/mod/ (modules only release 2.2 has, whose own page gives the status "Extension")
+        read: "2026-12-16"
+    unstated:
+      - names: [
+          mod_allowmethods, mod_dialup, mod_echo, mod_example_hooks,
+          mod_file_cache, mod_heartbeat, mod_heartmonitor,
+          mod_lbmethod_heartbeat, mod_log_debug, mod_md, mod_sed,
+          mod_session_crypto
+        ]
+        source: https://httpd.apache.org/docs/2.4/mod/ (the 12 modules whose own page gives the status "Experimental"; https://httpd.apache.org/docs/2.4/mod/module-dict.html defines the status without saying whether such a module is loaded by default)
+        read: "2026-12-16"
+      - names: [mod_example]
+        source: https://httpd.apache.org/docs/2.2/mod/ (the module only release 2.2 has whose own page gives the status "Experimental")
+        read: "2026-12-16"
+      - names: [
+          mod_access_compat, mod_cern_meta, mod_imagemap, mod_privileges,
+          mod_proxy_wstunnel
+        ]
+        source: https://httpd.apache.org/docs/2.4/mod/ (the 5 modules whose own page gives the status "Deprecated"; the definition of the status says nothing of the default either)
+        read: "2026-12-16"
+    shows:
+      - feature: tls
+        modules: [mod_ssl]
+        source: https://httpd.apache.org/docs/2.4/mod/mod_ssl.html (the module that gives the server its TLS support)
+        read: "2026-12-16"
+      - feature: http2
+        modules: [mod_http2]
+        source: https://httpd.apache.org/docs/2.4/mod/mod_http2.html (the module that gives the server its HTTP/2 support)
+        read: "2026-12-16"
+
+  - id: f5:nginx
+    name: nginx
+    # nginx has no client programs, and its modules are compiled in when it
+    # is built, so the project's documentation is read for which modules a
+    # build has. A module whose reference page says "This module is not
+    # built by default" is filed under "modules": a fault in it applies only
+    # to a build that asked for it. A module the build instructions give a
+    # "--without-" switch for is built unless that switch is used; it is
+    # filed under "core" with the two core modules, so a description that
+    # names one is not given a scope, alone or beside an optional module.
+    # A module with neither statement is not listed. The "unstated" list
+    # is not used for nginx yet: which of its documented modules carry
+    # neither statement has not been read at the source, and a module sold
+    # with the commercial edition is left out in any case.
+    core:
+      - names: [ngx_core_module, ngx_http_core_module]
+        source: https://nginx.org/en/docs/ (Modules reference, "Core functionality" and the HTTP core module)
+        read: "2026-12-16"
+      - names: [
+          ngx_http_access_module, ngx_http_auth_basic_module,
+          ngx_http_autoindex_module, ngx_http_browser_module,
+          ngx_http_charset_module, ngx_http_empty_gif_module,
+          ngx_http_fastcgi_module, ngx_http_geo_module, ngx_http_grpc_module,
+          ngx_http_gzip_module, ngx_http_limit_conn_module,
+          ngx_http_limit_req_module, ngx_http_map_module,
+          ngx_http_memcached_module, ngx_http_mirror_module,
+          ngx_http_proxy_module, ngx_http_referer_module,
+          ngx_http_rewrite_module, ngx_http_scgi_module,
+          ngx_http_split_clients_module, ngx_http_ssi_module,
+          ngx_http_tunnel_module, ngx_http_userid_module,
+          ngx_http_uwsgi_module, ngx_mail_imap_module, ngx_mail_pop3_module,
+          ngx_mail_smtp_module, ngx_stream_access_module,
+          ngx_stream_geo_module, ngx_stream_limit_conn_module,
+          ngx_stream_map_module, ngx_stream_pass_module,
+          ngx_stream_return_module, ngx_stream_set_module,
+          ngx_stream_split_clients_module
+        ]
+        source: https://nginx.org/en/docs/configure.html (Building nginx from Sources, every "--without-..._module" switch whose module has a page in the modules reference; the reference name is the switch's name after "ngx_")
+        read: "2026-12-16"
+    modules:
+      - names: [
+          ngx_google_perftools_module, ngx_http_addition_module,
+          ngx_http_auth_request_module, ngx_http_dav_module,
+          ngx_http_flv_module, ngx_http_geoip_module, ngx_http_gunzip_module,
+          ngx_http_gzip_static_module, ngx_http_image_filter_module,
+          ngx_http_json_module, ngx_http_mp4_module, ngx_http_perl_module,
+          ngx_http_random_index_module, ngx_http_realip_module,
+          ngx_http_secure_link_module, ngx_http_slice_module,
+          ngx_http_ssl_module, ngx_http_stub_status_module,
+          ngx_http_sub_module, ngx_http_v2_module, ngx_http_v3_module,
+          ngx_http_xslt_module, ngx_mail_core_module, ngx_mail_ssl_module,
+          ngx_stream_core_module, ngx_stream_geoip_module,
+          ngx_stream_realip_module, ngx_stream_ssl_module,
+          ngx_stream_ssl_preread_module
+        ]
+        source: https://nginx.org/en/docs/ (Modules reference, the 29 modules whose own page says "This module is not built by default")
+        read: "2026-12-16"
+    shows:
+      - feature: tls
+        modules: [ngx_http_ssl_module]
+        source: https://nginx.org/en/docs/http/ngx_http_ssl_module.html (the module that gives an HTTP server its HTTPS support)
+        read: "2026-12-16"
+      - feature: http2
+        modules: [ngx_http_v2_module]
+        source: https://nginx.org/en/docs/http/ngx_http_v2_module.html (the module that gives an HTTP server its HTTP/2 support)
+        read: "2026-12-16"

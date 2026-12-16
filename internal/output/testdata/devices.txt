@@ -1,0 +1,45 @@
+RaadMap 0.1.0-dev scan report
+Started: 2026-12-15 07:20:00 UTC
+Command: raadmap --local-network 192.0.2.1-5
+
+Scan report for 192.0.2.1
+Host is up (1.84 ms median latency).
+Reverse names: gateway.lab.test
+Hardware address: 00:00:5e:00:53:01 (Example Networks)
+Found by: echo, neighbour-table (interface en0)
+
+Scan report for 192.0.2.2
+Host is up.
+Hardware address: 02:00:5e:00:53:2a (set locally or randomised, so it names no maker)
+Found by: neighbour-table (interface en0)
+
+Scan report for 192.0.2.3
+Host is up (3.2 ms median latency).
+Hardware address: 00:00:5e:00:53:03 (Example Networks)
+Found by: datagram, neighbour-table (interface en0)
+Device names: lab-printer.local (mdns), LABPRINTER (netbios)
+Device: maker Example Networks, model Lab Printer 9
+Services announced: _ipp._tcp, _http._tcp
+Workgroup: LAB
+
+Scan report for 192.0.2.4
+Host did not answer. Its hardware address was in this system's neighbour table from before the scan,
+so the device was on the network recently.
+Hardware address: 00:00:5e:00:53:04 (Example Networks)
+Found by: neighbour-cache (interface en0)
+
+Scan report for 192.0.2.5
+Host did not answer.
+
+Devices on the local network
+ADDRESS    HARDWARE ADDRESS   VENDOR            INTERFACE  LATENCY  FOUND BY                   NAMES
+192.0.2.1  00:00:5e:00:53:01  Example Networks  en0        1.84 ms  echo, neighbour-table      gateway.lab.test
+192.0.2.2  02:00:5e:00:53:2a  (set locally)     en0                 neighbour-table
+192.0.2.3  00:00:5e:00:53:03  Example Networks  en0        3.2 ms   datagram, neighbour-table  lab-printer.local, LABPRINTER
+192.0.2.4  00:00:5e:00:53:04  Example Networks  en0                 neighbour-cache
+4 devices listed; 3 answered during the scan, 1 did not and is known only from this system's
+neighbour table.
+
+RaadMap done: 5 addresses scanned (3 up), no port scanned.
+Finished: 2026-12-15 07:20:12 UTC
+Elapsed: 12.34s

@@ -1,0 +1,37 @@
+# NATS, identified from the INFO line the server sends as soon as a client
+# connects (https://docs.nats.io/reference/reference-protocols/nats-protocol#info).
+# Observed: nats-server 2.15.2 and 2.10.29 (see db/observations/nats-*.yaml).
+family: nats
+observed:
+  - image: nats:2.15.2-alpine@sha256:afae2fdbe2e326c65e1246cb83b9d05d319188734f3bd577ac8072daae78a10f
+    version: nats-server v2.15.2
+    date: "2026-12-14"
+  - image: nats:2.10-alpine@sha256:b83efabe3e7def1e0a4a31ec6e078999bb17c80363f881df35edc70fcb6bb927
+    version: nats-server v2.10.29
+    date: "2026-12-14"
+fingerprints:
+  - id: nats-info
+    service: nats
+    probe: greeting
+    match: '^INFO \{[^\r\n]*?"version":"([0-9][0-9A-Za-z.+-]*)"'
+    product: NATS Server
+    version: $1
+    # Fields of the INFO line (NATS client protocol reference,
+    # https://docs.nats.io/reference/reference-protocols/nats-protocol#info).
+    # auth_required and jetstream are present only when true.
+    details:
+      - match: '^INFO \{[^\r\n]*?"auth_required":true'
+        text: sign-in required
+        otherwise: no sign-in required
+      - match: '^INFO \{[^\r\n]*?"tls_required":true'
+        text: TLS required
+      - match: '^INFO \{[^\r\n]*?"jetstream":true'
+        text: JetStream on
+      - match: '^INFO \{[^\r\n]*?"cluster":"([^"\r\n]{1,60})"'
+        text: cluster $1
+      - match: '^INFO \{[^\r\n]*?"go":"go([0-9][0-9A-Za-z.]*)"'
+        text: built with Go $1
+    source:
+      kind: observed
+      image: nats:2.15.2-alpine@sha256:afae2fdbe2e326c65e1246cb83b9d05d319188734f3bd577ac8072daae78a10f
+      detail: 'INFO {"server_id":...,"version":"2.15.2",...}; "2.10.29" on nats:2.10-alpine@sha256:b83efabe3e7def1e0a4a31ec6e078999bb17c80363f881df35edc70fcb6bb927.'

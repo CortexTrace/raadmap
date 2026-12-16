@@ -1,0 +1,18 @@
+# Observation by RaadMap's collector. Answers are quoted from the service
+# itself (untrusted). A contributor checks each draft before it moves into
+# db/mosquitto.yaml with source {kind: observed, image: eclipse-mosquitto:2.0@sha256:6a332cc7a8dbe011cbc076180cbb76b37c6f0f55809682ea08e7980ef0112ad9}.
+image: eclipse-mosquitto:2.0@sha256:6a332cc7a8dbe011cbc076180cbb76b37c6f0f55809682ea08e7980ef0112ad9
+version: mosquitto version 2.0.23
+date: "2026-12-14"
+collector: tools/observe 0.1.0-dev
+family: mosquitto
+answers:
+  - probe: mqtt-connect
+    bytes: 56
+    data: ' \x02\x00\x00\x90\x03\x00\x01\x001-\x00\x13$SYS/broker/versionmosquitto version 2.0.23'
+matches:
+  - probe: mqtt-connect
+    fingerprint_id: mosquitto-sys-version
+    product: Eclipse Mosquitto
+    version: 2.0.23
+drafts: []

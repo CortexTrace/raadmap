@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<!-- RaadMap 0.1.0-dev scan report, started Tue Dec 15 07:20:00 2026 -->
+<nmaprun scanner="raadmap" args="raadmap --local-network 192.0.2.1-5" start="1797319200" startstr="Tue Dec 15 07:20:00 2026" version="0.1.0-dev" xmloutputversion="1.05" xmlns:raad="https://github.com/cortextrace/raadmap/xmlns/1">
+  <scaninfo type="connect" protocol="tcp" numservices="0" services=""></scaninfo>
+  <verbose level="0"></verbose>
+  <debugging level="0"></debugging>
+  <host starttime="1797319200" endtime="1797319212">
+    <status state="up" reason="echo" reason_ttl="0"></status>
+    <address addr="192.0.2.1" addrtype="ipv4"></address>
+    <hostnames>
+      <hostname name="gateway.lab.test" type="PTR"></hostname>
+    </hostnames>
+    <times srtt="1840" rttvar="0" to="0"></times>
+    <raad:hostdetail up="true" latency_ms="1.84" open="0" closed="0" filtered="0">
+      <raad:reverse_name name="gateway.lab.test"></raad:reverse_name>
+      <raad:neighbour hardware_address="00:00:5e:00:53:01" address_kind="universal" vendor="Example Networks" interface="en0">
+        <raad:found_by name="echo"></raad:found_by>
+        <raad:found_by name="neighbour-table"></raad:found_by>
+      </raad:neighbour>
+    </raad:hostdetail>
+  </host>
+  <host starttime="1797319200" endtime="1797319212">
+    <status state="up" reason="neighbour-table" reason_ttl="0"></status>
+    <address addr="192.0.2.2" addrtype="ipv4"></address>
+    <hostnames></hostnames>
+    <raad:hostdetail up="true" open="0" closed="0" filtered="0">
+      <raad:neighbour hardware_address="02:00:5e:00:53:2a" address_kind="local" interface="en0">
+        <raad:found_by name="neighbour-table"></raad:found_by>
+      </raad:neighbour>
+    </raad:hostdetail>
+  </host>
+  <host starttime="1797319200" endtime="1797319212">
+    <status state="up" reason="datagram" reason_ttl="0"></status>
+    <address addr="192.0.2.3" addrtype="ipv4"></address>
+    <hostnames></hostnames>
+    <times srtt="3200" rttvar="0" to="0"></times>
+    <raad:hostdetail up="true" latency_ms="3.2" open="0" closed="0" filtered="0">
+      <raad:neighbour hardware_address="00:00:5e:00:53:03" address_kind="universal" vendor="Example Networks" interface="en0" maker="Example Networks" model="Lab Printer 9" workgroup="LAB">
+        <raad:found_by name="datagram"></raad:found_by>
+        <raad:found_by name="neighbour-table"></raad:found_by>
+        <raad:device_name name="lab-printer.local" source="mdns"></raad:device_name>
+        <raad:device_name name="LABPRINTER" source="netbios"></raad:device_name>
+        <raad:announced_service name="_ipp._tcp"></raad:announced_service>
+        <raad:announced_service name="_http._tcp"></raad:announced_service>
+      </raad:neighbour>
+    </raad:hostdetail>
+  </host>
+  <host starttime="1797319200" endtime="1797319212">
+    <status state="down" reason="no-response" reason_ttl="0"></status>
+    <address addr="192.0.2.4" addrtype="ipv4"></address>
+    <hostnames></hostnames>
+    <raad:hostdetail up="false" open="0" closed="0" filtered="0">
+      <raad:neighbour hardware_address="00:00:5e:00:53:04" address_kind="universal" vendor="Example Networks" interface="en0">
+        <raad:found_by name="neighbour-cache"></raad:found_by>
+      </raad:neighbour>
+    </raad:hostdetail>
+  </host>
+  <host starttime="1797319200" endtime="1797319212">
+    <status state="down" reason="no-response" reason_ttl="0"></status>
+    <address addr="192.0.2.5" addrtype="ipv4"></address>
+    <hostnames></hostnames>
+    <raad:hostdetail up="false" open="0" closed="0" filtered="0"></raad:hostdetail>
+  </host>
+  <runstats>
+    <finished time="1797319212" timestr="Tue Dec 15 07:20:12 2026" summary="RaadMap done at Tue Dec 15 07:20:12 2026; 5 addresses (3 up) scanned in 12.34 seconds" elapsed="12.34" exit="success"></finished>
+    <hosts up="3" down="2" total="5"></hosts>
+    <raad:totals hosts="5" ports="0" open="0" closed="0" filtered="0"></raad:totals>
+  </runstats>
+</nmaprun>

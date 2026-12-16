@@ -1,0 +1,179 @@
+# Observation by RaadMap's collector. Answers are quoted from the service
+# itself (untrusted). A contributor checks each draft before it moves into
+# db/lighttpd.yaml with source {kind: observed, image: alpine:3.19@sha256:6baf43584bcb78f2e5847d1de515f23499913ac9f12bdf834811a3145eb11ca1}.
+image: alpine:3.19@sha256:6baf43584bcb78f2e5847d1de515f23499913ac9f12bdf834811a3145eb11ca1
+version: lighttpd/1.4.85 (ssl) - a light and fast webserver
+date: "2026-12-14"
+collector: tools/observe 0.1.0-dev
+family: lighttpd
+setup:
+  port: 80
+  command:
+    - sh
+    - -c
+    - apk add --no-cache -q lighttpd && exec lighttpd -D -f /recipe/lighttpd.conf
+  mounts:
+    - /recipe
+answers:
+  - probe: http-get
+    bytes: 311
+    data: 'HTTP/1.1 403 Forbidden\r\nContent-Type: text/html\r\nContent-Length: 158\r\nConnection: close\r\nDate: Mon, 14 Dec 2026 13:55:31 GMT\r\nServer: lighttpd/1.4.85\r\n\r\n<!DOCTYPE html>\n<html lang="en">\n <head>\n  <meta charset="UTF-8" />\n  <title>403 Forbidden</title>\n </head>\n <body>\n  <h1>403 Forbidden</h1>\n </body>\n</html>\n'
+  - probe: http-get-version
+    bytes: 311
+    data: 'HTTP/1.1 404 Not Found\r\nContent-Type: text/html\r\nContent-Length: 158\r\nConnection: close\r\nDate: Mon, 14 Dec 2026 13:55:31 GMT\r\nServer: lighttpd/1.4.85\r\n\r\n<!DOCTYPE html>\n<html lang="en">\n <head>\n  <meta charset="UTF-8" />\n  <title>404 Not Found</title>\n </head>\n <body>\n  <h1>404 Not Found</h1>\n </body>\n</html>\n'
+  - probe: http-get-api-health
+    bytes: 311
+    data: 'HTTP/1.1 404 Not Found\r\nContent-Type: text/html\r\nContent-Length: 158\r\nConnection: close\r\nDate: Mon, 14 Dec 2026 13:55:31 GMT\r\nServer: lighttpd/1.4.85\r\n\r\n<!DOCTYPE html>\n<html lang="en">\n <head>\n  <meta charset="UTF-8" />\n  <title>404 Not Found</title>\n </head>\n <body>\n  <h1>404 Not Found</h1>\n </body>\n</html>\n'
+  - probe: http-get-api-version
+    bytes: 311
+    data: 'HTTP/1.1 404 Not Found\r\nContent-Type: text/html\r\nContent-Length: 158\r\nConnection: close\r\nDate: Mon, 14 Dec 2026 13:55:31 GMT\r\nServer: lighttpd/1.4.85\r\n\r\n<!DOCTYPE html>\n<html lang="en">\n <head>\n  <meta charset="UTF-8" />\n  <title>404 Not Found</title>\n </head>\n <body>\n  <h1>404 Not Found</h1>\n </body>\n</html>\n'
+  - probe: http-get-api-v1-version
+    bytes: 311
+    data: 'HTTP/1.1 404 Not Found\r\nContent-Type: text/html\r\nContent-Length: 158\r\nConnection: close\r\nDate: Mon, 14 Dec 2026 13:55:31 GMT\r\nServer: lighttpd/1.4.85\r\n\r\n<!DOCTYPE html>\n<html lang="en">\n <head>\n  <meta charset="UTF-8" />\n  <title>404 Not Found</title>\n </head>\n <body>\n  <h1>404 Not Found</h1>\n </body>\n</html>\n'
+  - probe: http-get-vault-health
+    bytes: 311
+    data: 'HTTP/1.1 404 Not Found\r\nContent-Type: text/html\r\nContent-Length: 158\r\nConnection: close\r\nDate: Mon, 14 Dec 2026 13:55:31 GMT\r\nServer: lighttpd/1.4.85\r\n\r\n<!DOCTYPE html>\n<html lang="en">\n <head>\n  <meta charset="UTF-8" />\n  <title>404 Not Found</title>\n </head>\n <body>\n  <h1>404 Not Found</h1>\n </body>\n</html>\n'
+  - probe: http-get-consul-version
+    bytes: 311
+    data: 'HTTP/1.1 404 Not Found\r\nContent-Type: text/html\r\nContent-Length: 158\r\nConnection: close\r\nDate: Mon, 14 Dec 2026 13:55:31 GMT\r\nServer: lighttpd/1.4.85\r\n\r\n<!DOCTYPE html>\n<html lang="en">\n <head>\n  <meta charset="UTF-8" />\n  <title>404 Not Found</title>\n </head>\n <body>\n  <h1>404 Not Found</h1>\n </body>\n</html>\n'
+  - probe: postgres-startup
+    bytes: 317
+    data: 'HTTP/1.0 400 Bad Request\r\nContent-Type: text/html\r\nContent-Length: 162\r\nConnection: close\r\nDate: Mon, 14 Dec 2026 13:55:37 GMT\r\nServer: lighttpd/1.4.85\r\n\r\n<!DOCTYPE html>\n<html lang="en">\n <head>\n  <meta charset="UTF-8" />\n  <title>400 Bad Request</title>\n </head>\n <body>\n  <h1>400 Bad Request</h1>\n </body>\n</html>\n'
+  - probe: mqtt-connect
+    bytes: 317
+    data: 'HTTP/1.0 400 Bad Request\r\nContent-Type: text/html\r\nContent-Length: 162\r\nConnection: close\r\nDate: Mon, 14 Dec 2026 13:55:37 GMT\r\nServer: lighttpd/1.4.85\r\n\r\n<!DOCTYPE html>\n<html lang="en">\n <head>\n  <meta charset="UTF-8" />\n  <title>400 Bad Request</title>\n </head>\n <body>\n  <h1>400 Bad Request</h1>\n </body>\n</html>\n'
+  - probe: kafka-apiversions
+    bytes: 317
+    data: 'HTTP/1.0 400 Bad Request\r\nContent-Type: text/html\r\nContent-Length: 162\r\nConnection: close\r\nDate: Mon, 14 Dec 2026 13:55:46 GMT\r\nServer: lighttpd/1.4.85\r\n\r\n<!DOCTYPE html>\n<html lang="en">\n <head>\n  <meta charset="UTF-8" />\n  <title>400 Bad Request</title>\n </head>\n <body>\n  <h1>400 Bad Request</h1>\n </body>\n</html>\n'
+  - probe: dns-version-bind
+    bytes: 317
+    data: 'HTTP/1.0 400 Bad Request\r\nContent-Type: text/html\r\nContent-Length: 162\r\nConnection: close\r\nDate: Mon, 14 Dec 2026 13:55:52 GMT\r\nServer: lighttpd/1.4.85\r\n\r\n<!DOCTYPE html>\n<html lang="en">\n <head>\n  <meta charset="UTF-8" />\n  <title>400 Bad Request</title>\n </head>\n <body>\n  <h1>400 Bad Request</h1>\n </body>\n</html>\n'
+  - probe: smb-negotiate
+    bytes: 317
+    data: 'HTTP/1.0 400 Bad Request\r\nContent-Type: text/html\r\nContent-Length: 162\r\nConnection: close\r\nDate: Mon, 14 Dec 2026 13:55:52 GMT\r\nServer: lighttpd/1.4.85\r\n\r\n<!DOCTYPE html>\n<html lang="en">\n <head>\n  <meta charset="UTF-8" />\n  <title>400 Bad Request</title>\n </head>\n <body>\n  <h1>400 Bad Request</h1>\n </body>\n</html>\n'
+matches:
+  - probe: http-get
+    fingerprint_id: http-generic-server-header
+    product: lighttpd/1.4.85
+    generic: true
+drafts:
+  - id: lighttpd-draft-1
+    service: http
+    probe: http-get
+    match: 'Server: lighttpd/(\d+(?:\.\d+)+)'
+    product: lighttpd
+    version: $1
+    source:
+      kind: observed
+      image: alpine:3.19@sha256:6baf43584bcb78f2e5847d1de515f23499913ac9f12bdf834811a3145eb11ca1
+      detail: draft from tools/observe; review before merging
+  - id: lighttpd-draft-2
+    service: http
+    probe: http-get-version
+    match: 'Server: lighttpd/(\d+(?:\.\d+)+)'
+    product: lighttpd
+    version: $1
+    source:
+      kind: observed
+      image: alpine:3.19@sha256:6baf43584bcb78f2e5847d1de515f23499913ac9f12bdf834811a3145eb11ca1
+      detail: draft from tools/observe; review before merging
+  - id: lighttpd-draft-3
+    service: http
+    probe: http-get-api-health
+    match: 'Server: lighttpd/(\d+(?:\.\d+)+)'
+    product: lighttpd
+    version: $1
+    source:
+      kind: observed
+      image: alpine:3.19@sha256:6baf43584bcb78f2e5847d1de515f23499913ac9f12bdf834811a3145eb11ca1
+      detail: draft from tools/observe; review before merging
+  - id: lighttpd-draft-4
+    service: http
+    probe: http-get-api-version
+    match: 'Server: lighttpd/(\d+(?:\.\d+)+)'
+    product: lighttpd
+    version: $1
+    source:
+      kind: observed
+      image: alpine:3.19@sha256:6baf43584bcb78f2e5847d1de515f23499913ac9f12bdf834811a3145eb11ca1
+      detail: draft from tools/observe; review before merging
+  - id: lighttpd-draft-5
+    service: http
+    probe: http-get-api-v1-version
+    match: 'Server: lighttpd/(\d+(?:\.\d+)+)'
+    product: lighttpd
+    version: $1
+    source:
+      kind: observed
+      image: alpine:3.19@sha256:6baf43584bcb78f2e5847d1de515f23499913ac9f12bdf834811a3145eb11ca1
+      detail: draft from tools/observe; review before merging
+  - id: lighttpd-draft-6
+    service: http
+    probe: http-get-vault-health
+    match: 'Server: lighttpd/(\d+(?:\.\d+)+)'
+    product: lighttpd
+    version: $1
+    source:
+      kind: observed
+      image: alpine:3.19@sha256:6baf43584bcb78f2e5847d1de515f23499913ac9f12bdf834811a3145eb11ca1
+      detail: draft from tools/observe; review before merging
+  - id: lighttpd-draft-7
+    service: http
+    probe: http-get-consul-version
+    match: 'Server: lighttpd/(\d+(?:\.\d+)+)'
+    product: lighttpd
+    version: $1
+    source:
+      kind: observed
+      image: alpine:3.19@sha256:6baf43584bcb78f2e5847d1de515f23499913ac9f12bdf834811a3145eb11ca1
+      detail: draft from tools/observe; review before merging
+  - id: lighttpd-draft-10
+    service: postgresql
+    probe: postgres-startup
+    match: 'Server: lighttpd/(\d+(?:\.\d+)+)'
+    product: lighttpd
+    version: $1
+    source:
+      kind: observed
+      image: alpine:3.19@sha256:6baf43584bcb78f2e5847d1de515f23499913ac9f12bdf834811a3145eb11ca1
+      detail: draft from tools/observe; review before merging
+  - id: lighttpd-draft-11
+    service: mqtt
+    probe: mqtt-connect
+    match: 'Server: lighttpd/(\d+(?:\.\d+)+)'
+    product: lighttpd
+    version: $1
+    source:
+      kind: observed
+      image: alpine:3.19@sha256:6baf43584bcb78f2e5847d1de515f23499913ac9f12bdf834811a3145eb11ca1
+      detail: draft from tools/observe; review before merging
+  - id: lighttpd-draft-15
+    service: kafka
+    probe: kafka-apiversions
+    match: 'Server: lighttpd/(\d+(?:\.\d+)+)'
+    product: lighttpd
+    version: $1
+    source:
+      kind: observed
+      image: alpine:3.19@sha256:6baf43584bcb78f2e5847d1de515f23499913ac9f12bdf834811a3145eb11ca1
+      detail: draft from tools/observe; review before merging
+  - id: lighttpd-draft-18
+    service: dns
+    probe: dns-version-bind
+    match: 'Server: lighttpd/(\d+(?:\.\d+)+)'
+    product: lighttpd
+    version: $1
+    source:
+      kind: observed
+      image: alpine:3.19@sha256:6baf43584bcb78f2e5847d1de515f23499913ac9f12bdf834811a3145eb11ca1
+      detail: draft from tools/observe; review before merging
+  - id: lighttpd-draft-19
+    service: smb
+    probe: smb-negotiate
+    match: 'Server: lighttpd/(\d+(?:\.\d+)+)'
+    product: lighttpd
+    version: $1
+    source:
+      kind: observed
+      image: alpine:3.19@sha256:6baf43584bcb78f2e5847d1de515f23499913ac9f12bdf834811a3145eb11ca1
+      detail: draft from tools/observe; review before merging

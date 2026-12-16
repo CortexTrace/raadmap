@@ -1,0 +1,21 @@
+# Caddy, identified from its Server header. Caddy never sends its version
+# in the header, so only the product is reported.
+# Observed: Caddy 2.11.9 and 2.8.4 (see db/observations/caddy-*.yaml).
+family: caddy
+observed:
+  - image: caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    version: Caddy v2.11.9
+    date: "2026-12-14"
+  - image: caddy:2.8-alpine@sha256:af32e97399febea808609119bb21544d0265c58a02836576e32a2d082c262c17
+    version: Caddy v2.8.4
+    date: "2026-12-14"
+fingerprints:
+  - id: caddy-server-header
+    service: http
+    probe: http-get
+    match: '(?im)^Server: Caddy\r?$'
+    product: Caddy
+    source:
+      kind: observed
+      image: caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+      detail: '"Server: Caddy" on the default welcome page; the same on caddy:2.8-alpine@sha256:af32e97399febea808609119bb21544d0265c58a02836576e32a2d082c262c17.'

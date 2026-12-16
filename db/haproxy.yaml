@@ -1,0 +1,24 @@
+# HAProxy. HAProxy adds no Server header, and in front of a working
+# backend GET / shows the backend. When no backend server is available it
+# answers with its own built-in 503 page, which this entry recognises.
+# The version appears only on the statistics page, which is off by default.
+# Observed: HAProxy 3.0.32 and 2.8.33 with a frontend whose backend has no
+# servers (tools/observe/recipes/haproxy; see db/observations/haproxy-*.yaml).
+family: haproxy
+observed:
+  - image: haproxy:3.0-alpine@sha256:f57d0d97e37be7c1bcf031663f64afab16dbb1dcd55f76085451c3904d8e5bc4
+    version: HAProxy 3.0.32
+    date: "2026-12-14"
+  - image: haproxy:2.8-alpine@sha256:637b8a9255bafd79d619cb0a65f4b3f14f32cf028040dd895670ae0ab38f6b12
+    version: HAProxy 2.8.33
+    date: "2026-12-14"
+fingerprints:
+  - id: haproxy-503-page
+    service: http
+    probe: http-get
+    match: '(?s)^HTTP/1\.[01] 503 Service Unavailable\r\n.*?\r\n\r\n<html><body><h1>503 Service Unavailable</h1>\nNo server is available to handle this request\.\n</body></html>'
+    product: HAProxy
+    source:
+      kind: observed
+      image: haproxy:3.0-alpine@sha256:f57d0d97e37be7c1bcf031663f64afab16dbb1dcd55f76085451c3904d8e5bc4
+      detail: Built-in 503 error page, byte for byte the same on haproxy:2.8-alpine@sha256:637b8a9255bafd79d619cb0a65f4b3f14f32cf028040dd895670ae0ab38f6b12.

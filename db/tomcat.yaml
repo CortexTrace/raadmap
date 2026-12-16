@@ -1,0 +1,26 @@
+# Apache Tomcat, identified from the version line of its built-in error
+# page. The official images ship no web applications, so GET / is answered
+# by that page; Tomcat sends no Server header by default. A Tomcat that
+# does serve an application at "/" still writes this page for a path the
+# application does not have, so the entry is written for the error page
+# of any HTTP probe (probe: http-error-page).
+# Observed: Tomcat 11.0.30 and 9.0.125 (see db/observations/tomcat-*.yaml).
+family: tomcat
+observed:
+  - image: tomcat:11.0-jre21-temurin@sha256:44967b235bf700293c841b545189e639fef088fcef399ffbf6d6c9d4c591932d
+    version: Apache Tomcat 11.0.30
+    date: "2026-12-14"
+  - image: tomcat:9.0-jre17-temurin@sha256:f2519be348d84b1e0a685a8b1bb8ae689bfe927292cdb792ca45abb306a35ce9
+    version: Apache Tomcat 9.0.125
+    date: "2026-12-14"
+fingerprints:
+  - id: tomcat-error-page
+    service: http
+    probe: http-error-page
+    match: '(?s)^HTTP/1\.[01] \d{3}.*?<h3>Apache Tomcat/([0-9][0-9.]*(?:-M[0-9]+)?)</h3>'
+    product: Apache Tomcat
+    version: $1
+    source:
+      kind: observed
+      image: tomcat:11.0-jre21-temurin@sha256:44967b235bf700293c841b545189e639fef088fcef399ffbf6d6c9d4c591932d
+      detail: '404 status report ending "<h3>Apache Tomcat/11.0.30</h3>"; "9.0.125" on tomcat:9.0-jre17-temurin@sha256:f2519be348d84b1e0a685a8b1bb8ae689bfe927292cdb792ca45abb306a35ce9.'

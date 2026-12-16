@@ -1,0 +1,123 @@
+# Observation by RaadMap's collector. Answers are quoted from the service
+# itself (untrusted). A contributor checks each draft before it moves into
+# db/neo4j.yaml with source {kind: observed, image: neo4j:5-community@sha256:11840c0d05d796e092205eea604aec64d447e3f259fb7bde105d0adc14c8dd4f}.
+image: neo4j:5-community@sha256:11840c0d05d796e092205eea604aec64d447e3f259fb7bde105d0adc14c8dd4f
+version: 5.26.35
+date: "2026-12-14"
+collector: tools/observe 0.1.0-dev
+family: neo4j
+setup:
+  port: 7687
+  env_keys:
+    - NEO4J_AUTH
+answers:
+  - probe: http-get
+    bytes: 153
+    data: 'HTTP/1.1 200 OK\r\ncontent-type: application/json\r\naccess-control-allow-origin: *\r\nvary: Accept\r\ndate: Mon, 14 Dec 2026 13:48:21 GMT\r\ncontent-length: 0\r\n\r\n'
+  - probe: http-get-version
+    bytes: 153
+    data: 'HTTP/1.1 200 OK\r\ncontent-type: application/json\r\naccess-control-allow-origin: *\r\nvary: Accept\r\ndate: Mon, 14 Dec 2026 13:48:21 GMT\r\ncontent-length: 0\r\n\r\n'
+  - probe: http-get-api-health
+    bytes: 153
+    data: 'HTTP/1.1 200 OK\r\ncontent-type: application/json\r\naccess-control-allow-origin: *\r\nvary: Accept\r\ndate: Mon, 14 Dec 2026 13:48:21 GMT\r\ncontent-length: 0\r\n\r\n'
+  - probe: http-get-api-version
+    bytes: 153
+    data: 'HTTP/1.1 200 OK\r\ncontent-type: application/json\r\naccess-control-allow-origin: *\r\nvary: Accept\r\ndate: Mon, 14 Dec 2026 13:48:21 GMT\r\ncontent-length: 0\r\n\r\n'
+  - probe: http-get-api-v1-version
+    bytes: 153
+    data: 'HTTP/1.1 200 OK\r\ncontent-type: application/json\r\naccess-control-allow-origin: *\r\nvary: Accept\r\ndate: Mon, 14 Dec 2026 13:48:21 GMT\r\ncontent-length: 0\r\n\r\n'
+  - probe: http-get-vault-health
+    bytes: 153
+    data: 'HTTP/1.1 200 OK\r\ncontent-type: application/json\r\naccess-control-allow-origin: *\r\nvary: Accept\r\ndate: Mon, 14 Dec 2026 13:48:21 GMT\r\ncontent-length: 0\r\n\r\n'
+  - probe: http-get-consul-version
+    bytes: 153
+    data: 'HTTP/1.1 200 OK\r\ncontent-type: application/json\r\naccess-control-allow-origin: *\r\nvary: Accept\r\ndate: Mon, 14 Dec 2026 13:48:21 GMT\r\ncontent-length: 0\r\n\r\n'
+  - probe: bolt-handshake
+    bytes: 95
+    data: \x00\x00\x04\x05\x00W\xb1p\xa3\x86server\x8dNeo4j/5.26.35\x8dconnection_id\x87bolt-36\x85hints\xa1\xd0\x1fconnection.recv_timeout_secondsx\x00\x00
+matches:
+  - probe: http-get
+    fingerprint_id: http-generic
+    product: HTTP server
+    generic: true
+drafts:
+  - id: neo4j-draft-1
+    service: http
+    probe: http-get
+    match: ^HTTP/1\.1 200
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: neo4j:5-community@sha256:11840c0d05d796e092205eea604aec64d447e3f259fb7bde105d0adc14c8dd4f
+      detail: draft from tools/observe; review before merging
+  - id: neo4j-draft-2
+    service: http
+    probe: http-get-version
+    match: ^HTTP/1\.1 200
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: neo4j:5-community@sha256:11840c0d05d796e092205eea604aec64d447e3f259fb7bde105d0adc14c8dd4f
+      detail: draft from tools/observe; review before merging
+  - id: neo4j-draft-3
+    service: http
+    probe: http-get-api-health
+    match: ^HTTP/1\.1 200
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: neo4j:5-community@sha256:11840c0d05d796e092205eea604aec64d447e3f259fb7bde105d0adc14c8dd4f
+      detail: draft from tools/observe; review before merging
+  - id: neo4j-draft-4
+    service: http
+    probe: http-get-api-version
+    match: ^HTTP/1\.1 200
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: neo4j:5-community@sha256:11840c0d05d796e092205eea604aec64d447e3f259fb7bde105d0adc14c8dd4f
+      detail: draft from tools/observe; review before merging
+  - id: neo4j-draft-5
+    service: http
+    probe: http-get-api-v1-version
+    match: ^HTTP/1\.1 200
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: neo4j:5-community@sha256:11840c0d05d796e092205eea604aec64d447e3f259fb7bde105d0adc14c8dd4f
+      detail: draft from tools/observe; review before merging
+  - id: neo4j-draft-6
+    service: http
+    probe: http-get-vault-health
+    match: ^HTTP/1\.1 200
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: neo4j:5-community@sha256:11840c0d05d796e092205eea604aec64d447e3f259fb7bde105d0adc14c8dd4f
+      detail: draft from tools/observe; review before merging
+  - id: neo4j-draft-7
+    service: http
+    probe: http-get-consul-version
+    match: ^HTTP/1\.1 200
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: neo4j:5-community@sha256:11840c0d05d796e092205eea604aec64d447e3f259fb7bde105d0adc14c8dd4f
+      detail: draft from tools/observe; review before merging
+  - id: neo4j-draft-14
+    service: bolt
+    probe: bolt-handshake
+    match: \x00\x00\x04\x05\x00W\xb1p\xa3\x86server\x8dNeo4j/(\d+(?:\.\d+)+)
+    product: Neo4j
+    version: $1
+    source:
+      kind: observed
+      image: neo4j:5-community@sha256:11840c0d05d796e092205eea604aec64d447e3f259fb7bde105d0adc14c8dd4f
+      detail: draft from tools/observe; review before merging

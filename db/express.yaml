@@ -1,0 +1,94 @@
+# Express (Node.js). Express never states its version. Three of its
+# default answers name it:
+#   - the X-Powered-By header it adds to every answer unless the
+#     application switches it off (most hardened applications do);
+#   - the page it writes for a path no route handles, "Cannot GET /path".
+#     With the header off this page is all that names it, and it reads the
+#     same for any path, so the entry is written for the error page of any
+#     HTTP probe. Connect, the middleware layer Express grew out of, hands
+#     such a request to the same final handler and writes the same page
+#     byte for byte (observed, db/observations/connect-3.7.0.yaml), so the
+#     entry says so in its extra information;
+#   - its own answer to OPTIONS for a path that has a route: the Allow
+#     header with the route's methods and the same list as the body.
+#     Express 4 and Express 5 write it differently, which tells the two
+#     major versions apart.
+# Observed: Express 4.21.2 and 5.1.0, installed with npm into the official
+# node image at start, serving minimal applications with one route
+# (tools/observe/recipes/express): app.js with the header on, and
+# app-anonymous.js and app-root.js with it off
+# (see db/observations/express-*.yaml).
+family: express
+observed:
+  - image: node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498
+    version: Express 4.21.2 (npm express@4.21.2, Node.js 22)
+    date: "2026-12-14"
+  - image: node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498
+    version: Express 5.1.0 (npm express@5.1.0, Node.js 22)
+    date: "2026-12-14"
+  - image: node:20-slim@sha256:2cf067cfed83d5ea958367df9f966191a942351a2df77d6f0193e162b5febfc0
+    version: Express 4.21.2 (npm express@4.21.2, Node.js 20)
+    date: "2026-12-15"
+    notes: X-Powered-By switched off; observed without a route at "/" (app-anonymous.js) and with one (app-root.js)
+  - image: node:20-slim@sha256:2cf067cfed83d5ea958367df9f966191a942351a2df77d6f0193e162b5febfc0
+    version: Express 5.1.0 (npm express@5.1.0, Node.js 20)
+    date: "2026-12-15"
+    notes: X-Powered-By switched off; observed without a route at "/" (app-anonymous.js) and with one (app-root.js)
+  - image: node:20-slim@sha256:2cf067cfed83d5ea958367df9f966191a942351a2df77d6f0193e162b5febfc0
+    version: Connect 3.7.0 (npm connect@3.7.0, Node.js 20)
+    date: "2026-12-15"
+    notes: observed to learn whether its not-found page differs from Express's; it does not
+fingerprints:
+  - id: express-powered-by
+    service: http
+    probe: http-get
+    match: '(?im)^X-Powered-By: Express\r?$'
+    product: Express
+    source:
+      kind: observed
+      image: node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498
+      detail: '"X-Powered-By: Express" on the default "Cannot GET /" 404; the same on Express 5.1.0. Express 4 omits it when the application defines no route at all.'
+  # Express's own answer to OPTIONS for a routed path, as Express 4 writes
+  # it: sent through res.send, so it carries an HTML content type and a
+  # weak ETag, and the methods are joined with commas only.
+  - id: express-4-options
+    service: http
+    probe: http-options
+    match: '^HTTP/1\.[01] 200 OK\r\n(?:[^\r\n]+\r\n)*?Allow: (?:[A-Z]+,)*[A-Z]+\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: \d+\r\nETag: W/"[0-9a-f]+-[A-Za-z0-9+/]{27}"\r\n(?:[^\r\n]+\r\n)*\r\n(?:[A-Z]+,)*[A-Z]+$'
+    product: Express
+    details:
+      - match: '^HTTP'
+        text: OPTIONS answered as Express 4 does
+    source:
+      kind: observed
+      image: node:20-slim@sha256:2cf067cfed83d5ea958367df9f966191a942351a2df77d6f0193e162b5febfc0
+      detail: 'Express 4.21.2 with X-Powered-By off answered OPTIONS / with "Allow: GET,HEAD", "Content-Type: text/html; charset=utf-8", a weak ETag and the body "GET,HEAD" (db/observations/express-4.21.2-root.yaml).'
+  # The same answer as Express 5 writes it: plain text, no ETag, and the
+  # methods joined with a comma and a space.
+  - id: express-5-options
+    service: http
+    probe: http-options
+    match: '^HTTP/1\.[01] 200 OK\r\n(?:[^\r\n]+\r\n)*?Allow: (?:[A-Z]+, )*[A-Z]+\r\nContent-Length: \d+\r\nContent-Type: text/plain\r\nX-Content-Type-Options: nosniff\r\n(?:[^\r\n]+\r\n)*\r\n(?:[A-Z]+, )*[A-Z]+$'
+    product: Express
+    details:
+      - match: '^HTTP'
+        text: OPTIONS answered as Express 5 does
+    source:
+      kind: observed
+      image: node:20-slim@sha256:2cf067cfed83d5ea958367df9f966191a942351a2df77d6f0193e162b5febfc0
+      detail: 'Express 5.1.0 with X-Powered-By off answered OPTIONS / with "Allow: GET, HEAD", "Content-Type: text/plain", "X-Content-Type-Options: nosniff" and the body "GET, HEAD" (db/observations/express-5.1.0-root.yaml).'
+  # The page for a path no route handles. It names no product in words; it
+  # is recognised by its exact shape, which Express 4, Express 5 and
+  # Connect 3 all sent unchanged.
+  - id: express-default-not-found
+    service: http
+    probe: http-error-page
+    match: '(?s)^HTTP/1\.[01] 404 .*?\r\n\r\n<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot [A-Z]+ /[^<\r\n]*</pre>\n</body>\n</html>\n$'
+    product: Express
+    details:
+      - match: '^HTTP'
+        text: named from its default not-found page, which Connect writes identically
+    source:
+      kind: observed
+      image: node:20-slim@sha256:2cf067cfed83d5ea958367df9f966191a942351a2df77d6f0193e162b5febfc0
+      detail: '"<pre>Cannot GET /</pre>" in a fixed HTML page, with X-Powered-By off, on Express 4.21.2 and 5.1.0 (db/observations/express-*-anonymous.yaml); "Cannot GET /version" and "Cannot OPTIONS /" likewise. Connect 3.7.0 sent the same page (db/observations/connect-3.7.0.yaml).'

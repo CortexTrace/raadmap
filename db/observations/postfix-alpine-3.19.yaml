@@ -1,0 +1,203 @@
+# Observation by RaadMap's collector. Answers are quoted from the service
+# itself (untrusted). A contributor checks each draft before it moves into
+# db/postfix.yaml with source {kind: observed, image: alpine:3.19@sha256:6baf43584bcb78f2e5847d1de515f23499913ac9f12bdf834811a3145eb11ca1}.
+image: alpine:3.19@sha256:6baf43584bcb78f2e5847d1de515f23499913ac9f12bdf834811a3145eb11ca1
+version: 3.8.13
+date: "2026-12-14"
+collector: tools/observe 0.1.0-dev
+family: postfix
+setup:
+  port: 25
+  command:
+    - sh
+    - -c
+    - apk add --no-cache -q postfix && postconf -e inet_interfaces=all myhostname=mail.tracemap.test maillog_file=/dev/stdout && newaliases && exec postfix start-fg
+answers:
+  - probe: greeting
+    bytes: 38
+    data: 220 mail.tracemap.test ESMTP Postfix\r\n
+  - probe: http-get
+    bytes: 89
+    data: '220 mail.tracemap.test ESMTP Postfix\r\n221 2.7.0 Error: I can break rules, too. Goodbye.\r\n'
+  - probe: redis-info
+    bytes: 79
+    data: '220 mail.tracemap.test ESMTP Postfix\r\n500 5.5.2 Error: command not recognized\r\n'
+  - probe: memcached-version
+    bytes: 79
+    data: '220 mail.tracemap.test ESMTP Postfix\r\n500 5.5.2 Error: command not recognized\r\n'
+  - probe: postgres-startup
+    bytes: 38
+    data: 220 mail.tracemap.test ESMTP Postfix\r\n
+  - probe: mqtt-connect
+    bytes: 38
+    data: 220 mail.tracemap.test ESMTP Postfix\r\n
+  - probe: mongodb-hello
+    bytes: 38
+    data: 220 mail.tracemap.test ESMTP Postfix\r\n
+  - probe: amqp-header
+    bytes: 38
+    data: 220 mail.tracemap.test ESMTP Postfix\r\n
+  - probe: bolt-handshake
+    bytes: 38
+    data: 220 mail.tracemap.test ESMTP Postfix\r\n
+  - probe: kafka-apiversions
+    bytes: 38
+    data: 220 mail.tracemap.test ESMTP Postfix\r\n
+  - probe: zookeeper-srvr
+    bytes: 38
+    data: 220 mail.tracemap.test ESMTP Postfix\r\n
+  - probe: ldap-rootdse
+    bytes: 89
+    data: '220 mail.tracemap.test ESMTP Postfix\r\n221 2.7.0 Error: I can break rules, too. Goodbye.\r\n'
+  - probe: dns-version-bind
+    bytes: 38
+    data: 220 mail.tracemap.test ESMTP Postfix\r\n
+  - probe: smb-negotiate
+    bytes: 38
+    data: 220 mail.tracemap.test ESMTP Postfix\r\n
+matches:
+  - probe: greeting
+    fingerprint_id: smtp-generic-greeting
+    product: SMTP server
+    generic: true
+drafts:
+  - id: postfix-draft-0
+    service: unknown
+    probe: greeting
+    match: ^220 mail\.tra
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: alpine:3.19@sha256:6baf43584bcb78f2e5847d1de515f23499913ac9f12bdf834811a3145eb11ca1
+      detail: draft from tools/observe; review before merging
+  - id: postfix-draft-1
+    service: http
+    probe: http-get
+    match: 221 (\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: alpine:3.19@sha256:6baf43584bcb78f2e5847d1de515f23499913ac9f12bdf834811a3145eb11ca1
+      detail: draft from tools/observe; review before merging
+  - id: postfix-draft-2
+    service: redis
+    probe: redis-info
+    match: 500 (\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: alpine:3.19@sha256:6baf43584bcb78f2e5847d1de515f23499913ac9f12bdf834811a3145eb11ca1
+      detail: draft from tools/observe; review before merging
+  - id: postfix-draft-3
+    service: memcached
+    probe: memcached-version
+    match: 500 (\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: alpine:3.19@sha256:6baf43584bcb78f2e5847d1de515f23499913ac9f12bdf834811a3145eb11ca1
+      detail: draft from tools/observe; review before merging
+  - id: postfix-draft-4
+    service: postgresql
+    probe: postgres-startup
+    match: ^220 mail\.tra
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: alpine:3.19@sha256:6baf43584bcb78f2e5847d1de515f23499913ac9f12bdf834811a3145eb11ca1
+      detail: draft from tools/observe; review before merging
+  - id: postfix-draft-5
+    service: mqtt
+    probe: mqtt-connect
+    match: ^220 mail\.tra
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: alpine:3.19@sha256:6baf43584bcb78f2e5847d1de515f23499913ac9f12bdf834811a3145eb11ca1
+      detail: draft from tools/observe; review before merging
+  - id: postfix-draft-6
+    service: mongodb
+    probe: mongodb-hello
+    match: ^220 mail\.tra
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: alpine:3.19@sha256:6baf43584bcb78f2e5847d1de515f23499913ac9f12bdf834811a3145eb11ca1
+      detail: draft from tools/observe; review before merging
+  - id: postfix-draft-7
+    service: amqp
+    probe: amqp-header
+    match: ^220 mail\.tra
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: alpine:3.19@sha256:6baf43584bcb78f2e5847d1de515f23499913ac9f12bdf834811a3145eb11ca1
+      detail: draft from tools/observe; review before merging
+  - id: postfix-draft-8
+    service: bolt
+    probe: bolt-handshake
+    match: ^220 mail\.tra
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: alpine:3.19@sha256:6baf43584bcb78f2e5847d1de515f23499913ac9f12bdf834811a3145eb11ca1
+      detail: draft from tools/observe; review before merging
+  - id: postfix-draft-9
+    service: kafka
+    probe: kafka-apiversions
+    match: ^220 mail\.tra
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: alpine:3.19@sha256:6baf43584bcb78f2e5847d1de515f23499913ac9f12bdf834811a3145eb11ca1
+      detail: draft from tools/observe; review before merging
+  - id: postfix-draft-10
+    service: zookeeper
+    probe: zookeeper-srvr
+    match: ^220 mail\.tra
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: alpine:3.19@sha256:6baf43584bcb78f2e5847d1de515f23499913ac9f12bdf834811a3145eb11ca1
+      detail: draft from tools/observe; review before merging
+  - id: postfix-draft-11
+    service: ldap
+    probe: ldap-rootdse
+    match: 221 (\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: alpine:3.19@sha256:6baf43584bcb78f2e5847d1de515f23499913ac9f12bdf834811a3145eb11ca1
+      detail: draft from tools/observe; review before merging
+  - id: postfix-draft-12
+    service: dns
+    probe: dns-version-bind
+    match: ^220 mail\.tra
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: alpine:3.19@sha256:6baf43584bcb78f2e5847d1de515f23499913ac9f12bdf834811a3145eb11ca1
+      detail: draft from tools/observe; review before merging
+  - id: postfix-draft-13
+    service: smb
+    probe: smb-negotiate
+    match: ^220 mail\.tra
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: alpine:3.19@sha256:6baf43584bcb78f2e5847d1de515f23499913ac9f12bdf834811a3145eb11ca1
+      detail: draft from tools/observe; review before merging

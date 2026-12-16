@@ -1,0 +1,42 @@
+# Container image registries that speak the registry HTTP API version 2:
+# CNCF Distribution (the "registry" image) and the many registries built on
+# it or compatible with it. A registry says nothing about itself at "/"
+# (Distribution answers 200 with no content), so it is found by the check
+# the OCI Distribution Specification defines for the purpose, GET /v2/:
+# https://github.com/opencontainers/distribution-spec/blob/main/spec.md
+# Every answer under /v2/ carries the header
+# "Docker-Distribution-Api-Version: registry/2.0", whether or not the
+# registry asks for sign-in. The header names the API, not the product
+# behind it, and no version is stated, so the entry reports a registry
+# and, as extra information, whether the API answered without sign-in:
+# an open registry lets anyone list and pull its images.
+# Observed: CNCF Distribution 2.8.3 and 3.1.4 from the official image, each
+# open and with basic authentication switched on
+# (see db/observations/distribution-*.yaml).
+family: distribution
+observed:
+  - image: registry:2@sha256:a3d8aaa63ed8681a604f1dea0aa03f100d5895b6a58ace528858a7b332415373
+    version: CNCF Distribution 2.8.3 (registry github.com/docker/distribution 2.8.3)
+    date: "2026-12-15"
+    notes: observed open, and with REGISTRY_AUTH=htpasswd (the registry created its own throwaway account)
+  - image: registry:3@sha256:478f5cb50b0be69cec368703677c25cfc92f69b47dc35ad0d79f797f461f00d2
+    version: CNCF Distribution 3.1.4 (registry github.com/distribution/distribution/v3 3.1.4)
+    date: "2026-12-15"
+    notes: observed open, and with REGISTRY_AUTH=htpasswd
+fingerprints:
+  - id: registry-api-v2
+    service: http
+    probe: http-get-v2
+    part: header:Docker-Distribution-Api-Version
+    layer: application
+    match: '^registry/2\.0$'
+    product: Container image registry
+    details:
+      - match: '^HTTP/1\.[01] 200 '
+        text: registry API v2 answers without sign-in
+      - match: '(?i)^HTTP/1\.[01] 401 [^\r\n]*\r\n(?:[^\r\n]+\r\n)*?WWW-Authenticate: ([A-Za-z]+)'
+        text: registry API v2 asks for sign-in ($1)
+    source:
+      kind: observed
+      image: registry:2@sha256:a3d8aaa63ed8681a604f1dea0aa03f100d5895b6a58ace528858a7b332415373
+      detail: 'GET /v2/ answered 200 "{}" with "Docker-Distribution-Api-Version: registry/2.0"; with authentication on, 401 with the same header and "Www-Authenticate: Basic". The same on registry:3@sha256:478f5cb50b0be69cec368703677c25cfc92f69b47dc35ad0d79f797f461f00d2.'

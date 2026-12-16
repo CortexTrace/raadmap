@@ -1,0 +1,99 @@
+# OpenSSH, identified from the identification string the server sends first
+# (RFC 4253 section 4.2: "SSH-protoversion-softwareversion SP comments").
+# Observed: OpenSSH 9.7p1 and 9.6p1 as packaged by Alpine Linux 3.20 and
+# 3.19, and the builds of Debian 12, Debian 13 and Ubuntu 24.04, each
+# installed into the distribution's base image at observation time
+# (see db/observations/openssh-*.yaml). Alpine's build omits the portable
+# "p1" suffix and the comment field. Debian's and Ubuntu's builds put
+# "<Distribution>-<package revision>" in the comment field, which is how
+# the entries below read the operating system; a Debian stable update's
+# revision ends in "+deb<release>u<n>", which also gives the release.
+#
+# What the scanner reports about an SSH server beyond these entries (the
+# protocol version, the comment, the distribution and package revision and
+# the algorithm lists of the key exchange message) is read in code, in
+# internal/probe/sshmsg, from the same answers.
+family: openssh
+observed:
+  - image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+    version: OpenSSH 9.7p1 (Alpine package openssh-server-9.7_p1-r6)
+    date: "2026-12-14"
+  - image: alpine:3.19@sha256:6baf43584bcb78f2e5847d1de515f23499913ac9f12bdf834811a3145eb11ca1
+    version: OpenSSH 9.6p1 (Alpine package openssh-server-9.6_p1-r3)
+    date: "2026-12-14"
+  - image: debian:bookworm-slim@sha256:60eac759739651111db372c07be67863818726f754804b8707c90979bda511df
+    version: OpenSSH 9.2p1 (Debian 12 package openssh-server 1:9.2p1-2+deb12u10)
+    date: "2026-12-15"
+  - image: debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+    version: OpenSSH 10.0p2 (Debian 13 package openssh-server 1:10.0p1-7+deb13u4)
+    date: "2026-12-15"
+    notes: observed three times; with PerSourcePenalties off (every probe answered), at its default (refused part-way through the collector's run) and with a one-second threshold (refused from the second connection on)
+  - image: ubuntu:24.04@sha256:fe81560990fae86dc4743202b2cb4d3df98d0bcf949173cecef15ce1127ef852
+    version: OpenSSH 9.6p1 (Ubuntu 24.04 package openssh-server 1:9.6p1-3ubuntu13.20)
+    date: "2026-12-15"
+fingerprints:
+  # A Debian stable update: the package revision names the release.
+  - id: openssh-debian-release-banner
+    service: ssh
+    probe: greeting
+    match: '^SSH-(?:2\.0|1\.99)-OpenSSH_([0-9][A-Za-z0-9.]*) Debian-[!-~]*\+deb([0-9]{1,2})u[0-9]+[!-~]*\r?\n'
+    product: OpenSSH
+    version: $1
+    os: Debian $2
+    source:
+      kind: observed
+      image: debian:bookworm-slim@sha256:60eac759739651111db372c07be67863818726f754804b8707c90979bda511df
+      detail: '"SSH-2.0-OpenSSH_9.2p1 Debian-2+deb12u10" on Debian 12; "SSH-2.0-OpenSSH_10.0p2 Debian-7+deb13u4" on debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 (Debian 13). In both the number after "+deb" is the release.'
+  # Any other Debian build, for example one from testing, whose revision
+  # carries no release ("Debian-4").
+  - id: openssh-debian-banner
+    service: ssh
+    probe: greeting
+    match: '^SSH-(?:2\.0|1\.99)-OpenSSH_([0-9][A-Za-z0-9.]*) Debian-[!-~]+\r?\n'
+    product: OpenSSH
+    version: $1
+    os: Debian
+    source:
+      kind: observed
+      image: debian:bookworm-slim@sha256:60eac759739651111db372c07be67863818726f754804b8707c90979bda511df
+      detail: The comment field of Debian's build starts "Debian-", as observed on Debian 12 and Debian 13.
+  - id: openssh-ubuntu-banner
+    service: ssh
+    probe: greeting
+    match: '^SSH-(?:2\.0|1\.99)-OpenSSH_([0-9][A-Za-z0-9.]*) Ubuntu-[!-~]+\r?\n'
+    product: OpenSSH
+    version: $1
+    os: Ubuntu
+    source:
+      kind: observed
+      image: ubuntu:24.04@sha256:fe81560990fae86dc4743202b2cb4d3df98d0bcf949173cecef15ce1127ef852
+      detail: '"SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.20". The revision is the package revision; it does not name the Ubuntu release.'
+  - id: openssh-banner
+    service: ssh
+    probe: greeting
+    match: '^SSH-(?:2\.0|1\.99)-OpenSSH_([0-9][A-Za-z0-9.]*)(?:[ -][^\r\n]*)?\r?\n'
+    product: OpenSSH
+    version: $1
+    source:
+      kind: observed
+      image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+      detail: '"SSH-2.0-OpenSSH_9.7"; "SSH-2.0-OpenSSH_9.6" on alpine:3.19. Server package installed with apk at start.'
+  # sshd turning an address away. From OpenSSH 9.8 the server counts a
+  # penalty against an address whose connections end without a sign-in
+  # (PerSourcePenalties, on by default) and, once the penalty passes its
+  # threshold, answers every new connection from that address with this
+  # line instead of its identification string. One RaadMap scan makes two
+  # connections to an SSH port and stays far below the threshold; repeated
+  # scans, or other tools run from the same address, can cross it.
+  - id: openssh-source-penalty
+    service: ssh
+    probe: greeting
+    match: '^Not allowed at this time\r\n$'
+    product: OpenSSH
+    details:
+      - match: '^Not allowed at this time'
+        text: refusing this address for now (PerSourcePenalties, OpenSSH 9.8 or later)
+    source:
+      kind: observed
+      image: debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+      detail: 'OpenSSH 10.0p2 answered "Not allowed at this time" in place of its identification string: at its default settings from about the twentieth connection that ended without a sign-in (db/observations/openssh-debian-13-default.yaml), and from the second connection with the threshold set to one second (openssh-debian-13-refusing.yaml). The option and its release are in sshd_config(5) and the OpenSSH 9.8 release notes.'

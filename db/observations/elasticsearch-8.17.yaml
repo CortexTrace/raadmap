@@ -1,0 +1,151 @@
+# Observation by RaadMap's collector. Answers are quoted from the service
+# itself (untrusted). A contributor checks each draft before it moves into
+# db/elasticsearch.yaml with source {kind: observed, image: elasticsearch:8.17.0@sha256:0681af5779b516b0652df86aa1db52e225f2d4e68bb3a3099534377b7f788739}.
+image: elasticsearch:8.17.0@sha256:0681af5779b516b0652df86aa1db52e225f2d4e68bb3a3099534377b7f788739
+version: elasticsearch-8.17.0.jar
+date: "2026-12-14"
+collector: tools/observe 0.1.0-dev
+family: elasticsearch
+setup:
+  port: 9200
+  env_keys:
+    - discovery.type
+    - xpack.security.enabled
+    - ES_JAVA_OPTS
+answers:
+  - probe: http-get
+    bytes: 647
+    data: 'HTTP/1.1 200 OK\r\nX-elastic-product: Elasticsearch\r\ncontent-type: application/json\r\ncontent-length: 541\r\n\r\n{\n  "name" : "09d33cf74be2",\n  "cluster_name" : "docker-cluster",\n  "cluster_uuid" : "zzuYPcOpTyGy1WML4a4AKw",\n  "version" : {\n    "number" : "8.17.0",\n    "build_flavor" : "default",\n    "build_type" : "docker",\n    "build_hash" : "2b6a7fed44faa321997703718f07ee0420804b41",\n    "build_date" : "2024-12-11T12:08:05.663969764Z",\n    "build_snapshot" : false,\n    "lucene_version" : "9.12.0",\n    "minimum_wire_compatibility_version" : "7.17.0",\n    "minimum_index_compatibility_version" : "7.0.0"\n  },\n  "tagline" : "You Know, for Search"\n}\n'
+  - probe: http-get-version
+    bytes: 484
+    data: 'HTTP/1.1 404 Not Found\r\nX-elastic-product: Elasticsearch\r\ncontent-type: application/json\r\ncontent-length: 371\r\n\r\n{"error":{"root_cause":[{"type":"index_not_found_exception","reason":"no such index [version]","resource.type":"index_or_alias","resource.id":"version","index_uuid":"_na_","index":"version"}],"type":"index_not_found_exception","reason":"no such index [version]","resource.type":"index_or_alias","resource.id":"version","index_uuid":"_na_","index":"version"},"status":404}'
+  - probe: http-get-api-health
+    bytes: 237
+    data: 'HTTP/1.1 405 Method Not Allowed\r\nAllow: POST\r\nX-elastic-product: Elasticsearch\r\ncontent-type: application/json\r\ncontent-length: 102\r\n\r\n{"error":"Incorrect HTTP method for uri [/api/health] and method [GET], allowed: [POST]","status":405}'
+  - probe: http-get-api-version
+    bytes: 238
+    data: 'HTTP/1.1 405 Method Not Allowed\r\nAllow: POST\r\nX-elastic-product: Elasticsearch\r\ncontent-type: application/json\r\ncontent-length: 103\r\n\r\n{"error":"Incorrect HTTP method for uri [/api/version] and method [GET], allowed: [POST]","status":405}'
+  - probe: http-get-api-v1-version
+    bytes: 185
+    data: 'HTTP/1.1 400 Bad Request\r\nX-elastic-product: Elasticsearch\r\ncontent-type: application/json\r\ncontent-length: 71\r\n\r\n{"error":"no handler found for uri [/api/v1/version] and method [GET]"}'
+  - probe: http-get-vault-health
+    bytes: 184
+    data: 'HTTP/1.1 400 Bad Request\r\nX-elastic-product: Elasticsearch\r\ncontent-type: application/json\r\ncontent-length: 70\r\n\r\n{"error":"no handler found for uri [/v1/sys/health] and method [GET]"}'
+  - probe: http-get-consul-version
+    bytes: 187
+    data: 'HTTP/1.1 400 Bad Request\r\nX-elastic-product: Elasticsearch\r\ncontent-type: application/json\r\ncontent-length: 73\r\n\r\n{"error":"no handler found for uri [/v1/agent/version] and method [GET]"}'
+  - probe: redis-info
+    bytes: 318
+    data: 'HTTP/1.0 400 Bad Request\r\nX-elastic-product: Elasticsearch\r\ncontent-type: application/json\r\ncontent-length: 203\r\n\r\n{"error":{"root_cause":[{"type":"illegal_argument_exception","reason":"text is empty (possibly HTTP/0.9)"}],"type":"illegal_argument_exception","reason":"text is empty (possibly HTTP/0.9)"},"status":400}'
+  - probe: memcached-version
+    bytes: 318
+    data: 'HTTP/1.0 400 Bad Request\r\nX-elastic-product: Elasticsearch\r\ncontent-type: application/json\r\ncontent-length: 203\r\n\r\n{"error":{"root_cause":[{"type":"illegal_argument_exception","reason":"text is empty (possibly HTTP/0.9)"}],"type":"illegal_argument_exception","reason":"text is empty (possibly HTTP/0.9)"},"status":400}'
+  - probe: ldap-rootdse
+    bytes: 328
+    data: 'HTTP/1.0 400 Bad Request\r\nX-elastic-product: Elasticsearch\r\ncontent-type: application/json\r\ncontent-length: 213\r\n\r\n{"error":{"root_cause":[{"type":"illegal_argument_exception","reason":"Illegal character in request line: 0x0"}],"type":"illegal_argument_exception","reason":"Illegal character in request line: 0x0"},"status":400}'
+matches:
+  - probe: http-get
+    fingerprint_id: http-generic
+    product: HTTP server
+    generic: true
+drafts:
+  - id: elasticsearch-draft-1
+    service: http
+    probe: http-get
+    match: '    "number" : "(\d+(?:\.\d+)+)'
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: elasticsearch:8.17.0@sha256:0681af5779b516b0652df86aa1db52e225f2d4e68bb3a3099534377b7f788739
+      detail: draft from tools/observe; review before merging
+  - id: elasticsearch-draft-2
+    service: http
+    probe: http-get-version
+    match: ^HTTP/1\.1 404
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: elasticsearch:8.17.0@sha256:0681af5779b516b0652df86aa1db52e225f2d4e68bb3a3099534377b7f788739
+      detail: draft from tools/observe; review before merging
+  - id: elasticsearch-draft-3
+    service: http
+    probe: http-get-api-health
+    match: ^HTTP/1\.1 405
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: elasticsearch:8.17.0@sha256:0681af5779b516b0652df86aa1db52e225f2d4e68bb3a3099534377b7f788739
+      detail: draft from tools/observe; review before merging
+  - id: elasticsearch-draft-4
+    service: http
+    probe: http-get-api-version
+    match: ^HTTP/1\.1 405
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: elasticsearch:8.17.0@sha256:0681af5779b516b0652df86aa1db52e225f2d4e68bb3a3099534377b7f788739
+      detail: draft from tools/observe; review before merging
+  - id: elasticsearch-draft-5
+    service: http
+    probe: http-get-api-v1-version
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: elasticsearch:8.17.0@sha256:0681af5779b516b0652df86aa1db52e225f2d4e68bb3a3099534377b7f788739
+      detail: draft from tools/observe; review before merging
+  - id: elasticsearch-draft-6
+    service: http
+    probe: http-get-vault-health
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: elasticsearch:8.17.0@sha256:0681af5779b516b0652df86aa1db52e225f2d4e68bb3a3099534377b7f788739
+      detail: draft from tools/observe; review before merging
+  - id: elasticsearch-draft-7
+    service: http
+    probe: http-get-consul-version
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: elasticsearch:8.17.0@sha256:0681af5779b516b0652df86aa1db52e225f2d4e68bb3a3099534377b7f788739
+      detail: draft from tools/observe; review before merging
+  - id: elasticsearch-draft-8
+    service: redis
+    probe: redis-info
+    match: \{"error":\{"root_cause":\[\{"type":"illegal_argument_exception","reason":"text is empty \(possibly HTTP/(\d+(?:\.\d+)+)
+    product: HTTP
+    version: $1
+    source:
+      kind: observed
+      image: elasticsearch:8.17.0@sha256:0681af5779b516b0652df86aa1db52e225f2d4e68bb3a3099534377b7f788739
+      detail: draft from tools/observe; review before merging
+  - id: elasticsearch-draft-9
+    service: memcached
+    probe: memcached-version
+    match: \{"error":\{"root_cause":\[\{"type":"illegal_argument_exception","reason":"text is empty \(possibly HTTP/(\d+(?:\.\d+)+)
+    product: HTTP
+    version: $1
+    source:
+      kind: observed
+      image: elasticsearch:8.17.0@sha256:0681af5779b516b0652df86aa1db52e225f2d4e68bb3a3099534377b7f788739
+      detail: draft from tools/observe; review before merging
+  - id: elasticsearch-draft-17
+    service: ldap
+    probe: ldap-rootdse
+    match: ^HTTP/1\.0 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: elasticsearch:8.17.0@sha256:0681af5779b516b0652df86aa1db52e225f2d4e68bb3a3099534377b7f788739
+      detail: draft from tools/observe; review before merging

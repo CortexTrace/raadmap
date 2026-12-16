@@ -1,0 +1,23 @@
+# gunicorn, the WSGI server, identified from its Server header, which
+# carries no version in the releases observed. Observed: gunicorn 23.0.0
+# and 20.1.0 serving a minimal WSGI application
+# (tools/observe/recipes/gunicorn), installed with pip into the official
+# python image at start (see db/observations/gunicorn-*.yaml).
+family: gunicorn
+observed:
+  - image: python:3.12-alpine@sha256:1b668429b3511ab407d8e00648891631b0b1a4d7e15e3ca70f38ab5b91ad4ab4
+    version: gunicorn 23.0.0 (pip gunicorn==23.0.0)
+    date: "2026-12-14"
+  - image: python:3.12-alpine@sha256:1b668429b3511ab407d8e00648891631b0b1a4d7e15e3ca70f38ab5b91ad4ab4
+    version: gunicorn 20.1.0 (pip gunicorn==20.1.0)
+    date: "2026-12-14"
+fingerprints:
+  - id: gunicorn-server-header
+    service: http
+    probe: http-get
+    match: '(?im)^Server: gunicorn\r?$'
+    product: gunicorn
+    source:
+      kind: observed
+      image: python:3.12-alpine@sha256:1b668429b3511ab407d8e00648891631b0b1a4d7e15e3ca70f38ab5b91ad4ab4
+      detail: '"Server: gunicorn"; identical with gunicorn 20.1.0.'

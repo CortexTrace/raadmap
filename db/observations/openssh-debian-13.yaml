@@ -1,0 +1,251 @@
+# Observation by RaadMap's collector. Answers are quoted from the service
+# itself (untrusted). A contributor checks each draft before it moves into
+# db/openssh.yaml with source {kind: observed, image: debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0}.
+image: debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+version: "openssh-server\t1:10.0p1-7+deb13u4"
+date: "2026-12-15"
+collector: tools/observe 0.1.0-dev
+family: openssh
+setup:
+  port: 22
+  command:
+    - sh
+    - -c
+    - apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends openssh-server >/dev/null && mkdir -p /run/sshd && ssh-keygen -A && exec /usr/sbin/sshd -D -e -o PerSourcePenalties=no
+detail:
+  info: Debian-7+deb13u4; protocol 2.0
+  ssh:
+    ciphers:
+      - chacha20-poly1305@openssh.com
+      - aes128-gcm@openssh.com
+      - aes256-gcm@openssh.com
+      - aes128-ctr
+      - aes192-ctr
+      - aes256-ctr
+    comment: Debian-7+deb13u4
+    compression:
+      - none
+      - zlib@openssh.com
+    distribution: Debian
+    host_keys:
+      - rsa-sha2-512
+      - rsa-sha2-256
+      - ecdsa-sha2-nistp256
+      - ssh-ed25519
+    key_exchange:
+      - mlkem768x25519-sha256
+      - sntrup761x25519-sha512
+      - sntrup761x25519-sha512@openssh.com
+      - curve25519-sha256
+      - curve25519-sha256@libssh.org
+      - ecdh-sha2-nistp256
+      - ecdh-sha2-nistp384
+      - ecdh-sha2-nistp521
+      - ext-info-s
+      - kex-strict-s-v00@openssh.com
+    macs:
+      - umac-64-etm@openssh.com
+      - umac-128-etm@openssh.com
+      - hmac-sha2-256-etm@openssh.com
+      - hmac-sha2-512-etm@openssh.com
+      - hmac-sha1-etm@openssh.com
+      - umac-64@openssh.com
+      - umac-128@openssh.com
+      - hmac-sha2-256
+      - hmac-sha2-512
+      - hmac-sha1
+    package_revision: 7+deb13u4
+    protocol: "2.0"
+    software: OpenSSH_10.0p2
+answers:
+  - probe: greeting
+    bytes: 41
+    data: SSH-2.0-OpenSSH_10.0p2 Debian-7+deb13u4\r\n
+  - probe: ssh-kexinit
+    bytes: 1081
+    data: SSH-2.0-OpenSSH_10.0p2 Debian-7+deb13u4\r\n\x00\x00\x04\x0c\t\x14\xe2"\x85\xb0+\xf6\xca\x7f\x81\xa2\xa6\xa0\x1d\xa4dI\x00\x00\x00\xdfmlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,ext-info-s,kex-strict-s-v00@openssh.com\x00\x00\x009rsa-sha2-512,rsa-sha2-256,ecdsa-sha2-nistp256,ssh-ed25519\x00\x00\x00lchacha20-poly1305@openssh.com,aes128-gcm@openssh.com,aes256-gcm@openssh.com,aes128-ctr,aes192-ctr,aes256-ctr\x00\x00\x00lchacha20-poly1305@openssh.com,aes128-gcm@openssh.com,aes256-gcm@openssh.com,aes128-ctr,aes192-ctr,aes256-ctr\x00\x00\x00\xd5umac-64-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com,hmac-sha1-etm@openssh.com,umac-64@openssh.com,umac-128@openssh.com,hmac-sha2-256,hmac-sha2-512,hmac-sha1\x00\x00\x00\xd5umac-64-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com,hmac-sha1-etm@openssh.com,umac-64@openssh.com,umac-128@openssh.com,hmac-sha2-256,hmac-sha2-512,hmac-sha1\x00\x00\x00\x15none,zlib@openssh.com\x00\x00\x00\x15none,zlib@openssh.com\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00
+  - probe: http-get
+    bytes: 77
+    data: SSH-2.0-OpenSSH_10.0p2 Debian-7+deb13u4\r\nInvalid SSH identification string.\r\n
+  - probe: redis-info
+    bytes: 77
+    data: SSH-2.0-OpenSSH_10.0p2 Debian-7+deb13u4\r\nInvalid SSH identification string.\r\n
+  - probe: memcached-version
+    bytes: 77
+    data: SSH-2.0-OpenSSH_10.0p2 Debian-7+deb13u4\r\nInvalid SSH identification string.\r\n
+  - probe: postgres-startup
+    bytes: 77
+    data: SSH-2.0-OpenSSH_10.0p2 Debian-7+deb13u4\r\nInvalid SSH identification string.\r\n
+  - probe: mqtt-connect
+    bytes: 77
+    data: SSH-2.0-OpenSSH_10.0p2 Debian-7+deb13u4\r\nInvalid SSH identification string.\r\n
+  - probe: mongodb-hello
+    bytes: 77
+    data: SSH-2.0-OpenSSH_10.0p2 Debian-7+deb13u4\r\nInvalid SSH identification string.\r\n
+  - probe: amqp-header
+    bytes: 77
+    data: SSH-2.0-OpenSSH_10.0p2 Debian-7+deb13u4\r\nInvalid SSH identification string.\r\n
+  - probe: bolt-handshake
+    bytes: 77
+    data: SSH-2.0-OpenSSH_10.0p2 Debian-7+deb13u4\r\nInvalid SSH identification string.\r\n
+  - probe: kafka-apiversions
+    bytes: 77
+    data: SSH-2.0-OpenSSH_10.0p2 Debian-7+deb13u4\r\nInvalid SSH identification string.\r\n
+  - probe: zookeeper-srvr
+    bytes: 41
+    data: SSH-2.0-OpenSSH_10.0p2 Debian-7+deb13u4\r\n
+  - probe: ldap-rootdse
+    bytes: 77
+    data: SSH-2.0-OpenSSH_10.0p2 Debian-7+deb13u4\r\nInvalid SSH identification string.\r\n
+  - probe: dns-version-bind
+    bytes: 77
+    data: SSH-2.0-OpenSSH_10.0p2 Debian-7+deb13u4\r\nInvalid SSH identification string.\r\n
+  - probe: smb-negotiate
+    bytes: 77
+    data: SSH-2.0-OpenSSH_10.0p2 Debian-7+deb13u4\r\nInvalid SSH identification string.\r\n
+matches:
+  - probe: greeting
+    fingerprint_id: openssh-banner
+    product: OpenSSH
+    version: 10.0p2
+drafts:
+  - id: openssh-draft-1
+    service: ssh
+    probe: ssh-kexinit
+    match: SSH-(\d+(?:\.\d+)+)
+    product: SSH-
+    version: $1
+    source:
+      kind: observed
+      image: debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+      detail: draft from tools/observe; review before merging
+  - id: openssh-draft-2
+    service: http
+    probe: http-get
+    match: SSH-(\d+(?:\.\d+)+)
+    product: SSH-
+    version: $1
+    source:
+      kind: observed
+      image: debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+      detail: draft from tools/observe; review before merging
+  - id: openssh-draft-3
+    service: redis
+    probe: redis-info
+    match: SSH-(\d+(?:\.\d+)+)
+    product: SSH-
+    version: $1
+    source:
+      kind: observed
+      image: debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+      detail: draft from tools/observe; review before merging
+  - id: openssh-draft-4
+    service: memcached
+    probe: memcached-version
+    match: SSH-(\d+(?:\.\d+)+)
+    product: SSH-
+    version: $1
+    source:
+      kind: observed
+      image: debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+      detail: draft from tools/observe; review before merging
+  - id: openssh-draft-5
+    service: postgresql
+    probe: postgres-startup
+    match: SSH-(\d+(?:\.\d+)+)
+    product: SSH-
+    version: $1
+    source:
+      kind: observed
+      image: debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+      detail: draft from tools/observe; review before merging
+  - id: openssh-draft-6
+    service: mqtt
+    probe: mqtt-connect
+    match: SSH-(\d+(?:\.\d+)+)
+    product: SSH-
+    version: $1
+    source:
+      kind: observed
+      image: debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+      detail: draft from tools/observe; review before merging
+  - id: openssh-draft-7
+    service: mongodb
+    probe: mongodb-hello
+    match: SSH-(\d+(?:\.\d+)+)
+    product: SSH-
+    version: $1
+    source:
+      kind: observed
+      image: debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+      detail: draft from tools/observe; review before merging
+  - id: openssh-draft-8
+    service: amqp
+    probe: amqp-header
+    match: SSH-(\d+(?:\.\d+)+)
+    product: SSH-
+    version: $1
+    source:
+      kind: observed
+      image: debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+      detail: draft from tools/observe; review before merging
+  - id: openssh-draft-9
+    service: bolt
+    probe: bolt-handshake
+    match: SSH-(\d+(?:\.\d+)+)
+    product: SSH-
+    version: $1
+    source:
+      kind: observed
+      image: debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+      detail: draft from tools/observe; review before merging
+  - id: openssh-draft-10
+    service: kafka
+    probe: kafka-apiversions
+    match: SSH-(\d+(?:\.\d+)+)
+    product: SSH-
+    version: $1
+    source:
+      kind: observed
+      image: debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+      detail: draft from tools/observe; review before merging
+  - id: openssh-draft-11
+    service: zookeeper
+    probe: zookeeper-srvr
+    match: SSH-(\d+(?:\.\d+)+)
+    product: SSH-
+    version: $1
+    source:
+      kind: observed
+      image: debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+      detail: draft from tools/observe; review before merging
+  - id: openssh-draft-12
+    service: ldap
+    probe: ldap-rootdse
+    match: SSH-(\d+(?:\.\d+)+)
+    product: SSH-
+    version: $1
+    source:
+      kind: observed
+      image: debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+      detail: draft from tools/observe; review before merging
+  - id: openssh-draft-13
+    service: dns
+    probe: dns-version-bind
+    match: SSH-(\d+(?:\.\d+)+)
+    product: SSH-
+    version: $1
+    source:
+      kind: observed
+      image: debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+      detail: draft from tools/observe; review before merging
+  - id: openssh-draft-14
+    service: smb
+    probe: smb-negotiate
+    match: SSH-(\d+(?:\.\d+)+)
+    product: SSH-
+    version: $1
+    source:
+      kind: observed
+      image: debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+      detail: draft from tools/observe; review before merging

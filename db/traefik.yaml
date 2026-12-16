@@ -1,0 +1,29 @@
+# Traefik, identified from GET /api/version on the "traefik" entry point,
+# which serves the API and dashboard when api.insecure is set
+# (https://doc.traefik.io/traefik/reference/install-configuration/api-dashboard/).
+# Traefik's ordinary entry points answer an unrouted request with Go's
+# plain "404 page not found", which many Go servers send, so a Traefik
+# entry point without the API is reported as a generic HTTP server.
+# Observed: Traefik 3.3.7 and 2.11.66, web entry point and API entry point
+# (see db/observations/traefik-*.yaml).
+family: traefik
+observed:
+  - image: traefik:v3.3@sha256:2cd5cc75530c8d07ae0587c743d23eb30cae2436d07017a5ff78498b1a43d09f
+    version: Traefik 3.3.7
+    date: "2026-12-14"
+    notes: --api.insecure=true --entrypoints.web.address=:80
+  - image: traefik:v2.11@sha256:fb671270f445d42d7b6279521f3667cdb8f80ee6806a645ac4de65d718440759
+    version: Traefik 2.11.66
+    date: "2026-12-14"
+    notes: --api.insecure=true --entrypoints.web.address=:80
+fingerprints:
+  - id: traefik-api-version
+    service: http
+    probe: http-get-api-version
+    match: '(?s)^HTTP/1\.[01] 200 .*?\r\n\r\n\{"Version":"([0-9][0-9.]*)","Codename":"[a-z]+"'
+    product: Traefik
+    version: $1
+    source:
+      kind: observed
+      image: traefik:v3.3@sha256:2cd5cc75530c8d07ae0587c743d23eb30cae2436d07017a5ff78498b1a43d09f
+      detail: '{"Version":"3.3.7","Codename":"saintnectaire",...}; "2.11.66" with codename "mimolette" on traefik:v2.11@sha256:fb671270f445d42d7b6279521f3667cdb8f80ee6806a645ac4de65d718440759.'

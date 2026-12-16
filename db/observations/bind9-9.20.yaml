@@ -1,0 +1,27 @@
+# Observation by RaadMap's collector. Answers are quoted from the service
+# itself (untrusted). A contributor checks each draft before it moves into
+# db/bind.yaml with source {kind: observed, image: internetsystemsconsortium/bind9:9.20@sha256:978201d91548ec63c3b1c1befd5e6a3c9fa127f79f9058fd82d8e3493fe90ce1}.
+image: internetsystemsconsortium/bind9:9.20@sha256:978201d91548ec63c3b1c1befd5e6a3c9fa127f79f9058fd82d8e3493fe90ce1
+version: BIND 9.20.31 (Stable Release) <id:485b4d8>
+date: "2026-12-14"
+collector: tools/observe 0.1.0-dev
+family: bind
+setup:
+  port: 53
+  platform: linux/amd64
+answers:
+  - probe: dns-version-bind
+    bytes: 66
+    data: \x00@TM\x84\x00\x00\x01\x00\x01\x00\x01\x00\x00\x07version\x04bind\x00\x00\x10\x00\x03\xc0\x0c\x00\x10\x00\x03\x00\x00\x00\x00\x00\x08\x079.20.31\xc0\x0c\x00\x02\x00\x03\x00\x00\x00\x00\x00\x02\xc0\x0c
+matches: []
+drafts:
+  - id: bind-draft-12
+    service: dns
+    probe: dns-version-bind
+    match: \x00@TM\x84\x00\x00\x01\x00\x01\x00\x01\x00\x00\x07version\x04bind\x00\x00\x10\x00\x03\xc0\x0c\x00\x10\x00\x03\x00\x00\x00\x00\x00\x08\x07(\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: internetsystemsconsortium/bind9:9.20@sha256:978201d91548ec63c3b1c1befd5e6a3c9fa127f79f9058fd82d8e3493fe90ce1
+      detail: draft from tools/observe; review before merging

@@ -1,0 +1,31 @@
+# Squid, identified from the Server header of the error page it returns
+# when a client sends an origin-form request (GET /) to the proxy port.
+# Observed: Squid 6.13 in Canonical's ubuntu/squid image
+# (see db/observations/squid-ubuntu.yaml).
+family: squid
+observed:
+  - image: ubuntu/squid:latest@sha256:6a097f68bae708cedbabd6188d68c7e2e7a38cedd05a176e1cc0ba29e3bbe029
+    version: Squid Cache 6.13
+    date: "2026-12-14"
+fingerprints:
+  - id: squid-server-header
+    service: http-proxy
+    probe: http-get
+    match: '(?im)^Server: squid/([0-9][0-9.]*)'
+    product: Squid
+    version: $1
+    source:
+      kind: observed
+      image: ubuntu/squid:latest@sha256:6a097f68bae708cedbabd6188d68c7e2e7a38cedd05a176e1cc0ba29e3bbe029
+      detail: '400 Bad Request with "Server: squid/6.13" and "X-Squid-Error: ERR_INVALID_URL 0".'
+  # Squid configured with httpd_suppress_version_string still marks its
+  # error pages with the X-Squid-Error header.
+  - id: squid-error-header
+    service: http-proxy
+    probe: http-get
+    match: '(?im)^X-Squid-Error: '
+    product: Squid
+    source:
+      kind: observed
+      image: ubuntu/squid:latest@sha256:6a097f68bae708cedbabd6188d68c7e2e7a38cedd05a176e1cc0ba29e3bbe029
+      detail: 'X-Squid-Error header on the proxy error page.'

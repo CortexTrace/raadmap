@@ -1,0 +1,203 @@
+# Observation by RaadMap's collector. Answers are quoted from the service
+# itself (untrusted). A contributor checks each draft before it moves into
+# db/dropbear.yaml with source {kind: observed, image: alpine:3.19@sha256:6baf43584bcb78f2e5847d1de515f23499913ac9f12bdf834811a3145eb11ca1}.
+image: alpine:3.19@sha256:6baf43584bcb78f2e5847d1de515f23499913ac9f12bdf834811a3145eb11ca1
+version: dropbear-2022.83-r4
+date: "2026-12-14"
+collector: tools/observe 0.1.0-dev
+family: dropbear
+setup:
+  port: 22
+  command:
+    - sh
+    - -c
+    - apk add --no-cache -q dropbear && exec dropbear -F -E -R -p 22
+answers:
+  - probe: greeting
+    bytes: 570
+    data: SSH-2.0-dropbear_2022.83\r\n\x00\x00\x02\x1c\x0b\x14\xcb\xbe\xcb\xd6\x97\xd3:\xbc\xf0\xe0\x97\xd5\x12wd\xec\x00\x00\x00\xd8curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group14-sha1,kexguess2@matt.ucc.asn.au,kex-strict-s-v00@openssh.com\x00\x00\x00<ssh-ed25519,ecdsa-sha2-nistp256,rsa-sha2-256,ssh-rsa,ssh-dss\x00\x00\x003chacha20-poly1305@openssh.com,aes128-ctr,aes256-ctr\x00\x00\x003chacha20-poly1305@openssh.com,aes128-ctr,aes256-ctr\x00\x00\x00\x17hmac-sha1,hmac-sha2-256\x00\x00\x00\x17hmac-sha1,hmac-sha2-256\x00\x00\x00\x15zlib@openssh.com,none\x00\x00\x00\x15zlib@openssh.com,none\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x99\xa1\xebd\xe3\xa5\xf9\xc9q\xf6\xf4
+  - probe: http-get
+    bytes: 570
+    data: SSH-2.0-dropbear_2022.83\r\n\x00\x00\x02\x1c\x0b\x14\xc7Z\x9eG\xbeP\x03\xdc\xe8\xc2`\x1a\xba?s\x8c\x00\x00\x00\xd8curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group14-sha1,kexguess2@matt.ucc.asn.au,kex-strict-s-v00@openssh.com\x00\x00\x00<ssh-ed25519,ecdsa-sha2-nistp256,rsa-sha2-256,ssh-rsa,ssh-dss\x00\x00\x003chacha20-poly1305@openssh.com,aes128-ctr,aes256-ctr\x00\x00\x003chacha20-poly1305@openssh.com,aes128-ctr,aes256-ctr\x00\x00\x00\x17hmac-sha1,hmac-sha2-256\x00\x00\x00\x17hmac-sha1,hmac-sha2-256\x00\x00\x00\x15zlib@openssh.com,none\x00\x00\x00\x15zlib@openssh.com,none\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00M\xf5\x9fV\xb3\xa3F\xab\x16\xb5\xd6
+  - probe: redis-info
+    bytes: 570
+    data: SSH-2.0-dropbear_2022.83\r\n\x00\x00\x02\x1c\x0b\x14UX\xfaR6o\x1c\xac\xf2\x96/>'\x9a\xa3\x9d\x00\x00\x00\xd8curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group14-sha1,kexguess2@matt.ucc.asn.au,kex-strict-s-v00@openssh.com\x00\x00\x00<ssh-ed25519,ecdsa-sha2-nistp256,rsa-sha2-256,ssh-rsa,ssh-dss\x00\x00\x003chacha20-poly1305@openssh.com,aes128-ctr,aes256-ctr\x00\x00\x003chacha20-poly1305@openssh.com,aes128-ctr,aes256-ctr\x00\x00\x00\x17hmac-sha1,hmac-sha2-256\x00\x00\x00\x17hmac-sha1,hmac-sha2-256\x00\x00\x00\x15zlib@openssh.com,none\x00\x00\x00\x15zlib@openssh.com,none\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\xf9"\x04\x99@Tj\x07\x95dz
+  - probe: memcached-version
+    bytes: 570
+    data: SSH-2.0-dropbear_2022.83\r\n\x00\x00\x02\x1c\x0b\x14\x8d\xf4\xd9\x8f\x94\x82E7\x1d\xbc+iV\xd4\x16s\x00\x00\x00\xd8curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group14-sha1,kexguess2@matt.ucc.asn.au,kex-strict-s-v00@openssh.com\x00\x00\x00<ssh-ed25519,ecdsa-sha2-nistp256,rsa-sha2-256,ssh-rsa,ssh-dss\x00\x00\x003chacha20-poly1305@openssh.com,aes128-ctr,aes256-ctr\x00\x00\x003chacha20-poly1305@openssh.com,aes128-ctr,aes256-ctr\x00\x00\x00\x17hmac-sha1,hmac-sha2-256\x00\x00\x00\x17hmac-sha1,hmac-sha2-256\x00\x00\x00\x15zlib@openssh.com,none\x00\x00\x00\x15zlib@openssh.com,none\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\xcb\xec%)\x1f\xfc\xc7\x18\xc6\xcd\xc2
+  - probe: postgres-startup
+    bytes: 570
+    data: SSH-2.0-dropbear_2022.83\r\n\x00\x00\x02\x1c\x0b\x14\x81\x89qN\x81o\x0e\x9a=\xea\xbe7\xdf\xfa\x1c\x8e\x00\x00\x00\xd8curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group14-sha1,kexguess2@matt.ucc.asn.au,kex-strict-s-v00@openssh.com\x00\x00\x00<ssh-ed25519,ecdsa-sha2-nistp256,rsa-sha2-256,ssh-rsa,ssh-dss\x00\x00\x003chacha20-poly1305@openssh.com,aes128-ctr,aes256-ctr\x00\x00\x003chacha20-poly1305@openssh.com,aes128-ctr,aes256-ctr\x00\x00\x00\x17hmac-sha1,hmac-sha2-256\x00\x00\x00\x17hmac-sha1,hmac-sha2-256\x00\x00\x00\x15zlib@openssh.com,none\x00\x00\x00\x15zlib@openssh.com,none\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\xb62=i'\xcf\xd1\x17h\xf9\x88
+  - probe: mqtt-connect
+    bytes: 570
+    data: SSH-2.0-dropbear_2022.83\r\n\x00\x00\x02\x1c\x0b\x14i\xa2\xb6v\xf5\xa4\xa23cu#0G\x15\x7f\x14\x00\x00\x00\xd8curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group14-sha1,kexguess2@matt.ucc.asn.au,kex-strict-s-v00@openssh.com\x00\x00\x00<ssh-ed25519,ecdsa-sha2-nistp256,rsa-sha2-256,ssh-rsa,ssh-dss\x00\x00\x003chacha20-poly1305@openssh.com,aes128-ctr,aes256-ctr\x00\x00\x003chacha20-poly1305@openssh.com,aes128-ctr,aes256-ctr\x00\x00\x00\x17hmac-sha1,hmac-sha2-256\x00\x00\x00\x17hmac-sha1,hmac-sha2-256\x00\x00\x00\x15zlib@openssh.com,none\x00\x00\x00\x15zlib@openssh.com,none\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x1e>\x8f\xee\xe1\xd6\xf3^\xdfG\xbc
+  - probe: mongodb-hello
+    bytes: 570
+    data: SSH-2.0-dropbear_2022.83\r\n\x00\x00\x02\x1c\x0b\x14'\\\x91\xac\xe9\xde\xa3\x14\x19\xe0\x8c\xa6\x1b\xaa\n\x85\x00\x00\x00\xd8curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group14-sha1,kexguess2@matt.ucc.asn.au,kex-strict-s-v00@openssh.com\x00\x00\x00<ssh-ed25519,ecdsa-sha2-nistp256,rsa-sha2-256,ssh-rsa,ssh-dss\x00\x00\x003chacha20-poly1305@openssh.com,aes128-ctr,aes256-ctr\x00\x00\x003chacha20-poly1305@openssh.com,aes128-ctr,aes256-ctr\x00\x00\x00\x17hmac-sha1,hmac-sha2-256\x00\x00\x00\x17hmac-sha1,hmac-sha2-256\x00\x00\x00\x15zlib@openssh.com,none\x00\x00\x00\x15zlib@openssh.com,none\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x007\x98\x89q\xd5\xfd\x95\x03\x19:g
+  - probe: amqp-header
+    bytes: 570
+    data: SSH-2.0-dropbear_2022.83\r\n\x00\x00\x02\x1c\x0b\x14T\xc9\x8c;\xeeh\xfa\xbb\x908O\xf8\xb2\xffOz\x00\x00\x00\xd8curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group14-sha1,kexguess2@matt.ucc.asn.au,kex-strict-s-v00@openssh.com\x00\x00\x00<ssh-ed25519,ecdsa-sha2-nistp256,rsa-sha2-256,ssh-rsa,ssh-dss\x00\x00\x003chacha20-poly1305@openssh.com,aes128-ctr,aes256-ctr\x00\x00\x003chacha20-poly1305@openssh.com,aes128-ctr,aes256-ctr\x00\x00\x00\x17hmac-sha1,hmac-sha2-256\x00\x00\x00\x17hmac-sha1,hmac-sha2-256\x00\x00\x00\x15zlib@openssh.com,none\x00\x00\x00\x15zlib@openssh.com,none\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x8e1\xae\x94M\x13'\xf7]\x98\xf3
+  - probe: bolt-handshake
+    bytes: 570
+    data: SSH-2.0-dropbear_2022.83\r\n\x00\x00\x02\x1c\x0b\x14\xe6:zzW\xeb.\xdf\xe6\xef\xdc\x7f\xe18\x11\xdb\x00\x00\x00\xd8curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group14-sha1,kexguess2@matt.ucc.asn.au,kex-strict-s-v00@openssh.com\x00\x00\x00<ssh-ed25519,ecdsa-sha2-nistp256,rsa-sha2-256,ssh-rsa,ssh-dss\x00\x00\x003chacha20-poly1305@openssh.com,aes128-ctr,aes256-ctr\x00\x00\x003chacha20-poly1305@openssh.com,aes128-ctr,aes256-ctr\x00\x00\x00\x17hmac-sha1,hmac-sha2-256\x00\x00\x00\x17hmac-sha1,hmac-sha2-256\x00\x00\x00\x15zlib@openssh.com,none\x00\x00\x00\x15zlib@openssh.com,none\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00`\x80\xb52\x8f\x86\x19\xa1\xe1-\xb1
+  - probe: kafka-apiversions
+    bytes: 570
+    data: SSH-2.0-dropbear_2022.83\r\n\x00\x00\x02\x1c\x0b\x14\xb7\xfcZ\xe3X\x13 \x04U *\xd7/\xc5vA\x00\x00\x00\xd8curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group14-sha1,kexguess2@matt.ucc.asn.au,kex-strict-s-v00@openssh.com\x00\x00\x00<ssh-ed25519,ecdsa-sha2-nistp256,rsa-sha2-256,ssh-rsa,ssh-dss\x00\x00\x003chacha20-poly1305@openssh.com,aes128-ctr,aes256-ctr\x00\x00\x003chacha20-poly1305@openssh.com,aes128-ctr,aes256-ctr\x00\x00\x00\x17hmac-sha1,hmac-sha2-256\x00\x00\x00\x17hmac-sha1,hmac-sha2-256\x00\x00\x00\x15zlib@openssh.com,none\x00\x00\x00\x15zlib@openssh.com,none\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\xe5\xa5\xfd\x8a\xedm\xfd\x18\xc4\xf5\x1e
+  - probe: zookeeper-srvr
+    bytes: 570
+    data: SSH-2.0-dropbear_2022.83\r\n\x00\x00\x02\x1c\x0b\x14\x04\x815\x95at+)\xaaQ\x1ee\x89\x89\x10\xcf\x00\x00\x00\xd8curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group14-sha1,kexguess2@matt.ucc.asn.au,kex-strict-s-v00@openssh.com\x00\x00\x00<ssh-ed25519,ecdsa-sha2-nistp256,rsa-sha2-256,ssh-rsa,ssh-dss\x00\x00\x003chacha20-poly1305@openssh.com,aes128-ctr,aes256-ctr\x00\x00\x003chacha20-poly1305@openssh.com,aes128-ctr,aes256-ctr\x00\x00\x00\x17hmac-sha1,hmac-sha2-256\x00\x00\x00\x17hmac-sha1,hmac-sha2-256\x00\x00\x00\x15zlib@openssh.com,none\x00\x00\x00\x15zlib@openssh.com,none\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00qr,.\x83\xaaVJ\\\x8e&
+  - probe: ldap-rootdse
+    bytes: 570
+    data: SSH-2.0-dropbear_2022.83\r\n\x00\x00\x02\x1c\x0b\x14\xbe\xccR7\xc9\x16dDu\xf8\xb7\xde\xa7\xae\x0f\x03\x00\x00\x00\xd8curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group14-sha1,kexguess2@matt.ucc.asn.au,kex-strict-s-v00@openssh.com\x00\x00\x00<ssh-ed25519,ecdsa-sha2-nistp256,rsa-sha2-256,ssh-rsa,ssh-dss\x00\x00\x003chacha20-poly1305@openssh.com,aes128-ctr,aes256-ctr\x00\x00\x003chacha20-poly1305@openssh.com,aes128-ctr,aes256-ctr\x00\x00\x00\x17hmac-sha1,hmac-sha2-256\x00\x00\x00\x17hmac-sha1,hmac-sha2-256\x00\x00\x00\x15zlib@openssh.com,none\x00\x00\x00\x15zlib@openssh.com,none\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\xd1\xa7\xb7\xbft\xfb\xa3\xc0\x8dj,
+  - probe: dns-version-bind
+    bytes: 570
+    data: SSH-2.0-dropbear_2022.83\r\n\x00\x00\x02\x1c\x0b\x14R\xc9\xe7#\xb4\x02%<\xcf\xc9\xc7s\xb4\xf5\x8aR\x00\x00\x00\xd8curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group14-sha1,kexguess2@matt.ucc.asn.au,kex-strict-s-v00@openssh.com\x00\x00\x00<ssh-ed25519,ecdsa-sha2-nistp256,rsa-sha2-256,ssh-rsa,ssh-dss\x00\x00\x003chacha20-poly1305@openssh.com,aes128-ctr,aes256-ctr\x00\x00\x003chacha20-poly1305@openssh.com,aes128-ctr,aes256-ctr\x00\x00\x00\x17hmac-sha1,hmac-sha2-256\x00\x00\x00\x17hmac-sha1,hmac-sha2-256\x00\x00\x00\x15zlib@openssh.com,none\x00\x00\x00\x15zlib@openssh.com,none\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00%\xfd9W\xb2\x15\xdc\x05\xb9\x06\xa4
+  - probe: smb-negotiate
+    bytes: 570
+    data: SSH-2.0-dropbear_2022.83\r\n\x00\x00\x02\x1c\x0b\x140w\x13\xba\xbcB9s\xb5Y\xe2\xb7m&\x9ax\x00\x00\x00\xd8curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group14-sha256,diffie-hellman-group14-sha1,kexguess2@matt.ucc.asn.au,kex-strict-s-v00@openssh.com\x00\x00\x00<ssh-ed25519,ecdsa-sha2-nistp256,rsa-sha2-256,ssh-rsa,ssh-dss\x00\x00\x003chacha20-poly1305@openssh.com,aes128-ctr,aes256-ctr\x00\x00\x003chacha20-poly1305@openssh.com,aes128-ctr,aes256-ctr\x00\x00\x00\x17hmac-sha1,hmac-sha2-256\x00\x00\x00\x17hmac-sha1,hmac-sha2-256\x00\x00\x00\x15zlib@openssh.com,none\x00\x00\x00\x15zlib@openssh.com,none\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\xf4\x8e)A\xd0\x0e\x83\x80V\xd1y
+matches:
+  - probe: greeting
+    fingerprint_id: ssh-generic-banner
+    product: dropbear_2022.83
+    generic: true
+drafts:
+  - id: dropbear-draft-0
+    service: ssh
+    probe: greeting
+    match: SSH-(\d+(?:\.\d+)+)
+    product: SSH-
+    version: $1
+    source:
+      kind: observed
+      image: alpine:3.19@sha256:6baf43584bcb78f2e5847d1de515f23499913ac9f12bdf834811a3145eb11ca1
+      detail: draft from tools/observe; review before merging
+  - id: dropbear-draft-1
+    service: http
+    probe: http-get
+    match: SSH-(\d+(?:\.\d+)+)
+    product: SSH-
+    version: $1
+    source:
+      kind: observed
+      image: alpine:3.19@sha256:6baf43584bcb78f2e5847d1de515f23499913ac9f12bdf834811a3145eb11ca1
+      detail: draft from tools/observe; review before merging
+  - id: dropbear-draft-2
+    service: redis
+    probe: redis-info
+    match: SSH-(\d+(?:\.\d+)+)
+    product: SSH-
+    version: $1
+    source:
+      kind: observed
+      image: alpine:3.19@sha256:6baf43584bcb78f2e5847d1de515f23499913ac9f12bdf834811a3145eb11ca1
+      detail: draft from tools/observe; review before merging
+  - id: dropbear-draft-3
+    service: memcached
+    probe: memcached-version
+    match: SSH-(\d+(?:\.\d+)+)
+    product: SSH-
+    version: $1
+    source:
+      kind: observed
+      image: alpine:3.19@sha256:6baf43584bcb78f2e5847d1de515f23499913ac9f12bdf834811a3145eb11ca1
+      detail: draft from tools/observe; review before merging
+  - id: dropbear-draft-4
+    service: postgresql
+    probe: postgres-startup
+    match: SSH-(\d+(?:\.\d+)+)
+    product: SSH-
+    version: $1
+    source:
+      kind: observed
+      image: alpine:3.19@sha256:6baf43584bcb78f2e5847d1de515f23499913ac9f12bdf834811a3145eb11ca1
+      detail: draft from tools/observe; review before merging
+  - id: dropbear-draft-5
+    service: mqtt
+    probe: mqtt-connect
+    match: SSH-(\d+(?:\.\d+)+)
+    product: SSH-
+    version: $1
+    source:
+      kind: observed
+      image: alpine:3.19@sha256:6baf43584bcb78f2e5847d1de515f23499913ac9f12bdf834811a3145eb11ca1
+      detail: draft from tools/observe; review before merging
+  - id: dropbear-draft-6
+    service: mongodb
+    probe: mongodb-hello
+    match: SSH-(\d+(?:\.\d+)+)
+    product: SSH-
+    version: $1
+    source:
+      kind: observed
+      image: alpine:3.19@sha256:6baf43584bcb78f2e5847d1de515f23499913ac9f12bdf834811a3145eb11ca1
+      detail: draft from tools/observe; review before merging
+  - id: dropbear-draft-7
+    service: amqp
+    probe: amqp-header
+    match: SSH-(\d+(?:\.\d+)+)
+    product: SSH-
+    version: $1
+    source:
+      kind: observed
+      image: alpine:3.19@sha256:6baf43584bcb78f2e5847d1de515f23499913ac9f12bdf834811a3145eb11ca1
+      detail: draft from tools/observe; review before merging
+  - id: dropbear-draft-8
+    service: bolt
+    probe: bolt-handshake
+    match: SSH-(\d+(?:\.\d+)+)
+    product: SSH-
+    version: $1
+    source:
+      kind: observed
+      image: alpine:3.19@sha256:6baf43584bcb78f2e5847d1de515f23499913ac9f12bdf834811a3145eb11ca1
+      detail: draft from tools/observe; review before merging
+  - id: dropbear-draft-9
+    service: kafka
+    probe: kafka-apiversions
+    match: SSH-(\d+(?:\.\d+)+)
+    product: SSH-
+    version: $1
+    source:
+      kind: observed
+      image: alpine:3.19@sha256:6baf43584bcb78f2e5847d1de515f23499913ac9f12bdf834811a3145eb11ca1
+      detail: draft from tools/observe; review before merging
+  - id: dropbear-draft-10
+    service: zookeeper
+    probe: zookeeper-srvr
+    match: SSH-(\d+(?:\.\d+)+)
+    product: SSH-
+    version: $1
+    source:
+      kind: observed
+      image: alpine:3.19@sha256:6baf43584bcb78f2e5847d1de515f23499913ac9f12bdf834811a3145eb11ca1
+      detail: draft from tools/observe; review before merging
+  - id: dropbear-draft-11
+    service: ldap
+    probe: ldap-rootdse
+    match: SSH-(\d+(?:\.\d+)+)
+    product: SSH-
+    version: $1
+    source:
+      kind: observed
+      image: alpine:3.19@sha256:6baf43584bcb78f2e5847d1de515f23499913ac9f12bdf834811a3145eb11ca1
+      detail: draft from tools/observe; review before merging
+  - id: dropbear-draft-12
+    service: dns
+    probe: dns-version-bind
+    match: SSH-(\d+(?:\.\d+)+)
+    product: SSH-
+    version: $1
+    source:
+      kind: observed
+      image: alpine:3.19@sha256:6baf43584bcb78f2e5847d1de515f23499913ac9f12bdf834811a3145eb11ca1
+      detail: draft from tools/observe; review before merging
+  - id: dropbear-draft-13
+    service: smb
+    probe: smb-negotiate
+    match: SSH-(\d+(?:\.\d+)+)
+    product: SSH-
+    version: $1
+    source:
+      kind: observed
+      image: alpine:3.19@sha256:6baf43584bcb78f2e5847d1de515f23499913ac9f12bdf834811a3145eb11ca1
+      detail: draft from tools/observe; review before merging

@@ -1,0 +1,300 @@
+# Observation by RaadMap's collector. Answers are quoted from the service
+# itself (untrusted). A contributor checks each draft before it moves into
+# db/minio.yaml with source {kind: observed, image: quay.io/minio/minio:latest@sha256:14cea493d9a34af32f524e538b8346cf79f3321eff8e708c1e2960462bd8936e}.
+image: quay.io/minio/minio:latest@sha256:14cea493d9a34af32f524e538b8346cf79f3321eff8e708c1e2960462bd8936e
+version: minio version RELEASE.2025-09-07T16-13-09Z (commit-id=07c3a429bfed433e49018cb0f78a52145d4bedeb)
+date: "2026-12-15"
+collector: tools/observe 0.1.0-dev
+family: minio
+setup:
+  port: 9001
+  command:
+    - server
+    - /data
+    - --console-address
+    - :9001
+detail:
+  http:
+    content_type: text/html
+    headers:
+      Content-Security-Policy: default-src 'self' 'unsafe-eval' 'unsafe-inline'; script-src 'self' https://unpkg.com; connect-src 'self' https://unpkg.com;
+      Referrer-Policy: strict-origin-when-cross-origin
+      X-Content-Type-Options: nosniff
+      X-Frame-Options: DENY
+      X-XSS-Protection: 1; mode=block
+    server: MinIO Console
+    status: 200
+    title: MinIO Console
+answers:
+  - probe: http-get
+    bytes: 1813
+    data: 'HTTP/1.1 200 OK\r\nAccept-Ranges: bytes\r\nContent-Length: 1309\r\nContent-Security-Policy: default-src ''self'' ''unsafe-eval'' ''unsafe-inline''; script-src ''self'' https://unpkg.com;  connect-src ''self'' https://unpkg.com;\r\nContent-Type: text/html\r\nLast-Modified: Tue, 15 Dec 2026 09:37:11 GMT\r\nReferrer-Policy: strict-origin-when-cross-origin\r\nServer: MinIO Console\r\nX-Content-Type-Options: nosniff\r\nX-Frame-Options: DENY\r\nX-Xss-Protection: 1; mode=block\r\nDate: Tue, 15 Dec 2026 09:37:11 GMT\r\nConnection: close\r\n\r\n<!doctype html><html lang="en"><head><meta charset="utf-8"/><base href="/"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="#081C42" media="(prefers-color-scheme: light)" name="theme-color"/><meta content="#081C42" media="(prefers-color-scheme: dark)" name="theme-color"/><meta content="MinIO Console" name="description"/><meta name="minio-license" content="agpl"/><link href="./styles/root-styles.css" rel="stylesheet"/><link href="./apple-icon-180x180.png" rel="apple-touch-icon" sizes="180x180"/><link href="./favicon-32x32.png" rel="icon" sizes="32x32" type="image/png"/><link href="./favicon-96x96.png" rel="icon" sizes="96x96" type="image/png"/><link href="./favicon-16x16.png" rel="icon" sizes="16x16" type="image/png"/><link href="./manifest.json" rel="manifest"/><link color="#3a4e54" href="./safari-pinned-tab.svg" rel="mask-icon"/><title>MinIO Console</title><script defer="defer" src="./static/js/main.bb7c7604.js"></script><link href="./static/css/main.e60e4760.css" rel="stylesheet"></head><body><noscript>You need to enable JavaScript to run this app.</noscript><div id="root"><div id="preload"><img src="./images/background.svg"/> <img src="./images/background-wave-orig2.svg"/></div><div id="loader-block"><img src="./Loader.svg"/></div></div></body></html>'
+  - probe: http-get-version
+    bytes: 1813
+    data: 'HTTP/1.1 200 OK\r\nAccept-Ranges: bytes\r\nContent-Length: 1309\r\nContent-Security-Policy: default-src ''self'' ''unsafe-eval'' ''unsafe-inline''; script-src ''self'' https://unpkg.com;  connect-src ''self'' https://unpkg.com;\r\nContent-Type: text/html\r\nLast-Modified: Tue, 15 Dec 2026 09:37:11 GMT\r\nReferrer-Policy: strict-origin-when-cross-origin\r\nServer: MinIO Console\r\nX-Content-Type-Options: nosniff\r\nX-Frame-Options: DENY\r\nX-Xss-Protection: 1; mode=block\r\nDate: Tue, 15 Dec 2026 09:37:11 GMT\r\nConnection: close\r\n\r\n<!doctype html><html lang="en"><head><meta charset="utf-8"/><base href="/"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="#081C42" media="(prefers-color-scheme: light)" name="theme-color"/><meta content="#081C42" media="(prefers-color-scheme: dark)" name="theme-color"/><meta content="MinIO Console" name="description"/><meta name="minio-license" content="agpl"/><link href="./styles/root-styles.css" rel="stylesheet"/><link href="./apple-icon-180x180.png" rel="apple-touch-icon" sizes="180x180"/><link href="./favicon-32x32.png" rel="icon" sizes="32x32" type="image/png"/><link href="./favicon-96x96.png" rel="icon" sizes="96x96" type="image/png"/><link href="./favicon-16x16.png" rel="icon" sizes="16x16" type="image/png"/><link href="./manifest.json" rel="manifest"/><link color="#3a4e54" href="./safari-pinned-tab.svg" rel="mask-icon"/><title>MinIO Console</title><script defer="defer" src="./static/js/main.bb7c7604.js"></script><link href="./static/css/main.e60e4760.css" rel="stylesheet"></head><body><noscript>You need to enable JavaScript to run this app.</noscript><div id="root"><div id="preload"><img src="./images/background.svg"/> <img src="./images/background-wave-orig2.svg"/></div><div id="loader-block"><img src="./Loader.svg"/></div></div></body></html>'
+  - probe: http-get-api-health
+    bytes: 526
+    data: 'HTTP/1.1 404 Not Found\r\nContent-Security-Policy: default-src ''self'' ''unsafe-eval'' ''unsafe-inline''; script-src ''self'' https://unpkg.com;  connect-src ''self'' https://unpkg.com;\r\nContent-Type: application/json\r\nReferrer-Policy: strict-origin-when-cross-origin\r\nServer: MinIO Console\r\nVary: Accept-Encoding\r\nX-Content-Type-Options: nosniff\r\nX-Frame-Options: DENY\r\nX-Xss-Protection: 1; mode=block\r\nDate: Tue, 15 Dec 2026 09:37:11 GMT\r\nContent-Length: 55\r\nConnection: close\r\n\r\n{"code":404,"message":"path /api/health was not found"}'
+  - probe: http-get-api-version
+    bytes: 527
+    data: 'HTTP/1.1 404 Not Found\r\nContent-Security-Policy: default-src ''self'' ''unsafe-eval'' ''unsafe-inline''; script-src ''self'' https://unpkg.com;  connect-src ''self'' https://unpkg.com;\r\nContent-Type: application/json\r\nReferrer-Policy: strict-origin-when-cross-origin\r\nServer: MinIO Console\r\nVary: Accept-Encoding\r\nX-Content-Type-Options: nosniff\r\nX-Frame-Options: DENY\r\nX-Xss-Protection: 1; mode=block\r\nDate: Tue, 15 Dec 2026 09:37:11 GMT\r\nContent-Length: 56\r\nConnection: close\r\n\r\n{"code":404,"message":"path /api/version was not found"}'
+  - probe: http-get-api-v1-version
+    bytes: 530
+    data: 'HTTP/1.1 404 Not Found\r\nContent-Security-Policy: default-src ''self'' ''unsafe-eval'' ''unsafe-inline''; script-src ''self'' https://unpkg.com;  connect-src ''self'' https://unpkg.com;\r\nContent-Type: application/json\r\nReferrer-Policy: strict-origin-when-cross-origin\r\nServer: MinIO Console\r\nVary: Accept-Encoding\r\nX-Content-Type-Options: nosniff\r\nX-Frame-Options: DENY\r\nX-Xss-Protection: 1; mode=block\r\nDate: Tue, 15 Dec 2026 09:37:11 GMT\r\nContent-Length: 59\r\nConnection: close\r\n\r\n{"code":404,"message":"path /api/v1/version was not found"}'
+  - probe: http-get-vault-health
+    bytes: 1813
+    data: 'HTTP/1.1 200 OK\r\nAccept-Ranges: bytes\r\nContent-Length: 1309\r\nContent-Security-Policy: default-src ''self'' ''unsafe-eval'' ''unsafe-inline''; script-src ''self'' https://unpkg.com;  connect-src ''self'' https://unpkg.com;\r\nContent-Type: text/html\r\nLast-Modified: Tue, 15 Dec 2026 09:37:11 GMT\r\nReferrer-Policy: strict-origin-when-cross-origin\r\nServer: MinIO Console\r\nX-Content-Type-Options: nosniff\r\nX-Frame-Options: DENY\r\nX-Xss-Protection: 1; mode=block\r\nDate: Tue, 15 Dec 2026 09:37:11 GMT\r\nConnection: close\r\n\r\n<!doctype html><html lang="en"><head><meta charset="utf-8"/><base href="/"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="#081C42" media="(prefers-color-scheme: light)" name="theme-color"/><meta content="#081C42" media="(prefers-color-scheme: dark)" name="theme-color"/><meta content="MinIO Console" name="description"/><meta name="minio-license" content="agpl"/><link href="./styles/root-styles.css" rel="stylesheet"/><link href="./apple-icon-180x180.png" rel="apple-touch-icon" sizes="180x180"/><link href="./favicon-32x32.png" rel="icon" sizes="32x32" type="image/png"/><link href="./favicon-96x96.png" rel="icon" sizes="96x96" type="image/png"/><link href="./favicon-16x16.png" rel="icon" sizes="16x16" type="image/png"/><link href="./manifest.json" rel="manifest"/><link color="#3a4e54" href="./safari-pinned-tab.svg" rel="mask-icon"/><title>MinIO Console</title><script defer="defer" src="./static/js/main.bb7c7604.js"></script><link href="./static/css/main.e60e4760.css" rel="stylesheet"></head><body><noscript>You need to enable JavaScript to run this app.</noscript><div id="root"><div id="preload"><img src="./images/background.svg"/> <img src="./images/background-wave-orig2.svg"/></div><div id="loader-block"><img src="./Loader.svg"/></div></div></body></html>'
+  - probe: http-get-consul-version
+    bytes: 1813
+    data: 'HTTP/1.1 200 OK\r\nAccept-Ranges: bytes\r\nContent-Length: 1309\r\nContent-Security-Policy: default-src ''self'' ''unsafe-eval'' ''unsafe-inline''; script-src ''self'' https://unpkg.com;  connect-src ''self'' https://unpkg.com;\r\nContent-Type: text/html\r\nLast-Modified: Tue, 15 Dec 2026 09:37:11 GMT\r\nReferrer-Policy: strict-origin-when-cross-origin\r\nServer: MinIO Console\r\nX-Content-Type-Options: nosniff\r\nX-Frame-Options: DENY\r\nX-Xss-Protection: 1; mode=block\r\nDate: Tue, 15 Dec 2026 09:37:11 GMT\r\nConnection: close\r\n\r\n<!doctype html><html lang="en"><head><meta charset="utf-8"/><base href="/"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="#081C42" media="(prefers-color-scheme: light)" name="theme-color"/><meta content="#081C42" media="(prefers-color-scheme: dark)" name="theme-color"/><meta content="MinIO Console" name="description"/><meta name="minio-license" content="agpl"/><link href="./styles/root-styles.css" rel="stylesheet"/><link href="./apple-icon-180x180.png" rel="apple-touch-icon" sizes="180x180"/><link href="./favicon-32x32.png" rel="icon" sizes="32x32" type="image/png"/><link href="./favicon-96x96.png" rel="icon" sizes="96x96" type="image/png"/><link href="./favicon-16x16.png" rel="icon" sizes="16x16" type="image/png"/><link href="./manifest.json" rel="manifest"/><link color="#3a4e54" href="./safari-pinned-tab.svg" rel="mask-icon"/><title>MinIO Console</title><script defer="defer" src="./static/js/main.bb7c7604.js"></script><link href="./static/css/main.e60e4760.css" rel="stylesheet"></head><body><noscript>You need to enable JavaScript to run this app.</noscript><div id="root"><div id="preload"><img src="./images/background.svg"/> <img src="./images/background-wave-orig2.svg"/></div><div id="loader-block"><img src="./Loader.svg"/></div></div></body></html>'
+  - probe: http-get-v2
+    bytes: 1813
+    data: 'HTTP/1.1 200 OK\r\nAccept-Ranges: bytes\r\nContent-Length: 1309\r\nContent-Security-Policy: default-src ''self'' ''unsafe-eval'' ''unsafe-inline''; script-src ''self'' https://unpkg.com;  connect-src ''self'' https://unpkg.com;\r\nContent-Type: text/html\r\nLast-Modified: Tue, 15 Dec 2026 09:37:11 GMT\r\nReferrer-Policy: strict-origin-when-cross-origin\r\nServer: MinIO Console\r\nX-Content-Type-Options: nosniff\r\nX-Frame-Options: DENY\r\nX-Xss-Protection: 1; mode=block\r\nDate: Tue, 15 Dec 2026 09:37:11 GMT\r\nConnection: close\r\n\r\n<!doctype html><html lang="en"><head><meta charset="utf-8"/><base href="/"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="#081C42" media="(prefers-color-scheme: light)" name="theme-color"/><meta content="#081C42" media="(prefers-color-scheme: dark)" name="theme-color"/><meta content="MinIO Console" name="description"/><meta name="minio-license" content="agpl"/><link href="./styles/root-styles.css" rel="stylesheet"/><link href="./apple-icon-180x180.png" rel="apple-touch-icon" sizes="180x180"/><link href="./favicon-32x32.png" rel="icon" sizes="32x32" type="image/png"/><link href="./favicon-96x96.png" rel="icon" sizes="96x96" type="image/png"/><link href="./favicon-16x16.png" rel="icon" sizes="16x16" type="image/png"/><link href="./manifest.json" rel="manifest"/><link color="#3a4e54" href="./safari-pinned-tab.svg" rel="mask-icon"/><title>MinIO Console</title><script defer="defer" src="./static/js/main.bb7c7604.js"></script><link href="./static/css/main.e60e4760.css" rel="stylesheet"></head><body><noscript>You need to enable JavaScript to run this app.</noscript><div id="root"><div id="preload"><img src="./images/background.svg"/> <img src="./images/background-wave-orig2.svg"/></div><div id="loader-block"><img src="./Loader.svg"/></div></div></body></html>'
+  - probe: http-get-juice-shop-version
+    bytes: 1813
+    data: 'HTTP/1.1 200 OK\r\nAccept-Ranges: bytes\r\nContent-Length: 1309\r\nContent-Security-Policy: default-src ''self'' ''unsafe-eval'' ''unsafe-inline''; script-src ''self'' https://unpkg.com;  connect-src ''self'' https://unpkg.com;\r\nContent-Type: text/html\r\nLast-Modified: Tue, 15 Dec 2026 09:37:11 GMT\r\nReferrer-Policy: strict-origin-when-cross-origin\r\nServer: MinIO Console\r\nX-Content-Type-Options: nosniff\r\nX-Frame-Options: DENY\r\nX-Xss-Protection: 1; mode=block\r\nDate: Tue, 15 Dec 2026 09:37:11 GMT\r\nConnection: close\r\n\r\n<!doctype html><html lang="en"><head><meta charset="utf-8"/><base href="/"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="#081C42" media="(prefers-color-scheme: light)" name="theme-color"/><meta content="#081C42" media="(prefers-color-scheme: dark)" name="theme-color"/><meta content="MinIO Console" name="description"/><meta name="minio-license" content="agpl"/><link href="./styles/root-styles.css" rel="stylesheet"/><link href="./apple-icon-180x180.png" rel="apple-touch-icon" sizes="180x180"/><link href="./favicon-32x32.png" rel="icon" sizes="32x32" type="image/png"/><link href="./favicon-96x96.png" rel="icon" sizes="96x96" type="image/png"/><link href="./favicon-16x16.png" rel="icon" sizes="16x16" type="image/png"/><link href="./manifest.json" rel="manifest"/><link color="#3a4e54" href="./safari-pinned-tab.svg" rel="mask-icon"/><title>MinIO Console</title><script defer="defer" src="./static/js/main.bb7c7604.js"></script><link href="./static/css/main.e60e4760.css" rel="stylesheet"></head><body><noscript>You need to enable JavaScript to run this app.</noscript><div id="root"><div id="preload"><img src="./images/background.svg"/> <img src="./images/background-wave-orig2.svg"/></div><div id="loader-block"><img src="./Loader.svg"/></div></div></body></html>'
+  - probe: http-get-prometheus-buildinfo
+    bytes: 539
+    data: 'HTTP/1.1 404 Not Found\r\nContent-Security-Policy: default-src ''self'' ''unsafe-eval'' ''unsafe-inline''; script-src ''self'' https://unpkg.com;  connect-src ''self'' https://unpkg.com;\r\nContent-Type: application/json\r\nReferrer-Policy: strict-origin-when-cross-origin\r\nServer: MinIO Console\r\nVary: Accept-Encoding\r\nX-Content-Type-Options: nosniff\r\nX-Frame-Options: DENY\r\nX-Xss-Protection: 1; mode=block\r\nDate: Tue, 15 Dec 2026 09:37:11 GMT\r\nContent-Length: 68\r\nConnection: close\r\n\r\n{"code":404,"message":"path /api/v1/status/buildinfo was not found"}'
+  - probe: redis-info
+    bytes: 103
+    data: 'HTTP/1.1 400 Bad Request\r\nContent-Type: text/plain; charset=utf-8\r\nConnection: close\r\n\r\n400 Bad Request'
+  - probe: memcached-version
+    bytes: 103
+    data: 'HTTP/1.1 400 Bad Request\r\nContent-Type: text/plain; charset=utf-8\r\nConnection: close\r\n\r\n400 Bad Request'
+  - probe: ldap-rootdse
+    bytes: 103
+    data: 'HTTP/1.1 400 Bad Request\r\nContent-Type: text/plain; charset=utf-8\r\nConnection: close\r\n\r\n400 Bad Request'
+  - probe: http-options
+    bytes: 1813
+    data: 'HTTP/1.1 200 OK\r\nAccept-Ranges: bytes\r\nContent-Length: 1309\r\nContent-Security-Policy: default-src ''self'' ''unsafe-eval'' ''unsafe-inline''; script-src ''self'' https://unpkg.com;  connect-src ''self'' https://unpkg.com;\r\nContent-Type: text/html\r\nLast-Modified: Tue, 15 Dec 2026 09:37:38 GMT\r\nReferrer-Policy: strict-origin-when-cross-origin\r\nServer: MinIO Console\r\nX-Content-Type-Options: nosniff\r\nX-Frame-Options: DENY\r\nX-Xss-Protection: 1; mode=block\r\nDate: Tue, 15 Dec 2026 09:37:38 GMT\r\nConnection: close\r\n\r\n<!doctype html><html lang="en"><head><meta charset="utf-8"/><base href="/"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="#081C42" media="(prefers-color-scheme: light)" name="theme-color"/><meta content="#081C42" media="(prefers-color-scheme: dark)" name="theme-color"/><meta content="MinIO Console" name="description"/><meta name="minio-license" content="agpl"/><link href="./styles/root-styles.css" rel="stylesheet"/><link href="./apple-icon-180x180.png" rel="apple-touch-icon" sizes="180x180"/><link href="./favicon-32x32.png" rel="icon" sizes="32x32" type="image/png"/><link href="./favicon-96x96.png" rel="icon" sizes="96x96" type="image/png"/><link href="./favicon-16x16.png" rel="icon" sizes="16x16" type="image/png"/><link href="./manifest.json" rel="manifest"/><link color="#3a4e54" href="./safari-pinned-tab.svg" rel="mask-icon"/><title>MinIO Console</title><script defer="defer" src="./static/js/main.bb7c7604.js"></script><link href="./static/css/main.e60e4760.css" rel="stylesheet"></head><body><noscript>You need to enable JavaScript to run this app.</noscript><div id="root"><div id="preload"><img src="./images/background.svg"/> <img src="./images/background-wave-orig2.svg"/></div><div id="loader-block"><img src="./Loader.svg"/></div></div></body></html>'
+matches:
+  - probe: http-get
+    fingerprint_id: http-generic-server-header
+    product: MinIO Console
+    generic: true
+drafts:
+  - id: minio-draft-1
+    service: http
+    probe: http-get
+    match: ^HTTP/1\.1 200
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: quay.io/minio/minio:latest@sha256:14cea493d9a34af32f524e538b8346cf79f3321eff8e708c1e2960462bd8936e
+      detail: draft from tools/observe; review before merging
+  - id: minio-draft-1-title
+    service: http
+    probe: http-get
+    match: ^MinIO Console$
+    product: REVIEW
+    version: ""
+    part: title
+    layer: application
+    source:
+      kind: observed
+      image: quay.io/minio/minio:latest@sha256:14cea493d9a34af32f524e538b8346cf79f3321eff8e708c1e2960462bd8936e
+      detail: draft from tools/observe; review before merging
+  - id: minio-draft-2
+    service: http
+    probe: http-get-version
+    match: ^HTTP/1\.1 200
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: quay.io/minio/minio:latest@sha256:14cea493d9a34af32f524e538b8346cf79f3321eff8e708c1e2960462bd8936e
+      detail: draft from tools/observe; review before merging
+  - id: minio-draft-2-title
+    service: http
+    probe: http-get-version
+    match: ^MinIO Console$
+    product: REVIEW
+    version: ""
+    part: title
+    layer: application
+    source:
+      kind: observed
+      image: quay.io/minio/minio:latest@sha256:14cea493d9a34af32f524e538b8346cf79f3321eff8e708c1e2960462bd8936e
+      detail: draft from tools/observe; review before merging
+  - id: minio-draft-3
+    service: http
+    probe: http-get-api-health
+    match: ^HTTP/1\.1 404
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: quay.io/minio/minio:latest@sha256:14cea493d9a34af32f524e538b8346cf79f3321eff8e708c1e2960462bd8936e
+      detail: draft from tools/observe; review before merging
+  - id: minio-draft-4
+    service: http
+    probe: http-get-api-version
+    match: ^HTTP/1\.1 404
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: quay.io/minio/minio:latest@sha256:14cea493d9a34af32f524e538b8346cf79f3321eff8e708c1e2960462bd8936e
+      detail: draft from tools/observe; review before merging
+  - id: minio-draft-5
+    service: http
+    probe: http-get-api-v1-version
+    match: ^HTTP/1\.1 404
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: quay.io/minio/minio:latest@sha256:14cea493d9a34af32f524e538b8346cf79f3321eff8e708c1e2960462bd8936e
+      detail: draft from tools/observe; review before merging
+  - id: minio-draft-6
+    service: http
+    probe: http-get-vault-health
+    match: ^HTTP/1\.1 200
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: quay.io/minio/minio:latest@sha256:14cea493d9a34af32f524e538b8346cf79f3321eff8e708c1e2960462bd8936e
+      detail: draft from tools/observe; review before merging
+  - id: minio-draft-6-title
+    service: http
+    probe: http-get-vault-health
+    match: ^MinIO Console$
+    product: REVIEW
+    version: ""
+    part: title
+    layer: application
+    source:
+      kind: observed
+      image: quay.io/minio/minio:latest@sha256:14cea493d9a34af32f524e538b8346cf79f3321eff8e708c1e2960462bd8936e
+      detail: draft from tools/observe; review before merging
+  - id: minio-draft-7
+    service: http
+    probe: http-get-consul-version
+    match: ^HTTP/1\.1 200
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: quay.io/minio/minio:latest@sha256:14cea493d9a34af32f524e538b8346cf79f3321eff8e708c1e2960462bd8936e
+      detail: draft from tools/observe; review before merging
+  - id: minio-draft-7-title
+    service: http
+    probe: http-get-consul-version
+    match: ^MinIO Console$
+    product: REVIEW
+    version: ""
+    part: title
+    layer: application
+    source:
+      kind: observed
+      image: quay.io/minio/minio:latest@sha256:14cea493d9a34af32f524e538b8346cf79f3321eff8e708c1e2960462bd8936e
+      detail: draft from tools/observe; review before merging
+  - id: minio-draft-8
+    service: http
+    probe: http-get-v2
+    match: ^HTTP/1\.1 200
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: quay.io/minio/minio:latest@sha256:14cea493d9a34af32f524e538b8346cf79f3321eff8e708c1e2960462bd8936e
+      detail: draft from tools/observe; review before merging
+  - id: minio-draft-8-title
+    service: http
+    probe: http-get-v2
+    match: ^MinIO Console$
+    product: REVIEW
+    version: ""
+    part: title
+    layer: application
+    source:
+      kind: observed
+      image: quay.io/minio/minio:latest@sha256:14cea493d9a34af32f524e538b8346cf79f3321eff8e708c1e2960462bd8936e
+      detail: draft from tools/observe; review before merging
+  - id: minio-draft-9
+    service: http
+    probe: http-get-juice-shop-version
+    match: ^HTTP/1\.1 200
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: quay.io/minio/minio:latest@sha256:14cea493d9a34af32f524e538b8346cf79f3321eff8e708c1e2960462bd8936e
+      detail: draft from tools/observe; review before merging
+  - id: minio-draft-9-title
+    service: http
+    probe: http-get-juice-shop-version
+    match: ^MinIO Console$
+    product: REVIEW
+    version: ""
+    part: title
+    layer: application
+    source:
+      kind: observed
+      image: quay.io/minio/minio:latest@sha256:14cea493d9a34af32f524e538b8346cf79f3321eff8e708c1e2960462bd8936e
+      detail: draft from tools/observe; review before merging
+  - id: minio-draft-10
+    service: http
+    probe: http-get-prometheus-buildinfo
+    match: ^HTTP/1\.1 404
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: quay.io/minio/minio:latest@sha256:14cea493d9a34af32f524e538b8346cf79f3321eff8e708c1e2960462bd8936e
+      detail: draft from tools/observe; review before merging
+  - id: minio-draft-11
+    service: redis
+    probe: redis-info
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: quay.io/minio/minio:latest@sha256:14cea493d9a34af32f524e538b8346cf79f3321eff8e708c1e2960462bd8936e
+      detail: draft from tools/observe; review before merging
+  - id: minio-draft-12
+    service: memcached
+    probe: memcached-version
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: quay.io/minio/minio:latest@sha256:14cea493d9a34af32f524e538b8346cf79f3321eff8e708c1e2960462bd8936e
+      detail: draft from tools/observe; review before merging
+  - id: minio-draft-20
+    service: ldap
+    probe: ldap-rootdse
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: quay.io/minio/minio:latest@sha256:14cea493d9a34af32f524e538b8346cf79f3321eff8e708c1e2960462bd8936e
+      detail: draft from tools/observe; review before merging
+  - id: minio-draft-23
+    service: http
+    probe: http-options
+    match: ^HTTP/1\.1 200
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: quay.io/minio/minio:latest@sha256:14cea493d9a34af32f524e538b8346cf79f3321eff8e708c1e2960462bd8936e
+      detail: draft from tools/observe; review before merging
+  - id: minio-draft-23-title
+    service: http
+    probe: http-options
+    match: ^MinIO Console$
+    product: REVIEW
+    version: ""
+    part: title
+    layer: application
+    source:
+      kind: observed
+      image: quay.io/minio/minio:latest@sha256:14cea493d9a34af32f524e538b8346cf79f3321eff8e708c1e2960462bd8936e
+      detail: draft from tools/observe; review before merging

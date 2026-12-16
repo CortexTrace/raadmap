@@ -1,0 +1,73 @@
+{
+  "title": "CISA Catalog of Known Exploited Vulnerabilities",
+  "catalogVersion": "2099.01.02",
+  "dateReleased": "2099-01-02T12:00:00.000Z",
+  "count": 5,
+  "vulnerabilities": [
+    {
+      "cveID": "CVE-2099-0101",
+      "vendorProject": "Example",
+      "product": "Example Secure Shell",
+      "vulnerabilityName": "Invented example",
+      "dateAdded": "2099-01-02",
+      "shortDescription": "An invented entry for the documentation's examples.",
+      "requiredAction": "Apply mitigations per vendor instructions.",
+      "dueDate": "2099-01-23",
+      "knownRansomwareCampaignUse": "Unknown",
+      "notes": "",
+      "cwes": []
+    },
+    {
+      "cveID": "CVE-2099-0102",
+      "vendorProject": "Example",
+      "product": "Example Secure Shell",
+      "vulnerabilityName": "Invented example",
+      "dateAdded": "2099-01-02",
+      "shortDescription": "An invented entry for the documentation's examples.",
+      "requiredAction": "Apply mitigations per vendor instructions.",
+      "dueDate": "2099-01-23",
+      "knownRansomwareCampaignUse": "Unknown",
+      "notes": "",
+      "cwes": []
+    },
+    {
+      "cveID": "CVE-2099-0103",
+      "vendorProject": "Example",
+      "product": "Example Secure Shell",
+      "vulnerabilityName": "Invented example",
+      "dateAdded": "2099-01-02",
+      "shortDescription": "An invented entry for the documentation's examples.",
+      "requiredAction": "Apply mitigations per vendor instructions.",
+      "dueDate": "2099-01-23",
+      "knownRansomwareCampaignUse": "Unknown",
+      "notes": "",
+      "cwes": []
+    },
+    {
+      "cveID": "CVE-2099-0202",
+      "vendorProject": "Example",
+      "product": "Example Web Server",
+      "vulnerabilityName": "Invented example",
+      "dateAdded": "2099-01-02",
+      "shortDescription": "An invented entry for the documentation's examples.",
+      "requiredAction": "Apply mitigations per vendor instructions.",
+      "dueDate": "2099-01-23",
+      "knownRansomwareCampaignUse": "Unknown",
+      "notes": "",
+      "cwes": []
+    },
+    {
+      "cveID": "CVE-2099-0302",
+      "vendorProject": "Example",
+      "product": "Example Build Server",
+      "vulnerabilityName": "Invented example",
+      "dateAdded": "2099-01-02",
+      "shortDescription": "An invented entry for the documentation's examples.",
+      "requiredAction": "Apply mitigations per vendor instructions.",
+      "dueDate": "2099-01-23",
+      "knownRansomwareCampaignUse": "Unknown",
+      "notes": "",
+      "cwes": []
+    }
+  ]
+}

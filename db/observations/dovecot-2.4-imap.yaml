@@ -1,0 +1,195 @@
+# Observation by RaadMap's collector. Answers are quoted from the service
+# itself (untrusted). A contributor checks each draft before it moves into
+# db/dovecot.yaml with source {kind: observed, image: dovecot/dovecot:latest@sha256:2564985c2ab4ed7e6390256ce6ecbe771c9a346241bc9e56f7d10585c7b51aa4}.
+image: dovecot/dovecot:latest@sha256:2564985c2ab4ed7e6390256ce6ecbe771c9a346241bc9e56f7d10585c7b51aa4
+version: 2.4.5 (0cbb641)
+date: "2026-12-14"
+collector: tools/observe 0.1.0-dev
+family: dovecot
+setup:
+  port: 31143
+answers:
+  - probe: greeting
+    bytes: 125
+    data: '* OK [CAPABILITY IMAP4rev1 IMAP4rev2 LOGIN-REFERRALS ID ENABLE IDLE SASL-IR LITERAL+ STARTTLS LOGINDISABLED] Dovecot ready.\r\n'
+  - probe: http-get
+    bytes: 268
+    data: '* OK [CAPABILITY IMAP4rev1 IMAP4rev2 LOGIN-REFERRALS ID ENABLE IDLE SASL-IR LITERAL+ STARTTLS LOGINDISABLED] Dovecot ready.\r\nGET BAD Error in IMAP command received by server.\r\nHost: BAD Error in IMAP command received by server.\r\n* BYE Too many invalid IMAP commands.\r\n'
+  - probe: redis-info
+    bytes: 177
+    data: '* OK [CAPABILITY IMAP4rev1 IMAP4rev2 LOGIN-REFERRALS ID ENABLE IDLE SASL-IR LITERAL+ STARTTLS LOGINDISABLED] Dovecot ready.\r\nINFO BAD Error in IMAP command received by server.\r\n'
+  - probe: memcached-version
+    bytes: 180
+    data: '* OK [CAPABILITY IMAP4rev1 IMAP4rev2 LOGIN-REFERRALS ID ENABLE IDLE SASL-IR LITERAL+ STARTTLS LOGINDISABLED] Dovecot ready.\r\nversion BAD Error in IMAP command received by server.\r\n'
+  - probe: postgres-startup
+    bytes: 174
+    data: '* OK [CAPABILITY IMAP4rev1 IMAP4rev2 LOGIN-REFERRALS ID ENABLE IDLE SASL-IR LITERAL+ STARTTLS LOGINDISABLED] Dovecot ready.\r\n* BAD Error in IMAP command received by server.\r\n'
+  - probe: mqtt-connect
+    bytes: 174
+    data: '* OK [CAPABILITY IMAP4rev1 IMAP4rev2 LOGIN-REFERRALS ID ENABLE IDLE SASL-IR LITERAL+ STARTTLS LOGINDISABLED] Dovecot ready.\r\n* BAD Error in IMAP command received by server.\r\n'
+  - probe: mongodb-hello
+    bytes: 174
+    data: '* OK [CAPABILITY IMAP4rev1 IMAP4rev2 LOGIN-REFERRALS ID ENABLE IDLE SASL-IR LITERAL+ STARTTLS LOGINDISABLED] Dovecot ready.\r\n* BAD Error in IMAP command received by server.\r\n'
+  - probe: amqp-header
+    bytes: 174
+    data: '* OK [CAPABILITY IMAP4rev1 IMAP4rev2 LOGIN-REFERRALS ID ENABLE IDLE SASL-IR LITERAL+ STARTTLS LOGINDISABLED] Dovecot ready.\r\n* BAD Error in IMAP command received by server.\r\n'
+  - probe: bolt-handshake
+    bytes: 174
+    data: '* OK [CAPABILITY IMAP4rev1 IMAP4rev2 LOGIN-REFERRALS ID ENABLE IDLE SASL-IR LITERAL+ STARTTLS LOGINDISABLED] Dovecot ready.\r\n* BAD Error in IMAP command received by server.\r\n'
+  - probe: kafka-apiversions
+    bytes: 174
+    data: '* OK [CAPABILITY IMAP4rev1 IMAP4rev2 LOGIN-REFERRALS ID ENABLE IDLE SASL-IR LITERAL+ STARTTLS LOGINDISABLED] Dovecot ready.\r\n* BAD Error in IMAP command received by server.\r\n'
+  - probe: zookeeper-srvr
+    bytes: 125
+    data: '* OK [CAPABILITY IMAP4rev1 IMAP4rev2 LOGIN-REFERRALS ID ENABLE IDLE SASL-IR LITERAL+ STARTTLS LOGINDISABLED] Dovecot ready.\r\n'
+  - probe: ldap-rootdse
+    bytes: 262
+    data: '* OK [CAPABILITY IMAP4rev1 IMAP4rev2 LOGIN-REFERRALS ID ENABLE IDLE SASL-IR LITERAL+ STARTTLS LOGINDISABLED] Dovecot ready.\r\n* BAD Error in IMAP command received by server.\r\n* BAD Error in IMAP command received by server.\r\n* BYE Too many invalid IMAP commands.\r\n'
+  - probe: dns-version-bind
+    bytes: 174
+    data: '* OK [CAPABILITY IMAP4rev1 IMAP4rev2 LOGIN-REFERRALS ID ENABLE IDLE SASL-IR LITERAL+ STARTTLS LOGINDISABLED] Dovecot ready.\r\n* BAD Error in IMAP command received by server.\r\n'
+  - probe: smb-negotiate
+    bytes: 174
+    data: '* OK [CAPABILITY IMAP4rev1 IMAP4rev2 LOGIN-REFERRALS ID ENABLE IDLE SASL-IR LITERAL+ STARTTLS LOGINDISABLED] Dovecot ready.\r\n* BAD Error in IMAP command received by server.\r\n'
+matches: []
+drafts:
+  - id: dovecot-draft-0
+    service: imap
+    probe: greeting
+    match: ^\* OK \[CAPABI
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: dovecot/dovecot:latest@sha256:2564985c2ab4ed7e6390256ce6ecbe771c9a346241bc9e56f7d10585c7b51aa4
+      detail: draft from tools/observe; review before merging
+  - id: dovecot-draft-1
+    service: http
+    probe: http-get
+    match: ^\* OK \[CAPABI
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: dovecot/dovecot:latest@sha256:2564985c2ab4ed7e6390256ce6ecbe771c9a346241bc9e56f7d10585c7b51aa4
+      detail: draft from tools/observe; review before merging
+  - id: dovecot-draft-2
+    service: redis
+    probe: redis-info
+    match: ^\* OK \[CAPABI
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: dovecot/dovecot:latest@sha256:2564985c2ab4ed7e6390256ce6ecbe771c9a346241bc9e56f7d10585c7b51aa4
+      detail: draft from tools/observe; review before merging
+  - id: dovecot-draft-3
+    service: memcached
+    probe: memcached-version
+    match: ^\* OK \[CAPABI
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: dovecot/dovecot:latest@sha256:2564985c2ab4ed7e6390256ce6ecbe771c9a346241bc9e56f7d10585c7b51aa4
+      detail: draft from tools/observe; review before merging
+  - id: dovecot-draft-4
+    service: postgresql
+    probe: postgres-startup
+    match: ^\* OK \[CAPABI
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: dovecot/dovecot:latest@sha256:2564985c2ab4ed7e6390256ce6ecbe771c9a346241bc9e56f7d10585c7b51aa4
+      detail: draft from tools/observe; review before merging
+  - id: dovecot-draft-5
+    service: mqtt
+    probe: mqtt-connect
+    match: ^\* OK \[CAPABI
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: dovecot/dovecot:latest@sha256:2564985c2ab4ed7e6390256ce6ecbe771c9a346241bc9e56f7d10585c7b51aa4
+      detail: draft from tools/observe; review before merging
+  - id: dovecot-draft-6
+    service: mongodb
+    probe: mongodb-hello
+    match: ^\* OK \[CAPABI
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: dovecot/dovecot:latest@sha256:2564985c2ab4ed7e6390256ce6ecbe771c9a346241bc9e56f7d10585c7b51aa4
+      detail: draft from tools/observe; review before merging
+  - id: dovecot-draft-7
+    service: amqp
+    probe: amqp-header
+    match: ^\* OK \[CAPABI
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: dovecot/dovecot:latest@sha256:2564985c2ab4ed7e6390256ce6ecbe771c9a346241bc9e56f7d10585c7b51aa4
+      detail: draft from tools/observe; review before merging
+  - id: dovecot-draft-8
+    service: bolt
+    probe: bolt-handshake
+    match: ^\* OK \[CAPABI
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: dovecot/dovecot:latest@sha256:2564985c2ab4ed7e6390256ce6ecbe771c9a346241bc9e56f7d10585c7b51aa4
+      detail: draft from tools/observe; review before merging
+  - id: dovecot-draft-9
+    service: kafka
+    probe: kafka-apiversions
+    match: ^\* OK \[CAPABI
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: dovecot/dovecot:latest@sha256:2564985c2ab4ed7e6390256ce6ecbe771c9a346241bc9e56f7d10585c7b51aa4
+      detail: draft from tools/observe; review before merging
+  - id: dovecot-draft-10
+    service: zookeeper
+    probe: zookeeper-srvr
+    match: ^\* OK \[CAPABI
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: dovecot/dovecot:latest@sha256:2564985c2ab4ed7e6390256ce6ecbe771c9a346241bc9e56f7d10585c7b51aa4
+      detail: draft from tools/observe; review before merging
+  - id: dovecot-draft-11
+    service: ldap
+    probe: ldap-rootdse
+    match: ^\* OK \[CAPABI
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: dovecot/dovecot:latest@sha256:2564985c2ab4ed7e6390256ce6ecbe771c9a346241bc9e56f7d10585c7b51aa4
+      detail: draft from tools/observe; review before merging
+  - id: dovecot-draft-12
+    service: dns
+    probe: dns-version-bind
+    match: ^\* OK \[CAPABI
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: dovecot/dovecot:latest@sha256:2564985c2ab4ed7e6390256ce6ecbe771c9a346241bc9e56f7d10585c7b51aa4
+      detail: draft from tools/observe; review before merging
+  - id: dovecot-draft-13
+    service: smb
+    probe: smb-negotiate
+    match: ^\* OK \[CAPABI
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: dovecot/dovecot:latest@sha256:2564985c2ab4ed7e6390256ce6ecbe771c9a346241bc9e56f7d10585c7b51aa4
+      detail: draft from tools/observe; review before merging

@@ -1,0 +1,253 @@
+# Observation by RaadMap's collector. Answers are quoted from the service
+# itself (untrusted). A contributor checks each draft before it moves into
+# db/haproxy.yaml with source {kind: observed, image: haproxy:3.0-alpine@sha256:f57d0d97e37be7c1bcf031663f64afab16dbb1dcd55f76085451c3904d8e5bc4}.
+image: haproxy:3.0-alpine@sha256:f57d0d97e37be7c1bcf031663f64afab16dbb1dcd55f76085451c3904d8e5bc4
+version: HAProxy version 3.0.32-58451b5 2026/11/26 - https://haproxy.org/
+date: "2026-12-14"
+collector: tools/observe 0.1.0-dev
+family: haproxy
+setup:
+  port: 8080
+  mounts:
+    - /usr/local/etc/haproxy
+answers:
+  - probe: http-get
+    bytes: 233
+    data: 'HTTP/1.1 503 Service Unavailable\r\ncontent-length: 107\r\ncache-control: no-cache\r\ncontent-type: text/html\r\nconnection: close\r\n\r\n<html><body><h1>503 Service Unavailable</h1>\nNo server is available to handle this request.\n</body></html>\n'
+  - probe: http-get-version
+    bytes: 233
+    data: 'HTTP/1.1 503 Service Unavailable\r\ncontent-length: 107\r\ncache-control: no-cache\r\ncontent-type: text/html\r\nconnection: close\r\n\r\n<html><body><h1>503 Service Unavailable</h1>\nNo server is available to handle this request.\n</body></html>\n'
+  - probe: http-get-api-health
+    bytes: 233
+    data: 'HTTP/1.1 503 Service Unavailable\r\ncontent-length: 107\r\ncache-control: no-cache\r\ncontent-type: text/html\r\nconnection: close\r\n\r\n<html><body><h1>503 Service Unavailable</h1>\nNo server is available to handle this request.\n</body></html>\n'
+  - probe: http-get-api-version
+    bytes: 233
+    data: 'HTTP/1.1 503 Service Unavailable\r\ncontent-length: 107\r\ncache-control: no-cache\r\ncontent-type: text/html\r\nconnection: close\r\n\r\n<html><body><h1>503 Service Unavailable</h1>\nNo server is available to handle this request.\n</body></html>\n'
+  - probe: http-get-api-v1-version
+    bytes: 233
+    data: 'HTTP/1.1 503 Service Unavailable\r\ncontent-length: 107\r\ncache-control: no-cache\r\ncontent-type: text/html\r\nconnection: close\r\n\r\n<html><body><h1>503 Service Unavailable</h1>\nNo server is available to handle this request.\n</body></html>\n'
+  - probe: http-get-vault-health
+    bytes: 233
+    data: 'HTTP/1.1 503 Service Unavailable\r\ncontent-length: 107\r\ncache-control: no-cache\r\ncontent-type: text/html\r\nconnection: close\r\n\r\n<html><body><h1>503 Service Unavailable</h1>\nNo server is available to handle this request.\n</body></html>\n'
+  - probe: http-get-consul-version
+    bytes: 233
+    data: 'HTTP/1.1 503 Service Unavailable\r\ncontent-length: 107\r\ncache-control: no-cache\r\ncontent-type: text/html\r\nconnection: close\r\n\r\n<html><body><h1>503 Service Unavailable</h1>\nNo server is available to handle this request.\n</body></html>\n'
+  - probe: redis-info
+    bytes: 207
+    data: 'HTTP/1.1 400 Bad request\r\nContent-length: 90\r\nCache-Control: no-cache\r\nConnection: close\r\nContent-Type: text/html\r\n\r\n<html><body><h1>400 Bad request</h1>\nYour browser sent an invalid request.\n</body></html>\n'
+  - probe: memcached-version
+    bytes: 207
+    data: 'HTTP/1.1 400 Bad request\r\nContent-length: 90\r\nCache-Control: no-cache\r\nConnection: close\r\nContent-Type: text/html\r\n\r\n<html><body><h1>400 Bad request</h1>\nYour browser sent an invalid request.\n</body></html>\n'
+  - probe: postgres-startup
+    bytes: 207
+    data: 'HTTP/1.1 400 Bad request\r\nContent-length: 90\r\nCache-Control: no-cache\r\nConnection: close\r\nContent-Type: text/html\r\n\r\n<html><body><h1>400 Bad request</h1>\nYour browser sent an invalid request.\n</body></html>\n'
+  - probe: mqtt-connect
+    bytes: 207
+    data: 'HTTP/1.1 400 Bad request\r\nContent-length: 90\r\nCache-Control: no-cache\r\nConnection: close\r\nContent-Type: text/html\r\n\r\n<html><body><h1>400 Bad request</h1>\nYour browser sent an invalid request.\n</body></html>\n'
+  - probe: mongodb-hello
+    bytes: 207
+    data: 'HTTP/1.1 400 Bad request\r\nContent-length: 90\r\nCache-Control: no-cache\r\nConnection: close\r\nContent-Type: text/html\r\n\r\n<html><body><h1>400 Bad request</h1>\nYour browser sent an invalid request.\n</body></html>\n'
+  - probe: amqp-header
+    bytes: 207
+    data: 'HTTP/1.1 400 Bad request\r\nContent-length: 90\r\nCache-Control: no-cache\r\nConnection: close\r\nContent-Type: text/html\r\n\r\n<html><body><h1>400 Bad request</h1>\nYour browser sent an invalid request.\n</body></html>\n'
+  - probe: bolt-handshake
+    bytes: 207
+    data: 'HTTP/1.1 400 Bad request\r\nContent-length: 90\r\nCache-Control: no-cache\r\nConnection: close\r\nContent-Type: text/html\r\n\r\n<html><body><h1>400 Bad request</h1>\nYour browser sent an invalid request.\n</body></html>\n'
+  - probe: kafka-apiversions
+    bytes: 207
+    data: 'HTTP/1.1 400 Bad request\r\nContent-length: 90\r\nCache-Control: no-cache\r\nConnection: close\r\nContent-Type: text/html\r\n\r\n<html><body><h1>400 Bad request</h1>\nYour browser sent an invalid request.\n</body></html>\n'
+  - probe: ldap-rootdse
+    bytes: 207
+    data: 'HTTP/1.1 400 Bad request\r\nContent-length: 90\r\nCache-Control: no-cache\r\nConnection: close\r\nContent-Type: text/html\r\n\r\n<html><body><h1>400 Bad request</h1>\nYour browser sent an invalid request.\n</body></html>\n'
+  - probe: dns-version-bind
+    bytes: 207
+    data: 'HTTP/1.1 400 Bad request\r\nContent-length: 90\r\nCache-Control: no-cache\r\nConnection: close\r\nContent-Type: text/html\r\n\r\n<html><body><h1>400 Bad request</h1>\nYour browser sent an invalid request.\n</body></html>\n'
+  - probe: smb-negotiate
+    bytes: 207
+    data: 'HTTP/1.1 400 Bad request\r\nContent-length: 90\r\nCache-Control: no-cache\r\nConnection: close\r\nContent-Type: text/html\r\n\r\n<html><body><h1>400 Bad request</h1>\nYour browser sent an invalid request.\n</body></html>\n'
+matches:
+  - probe: http-get
+    fingerprint_id: http-generic
+    product: HTTP server
+    generic: true
+drafts:
+  - id: haproxy-draft-1
+    service: http
+    probe: http-get
+    match: ^HTTP/1\.1 503
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: haproxy:3.0-alpine@sha256:f57d0d97e37be7c1bcf031663f64afab16dbb1dcd55f76085451c3904d8e5bc4
+      detail: draft from tools/observe; review before merging
+  - id: haproxy-draft-2
+    service: http
+    probe: http-get-version
+    match: ^HTTP/1\.1 503
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: haproxy:3.0-alpine@sha256:f57d0d97e37be7c1bcf031663f64afab16dbb1dcd55f76085451c3904d8e5bc4
+      detail: draft from tools/observe; review before merging
+  - id: haproxy-draft-3
+    service: http
+    probe: http-get-api-health
+    match: ^HTTP/1\.1 503
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: haproxy:3.0-alpine@sha256:f57d0d97e37be7c1bcf031663f64afab16dbb1dcd55f76085451c3904d8e5bc4
+      detail: draft from tools/observe; review before merging
+  - id: haproxy-draft-4
+    service: http
+    probe: http-get-api-version
+    match: ^HTTP/1\.1 503
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: haproxy:3.0-alpine@sha256:f57d0d97e37be7c1bcf031663f64afab16dbb1dcd55f76085451c3904d8e5bc4
+      detail: draft from tools/observe; review before merging
+  - id: haproxy-draft-5
+    service: http
+    probe: http-get-api-v1-version
+    match: ^HTTP/1\.1 503
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: haproxy:3.0-alpine@sha256:f57d0d97e37be7c1bcf031663f64afab16dbb1dcd55f76085451c3904d8e5bc4
+      detail: draft from tools/observe; review before merging
+  - id: haproxy-draft-6
+    service: http
+    probe: http-get-vault-health
+    match: ^HTTP/1\.1 503
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: haproxy:3.0-alpine@sha256:f57d0d97e37be7c1bcf031663f64afab16dbb1dcd55f76085451c3904d8e5bc4
+      detail: draft from tools/observe; review before merging
+  - id: haproxy-draft-7
+    service: http
+    probe: http-get-consul-version
+    match: ^HTTP/1\.1 503
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: haproxy:3.0-alpine@sha256:f57d0d97e37be7c1bcf031663f64afab16dbb1dcd55f76085451c3904d8e5bc4
+      detail: draft from tools/observe; review before merging
+  - id: haproxy-draft-8
+    service: redis
+    probe: redis-info
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: haproxy:3.0-alpine@sha256:f57d0d97e37be7c1bcf031663f64afab16dbb1dcd55f76085451c3904d8e5bc4
+      detail: draft from tools/observe; review before merging
+  - id: haproxy-draft-9
+    service: memcached
+    probe: memcached-version
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: haproxy:3.0-alpine@sha256:f57d0d97e37be7c1bcf031663f64afab16dbb1dcd55f76085451c3904d8e5bc4
+      detail: draft from tools/observe; review before merging
+  - id: haproxy-draft-10
+    service: postgresql
+    probe: postgres-startup
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: haproxy:3.0-alpine@sha256:f57d0d97e37be7c1bcf031663f64afab16dbb1dcd55f76085451c3904d8e5bc4
+      detail: draft from tools/observe; review before merging
+  - id: haproxy-draft-11
+    service: mqtt
+    probe: mqtt-connect
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: haproxy:3.0-alpine@sha256:f57d0d97e37be7c1bcf031663f64afab16dbb1dcd55f76085451c3904d8e5bc4
+      detail: draft from tools/observe; review before merging
+  - id: haproxy-draft-12
+    service: mongodb
+    probe: mongodb-hello
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: haproxy:3.0-alpine@sha256:f57d0d97e37be7c1bcf031663f64afab16dbb1dcd55f76085451c3904d8e5bc4
+      detail: draft from tools/observe; review before merging
+  - id: haproxy-draft-13
+    service: amqp
+    probe: amqp-header
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: haproxy:3.0-alpine@sha256:f57d0d97e37be7c1bcf031663f64afab16dbb1dcd55f76085451c3904d8e5bc4
+      detail: draft from tools/observe; review before merging
+  - id: haproxy-draft-14
+    service: bolt
+    probe: bolt-handshake
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: haproxy:3.0-alpine@sha256:f57d0d97e37be7c1bcf031663f64afab16dbb1dcd55f76085451c3904d8e5bc4
+      detail: draft from tools/observe; review before merging
+  - id: haproxy-draft-15
+    service: kafka
+    probe: kafka-apiversions
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: haproxy:3.0-alpine@sha256:f57d0d97e37be7c1bcf031663f64afab16dbb1dcd55f76085451c3904d8e5bc4
+      detail: draft from tools/observe; review before merging
+  - id: haproxy-draft-17
+    service: ldap
+    probe: ldap-rootdse
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: haproxy:3.0-alpine@sha256:f57d0d97e37be7c1bcf031663f64afab16dbb1dcd55f76085451c3904d8e5bc4
+      detail: draft from tools/observe; review before merging
+  - id: haproxy-draft-18
+    service: dns
+    probe: dns-version-bind
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: haproxy:3.0-alpine@sha256:f57d0d97e37be7c1bcf031663f64afab16dbb1dcd55f76085451c3904d8e5bc4
+      detail: draft from tools/observe; review before merging
+  - id: haproxy-draft-19
+    service: smb
+    probe: smb-negotiate
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: haproxy:3.0-alpine@sha256:f57d0d97e37be7c1bcf031663f64afab16dbb1dcd55f76085451c3904d8e5bc4
+      detail: draft from tools/observe; review before merging

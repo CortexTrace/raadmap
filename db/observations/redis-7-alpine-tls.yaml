@@ -1,0 +1,55 @@
+# Observation by RaadMap's collector. Answers are quoted from the service
+# itself (untrusted). A contributor checks each draft before it moves into
+# db/redis.yaml with source {kind: observed, image: redis:7-alpine@sha256:858f009f9709ce576febc734aa78b8f6d624b82571f9ddb6bda4377c833b3499}.
+image: redis:7-alpine@sha256:858f009f9709ce576febc734aa78b8f6d624b82571f9ddb6bda4377c833b3499
+version: Redis server v=7.4.11 sha=00000000:0 malloc=jemalloc-5.3.0 bits=64 build=dc395baf3ab4da8b
+date: "2026-12-14"
+collector: tools/observe 0.1.0-dev
+family: redis
+setup:
+  port: 6379
+  command:
+    - redis-server
+    - --port
+    - "0"
+    - --tls-port
+    - "6379"
+    - --tls-cert-file
+    - /tls/cert.pem
+    - --tls-key-file
+    - /tls/key.pem
+    - --tls-auth-clients
+    - "no"
+  mounts:
+    - /tls
+tls:
+  version: TLS 1.3
+  cipher_suite: TLS_AES_128_GCM_SHA256
+  key_exchange: X25519
+  certificate_key_type: ECDSA
+  certificate_key_bits: 256
+answers:
+  - probe: redis-info
+    tls: true
+    bytes: 630
+    data: $622\r\n# Server\r\nredis_version:7.4.11\r\nredis_git_sha1:00000000\r\nredis_git_dirty:0\r\nredis_build_id:dc395baf3ab4da8b\r\nredis_mode:standalone\r\nos:Linux 6.12.67-linuxkit aarch64\r\narch_bits:64\r\nmonotonic_clock:POSIX clock_gettime\r\nmultiplexing_api:epoll\r\natomicvar_api:c11-builtin\r\ngcc_version:14.2.0\r\nprocess_id:1\r\nprocess_supervised:no\r\nrun_id:32ffb9f2ca29a43bebe1ac4c36731e12d0a6f3d6\r\ntcp_port:6379\r\nserver_time_usec:1797256748412887\r\nuptime_in_seconds:44\r\nuptime_in_days:0\r\nhz:10\r\nconfigured_hz:10\r\nlru_clock:2094636\r\nexecutable:/data/redis-server\r\nconfig_file:\r\nio_threads_active:0\r\nlistener2:name=tls,bind=*,bind=-::*,port=6379\r\n\r\n
+  - probe: memcached-version
+    tls: true
+    bytes: 60
+    data: '-ERR unknown command ''version'', with args beginning with: \r\n'
+matches:
+  - probe: redis-info
+    fingerprint_id: redis-info
+    product: Redis
+    version: 7.4.11
+drafts:
+  - id: redis-draft-4
+    service: memcached
+    probe: memcached-version
+    match: ^-ERR unknown
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: redis:7-alpine@sha256:858f009f9709ce576febc734aa78b8f6d624b82571f9ddb6bda4377c833b3499
+      detail: draft from tools/observe; review before merging

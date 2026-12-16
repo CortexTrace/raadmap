@@ -1,0 +1,60 @@
+# OWASP Juice Shop, a web application written for security training and
+# one of the most widely run deliberately vulnerable applications. It is a
+# Node.js application that removes the header naming its framework, so a
+# scan that reads only the Server header sees an anonymous web server.
+# Three things in its answers name it:
+#   - the page title, "OWASP Juice Shop" (an operator can change it in the
+#     application's configuration);
+#   - the X-Recruiting header it adds to every answer, which stays when the
+#     title is changed;
+#   - its version address, GET /rest/admin/application-version, a route in
+#     the project's own source (MIT licence):
+#     https://github.com/juice-shop/juice-shop/blob/master/routes/appVersion.ts
+#     It answers {"version":"<version>"}, or an empty version when the
+#     operator has switched the version display off.
+# Observed: Juice Shop 20.5.0 and 19.2.1 from the project's official image
+# (see db/observations/juice-shop-*.yaml).
+family: juice-shop
+observed:
+  - image: bkimminich/juice-shop:v20.5.0@sha256:c9fee339f833aafdcd7da115c9b99409f2766de5e2882f0267838efafbfedd09
+    version: OWASP Juice Shop 20.5.0
+    date: "2026-12-15"
+    notes: version from the application's own /rest/admin/application-version answer; the image has no shell to ask in
+  - image: bkimminich/juice-shop:v19.2.1@sha256:b3450d951d98b607805b21a4b9b4da7451b334c804ad93a79fcee490b3a7c5ad
+    version: OWASP Juice Shop 19.2.1
+    date: "2026-12-15"
+    notes: version from the application's own /rest/admin/application-version answer; the image has no shell to ask in
+fingerprints:
+  - id: juice-shop-version
+    service: http
+    probe: http-get-juice-shop-version
+    layer: application
+    match: '(?s)^HTTP/1\.[01] 200 .*?\r\nX-Recruiting: [^\r\n]*\r\n.*?\r\n\r\n\{"version":"([0-9][0-9A-Za-z.+-]*)"\}'
+    product: OWASP Juice Shop
+    version: $1
+    source:
+      kind: observed
+      image: bkimminich/juice-shop:v20.5.0@sha256:c9fee339f833aafdcd7da115c9b99409f2766de5e2882f0267838efafbfedd09
+      detail: '{"version":"20.5.0"} with the X-Recruiting header; {"version":"19.2.1"} on bkimminich/juice-shop:v19.2.1@sha256:b3450d951d98b607805b21a4b9b4da7451b334c804ad93a79fcee490b3a7c5ad.'
+  - id: juice-shop-title
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: '^OWASP Juice Shop$'
+    product: OWASP Juice Shop
+    source:
+      kind: observed
+      image: bkimminich/juice-shop:v20.5.0@sha256:c9fee339f833aafdcd7da115c9b99409f2766de5e2882f0267838efafbfedd09
+      detail: '<title>OWASP Juice Shop</title> on GET /; the same on 19.2.1.'
+  - id: juice-shop-recruiting-header
+    service: http
+    probe: http-get
+    part: header:X-Recruiting
+    layer: application
+    match: '^/#/jobs$'
+    product: OWASP Juice Shop
+    source:
+      kind: observed
+      image: bkimminich/juice-shop:v20.5.0@sha256:c9fee339f833aafdcd7da115c9b99409f2766de5e2882f0267838efafbfedd09
+      detail: '"X-Recruiting: /#/jobs" on every answer of 20.5.0 and 19.2.1.'

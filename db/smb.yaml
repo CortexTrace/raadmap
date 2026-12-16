@@ -1,0 +1,85 @@
+# SMB2 and SMB3, identified from the NEGOTIATE response ([MS-SMB2] 2.2.4):
+# after the four-byte direct-TCP header, the SMB2 header (protocol ID
+# 0xFE "SMB", structure size 64, status 0) and the response body
+# (structure size 65) whose DialectRevision names the dialect the server
+# chose. Nothing in the answer names the product: Samba and Windows answer
+# alike, so the entries report the dialect only. RaadMap never sends
+# SESSION_SETUP, so no authentication is attempted.
+# Observed: Samba 4.19.9 (installed with apk into the official Alpine
+# image at start, tools/observe/recipes/samba) choosing dialect 3.1.1
+# (see db/observations/samba-alpine-3.20.yaml).
+family: smb
+observed:
+  - image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+    version: Samba 4.19.9
+    date: "2026-12-14"
+fingerprints:
+  - id: smb-dialect-3.1.1
+    service: smb
+    probe: smb-negotiate
+    match: '(?s)^\x00.{3}\xfeSMB\x40\x00.{2}\x00\x00\x00\x00.{52}\x41\x00.{2}\x11\x03'
+    product: SMB server (dialect 3.1.1)
+    # SecurityMode of the NEGOTIATE response ([MS-SMB2] 2.2.4): bit 0x0002,
+    # SMB2_NEGOTIATE_SIGNING_REQUIRED, says the server insists that messages
+    # are signed. A server that does not insist can be relayed to. The other
+    # entries of this family reuse this list.
+    details: &smb-signing
+      - match: '(?s)^\x00.{3}\xfeSMB.{60}\x41\x00[\x02\x03]\x00'
+        text: message signing required
+        otherwise: message signing not required
+    source:
+      kind: observed
+      image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+      detail: NEGOTIATE response with DialectRevision 0x0311, capabilities 0x07, SPNEGO token offering NTLMSSP.
+  - id: smb-dialect-3.0.2
+    service: smb
+    probe: smb-negotiate
+    match: '(?s)^\x00.{3}\xfeSMB\x40\x00.{2}\x00\x00\x00\x00.{52}\x41\x00.{2}\x02\x03'
+    product: SMB server (dialect 3.0.2)
+    details: *smb-signing
+    source:
+      kind: vendor-docs
+      url: https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-smb2/
+      detail: '[MS-SMB2] 2.2.4 NEGOTIATE response, DialectRevision 0x0302; layout as observed for 3.1.1 on alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc.'
+  - id: smb-dialect-3.0
+    service: smb
+    probe: smb-negotiate
+    match: '(?s)^\x00.{3}\xfeSMB\x40\x00.{2}\x00\x00\x00\x00.{52}\x41\x00.{2}\x00\x03'
+    product: SMB server (dialect 3.0)
+    details: *smb-signing
+    source:
+      kind: vendor-docs
+      url: https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-smb2/
+      detail: '[MS-SMB2] 2.2.4 NEGOTIATE response, DialectRevision 0x0300; layout as observed for 3.1.1 on alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc.'
+  - id: smb-dialect-2.1
+    service: smb
+    probe: smb-negotiate
+    match: '(?s)^\x00.{3}\xfeSMB\x40\x00.{2}\x00\x00\x00\x00.{52}\x41\x00.{2}\x10\x02'
+    product: SMB server (dialect 2.1)
+    details: *smb-signing
+    source:
+      kind: vendor-docs
+      url: https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-smb2/
+      detail: '[MS-SMB2] 2.2.4 NEGOTIATE response, DialectRevision 0x0210; layout as observed for 3.1.1 on alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc.'
+  - id: smb-dialect-2.0.2
+    service: smb
+    probe: smb-negotiate
+    match: '(?s)^\x00.{3}\xfeSMB\x40\x00.{2}\x00\x00\x00\x00.{52}\x41\x00.{2}\x02\x02'
+    product: SMB server (dialect 2.0.2)
+    details: *smb-signing
+    source:
+      kind: vendor-docs
+      url: https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-smb2/
+      detail: '[MS-SMB2] 2.2.4 NEGOTIATE response, DialectRevision 0x0202; layout as observed for 3.1.1 on alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc.'
+  # Any other SMB2 answer, for example an error status.
+  - id: smb2-response
+    service: smb
+    probe: smb-negotiate
+    match: '(?s)^\x00.{3}\xfeSMB\x40\x00'
+    product: SMB2 server
+    generic: true
+    details: *smb-signing
+    source:
+      kind: vendor-docs
+      url: https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-smb2/
+      detail: '[MS-SMB2] 2.2.1.2 SMB2 packet header (SYNC): ProtocolId 0xFE "SMB", StructureSize 64.'

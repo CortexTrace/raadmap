@@ -1,0 +1,22 @@
+# memcached, identified with the text-protocol "version" command
+# (memcached doc/protocol.txt). Observed: 1.6.46 and 1.5.22
+# (see db/observations/memcached-*.yaml).
+family: memcached
+observed:
+  - image: memcached:1.6-alpine@sha256:9924dbe5afe16c70bec5e61ff080891a2d7717c4b8ff0326982d0c3639dfd673
+    version: memcached 1.6.46
+    date: "2026-12-14"
+  - image: memcached:1.5-alpine@sha256:6627e971255440a1bd789ca709d8c6c767b98ad4ba0b29d49c7949ba3275cbf9
+    version: memcached 1.5.22
+    date: "2026-12-14"
+fingerprints:
+  - id: memcached-version
+    service: memcached
+    probe: memcached-version
+    match: '^VERSION ([0-9][0-9.]*)\r\n'
+    product: memcached
+    version: $1
+    source:
+      kind: observed
+      image: memcached:1.6-alpine@sha256:9924dbe5afe16c70bec5e61ff080891a2d7717c4b8ff0326982d0c3639dfd673
+      detail: '"VERSION 1.6.46"; "VERSION 1.5.22" on memcached:1.5-alpine.'

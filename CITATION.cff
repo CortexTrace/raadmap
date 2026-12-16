@@ -1,0 +1,31 @@
+# How to cite RaadMap. Citation File Format: https://citation-file-format.github.io/
+cff-version: 1.2.0
+message: "If you use RaadMap in your work, please cite it using the details in this file."
+title: RaadMap
+type: software
+authors:
+  - given-names: Hassan
+    family-names: "A."
+    affiliation: CortexTrace
+    email: info@cortextrace.com
+  - name: "The CortexTrace team"
+contact:
+  - given-names: Hassan
+    family-names: "A."
+    affiliation: CortexTrace
+    email: info@cortextrace.com
+abstract: >-
+  RaadMap is an open-source scanner that finds open TCP ports, identifies the
+  service, product and version behind each one from its own fingerprint
+  database, matches what it finds against published vulnerability records on
+  the user's own machine, and finds the devices on the local network with
+  their names and makers.
+keywords:
+  - port scanner
+  - service identification
+  - fingerprint database
+  - network security
+  - vulnerability matching
+  - Go
+license: Apache-2.0
+repository-code: "https://github.com/cortextrace/raadmap"

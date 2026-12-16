@@ -1,0 +1,440 @@
+# Observation by RaadMap's collector. Answers are quoted from the service
+# itself (untrusted). A contributor checks each draft before it moves into
+# db/juice-shop.yaml with source {kind: observed, image: bkimminich/juice-shop:v19.2.1@sha256:b3450d951d98b607805b21a4b9b4da7451b334c804ad93a79fcee490b3a7c5ad}.
+image: bkimminich/juice-shop:v19.2.1@sha256:b3450d951d98b607805b21a4b9b4da7451b334c804ad93a79fcee490b3a7c5ad
+date: "2026-12-15"
+collector: tools/observe 0.1.0-dev
+family: juice-shop
+setup:
+  port: 3000
+detail:
+  http:
+    content_type: text/html; charset=UTF-8
+    headers:
+      Access-Control-Allow-Origin: '*'
+      Feature-Policy: payment 'self'
+      X-Content-Type-Options: nosniff
+      X-Frame-Options: SAMEORIGIN
+    methods:
+      - GET
+      - HEAD
+      - PUT
+      - PATCH
+      - POST
+      - DELETE
+    status: 200
+    title: OWASP Juice Shop
+answers:
+  - probe: http-get
+    bytes: 16384
+    data: 'HTTP/1.1 200 OK\r\nAccess-Control-Allow-Origin: *\r\nX-Content-Type-Options: nosniff\r\nX-Frame-Options: SAMEORIGIN\r\nFeature-Policy: payment ''self''\r\nX-Recruiting: /#/jobs\r\nAccept-Ranges: bytes\r\nCache-Control: public, max-age=0\r\nLast-Modified: Tue, 15 Dec 2026 08:15:18 GMT\r\nETag: W/"124fa-1a278c52e55"\r\nContent-Type: text/html; charset=UTF-8\r\nContent-Length: 75002\r\nVary: Accept-Encoding\r\nDate: Tue, 15 Dec 2026 08:15:25 GMT\r\nConnection: close\r\n\r\n<!--\n  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.\n  ~ SPDX-License-Identifier: MIT\n  -->\n\n<!doctype html>\n<html lang="en" data-beasties-container>\n<head>\n  <meta charset="utf-8">\n  <title>OWASP Juice Shop</title>\n  <meta name="description" content="Probably the most modern and sophisticated insecure web application">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <link id="favicon" rel="icon" type="image/x-icon" href="assets/public/favicon_js.ico">\n  <script>\n    window.addEventListener("load", function(){\n      window.cookieconsent.initialise({\n        "palette": {\n          "popup": { "background": "var(--theme-primary)", "text": "var(--theme-text)" },\n          "button": { "background": "var(--theme-accent)", "text": "var(--theme-text)" }\n        },\n        "theme": "classic",\n        "position": "bottom-right",\n        "content": { "message": "This website uses fruit cookies to ensure you get the juiciest tracking experience.", "dismiss": "Me want it!", "link": "But me wait!", "href": "https://www.youtube.com/watch?v=9PnbKL3wuH4" }\n      })});\n  </script>\n<style>html{--mat-sys-on-surface:initial}.mat-app-background{background-color:var(--mat-app-background-color, var(--mat-sys-background, transparent));color:var(--mat-app-text-color, var(--mat-sys-on-background, inherit))}.mat-typography{font:400 14px/20px Roboto,sans-serif;letter-spacing:.0178571429em}html{--mat-tooltip-supporting-text-font:Roboto, sans-serif;--mat-tooltip-supporting-text-size:12px;--mat-tooltip-supporting-text-weight:400;--mat-tooltip-supporting-'
+  - probe: http-get-version
+    bytes: 16384
+    data: 'HTTP/1.1 200 OK\r\nAccess-Control-Allow-Origin: *\r\nX-Content-Type-Options: nosniff\r\nX-Frame-Options: SAMEORIGIN\r\nFeature-Policy: payment ''self''\r\nX-Recruiting: /#/jobs\r\nAccept-Ranges: bytes\r\nCache-Control: public, max-age=0\r\nLast-Modified: Tue, 15 Dec 2026 08:15:18 GMT\r\nETag: W/"124fa-1a278c52e55"\r\nContent-Type: text/html; charset=UTF-8\r\nContent-Length: 75002\r\nVary: Accept-Encoding\r\nDate: Tue, 15 Dec 2026 08:15:25 GMT\r\nConnection: close\r\n\r\n<!--\n  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.\n  ~ SPDX-License-Identifier: MIT\n  -->\n\n<!doctype html>\n<html lang="en" data-beasties-container>\n<head>\n  <meta charset="utf-8">\n  <title>OWASP Juice Shop</title>\n  <meta name="description" content="Probably the most modern and sophisticated insecure web application">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <link id="favicon" rel="icon" type="image/x-icon" href="assets/public/favicon_js.ico">\n  <script>\n    window.addEventListener("load", function(){\n      window.cookieconsent.initialise({\n        "palette": {\n          "popup": { "background": "var(--theme-primary)", "text": "var(--theme-text)" },\n          "button": { "background": "var(--theme-accent)", "text": "var(--theme-text)" }\n        },\n        "theme": "classic",\n        "position": "bottom-right",\n        "content": { "message": "This website uses fruit cookies to ensure you get the juiciest tracking experience.", "dismiss": "Me want it!", "link": "But me wait!", "href": "https://www.youtube.com/watch?v=9PnbKL3wuH4" }\n      })});\n  </script>\n<style>html{--mat-sys-on-surface:initial}.mat-app-background{background-color:var(--mat-app-background-color, var(--mat-sys-background, transparent));color:var(--mat-app-text-color, var(--mat-sys-on-background, inherit))}.mat-typography{font:400 14px/20px Roboto,sans-serif;letter-spacing:.0178571429em}html{--mat-tooltip-supporting-text-font:Roboto, sans-serif;--mat-tooltip-supporting-text-size:12px;--mat-tooltip-supporting-text-weight:400;--mat-tooltip-supporting-'
+  - probe: http-get-api-health
+    bytes: 3371
+    data: 'HTTP/1.1 500 Internal Server Error\r\nAccess-Control-Allow-Origin: *\r\nX-Content-Type-Options: nosniff\r\nX-Frame-Options: SAMEORIGIN\r\nFeature-Policy: payment ''self''\r\nX-Recruiting: /#/jobs\r\nContent-Type: text/html; charset=utf-8\r\nVary: Accept-Encoding\r\nDate: Tue, 15 Dec 2026 08:15:25 GMT\r\nConnection: close\r\nTransfer-Encoding: chunked\r\n\r\nbd1\r\n<html>\n  <head>\n    <meta charset=''utf-8''> \n    <title>Error: Unexpected path: /api/health</title>\n    <style>* {\n  margin: 0;\n  padding: 0;\n  outline: 0;\n}\n\nbody {\n  padding: 80px 100px;\n  font: 13px "Helvetica Neue", "Lucida Grande", "Arial";\n  background: #ECE9E9 -webkit-gradient(linear, 0% 0%, 0% 100%, from(#fff), to(#ECE9E9));\n  background: #ECE9E9 -moz-linear-gradient(top, #fff, #ECE9E9);\n  background-repeat: no-repeat;\n  color: #555;\n  -webkit-font-smoothing: antialiased;\n}\nh1, h2 {\n  font-size: 22px;\n  color: #343434;\n}\nh1 em, h2 em {\n  padding: 0 5px;\n  font-weight: normal;\n}\nh1 {\n  font-size: 60px;\n}\nh2 {\n  margin-top: 10px;\n}\nul li {\n  list-style: none;\n}\n#stacktrace {\n  margin-left: 60px;\n}\n</style>\n  </head>\n  <body>\n    <div id="wrapper">\n      <h1>OWASP Juice Shop (Express ^4.22.1)</h1>\n      <h2><em>500</em> Error: Unexpected path: /api/health</h2>\n      <ul id="stacktrace"><li> &nbsp; &nbsp;at /juice-shop/build/routes/angular.js:42:18</li><li> &nbsp; &nbsp;at Layer.handle [as handle_request] (/juice-shop/node_modules/express/lib/router/layer.js:95:5)</li><li> &nbsp; &nbsp;at trim_prefix (/juice-shop/node_modules/express/lib/router/index.js:328:13)</li><li> &nbsp; &nbsp;at /juice-shop/node_modules/express/lib/router/index.js:286:9</li><li> &nbsp; &nbsp;at router.process_params (/juice-shop/node_modules/express/lib/router/index.js:346:12)</li><li> &nbsp; &nbsp;at next (/juice-shop/node_modules/express/lib/router/index.js:280:10)</li><li> &nbsp; &nbsp;at /juice-shop/build/routes/verify.js:208:5</li><li> &nbsp; &nbsp;at Layer.handle [as handle_request] (/juice-shop/node_modules/express/lib/router/layer.js:95:5)</li><li> &nbsp; &nbsp;at trim_prefix (/juice-shop/node_mo'
+  - probe: http-get-api-version
+    bytes: 3373
+    data: 'HTTP/1.1 500 Internal Server Error\r\nAccess-Control-Allow-Origin: *\r\nX-Content-Type-Options: nosniff\r\nX-Frame-Options: SAMEORIGIN\r\nFeature-Policy: payment ''self''\r\nX-Recruiting: /#/jobs\r\nContent-Type: text/html; charset=utf-8\r\nVary: Accept-Encoding\r\nDate: Tue, 15 Dec 2026 08:15:25 GMT\r\nConnection: close\r\nTransfer-Encoding: chunked\r\n\r\nbd3\r\n<html>\n  <head>\n    <meta charset=''utf-8''> \n    <title>Error: Unexpected path: /api/version</title>\n    <style>* {\n  margin: 0;\n  padding: 0;\n  outline: 0;\n}\n\nbody {\n  padding: 80px 100px;\n  font: 13px "Helvetica Neue", "Lucida Grande", "Arial";\n  background: #ECE9E9 -webkit-gradient(linear, 0% 0%, 0% 100%, from(#fff), to(#ECE9E9));\n  background: #ECE9E9 -moz-linear-gradient(top, #fff, #ECE9E9);\n  background-repeat: no-repeat;\n  color: #555;\n  -webkit-font-smoothing: antialiased;\n}\nh1, h2 {\n  font-size: 22px;\n  color: #343434;\n}\nh1 em, h2 em {\n  padding: 0 5px;\n  font-weight: normal;\n}\nh1 {\n  font-size: 60px;\n}\nh2 {\n  margin-top: 10px;\n}\nul li {\n  list-style: none;\n}\n#stacktrace {\n  margin-left: 60px;\n}\n</style>\n  </head>\n  <body>\n    <div id="wrapper">\n      <h1>OWASP Juice Shop (Express ^4.22.1)</h1>\n      <h2><em>500</em> Error: Unexpected path: /api/version</h2>\n      <ul id="stacktrace"><li> &nbsp; &nbsp;at /juice-shop/build/routes/angular.js:42:18</li><li> &nbsp; &nbsp;at Layer.handle [as handle_request] (/juice-shop/node_modules/express/lib/router/layer.js:95:5)</li><li> &nbsp; &nbsp;at trim_prefix (/juice-shop/node_modules/express/lib/router/index.js:328:13)</li><li> &nbsp; &nbsp;at /juice-shop/node_modules/express/lib/router/index.js:286:9</li><li> &nbsp; &nbsp;at router.process_params (/juice-shop/node_modules/express/lib/router/index.js:346:12)</li><li> &nbsp; &nbsp;at next (/juice-shop/node_modules/express/lib/router/index.js:280:10)</li><li> &nbsp; &nbsp;at /juice-shop/build/routes/verify.js:208:5</li><li> &nbsp; &nbsp;at Layer.handle [as handle_request] (/juice-shop/node_modules/express/lib/router/layer.js:95:5)</li><li> &nbsp; &nbsp;at trim_prefix (/juice-shop/node_'
+  - probe: http-get-api-v1-version
+    bytes: 3379
+    data: 'HTTP/1.1 500 Internal Server Error\r\nAccess-Control-Allow-Origin: *\r\nX-Content-Type-Options: nosniff\r\nX-Frame-Options: SAMEORIGIN\r\nFeature-Policy: payment ''self''\r\nX-Recruiting: /#/jobs\r\nContent-Type: text/html; charset=utf-8\r\nVary: Accept-Encoding\r\nDate: Tue, 15 Dec 2026 08:15:25 GMT\r\nConnection: close\r\nTransfer-Encoding: chunked\r\n\r\nbd9\r\n<html>\n  <head>\n    <meta charset=''utf-8''> \n    <title>Error: Unexpected path: /api/v1/version</title>\n    <style>* {\n  margin: 0;\n  padding: 0;\n  outline: 0;\n}\n\nbody {\n  padding: 80px 100px;\n  font: 13px "Helvetica Neue", "Lucida Grande", "Arial";\n  background: #ECE9E9 -webkit-gradient(linear, 0% 0%, 0% 100%, from(#fff), to(#ECE9E9));\n  background: #ECE9E9 -moz-linear-gradient(top, #fff, #ECE9E9);\n  background-repeat: no-repeat;\n  color: #555;\n  -webkit-font-smoothing: antialiased;\n}\nh1, h2 {\n  font-size: 22px;\n  color: #343434;\n}\nh1 em, h2 em {\n  padding: 0 5px;\n  font-weight: normal;\n}\nh1 {\n  font-size: 60px;\n}\nh2 {\n  margin-top: 10px;\n}\nul li {\n  list-style: none;\n}\n#stacktrace {\n  margin-left: 60px;\n}\n</style>\n  </head>\n  <body>\n    <div id="wrapper">\n      <h1>OWASP Juice Shop (Express ^4.22.1)</h1>\n      <h2><em>500</em> Error: Unexpected path: /api/v1/version</h2>\n      <ul id="stacktrace"><li> &nbsp; &nbsp;at /juice-shop/build/routes/angular.js:42:18</li><li> &nbsp; &nbsp;at Layer.handle [as handle_request] (/juice-shop/node_modules/express/lib/router/layer.js:95:5)</li><li> &nbsp; &nbsp;at trim_prefix (/juice-shop/node_modules/express/lib/router/index.js:328:13)</li><li> &nbsp; &nbsp;at /juice-shop/node_modules/express/lib/router/index.js:286:9</li><li> &nbsp; &nbsp;at router.process_params (/juice-shop/node_modules/express/lib/router/index.js:346:12)</li><li> &nbsp; &nbsp;at next (/juice-shop/node_modules/express/lib/router/index.js:280:10)</li><li> &nbsp; &nbsp;at /juice-shop/build/routes/verify.js:208:5</li><li> &nbsp; &nbsp;at Layer.handle [as handle_request] (/juice-shop/node_modules/express/lib/router/layer.js:95:5)</li><li> &nbsp; &nbsp;at trim_prefix (/juice-shop'
+  - probe: http-get-vault-health
+    bytes: 16384
+    data: 'HTTP/1.1 200 OK\r\nAccess-Control-Allow-Origin: *\r\nX-Content-Type-Options: nosniff\r\nX-Frame-Options: SAMEORIGIN\r\nFeature-Policy: payment ''self''\r\nX-Recruiting: /#/jobs\r\nAccept-Ranges: bytes\r\nCache-Control: public, max-age=0\r\nLast-Modified: Tue, 15 Dec 2026 08:15:18 GMT\r\nETag: W/"124fa-1a278c52e55"\r\nContent-Type: text/html; charset=UTF-8\r\nContent-Length: 75002\r\nVary: Accept-Encoding\r\nDate: Tue, 15 Dec 2026 08:15:25 GMT\r\nConnection: close\r\n\r\n<!--\n  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.\n  ~ SPDX-License-Identifier: MIT\n  -->\n\n<!doctype html>\n<html lang="en" data-beasties-container>\n<head>\n  <meta charset="utf-8">\n  <title>OWASP Juice Shop</title>\n  <meta name="description" content="Probably the most modern and sophisticated insecure web application">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <link id="favicon" rel="icon" type="image/x-icon" href="assets/public/favicon_js.ico">\n  <script>\n    window.addEventListener("load", function(){\n      window.cookieconsent.initialise({\n        "palette": {\n          "popup": { "background": "var(--theme-primary)", "text": "var(--theme-text)" },\n          "button": { "background": "var(--theme-accent)", "text": "var(--theme-text)" }\n        },\n        "theme": "classic",\n        "position": "bottom-right",\n        "content": { "message": "This website uses fruit cookies to ensure you get the juiciest tracking experience.", "dismiss": "Me want it!", "link": "But me wait!", "href": "https://www.youtube.com/watch?v=9PnbKL3wuH4" }\n      })});\n  </script>\n<style>html{--mat-sys-on-surface:initial}.mat-app-background{background-color:var(--mat-app-background-color, var(--mat-sys-background, transparent));color:var(--mat-app-text-color, var(--mat-sys-on-background, inherit))}.mat-typography{font:400 14px/20px Roboto,sans-serif;letter-spacing:.0178571429em}html{--mat-tooltip-supporting-text-font:Roboto, sans-serif;--mat-tooltip-supporting-text-size:12px;--mat-tooltip-supporting-text-weight:400;--mat-tooltip-supporting-'
+  - probe: http-get-consul-version
+    bytes: 16384
+    data: 'HTTP/1.1 200 OK\r\nAccess-Control-Allow-Origin: *\r\nX-Content-Type-Options: nosniff\r\nX-Frame-Options: SAMEORIGIN\r\nFeature-Policy: payment ''self''\r\nX-Recruiting: /#/jobs\r\nAccept-Ranges: bytes\r\nCache-Control: public, max-age=0\r\nLast-Modified: Tue, 15 Dec 2026 08:15:18 GMT\r\nETag: W/"124fa-1a278c52e55"\r\nContent-Type: text/html; charset=UTF-8\r\nContent-Length: 75002\r\nVary: Accept-Encoding\r\nDate: Tue, 15 Dec 2026 08:15:25 GMT\r\nConnection: close\r\n\r\n<!--\n  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.\n  ~ SPDX-License-Identifier: MIT\n  -->\n\n<!doctype html>\n<html lang="en" data-beasties-container>\n<head>\n  <meta charset="utf-8">\n  <title>OWASP Juice Shop</title>\n  <meta name="description" content="Probably the most modern and sophisticated insecure web application">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <link id="favicon" rel="icon" type="image/x-icon" href="assets/public/favicon_js.ico">\n  <script>\n    window.addEventListener("load", function(){\n      window.cookieconsent.initialise({\n        "palette": {\n          "popup": { "background": "var(--theme-primary)", "text": "var(--theme-text)" },\n          "button": { "background": "var(--theme-accent)", "text": "var(--theme-text)" }\n        },\n        "theme": "classic",\n        "position": "bottom-right",\n        "content": { "message": "This website uses fruit cookies to ensure you get the juiciest tracking experience.", "dismiss": "Me want it!", "link": "But me wait!", "href": "https://www.youtube.com/watch?v=9PnbKL3wuH4" }\n      })});\n  </script>\n<style>html{--mat-sys-on-surface:initial}.mat-app-background{background-color:var(--mat-app-background-color, var(--mat-sys-background, transparent));color:var(--mat-app-text-color, var(--mat-sys-on-background, inherit))}.mat-typography{font:400 14px/20px Roboto,sans-serif;letter-spacing:.0178571429em}html{--mat-tooltip-supporting-text-font:Roboto, sans-serif;--mat-tooltip-supporting-text-size:12px;--mat-tooltip-supporting-text-weight:400;--mat-tooltip-supporting-'
+  - probe: http-get-v2
+    bytes: 16384
+    data: 'HTTP/1.1 200 OK\r\nAccess-Control-Allow-Origin: *\r\nX-Content-Type-Options: nosniff\r\nX-Frame-Options: SAMEORIGIN\r\nFeature-Policy: payment ''self''\r\nX-Recruiting: /#/jobs\r\nAccept-Ranges: bytes\r\nCache-Control: public, max-age=0\r\nLast-Modified: Tue, 15 Dec 2026 08:15:18 GMT\r\nETag: W/"124fa-1a278c52e55"\r\nContent-Type: text/html; charset=UTF-8\r\nContent-Length: 75002\r\nVary: Accept-Encoding\r\nDate: Tue, 15 Dec 2026 08:15:25 GMT\r\nConnection: close\r\n\r\n<!--\n  ~ Copyright (c) 2014-2026 Bjoern Kimminich & the OWASP Juice Shop contributors.\n  ~ SPDX-License-Identifier: MIT\n  -->\n\n<!doctype html>\n<html lang="en" data-beasties-container>\n<head>\n  <meta charset="utf-8">\n  <title>OWASP Juice Shop</title>\n  <meta name="description" content="Probably the most modern and sophisticated insecure web application">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <link id="favicon" rel="icon" type="image/x-icon" href="assets/public/favicon_js.ico">\n  <script>\n    window.addEventListener("load", function(){\n      window.cookieconsent.initialise({\n        "palette": {\n          "popup": { "background": "var(--theme-primary)", "text": "var(--theme-text)" },\n          "button": { "background": "var(--theme-accent)", "text": "var(--theme-text)" }\n        },\n        "theme": "classic",\n        "position": "bottom-right",\n        "content": { "message": "This website uses fruit cookies to ensure you get the juiciest tracking experience.", "dismiss": "Me want it!", "link": "But me wait!", "href": "https://www.youtube.com/watch?v=9PnbKL3wuH4" }\n      })});\n  </script>\n<style>html{--mat-sys-on-surface:initial}.mat-app-background{background-color:var(--mat-app-background-color, var(--mat-sys-background, transparent));color:var(--mat-app-text-color, var(--mat-sys-on-background, inherit))}.mat-typography{font:400 14px/20px Roboto,sans-serif;letter-spacing:.0178571429em}html{--mat-tooltip-supporting-text-font:Roboto, sans-serif;--mat-tooltip-supporting-text-size:12px;--mat-tooltip-supporting-text-weight:400;--mat-tooltip-supporting-'
+  - probe: http-get-juice-shop-version
+    bytes: 376
+    data: 'HTTP/1.1 200 OK\r\nAccess-Control-Allow-Origin: *\r\nX-Content-Type-Options: nosniff\r\nX-Frame-Options: SAMEORIGIN\r\nFeature-Policy: payment ''self''\r\nX-Recruiting: /#/jobs\r\nContent-Type: application/json; charset=utf-8\r\nContent-Length: 20\r\nETag: W/"14-tCKnqyl1elU2Vzkywa8P9qRtJx4"\r\nVary: Accept-Encoding\r\nDate: Tue, 15 Dec 2026 08:15:25 GMT\r\nConnection: close\r\n\r\n{"version":"19.2.1"}'
+  - probe: http-get-prometheus-buildinfo
+    bytes: 3397
+    data: 'HTTP/1.1 500 Internal Server Error\r\nAccess-Control-Allow-Origin: *\r\nX-Content-Type-Options: nosniff\r\nX-Frame-Options: SAMEORIGIN\r\nFeature-Policy: payment ''self''\r\nX-Recruiting: /#/jobs\r\nContent-Type: text/html; charset=utf-8\r\nVary: Accept-Encoding\r\nDate: Tue, 15 Dec 2026 08:15:25 GMT\r\nConnection: close\r\nTransfer-Encoding: chunked\r\n\r\nbeb\r\n<html>\n  <head>\n    <meta charset=''utf-8''> \n    <title>Error: Unexpected path: /api/v1/status/buildinfo</title>\n    <style>* {\n  margin: 0;\n  padding: 0;\n  outline: 0;\n}\n\nbody {\n  padding: 80px 100px;\n  font: 13px "Helvetica Neue", "Lucida Grande", "Arial";\n  background: #ECE9E9 -webkit-gradient(linear, 0% 0%, 0% 100%, from(#fff), to(#ECE9E9));\n  background: #ECE9E9 -moz-linear-gradient(top, #fff, #ECE9E9);\n  background-repeat: no-repeat;\n  color: #555;\n  -webkit-font-smoothing: antialiased;\n}\nh1, h2 {\n  font-size: 22px;\n  color: #343434;\n}\nh1 em, h2 em {\n  padding: 0 5px;\n  font-weight: normal;\n}\nh1 {\n  font-size: 60px;\n}\nh2 {\n  margin-top: 10px;\n}\nul li {\n  list-style: none;\n}\n#stacktrace {\n  margin-left: 60px;\n}\n</style>\n  </head>\n  <body>\n    <div id="wrapper">\n      <h1>OWASP Juice Shop (Express ^4.22.1)</h1>\n      <h2><em>500</em> Error: Unexpected path: /api/v1/status/buildinfo</h2>\n      <ul id="stacktrace"><li> &nbsp; &nbsp;at /juice-shop/build/routes/angular.js:42:18</li><li> &nbsp; &nbsp;at Layer.handle [as handle_request] (/juice-shop/node_modules/express/lib/router/layer.js:95:5)</li><li> &nbsp; &nbsp;at trim_prefix (/juice-shop/node_modules/express/lib/router/index.js:328:13)</li><li> &nbsp; &nbsp;at /juice-shop/node_modules/express/lib/router/index.js:286:9</li><li> &nbsp; &nbsp;at router.process_params (/juice-shop/node_modules/express/lib/router/index.js:346:12)</li><li> &nbsp; &nbsp;at next (/juice-shop/node_modules/express/lib/router/index.js:280:10)</li><li> &nbsp; &nbsp;at /juice-shop/build/routes/verify.js:208:5</li><li> &nbsp; &nbsp;at Layer.handle [as handle_request] (/juice-shop/node_modules/express/lib/router/layer.js:95:5)</li><li> &nbsp; &nbsp;at trim_p'
+  - probe: redis-info
+    bytes: 47
+    data: 'HTTP/1.1 400 Bad Request\r\nConnection: close\r\n\r\n'
+  - probe: memcached-version
+    bytes: 47
+    data: 'HTTP/1.1 400 Bad Request\r\nConnection: close\r\n\r\n'
+  - probe: postgres-startup
+    bytes: 47
+    data: 'HTTP/1.1 400 Bad Request\r\nConnection: close\r\n\r\n'
+  - probe: mqtt-connect
+    bytes: 47
+    data: 'HTTP/1.1 400 Bad Request\r\nConnection: close\r\n\r\n'
+  - probe: mongodb-hello
+    bytes: 47
+    data: 'HTTP/1.1 400 Bad Request\r\nConnection: close\r\n\r\n'
+  - probe: amqp-header
+    bytes: 47
+    data: 'HTTP/1.1 400 Bad Request\r\nConnection: close\r\n\r\n'
+  - probe: bolt-handshake
+    bytes: 47
+    data: 'HTTP/1.1 400 Bad Request\r\nConnection: close\r\n\r\n'
+  - probe: kafka-apiversions
+    bytes: 47
+    data: 'HTTP/1.1 400 Bad Request\r\nConnection: close\r\n\r\n'
+  - probe: zookeeper-srvr
+    bytes: 47
+    data: 'HTTP/1.1 400 Bad Request\r\nConnection: close\r\n\r\n'
+  - probe: ldap-rootdse
+    bytes: 47
+    data: 'HTTP/1.1 400 Bad Request\r\nConnection: close\r\n\r\n'
+  - probe: dns-version-bind
+    bytes: 47
+    data: 'HTTP/1.1 400 Bad Request\r\nConnection: close\r\n\r\n'
+  - probe: smb-negotiate
+    bytes: 47
+    data: 'HTTP/1.1 400 Bad Request\r\nConnection: close\r\n\r\n'
+  - probe: http-options
+    bytes: 234
+    data: 'HTTP/1.1 204 No Content\r\nAccess-Control-Allow-Origin: *\r\nAccess-Control-Allow-Methods: GET,HEAD,PUT,PATCH,POST,DELETE\r\nVary: Access-Control-Request-Headers\r\nContent-Length: 0\r\nDate: Tue, 15 Dec 2026 08:15:25 GMT\r\nConnection: close\r\n\r\n'
+matches:
+  - probe: http-get
+    fingerprint_id: http-generic
+    product: HTTP server
+    generic: true
+drafts:
+  - id: juice-shop-draft-1
+    service: http
+    probe: http-get
+    match: ^HTTP/1\.1 200
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: bkimminich/juice-shop:v19.2.1@sha256:b3450d951d98b607805b21a4b9b4da7451b334c804ad93a79fcee490b3a7c5ad
+      detail: draft from tools/observe; review before merging
+  - id: juice-shop-draft-1-title
+    service: http
+    probe: http-get
+    match: ^OWASP Juice Shop$
+    product: REVIEW
+    version: ""
+    part: title
+    layer: application
+    source:
+      kind: observed
+      image: bkimminich/juice-shop:v19.2.1@sha256:b3450d951d98b607805b21a4b9b4da7451b334c804ad93a79fcee490b3a7c5ad
+      detail: draft from tools/observe; review before merging
+  - id: juice-shop-draft-2
+    service: http
+    probe: http-get-version
+    match: ^HTTP/1\.1 200
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: bkimminich/juice-shop:v19.2.1@sha256:b3450d951d98b607805b21a4b9b4da7451b334c804ad93a79fcee490b3a7c5ad
+      detail: draft from tools/observe; review before merging
+  - id: juice-shop-draft-2-title
+    service: http
+    probe: http-get-version
+    match: ^OWASP Juice Shop$
+    product: REVIEW
+    version: ""
+    part: title
+    layer: application
+    source:
+      kind: observed
+      image: bkimminich/juice-shop:v19.2.1@sha256:b3450d951d98b607805b21a4b9b4da7451b334c804ad93a79fcee490b3a7c5ad
+      detail: draft from tools/observe; review before merging
+  - id: juice-shop-draft-3
+    service: http
+    probe: http-get-api-health
+    match: '      <h1>OWASP Juice Shop \(Express \^(\d+(?:\.\d+)+)'
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: bkimminich/juice-shop:v19.2.1@sha256:b3450d951d98b607805b21a4b9b4da7451b334c804ad93a79fcee490b3a7c5ad
+      detail: draft from tools/observe; review before merging
+  - id: juice-shop-draft-3-title
+    service: http
+    probe: http-get-api-health
+    match: '^Error: Unexpected path: /api/health$'
+    product: REVIEW
+    version: ""
+    part: title
+    layer: application
+    source:
+      kind: observed
+      image: bkimminich/juice-shop:v19.2.1@sha256:b3450d951d98b607805b21a4b9b4da7451b334c804ad93a79fcee490b3a7c5ad
+      detail: draft from tools/observe; review before merging
+  - id: juice-shop-draft-4
+    service: http
+    probe: http-get-api-version
+    match: '      <h1>OWASP Juice Shop \(Express \^(\d+(?:\.\d+)+)'
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: bkimminich/juice-shop:v19.2.1@sha256:b3450d951d98b607805b21a4b9b4da7451b334c804ad93a79fcee490b3a7c5ad
+      detail: draft from tools/observe; review before merging
+  - id: juice-shop-draft-4-title
+    service: http
+    probe: http-get-api-version
+    match: '^Error: Unexpected path: /api/version$'
+    product: REVIEW
+    version: ""
+    part: title
+    layer: application
+    source:
+      kind: observed
+      image: bkimminich/juice-shop:v19.2.1@sha256:b3450d951d98b607805b21a4b9b4da7451b334c804ad93a79fcee490b3a7c5ad
+      detail: draft from tools/observe; review before merging
+  - id: juice-shop-draft-5
+    service: http
+    probe: http-get-api-v1-version
+    match: '      <h1>OWASP Juice Shop \(Express \^(\d+(?:\.\d+)+)'
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: bkimminich/juice-shop:v19.2.1@sha256:b3450d951d98b607805b21a4b9b4da7451b334c804ad93a79fcee490b3a7c5ad
+      detail: draft from tools/observe; review before merging
+  - id: juice-shop-draft-5-title
+    service: http
+    probe: http-get-api-v1-version
+    match: '^Error: Unexpected path: /api/v1/version$'
+    product: REVIEW
+    version: ""
+    part: title
+    layer: application
+    source:
+      kind: observed
+      image: bkimminich/juice-shop:v19.2.1@sha256:b3450d951d98b607805b21a4b9b4da7451b334c804ad93a79fcee490b3a7c5ad
+      detail: draft from tools/observe; review before merging
+  - id: juice-shop-draft-6
+    service: http
+    probe: http-get-vault-health
+    match: ^HTTP/1\.1 200
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: bkimminich/juice-shop:v19.2.1@sha256:b3450d951d98b607805b21a4b9b4da7451b334c804ad93a79fcee490b3a7c5ad
+      detail: draft from tools/observe; review before merging
+  - id: juice-shop-draft-6-title
+    service: http
+    probe: http-get-vault-health
+    match: ^OWASP Juice Shop$
+    product: REVIEW
+    version: ""
+    part: title
+    layer: application
+    source:
+      kind: observed
+      image: bkimminich/juice-shop:v19.2.1@sha256:b3450d951d98b607805b21a4b9b4da7451b334c804ad93a79fcee490b3a7c5ad
+      detail: draft from tools/observe; review before merging
+  - id: juice-shop-draft-7
+    service: http
+    probe: http-get-consul-version
+    match: ^HTTP/1\.1 200
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: bkimminich/juice-shop:v19.2.1@sha256:b3450d951d98b607805b21a4b9b4da7451b334c804ad93a79fcee490b3a7c5ad
+      detail: draft from tools/observe; review before merging
+  - id: juice-shop-draft-7-title
+    service: http
+    probe: http-get-consul-version
+    match: ^OWASP Juice Shop$
+    product: REVIEW
+    version: ""
+    part: title
+    layer: application
+    source:
+      kind: observed
+      image: bkimminich/juice-shop:v19.2.1@sha256:b3450d951d98b607805b21a4b9b4da7451b334c804ad93a79fcee490b3a7c5ad
+      detail: draft from tools/observe; review before merging
+  - id: juice-shop-draft-8
+    service: http
+    probe: http-get-v2
+    match: ^HTTP/1\.1 200
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: bkimminich/juice-shop:v19.2.1@sha256:b3450d951d98b607805b21a4b9b4da7451b334c804ad93a79fcee490b3a7c5ad
+      detail: draft from tools/observe; review before merging
+  - id: juice-shop-draft-8-title
+    service: http
+    probe: http-get-v2
+    match: ^OWASP Juice Shop$
+    product: REVIEW
+    version: ""
+    part: title
+    layer: application
+    source:
+      kind: observed
+      image: bkimminich/juice-shop:v19.2.1@sha256:b3450d951d98b607805b21a4b9b4da7451b334c804ad93a79fcee490b3a7c5ad
+      detail: draft from tools/observe; review before merging
+  - id: juice-shop-draft-9
+    service: http
+    probe: http-get-juice-shop-version
+    match: \{"version":"(\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: bkimminich/juice-shop:v19.2.1@sha256:b3450d951d98b607805b21a4b9b4da7451b334c804ad93a79fcee490b3a7c5ad
+      detail: draft from tools/observe; review before merging
+  - id: juice-shop-draft-10
+    service: http
+    probe: http-get-prometheus-buildinfo
+    match: '      <h1>OWASP Juice Shop \(Express \^(\d+(?:\.\d+)+)'
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: bkimminich/juice-shop:v19.2.1@sha256:b3450d951d98b607805b21a4b9b4da7451b334c804ad93a79fcee490b3a7c5ad
+      detail: draft from tools/observe; review before merging
+  - id: juice-shop-draft-10-title
+    service: http
+    probe: http-get-prometheus-buildinfo
+    match: '^Error: Unexpected path: /api/v1/status/buildinfo$'
+    product: REVIEW
+    version: ""
+    part: title
+    layer: application
+    source:
+      kind: observed
+      image: bkimminich/juice-shop:v19.2.1@sha256:b3450d951d98b607805b21a4b9b4da7451b334c804ad93a79fcee490b3a7c5ad
+      detail: draft from tools/observe; review before merging
+  - id: juice-shop-draft-11
+    service: redis
+    probe: redis-info
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: bkimminich/juice-shop:v19.2.1@sha256:b3450d951d98b607805b21a4b9b4da7451b334c804ad93a79fcee490b3a7c5ad
+      detail: draft from tools/observe; review before merging
+  - id: juice-shop-draft-12
+    service: memcached
+    probe: memcached-version
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: bkimminich/juice-shop:v19.2.1@sha256:b3450d951d98b607805b21a4b9b4da7451b334c804ad93a79fcee490b3a7c5ad
+      detail: draft from tools/observe; review before merging
+  - id: juice-shop-draft-13
+    service: postgresql
+    probe: postgres-startup
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: bkimminich/juice-shop:v19.2.1@sha256:b3450d951d98b607805b21a4b9b4da7451b334c804ad93a79fcee490b3a7c5ad
+      detail: draft from tools/observe; review before merging
+  - id: juice-shop-draft-14
+    service: mqtt
+    probe: mqtt-connect
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: bkimminich/juice-shop:v19.2.1@sha256:b3450d951d98b607805b21a4b9b4da7451b334c804ad93a79fcee490b3a7c5ad
+      detail: draft from tools/observe; review before merging
+  - id: juice-shop-draft-15
+    service: mongodb
+    probe: mongodb-hello
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: bkimminich/juice-shop:v19.2.1@sha256:b3450d951d98b607805b21a4b9b4da7451b334c804ad93a79fcee490b3a7c5ad
+      detail: draft from tools/observe; review before merging
+  - id: juice-shop-draft-16
+    service: amqp
+    probe: amqp-header
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: bkimminich/juice-shop:v19.2.1@sha256:b3450d951d98b607805b21a4b9b4da7451b334c804ad93a79fcee490b3a7c5ad
+      detail: draft from tools/observe; review before merging
+  - id: juice-shop-draft-17
+    service: bolt
+    probe: bolt-handshake
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: bkimminich/juice-shop:v19.2.1@sha256:b3450d951d98b607805b21a4b9b4da7451b334c804ad93a79fcee490b3a7c5ad
+      detail: draft from tools/observe; review before merging
+  - id: juice-shop-draft-18
+    service: kafka
+    probe: kafka-apiversions
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: bkimminich/juice-shop:v19.2.1@sha256:b3450d951d98b607805b21a4b9b4da7451b334c804ad93a79fcee490b3a7c5ad
+      detail: draft from tools/observe; review before merging
+  - id: juice-shop-draft-19
+    service: zookeeper
+    probe: zookeeper-srvr
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: bkimminich/juice-shop:v19.2.1@sha256:b3450d951d98b607805b21a4b9b4da7451b334c804ad93a79fcee490b3a7c5ad
+      detail: draft from tools/observe; review before merging
+  - id: juice-shop-draft-20
+    service: ldap
+    probe: ldap-rootdse
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: bkimminich/juice-shop:v19.2.1@sha256:b3450d951d98b607805b21a4b9b4da7451b334c804ad93a79fcee490b3a7c5ad
+      detail: draft from tools/observe; review before merging
+  - id: juice-shop-draft-21
+    service: dns
+    probe: dns-version-bind
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: bkimminich/juice-shop:v19.2.1@sha256:b3450d951d98b607805b21a4b9b4da7451b334c804ad93a79fcee490b3a7c5ad
+      detail: draft from tools/observe; review before merging
+  - id: juice-shop-draft-22
+    service: smb
+    probe: smb-negotiate
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: bkimminich/juice-shop:v19.2.1@sha256:b3450d951d98b607805b21a4b9b4da7451b334c804ad93a79fcee490b3a7c5ad
+      detail: draft from tools/observe; review before merging
+  - id: juice-shop-draft-23
+    service: http
+    probe: http-options
+    match: ^HTTP/1\.1 204
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: bkimminich/juice-shop:v19.2.1@sha256:b3450d951d98b607805b21a4b9b4da7451b334c804ad93a79fcee490b3a7c5ad
+      detail: draft from tools/observe; review before merging

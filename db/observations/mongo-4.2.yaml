@@ -1,0 +1,121 @@
+# Observation by RaadMap's collector. Answers are quoted from the service
+# itself (untrusted). A contributor checks each draft before it moves into
+# db/mongodb.yaml with source {kind: observed, image: mongo:4.2.15@sha256:3dd5aa1b05bf5ac5f985efbd41a39383636ab983c5aa781c0112457c1835b230}.
+image: mongo:4.2.15@sha256:3dd5aa1b05bf5ac5f985efbd41a39383636ab983c5aa781c0112457c1835b230
+version: db version v4.2.15
+date: "2026-12-14"
+collector: tools/observe 0.1.0-dev
+family: mongodb
+setup:
+  port: 27017
+answers:
+  - probe: http-get
+    bytes: 169
+    data: 'HTTP/1.0 200 OK\r\nConnection: close\r\nContent-Type: text/plain\r\nContent-Length: 85\r\n\r\nIt looks like you are trying to access MongoDB over HTTP on the native driver port.\r\n'
+  - probe: http-get-version
+    bytes: 169
+    data: 'HTTP/1.0 200 OK\r\nConnection: close\r\nContent-Type: text/plain\r\nContent-Length: 85\r\n\r\nIt looks like you are trying to access MongoDB over HTTP on the native driver port.\r\n'
+  - probe: http-get-api-health
+    bytes: 169
+    data: 'HTTP/1.0 200 OK\r\nConnection: close\r\nContent-Type: text/plain\r\nContent-Length: 85\r\n\r\nIt looks like you are trying to access MongoDB over HTTP on the native driver port.\r\n'
+  - probe: http-get-api-version
+    bytes: 169
+    data: 'HTTP/1.0 200 OK\r\nConnection: close\r\nContent-Type: text/plain\r\nContent-Length: 85\r\n\r\nIt looks like you are trying to access MongoDB over HTTP on the native driver port.\r\n'
+  - probe: http-get-api-v1-version
+    bytes: 169
+    data: 'HTTP/1.0 200 OK\r\nConnection: close\r\nContent-Type: text/plain\r\nContent-Length: 85\r\n\r\nIt looks like you are trying to access MongoDB over HTTP on the native driver port.\r\n'
+  - probe: http-get-vault-health
+    bytes: 169
+    data: 'HTTP/1.0 200 OK\r\nConnection: close\r\nContent-Type: text/plain\r\nContent-Length: 85\r\n\r\nIt looks like you are trying to access MongoDB over HTTP on the native driver port.\r\n'
+  - probe: http-get-consul-version
+    bytes: 169
+    data: 'HTTP/1.0 200 OK\r\nConnection: close\r\nContent-Type: text/plain\r\nContent-Length: 85\r\n\r\nIt looks like you are trying to access MongoDB over HTTP on the native driver port.\r\n'
+  - probe: mongodb-hello
+    bytes: 1640
+    data: '\xfb\x00\x00\x00\x06\x00\x00\x00\x01\x00\x00\x00\xdd\x07\x00\x00\x00\x00\x00\x00\x00\xe6\x00\x00\x00\x08isWritablePrimary\x00\x01\x10maxBsonObjectSize\x00\x00\x00\x00\x01\x10maxMessageSizeBytes\x00\x00l\xdc\x02\x10maxWriteBatchSize\x00\xa0\x86\x01\x00\tlocalTime\x00wc\xa2t\xa2\x01\x00\x00\x10logicalSessionTimeoutMinutes\x00\x1e\x00\x00\x00\x10connectionId\x00#\x00\x00\x00\x10minWireVersion\x00\x00\x00\x00\x00\x10maxWireVersion\x00\x08\x00\x00\x00\x08readOnly\x00\x00\x01ok\x00\x00\x00\x00\x00\x00\x00\xf0?\x00m\x05\x00\x00\x07\x00\x00\x00\x02\x00\x00\x00\xdd\x07\x00\x00\x00\x00\x00\x00\x00X\x05\x00\x00\x02version\x00\x07\x00\x00\x004.2.15\x00\x02gitVersion\x00)\x00\x00\x00d7fd78dead621a539c20791a93abec34bb1be385\x00\x04modules\x00\x05\x00\x00\x00\x00\x02allocator\x00\t\x00\x00\x00tcmalloc\x00\x02javascriptEngine\x00\x06\x00\x00\x00mozjs\x00\x02sysInfo\x00\x0b\x00\x00\x00deprecated\x00\x04versionArray\x00!\x00\x00\x00\x100\x00\x04\x00\x00\x00\x101\x00\x02\x00\x00\x00\x102\x00\x0f\x00\x00\x00\x103\x00\x00\x00\x00\x00\x00\x03openssl\x00V\x00\x00\x00\x02running\x00\x1b\x00\x00\x00OpenSSL 1.1.1  11 Sep 2018\x00\x02compiled\x00\x1b\x00\x00\x00OpenSSL 1.1.1  11 Sep 2018\x00\x00\x03buildEnvironment\x00{\x03\x00\x00\x02distmod\x00\x0b\x00\x00\x00ubuntu1804\x00\x02distarch\x00\x08\x00\x00\x00aarch64\x00\x02cc\x002\x00\x00\x00/opt/mongodbtoolchain/v3/bin/gcc: gcc (GCC) 8.5.0\x00\x02ccflags\x00z\x01\x00\x00-march=armv8-a+crc -mtune=generic -fno-omit-frame-pointer -fno-strict-aliasing -ggdb -pthread -Wall -Wsign-compare -Wno-unknown-pragmas -Winvalid-pch -Werror -O2 -Wno-unused-local-typedefs -Wno-unused-function -Wno-deprecated-declarations -Wno-unused-const-variable -Wno-unused-but-set-variable -Wno-'
+matches:
+  - probe: http-get
+    fingerprint_id: http-generic
+    product: HTTP server
+    generic: true
+drafts:
+  - id: mongodb-draft-1
+    service: http
+    probe: http-get
+    match: ^HTTP/1\.0 200
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: mongo:4.2.15@sha256:3dd5aa1b05bf5ac5f985efbd41a39383636ab983c5aa781c0112457c1835b230
+      detail: draft from tools/observe; review before merging
+  - id: mongodb-draft-2
+    service: http
+    probe: http-get-version
+    match: ^HTTP/1\.0 200
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: mongo:4.2.15@sha256:3dd5aa1b05bf5ac5f985efbd41a39383636ab983c5aa781c0112457c1835b230
+      detail: draft from tools/observe; review before merging
+  - id: mongodb-draft-3
+    service: http
+    probe: http-get-api-health
+    match: ^HTTP/1\.0 200
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: mongo:4.2.15@sha256:3dd5aa1b05bf5ac5f985efbd41a39383636ab983c5aa781c0112457c1835b230
+      detail: draft from tools/observe; review before merging
+  - id: mongodb-draft-4
+    service: http
+    probe: http-get-api-version
+    match: ^HTTP/1\.0 200
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: mongo:4.2.15@sha256:3dd5aa1b05bf5ac5f985efbd41a39383636ab983c5aa781c0112457c1835b230
+      detail: draft from tools/observe; review before merging
+  - id: mongodb-draft-5
+    service: http
+    probe: http-get-api-v1-version
+    match: ^HTTP/1\.0 200
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: mongo:4.2.15@sha256:3dd5aa1b05bf5ac5f985efbd41a39383636ab983c5aa781c0112457c1835b230
+      detail: draft from tools/observe; review before merging
+  - id: mongodb-draft-6
+    service: http
+    probe: http-get-vault-health
+    match: ^HTTP/1\.0 200
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: mongo:4.2.15@sha256:3dd5aa1b05bf5ac5f985efbd41a39383636ab983c5aa781c0112457c1835b230
+      detail: draft from tools/observe; review before merging
+  - id: mongodb-draft-7
+    service: http
+    probe: http-get-consul-version
+    match: ^HTTP/1\.0 200
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: mongo:4.2.15@sha256:3dd5aa1b05bf5ac5f985efbd41a39383636ab983c5aa781c0112457c1835b230
+      detail: draft from tools/observe; review before merging
+  - id: mongodb-draft-12
+    service: mongodb
+    probe: mongodb-hello
+    match: \xfb\x00\x00\x00\x06\x00\x00\x00\x01\x00\x00\x00\xdd\x07\x00\x00\x00\x00\x00\x00\x00\xe6\x00\x00\x00\x08isWritablePrimary\x00\x01\x10maxBsonObjectSize\x00\x00\x00\x00\x01\x10maxMessageSizeBytes\x00\x00l\xdc\x02\x10maxWriteBatchSize\x00\xa0\x86\x01\x00\x09localTime\x00wc\xa2t\xa2\x01\x00\x00\x10logicalSessionTimeoutMinutes\x00\x1e\x00\x00\x00\x10connectionId\x00#\x00\x00\x00\x10minWireVersion\x00\x00\x00\x00\x00\x10maxWireVersion\x00\x08\x00\x00\x00\x08readOnly\x00\x00\x01ok\x00\x00\x00\x00\x00\x00\x00\xf0\?\x00m\x05\x00\x00\x07\x00\x00\x00\x02\x00\x00\x00\xdd\x07\x00\x00\x00\x00\x00\x00\x00X\x05\x00\x00\x02version\x00\x07\x00\x00\x00(\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: mongo:4.2.15@sha256:3dd5aa1b05bf5ac5f985efbd41a39383636ab983c5aa781c0112457c1835b230
+      detail: draft from tools/observe; review before merging

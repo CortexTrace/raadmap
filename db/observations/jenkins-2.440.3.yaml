@@ -1,0 +1,314 @@
+# Observation by RaadMap's collector. Answers are quoted from the service
+# itself (untrusted). A contributor checks each draft before it moves into
+# db/jenkins.yaml with source {kind: observed, image: jenkins/jenkins:2.440.3-lts@sha256:de4fea113221ab9e67567da3248abcb731dbe407056d0cab28cfa88bad9ae536}.
+image: jenkins/jenkins:2.440.3-lts@sha256:de4fea113221ab9e67567da3248abcb731dbe407056d0cab28cfa88bad9ae536
+version: 2.440.3
+date: "2026-12-15"
+collector: tools/observe 0.1.0-dev
+family: jenkins
+setup:
+  port: 8080
+detail:
+  http:
+    content_type: text/html;charset=utf-8
+    headers:
+      Set-Cookie: JSESSIONID.3e9a3006 (HttpOnly)
+      X-Content-Type-Options: nosniff
+    server: Jetty(10.0.20)
+    status: 403
+answers:
+  - probe: http-get
+    bytes: 963
+    data: 'HTTP/1.1 403 Forbidden\r\nDate: Tue, 15 Dec 2026 09:55:41 GMT\r\nConnection: close\r\nX-Content-Type-Options: nosniff\r\nSet-Cookie: JSESSIONID.3e9a3006=node01hh2ppw7mkpyt1i8m0jonmmghg2.node0; Path=/; HttpOnly\r\nExpires: Thu, 01 Jan 1970 00:00:00 GMT\r\nContent-Type: text/html;charset=utf-8\r\nX-Hudson: 1.395\r\nX-Jenkins: 2.440.3\r\nX-Jenkins-Session: 8a5a0369\r\nServer: Jetty(10.0.20)\r\n\r\n<html><head><meta http-equiv=''refresh'' content=''1;url=/login?from=%2F''/><script id=''redirect'' data-redirect-url=''/login?from=%2F'' src=''/static/8a5a0369/scripts/redirect.js''></script></head><body style=''background-color:white; color:white;''>\nAuthentication required\n<!--\n-->\n\n</body></html>                                                                                                                                                                                                                                                                                                            '
+  - probe: http-get-version
+    bytes: 976
+    data: 'HTTP/1.1 403 Forbidden\r\nDate: Tue, 15 Dec 2026 09:55:41 GMT\r\nConnection: close\r\nX-Content-Type-Options: nosniff\r\nSet-Cookie: JSESSIONID.3e9a3006=node0uiz5obp3qfg418zvdaihu6l783.node0; Path=/; HttpOnly\r\nExpires: Thu, 01 Jan 1970 00:00:00 GMT\r\nContent-Type: text/html;charset=utf-8\r\nX-Hudson: 1.395\r\nX-Jenkins: 2.440.3\r\nX-Jenkins-Session: 8a5a0369\r\nServer: Jetty(10.0.20)\r\n\r\n<html><head><meta http-equiv=''refresh'' content=''1;url=/login?from=%2Fversion''/><script id=''redirect'' data-redirect-url=''/login?from=%2Fversion'' src=''/static/8a5a0369/scripts/redirect.js''></script></head><body style=''background-color:white; color:white;''>\nAuthentication required\n<!--\n-->\n\n</body></html>                                                                                                                                                                                                                                                                                                            '
+  - probe: http-get-api-health
+    bytes: 986
+    data: 'HTTP/1.1 403 Forbidden\r\nDate: Tue, 15 Dec 2026 09:55:41 GMT\r\nConnection: close\r\nX-Content-Type-Options: nosniff\r\nSet-Cookie: JSESSIONID.3e9a3006=node01xaff64v3cog7tsa6pyosvn1c4.node0; Path=/; HttpOnly\r\nExpires: Thu, 01 Jan 1970 00:00:00 GMT\r\nContent-Type: text/html;charset=utf-8\r\nX-Hudson: 1.395\r\nX-Jenkins: 2.440.3\r\nX-Jenkins-Session: 8a5a0369\r\nServer: Jetty(10.0.20)\r\n\r\n<html><head><meta http-equiv=''refresh'' content=''1;url=/login?from=%2Fapi%2Fhealth''/><script id=''redirect'' data-redirect-url=''/login?from=%2Fapi%2Fhealth'' src=''/static/8a5a0369/scripts/redirect.js''></script></head><body style=''background-color:white; color:white;''>\nAuthentication required\n<!--\n-->\n\n</body></html>                                                                                                                                                                                                                                                                                                            '
+  - probe: http-get-api-version
+    bytes: 989
+    data: 'HTTP/1.1 403 Forbidden\r\nDate: Tue, 15 Dec 2026 09:55:41 GMT\r\nConnection: close\r\nX-Content-Type-Options: nosniff\r\nSet-Cookie: JSESSIONID.3e9a3006=node01umxxsng87ic41lygrk9x657fs5.node0; Path=/; HttpOnly\r\nExpires: Thu, 01 Jan 1970 00:00:00 GMT\r\nContent-Type: text/html;charset=utf-8\r\nX-Hudson: 1.395\r\nX-Jenkins: 2.440.3\r\nX-Jenkins-Session: 8a5a0369\r\nServer: Jetty(10.0.20)\r\n\r\n<html><head><meta http-equiv=''refresh'' content=''1;url=/login?from=%2Fapi%2Fversion''/><script id=''redirect'' data-redirect-url=''/login?from=%2Fapi%2Fversion'' src=''/static/8a5a0369/scripts/redirect.js''></script></head><body style=''background-color:white; color:white;''>\nAuthentication required\n<!--\n-->\n\n</body></html>                                                                                                                                                                                                                                                                                                            '
+  - probe: http-get-api-v1-version
+    bytes: 998
+    data: 'HTTP/1.1 403 Forbidden\r\nDate: Tue, 15 Dec 2026 09:55:41 GMT\r\nConnection: close\r\nX-Content-Type-Options: nosniff\r\nSet-Cookie: JSESSIONID.3e9a3006=node0ccnd2cr53w0q1uwj3qhuxvvqs6.node0; Path=/; HttpOnly\r\nExpires: Thu, 01 Jan 1970 00:00:00 GMT\r\nContent-Type: text/html;charset=utf-8\r\nX-Hudson: 1.395\r\nX-Jenkins: 2.440.3\r\nX-Jenkins-Session: 8a5a0369\r\nServer: Jetty(10.0.20)\r\n\r\n<html><head><meta http-equiv=''refresh'' content=''1;url=/login?from=%2Fapi%2Fv1%2Fversion''/><script id=''redirect'' data-redirect-url=''/login?from=%2Fapi%2Fv1%2Fversion'' src=''/static/8a5a0369/scripts/redirect.js''></script></head><body style=''background-color:white; color:white;''>\nAuthentication required\n<!--\n-->\n\n</body></html>                                                                                                                                                                                                                                                                                                            '
+  - probe: http-get-vault-health
+    bytes: 997
+    data: 'HTTP/1.1 403 Forbidden\r\nDate: Tue, 15 Dec 2026 09:55:41 GMT\r\nConnection: close\r\nX-Content-Type-Options: nosniff\r\nSet-Cookie: JSESSIONID.3e9a3006=node01jyihuwien22g1qip2ccfdk01n7.node0; Path=/; HttpOnly\r\nExpires: Thu, 01 Jan 1970 00:00:00 GMT\r\nContent-Type: text/html;charset=utf-8\r\nX-Hudson: 1.395\r\nX-Jenkins: 2.440.3\r\nX-Jenkins-Session: 8a5a0369\r\nServer: Jetty(10.0.20)\r\n\r\n<html><head><meta http-equiv=''refresh'' content=''1;url=/login?from=%2Fv1%2Fsys%2Fhealth''/><script id=''redirect'' data-redirect-url=''/login?from=%2Fv1%2Fsys%2Fhealth'' src=''/static/8a5a0369/scripts/redirect.js''></script></head><body style=''background-color:white; color:white;''>\nAuthentication required\n<!--\n-->\n\n</body></html>                                                                                                                                                                                                                                                                                                            '
+  - probe: http-get-consul-version
+    bytes: 1001
+    data: 'HTTP/1.1 403 Forbidden\r\nDate: Tue, 15 Dec 2026 09:55:41 GMT\r\nConnection: close\r\nX-Content-Type-Options: nosniff\r\nSet-Cookie: JSESSIONID.3e9a3006=node09jy86vy3h7uw804ozt6y2yig8.node0; Path=/; HttpOnly\r\nExpires: Thu, 01 Jan 1970 00:00:00 GMT\r\nContent-Type: text/html;charset=utf-8\r\nX-Hudson: 1.395\r\nX-Jenkins: 2.440.3\r\nX-Jenkins-Session: 8a5a0369\r\nServer: Jetty(10.0.20)\r\n\r\n<html><head><meta http-equiv=''refresh'' content=''1;url=/login?from=%2Fv1%2Fagent%2Fversion''/><script id=''redirect'' data-redirect-url=''/login?from=%2Fv1%2Fagent%2Fversion'' src=''/static/8a5a0369/scripts/redirect.js''></script></head><body style=''background-color:white; color:white;''>\nAuthentication required\n<!--\n-->\n\n</body></html>                                                                                                                                                                                                                                                                                                            '
+  - probe: http-get-v2
+    bytes: 973
+    data: 'HTTP/1.1 403 Forbidden\r\nDate: Tue, 15 Dec 2026 09:55:41 GMT\r\nConnection: close\r\nX-Content-Type-Options: nosniff\r\nSet-Cookie: JSESSIONID.3e9a3006=node016rjfzqrrnora1vvd6g0zwycfy9.node0; Path=/; HttpOnly\r\nExpires: Thu, 01 Jan 1970 00:00:00 GMT\r\nContent-Type: text/html;charset=utf-8\r\nX-Hudson: 1.395\r\nX-Jenkins: 2.440.3\r\nX-Jenkins-Session: 8a5a0369\r\nServer: Jetty(10.0.20)\r\n\r\n<html><head><meta http-equiv=''refresh'' content=''1;url=/login?from=%2Fv2%2F''/><script id=''redirect'' data-redirect-url=''/login?from=%2Fv2%2F'' src=''/static/8a5a0369/scripts/redirect.js''></script></head><body style=''background-color:white; color:white;''>\nAuthentication required\n<!--\n-->\n\n</body></html>                                                                                                                                                                                                                                                                                                            '
+  - probe: http-get-juice-shop-version
+    bytes: 1031
+    data: 'HTTP/1.1 403 Forbidden\r\nDate: Tue, 15 Dec 2026 09:55:41 GMT\r\nConnection: close\r\nX-Content-Type-Options: nosniff\r\nSet-Cookie: JSESSIONID.3e9a3006=node01a4fwi7rxvvucshmaw62f1hq010.node0; Path=/; HttpOnly\r\nExpires: Thu, 01 Jan 1970 00:00:00 GMT\r\nContent-Type: text/html;charset=utf-8\r\nX-Hudson: 1.395\r\nX-Jenkins: 2.440.3\r\nX-Jenkins-Session: 8a5a0369\r\nServer: Jetty(10.0.20)\r\n\r\n<html><head><meta http-equiv=''refresh'' content=''1;url=/login?from=%2Frest%2Fadmin%2Fapplication-version''/><script id=''redirect'' data-redirect-url=''/login?from=%2Frest%2Fadmin%2Fapplication-version'' src=''/static/8a5a0369/scripts/redirect.js''></script></head><body style=''background-color:white; color:white;''>\nAuthentication required\n<!--\n-->\n\n</body></html>                                                                                                                                                                                                                                                                                                     '
+  - probe: http-get-prometheus-buildinfo
+    bytes: 1022
+    data: 'HTTP/1.1 403 Forbidden\r\nDate: Tue, 15 Dec 2026 09:55:41 GMT\r\nConnection: close\r\nX-Content-Type-Options: nosniff\r\nSet-Cookie: JSESSIONID.3e9a3006=node01auccb0u7utql1gmbe7jxzeb9y11.node0; Path=/; HttpOnly\r\nExpires: Thu, 01 Jan 1970 00:00:00 GMT\r\nContent-Type: text/html;charset=utf-8\r\nX-Hudson: 1.395\r\nX-Jenkins: 2.440.3\r\nX-Jenkins-Session: 8a5a0369\r\nServer: Jetty(10.0.20)\r\n\r\n<html><head><meta http-equiv=''refresh'' content=''1;url=/login?from=%2Fapi%2Fv1%2Fstatus%2Fbuildinfo''/><script id=''redirect'' data-redirect-url=''/login?from=%2Fapi%2Fv1%2Fstatus%2Fbuildinfo'' src=''/static/8a5a0369/scripts/redirect.js''></script></head><body style=''background-color:white; color:white;''>\nAuthentication required\n<!--\n-->\n\n</body></html>                                                                                                                                                                                                                                                                                                            '
+  - probe: http-get-portainer-status
+    bytes: 1004
+    data: 'HTTP/1.1 403 Forbidden\r\nDate: Tue, 15 Dec 2026 09:55:41 GMT\r\nConnection: close\r\nX-Content-Type-Options: nosniff\r\nSet-Cookie: JSESSIONID.3e9a3006=node0l14f0sknsvb5sqmz9y86h6hi12.node0; Path=/; HttpOnly\r\nExpires: Thu, 01 Jan 1970 00:00:00 GMT\r\nContent-Type: text/html;charset=utf-8\r\nX-Hudson: 1.395\r\nX-Jenkins: 2.440.3\r\nX-Jenkins-Session: 8a5a0369\r\nServer: Jetty(10.0.20)\r\n\r\n<html><head><meta http-equiv=''refresh'' content=''1;url=/login?from=%2Fapi%2Fsystem%2Fstatus''/><script id=''redirect'' data-redirect-url=''/login?from=%2Fapi%2Fsystem%2Fstatus'' src=''/static/8a5a0369/scripts/redirect.js''></script></head><body style=''background-color:white; color:white;''>\nAuthentication required\n<!--\n-->\n\n</body></html>                                                                                                                                                                                                                                                                                                            '
+  - probe: redis-info
+    bytes: 215
+    data: 'HTTP/1.1 505 HTTP Version Not Supported\r\nContent-Type: text/html;charset=iso-8859-1\r\nContent-Length: 65\r\nConnection: close\r\nServer: Jetty(10.0.20)\r\n\r\n<h1>Bad Message 505</h1><pre>reason: HTTP/0.9 not supported</pre>'
+  - probe: memcached-version
+    bytes: 184
+    data: 'HTTP/1.1 400 Bad Request\r\nContent-Type: text/html;charset=iso-8859-1\r\nContent-Length: 49\r\nConnection: close\r\nServer: Jetty(10.0.20)\r\n\r\n<h1>Bad Message 400</h1><pre>reason: No URI</pre>'
+  - probe: postgres-startup
+    bytes: 204
+    data: 'HTTP/1.1 400 Bad Request\r\nContent-Type: text/html;charset=iso-8859-1\r\nContent-Length: 69\r\nConnection: close\r\nServer: Jetty(10.0.20)\r\n\r\n<h1>Bad Message 400</h1><pre>reason: Illegal character CNTL=0x0</pre>'
+  - probe: mqtt-connect
+    bytes: 205
+    data: 'HTTP/1.1 400 Bad Request\r\nContent-Type: text/html;charset=iso-8859-1\r\nContent-Length: 70\r\nConnection: close\r\nServer: Jetty(10.0.20)\r\n\r\n<h1>Bad Message 400</h1><pre>reason: Illegal character CNTL=0x10</pre>'
+  - probe: mongodb-hello
+    bytes: 204
+    data: 'HTTP/1.1 400 Bad Request\r\nContent-Type: text/html;charset=iso-8859-1\r\nContent-Length: 69\r\nConnection: close\r\nServer: Jetty(10.0.20)\r\n\r\n<h1>Bad Message 400</h1><pre>reason: Illegal character CNTL=0x0</pre>'
+  - probe: amqp-header
+    bytes: 204
+    data: 'HTTP/1.1 400 Bad Request\r\nContent-Type: text/html;charset=iso-8859-1\r\nContent-Length: 69\r\nConnection: close\r\nServer: Jetty(10.0.20)\r\n\r\n<h1>Bad Message 400</h1><pre>reason: Illegal character CNTL=0x0</pre>'
+  - probe: bolt-handshake
+    bytes: 206
+    data: 'HTTP/1.1 400 Bad Request\r\nContent-Type: text/html;charset=iso-8859-1\r\nContent-Length: 71\r\nConnection: close\r\nServer: Jetty(10.0.20)\r\n\r\n<h1>Bad Message 400</h1><pre>reason: Illegal character OTEXT=0xb0</pre>'
+  - probe: kafka-apiversions
+    bytes: 204
+    data: 'HTTP/1.1 400 Bad Request\r\nContent-Type: text/html;charset=iso-8859-1\r\nContent-Length: 69\r\nConnection: close\r\nServer: Jetty(10.0.20)\r\n\r\n<h1>Bad Message 400</h1><pre>reason: Illegal character CNTL=0x0</pre>'
+  - probe: ldap-rootdse
+    bytes: 204
+    data: 'HTTP/1.1 400 Bad Request\r\nContent-Type: text/html;charset=iso-8859-1\r\nContent-Length: 69\r\nConnection: close\r\nServer: Jetty(10.0.20)\r\n\r\n<h1>Bad Message 400</h1><pre>reason: Illegal character CNTL=0x2</pre>'
+  - probe: dns-version-bind
+    bytes: 204
+    data: 'HTTP/1.1 400 Bad Request\r\nContent-Type: text/html;charset=iso-8859-1\r\nContent-Length: 69\r\nConnection: close\r\nServer: Jetty(10.0.20)\r\n\r\n<h1>Bad Message 400</h1><pre>reason: Illegal character CNTL=0x0</pre>'
+  - probe: smb-negotiate
+    bytes: 204
+    data: 'HTTP/1.1 400 Bad Request\r\nContent-Type: text/html;charset=iso-8859-1\r\nContent-Length: 69\r\nConnection: close\r\nServer: Jetty(10.0.20)\r\n\r\n<h1>Bad Message 400</h1><pre>reason: Illegal character CNTL=0x0</pre>'
+  - probe: http-options
+    bytes: 963
+    data: 'HTTP/1.1 403 Forbidden\r\nDate: Tue, 15 Dec 2026 09:55:44 GMT\r\nConnection: close\r\nX-Content-Type-Options: nosniff\r\nSet-Cookie: JSESSIONID.3e9a3006=node018a4qisw3qob51lfvtku8uwjc13.node0; Path=/; HttpOnly\r\nExpires: Thu, 01 Jan 1970 00:00:00 GMT\r\nContent-Type: text/html;charset=utf-8\r\nX-Hudson: 1.395\r\nX-Jenkins: 2.440.3\r\nX-Jenkins-Session: 8a5a0369\r\nServer: Jetty(10.0.20)\r\n\r\n<html><head><meta http-equiv=''refresh'' content=''1;url=/login?from=%2F''/><script id=''redirect'' data-redirect-url=''/login?from=%2F'' src=''/static/8a5a0369/scripts/redirect.js''></script></head><body style=''background-color:white; color:white;''>\nAuthentication required\n<!--\n-->\n\n</body></html>                                                                                                                                                                                                                                                                                                            '
+matches:
+  - probe: http-get
+    fingerprint_id: jetty-server-header
+    product: Eclipse Jetty
+    version: 10.0.20
+drafts:
+  - id: jenkins-draft-2
+    service: http
+    probe: http-get-version
+    match: 'X-Hudson: (\d+(?:\.\d+)+)'
+    product: X-Hudson
+    version: $1
+    source:
+      kind: observed
+      image: jenkins/jenkins:2.440.3-lts@sha256:de4fea113221ab9e67567da3248abcb731dbe407056d0cab28cfa88bad9ae536
+      detail: draft from tools/observe; review before merging
+  - id: jenkins-draft-3
+    service: http
+    probe: http-get-api-health
+    match: 'X-Hudson: (\d+(?:\.\d+)+)'
+    product: X-Hudson
+    version: $1
+    source:
+      kind: observed
+      image: jenkins/jenkins:2.440.3-lts@sha256:de4fea113221ab9e67567da3248abcb731dbe407056d0cab28cfa88bad9ae536
+      detail: draft from tools/observe; review before merging
+  - id: jenkins-draft-4
+    service: http
+    probe: http-get-api-version
+    match: 'X-Hudson: (\d+(?:\.\d+)+)'
+    product: X-Hudson
+    version: $1
+    source:
+      kind: observed
+      image: jenkins/jenkins:2.440.3-lts@sha256:de4fea113221ab9e67567da3248abcb731dbe407056d0cab28cfa88bad9ae536
+      detail: draft from tools/observe; review before merging
+  - id: jenkins-draft-5
+    service: http
+    probe: http-get-api-v1-version
+    match: 'X-Hudson: (\d+(?:\.\d+)+)'
+    product: X-Hudson
+    version: $1
+    source:
+      kind: observed
+      image: jenkins/jenkins:2.440.3-lts@sha256:de4fea113221ab9e67567da3248abcb731dbe407056d0cab28cfa88bad9ae536
+      detail: draft from tools/observe; review before merging
+  - id: jenkins-draft-6
+    service: http
+    probe: http-get-vault-health
+    match: 'X-Hudson: (\d+(?:\.\d+)+)'
+    product: X-Hudson
+    version: $1
+    source:
+      kind: observed
+      image: jenkins/jenkins:2.440.3-lts@sha256:de4fea113221ab9e67567da3248abcb731dbe407056d0cab28cfa88bad9ae536
+      detail: draft from tools/observe; review before merging
+  - id: jenkins-draft-7
+    service: http
+    probe: http-get-consul-version
+    match: 'X-Hudson: (\d+(?:\.\d+)+)'
+    product: X-Hudson
+    version: $1
+    source:
+      kind: observed
+      image: jenkins/jenkins:2.440.3-lts@sha256:de4fea113221ab9e67567da3248abcb731dbe407056d0cab28cfa88bad9ae536
+      detail: draft from tools/observe; review before merging
+  - id: jenkins-draft-8
+    service: http
+    probe: http-get-v2
+    match: 'X-Hudson: (\d+(?:\.\d+)+)'
+    product: X-Hudson
+    version: $1
+    source:
+      kind: observed
+      image: jenkins/jenkins:2.440.3-lts@sha256:de4fea113221ab9e67567da3248abcb731dbe407056d0cab28cfa88bad9ae536
+      detail: draft from tools/observe; review before merging
+  - id: jenkins-draft-9
+    service: http
+    probe: http-get-juice-shop-version
+    match: 'X-Hudson: (\d+(?:\.\d+)+)'
+    product: X-Hudson
+    version: $1
+    source:
+      kind: observed
+      image: jenkins/jenkins:2.440.3-lts@sha256:de4fea113221ab9e67567da3248abcb731dbe407056d0cab28cfa88bad9ae536
+      detail: draft from tools/observe; review before merging
+  - id: jenkins-draft-10
+    service: http
+    probe: http-get-prometheus-buildinfo
+    match: 'X-Hudson: (\d+(?:\.\d+)+)'
+    product: X-Hudson
+    version: $1
+    source:
+      kind: observed
+      image: jenkins/jenkins:2.440.3-lts@sha256:de4fea113221ab9e67567da3248abcb731dbe407056d0cab28cfa88bad9ae536
+      detail: draft from tools/observe; review before merging
+  - id: jenkins-draft-11
+    service: http
+    probe: http-get-portainer-status
+    match: 'X-Hudson: (\d+(?:\.\d+)+)'
+    product: X-Hudson
+    version: $1
+    source:
+      kind: observed
+      image: jenkins/jenkins:2.440.3-lts@sha256:de4fea113221ab9e67567da3248abcb731dbe407056d0cab28cfa88bad9ae536
+      detail: draft from tools/observe; review before merging
+  - id: jenkins-draft-12
+    service: redis
+    probe: redis-info
+    match: 'Server: Jetty\((\d+(?:\.\d+)+)'
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: jenkins/jenkins:2.440.3-lts@sha256:de4fea113221ab9e67567da3248abcb731dbe407056d0cab28cfa88bad9ae536
+      detail: draft from tools/observe; review before merging
+  - id: jenkins-draft-13
+    service: memcached
+    probe: memcached-version
+    match: 'Server: Jetty\((\d+(?:\.\d+)+)'
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: jenkins/jenkins:2.440.3-lts@sha256:de4fea113221ab9e67567da3248abcb731dbe407056d0cab28cfa88bad9ae536
+      detail: draft from tools/observe; review before merging
+  - id: jenkins-draft-14
+    service: postgresql
+    probe: postgres-startup
+    match: 'Server: Jetty\((\d+(?:\.\d+)+)'
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: jenkins/jenkins:2.440.3-lts@sha256:de4fea113221ab9e67567da3248abcb731dbe407056d0cab28cfa88bad9ae536
+      detail: draft from tools/observe; review before merging
+  - id: jenkins-draft-15
+    service: mqtt
+    probe: mqtt-connect
+    match: 'Server: Jetty\((\d+(?:\.\d+)+)'
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: jenkins/jenkins:2.440.3-lts@sha256:de4fea113221ab9e67567da3248abcb731dbe407056d0cab28cfa88bad9ae536
+      detail: draft from tools/observe; review before merging
+  - id: jenkins-draft-16
+    service: mongodb
+    probe: mongodb-hello
+    match: 'Server: Jetty\((\d+(?:\.\d+)+)'
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: jenkins/jenkins:2.440.3-lts@sha256:de4fea113221ab9e67567da3248abcb731dbe407056d0cab28cfa88bad9ae536
+      detail: draft from tools/observe; review before merging
+  - id: jenkins-draft-17
+    service: amqp
+    probe: amqp-header
+    match: 'Server: Jetty\((\d+(?:\.\d+)+)'
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: jenkins/jenkins:2.440.3-lts@sha256:de4fea113221ab9e67567da3248abcb731dbe407056d0cab28cfa88bad9ae536
+      detail: draft from tools/observe; review before merging
+  - id: jenkins-draft-18
+    service: bolt
+    probe: bolt-handshake
+    match: 'Server: Jetty\((\d+(?:\.\d+)+)'
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: jenkins/jenkins:2.440.3-lts@sha256:de4fea113221ab9e67567da3248abcb731dbe407056d0cab28cfa88bad9ae536
+      detail: draft from tools/observe; review before merging
+  - id: jenkins-draft-19
+    service: kafka
+    probe: kafka-apiversions
+    match: 'Server: Jetty\((\d+(?:\.\d+)+)'
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: jenkins/jenkins:2.440.3-lts@sha256:de4fea113221ab9e67567da3248abcb731dbe407056d0cab28cfa88bad9ae536
+      detail: draft from tools/observe; review before merging
+  - id: jenkins-draft-21
+    service: ldap
+    probe: ldap-rootdse
+    match: 'Server: Jetty\((\d+(?:\.\d+)+)'
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: jenkins/jenkins:2.440.3-lts@sha256:de4fea113221ab9e67567da3248abcb731dbe407056d0cab28cfa88bad9ae536
+      detail: draft from tools/observe; review before merging
+  - id: jenkins-draft-22
+    service: dns
+    probe: dns-version-bind
+    match: 'Server: Jetty\((\d+(?:\.\d+)+)'
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: jenkins/jenkins:2.440.3-lts@sha256:de4fea113221ab9e67567da3248abcb731dbe407056d0cab28cfa88bad9ae536
+      detail: draft from tools/observe; review before merging
+  - id: jenkins-draft-23
+    service: smb
+    probe: smb-negotiate
+    match: 'Server: Jetty\((\d+(?:\.\d+)+)'
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: jenkins/jenkins:2.440.3-lts@sha256:de4fea113221ab9e67567da3248abcb731dbe407056d0cab28cfa88bad9ae536
+      detail: draft from tools/observe; review before merging
+  - id: jenkins-draft-24
+    service: http
+    probe: http-options
+    match: 'X-Hudson: (\d+(?:\.\d+)+)'
+    product: X-Hudson
+    version: $1
+    source:
+      kind: observed
+      image: jenkins/jenkins:2.440.3-lts@sha256:de4fea113221ab9e67567da3248abcb731dbe407056d0cab28cfa88bad9ae536
+      detail: draft from tools/observe; review before merging

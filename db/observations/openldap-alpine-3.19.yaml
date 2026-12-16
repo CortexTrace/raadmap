@@ -1,0 +1,32 @@
+# Observation by RaadMap's collector. Answers are quoted from the service
+# itself (untrusted). A contributor checks each draft before it moves into
+# db/openldap.yaml with source {kind: observed, image: alpine:3.19@sha256:6baf43584bcb78f2e5847d1de515f23499913ac9f12bdf834811a3145eb11ca1}.
+image: alpine:3.19@sha256:6baf43584bcb78f2e5847d1de515f23499913ac9f12bdf834811a3145eb11ca1
+version: openldap-2.6.6-r1
+date: "2026-12-14"
+collector: tools/observe 0.1.0-dev
+family: openldap
+setup:
+  port: 389
+  command:
+    - sh
+    - -c
+    - apk add --no-cache -q openldap openldap-back-mdb && mkdir -p /tmp/ldap-data && exec slapd -d 256 -h ldap:/// -f /recipe/slapd.conf
+  mounts:
+    - /recipe
+answers:
+  - probe: ldap-rootdse
+    bytes: 753
+    data: 0\x82\x02\xdf\x02\x01\x01d\x82\x02\xd8\x04\x000\x82\x02\xd20%\x04\x0bobjectClass1\x16\x04\x03top\x04\x0fOpenLDAProotDSE0*\x04\x15structuralObjectClass1\x11\x04\x0fOpenLDAProotDSE0\x1c\x04\rconfigContext1\x0b\x04\tcn=config0'\x04\x0enamingContexts1\x15\x04\x13dc=tracemap,dc=test0\x81\xce\x04\x10supportedControl1\x81\xb9\x04\x182.16.840.1.113730.3.4.18\x04\x172.16.840.1.113730.3.4.2\x04\x171.3.6.1.4.1.4203.1.10.1\x04\x0c1.3.6.1.1.22\x04\x161.2.840.113556.1.4.319\x04\x171.2.826.0.1.3344810.2.3\x04\x0e1.3.6.1.1.13.2\x04\x0e1.3.6.1.1.13.1\x04\x0c1.3.6.1.1.120u\x04\x12supportedExtension1_\x04\x171.3.6.1.4.1.4203.1.11.1\x04\x171.3.6.1.4.1.4203.1.11.3\x04\x0b1.3.6.1.1.8\x04\x0e1.3.6.1.1.21.3\x04\x0e1.3.6.1.1.21.10\x81\x9c\x04\x11supportedFeatures1\x81\x86\x04\x0c1.3.6.1.1.14\x04\x161.3.6.1.4.1.4203.1.5.1\x04\x161.3.6.1.4.1.4203.1.5.2\x04\x161.3.6.1.4.1.4203.1.5.3\x04\x161.3.6.1.4.1.4203.1.5.4\x04\x161.3.6.1.4.1.4203.1.5.50\x1b\x04\x14supportedLDAPVersion1\x03\x04\x0130\r\x04\x07entryDN1\x02\x04\x000#\x04\x11subschemaSubentry1\x0e\x04\x0ccn=Subschema0\x0c\x02\x01\x01e\x07\n\x01\x00\x04\x00\x04\x00
+matches: []
+drafts:
+  - id: openldap-draft-11
+    service: ldap
+    probe: ldap-rootdse
+    match: 0\x82\x02\xdf\x02\x01\x01d\x82\x02\xd8\x04\x000\x82\x02\xd20%\x04\x0bobjectClass1\x16\x04\x03top\x04\x0fOpenLDAProotDSE0\*\x04\x15structuralObjectClass1\x11\x04\x0fOpenLDAProotDSE0\x1c\x04\x0dconfigContext1\x0b\x04\x09cn=config0'\x04\x0enamingContexts1\x15\x04\x13dc=tracemap,dc=test0\x81\xce\x04\x10supportedControl1\x81\xb9\x04\x18(\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: alpine:3.19@sha256:6baf43584bcb78f2e5847d1de515f23499913ac9f12bdf834811a3145eb11ca1
+      detail: draft from tools/observe; review before merging

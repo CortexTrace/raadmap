@@ -1,0 +1,43 @@
+# Elasticsearch. With security disabled, GET / returns the cluster
+# document with "version" : { "number" : ... } and the X-elastic-product
+# header. With the default security of 8.x the HTTP port speaks TLS and
+# answers 401 with a security_exception; the version is then readable only
+# after sign-in, so that entry names the product only.
+# Observed: Elasticsearch 8.17.0, security disabled and default security
+# (see db/observations/elasticsearch-8.17*.yaml).
+family: elasticsearch
+observed:
+  - image: elasticsearch:8.17.0@sha256:0681af5779b516b0652df86aa1db52e225f2d4e68bb3a3099534377b7f788739
+    version: Elasticsearch 8.17.0 (elasticsearch-8.17.0.jar)
+    date: "2026-12-14"
+    notes: single-node, 512 MB heap; observed with xpack.security.enabled=false and with the default security (TLS 1.3, 401)
+fingerprints:
+  - id: elasticsearch-root
+    service: http
+    probe: http-get
+    match: '(?s)^HTTP/1\.[01] 200 .*?X-elastic-product: Elasticsearch\r\n.*?\r\n\r\n.*?"number" : "([0-9][0-9.]*)"'
+    product: Elasticsearch
+    version: $1
+    details:
+      - match: '^HTTP/1\.[01] 200 '
+        text: answers without sign-in
+      - match: '"cluster_name" : "([^"\r\n]{1,60})"'
+        text: cluster $1
+      - match: '"lucene_version" : "([0-9][0-9.]*)"'
+        text: Lucene $1
+    source:
+      kind: observed
+      image: elasticsearch:8.17.0@sha256:0681af5779b516b0652df86aa1db52e225f2d4e68bb3a3099534377b7f788739
+      detail: '"X-elastic-product: Elasticsearch" and "number" : "8.17.0", security disabled.'
+  - id: elasticsearch-security-401
+    service: http
+    probe: http-get
+    match: '(?s)^HTTP/1\.[01] 401 .*?\r\nWWW-Authenticate: Basic realm="security", charset="UTF-8"\r\n.*?"type":"security_exception"'
+    product: Elasticsearch
+    details:
+      - match: '^HTTP/1\.[01] 401 '
+        text: sign-in required
+    source:
+      kind: observed
+      image: elasticsearch:8.17.0@sha256:0681af5779b516b0652df86aa1db52e225f2d4e68bb3a3099534377b7f788739
+      detail: Default 8.x security, answered inside TLS 1.3; "missing authentication credentials for REST request [/]".

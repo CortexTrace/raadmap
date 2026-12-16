@@ -1,0 +1,278 @@
+# Observation by RaadMap's collector. Answers are quoted from the service
+# itself (untrusted). A contributor checks each draft before it moves into
+# db/portainer.yaml with source {kind: observed, image: portainer/portainer-ce:2.21.5@sha256:bd8f7a6d98e2a512e18272c38914abd1e92d663451f3c925d502a8557a3b92d7}.
+image: portainer/portainer-ce:2.21.5@sha256:bd8f7a6d98e2a512e18272c38914abd1e92d663451f3c925d502a8557a3b92d7
+date: "2026-12-15"
+collector: tools/observe 0.1.0-dev
+family: portainer
+setup:
+  port: 9000
+detail:
+  http:
+    content_type: text/html; charset=utf-8
+    headers:
+      X-Content-Type-Options: nosniff
+    status: 200
+    title: Portainer
+answers:
+  - probe: http-get
+    bytes: 16384
+    data: 'HTTP/1.1 200 OK\r\nAccept-Ranges: bytes\r\nCache-Control: max-age=31536000\r\nContent-Length: 18729\r\nContent-Type: text/html; charset=utf-8\r\nLast-Modified: Thu, 19 Dec 2024 21:13:14 GMT\r\nVary: Accept-Encoding\r\nX-Content-Type-Options: nosniff\r\nX-Csrf-Token: \r\nDate: Tue, 15 Dec 2026 09:48:14 GMT\r\nConnection: close\r\n\r\n<!doctype html><html lang="en" ng-app="portainer" ng-strict-di data-edition="CE"><head><meta charset="utf-8"/><title>Portainer</title><meta name="description" content=""/><meta name="author" content="Portainer.io"/><meta http-equiv="cache-control" content="no-cache"/><meta http-equiv="expires" content="0"/><meta http-equiv="pragma" content="no-cache"/><meta name="robots" content="noindex"/><base id="base"/><!--[if lt IE 9]>\n      <script src="//html5shim.googlecode.com/svn/trunk/html5.js"></script>\n    <![endif]--><link rel="apple-touch-icon" sizes="180x180" href="63a301f0574f1a696ce6.png"/><link rel="icon" type="image/png" sizes="32x32" href="2dcfc527d067d4ae3424.png"/><link rel="icon" type="image/png" '
+  - probe: http-get-version
+    bytes: 251
+    data: 'HTTP/1.1 404 Not Found\r\nCache-Control: max-age=31536000\r\nContent-Type: text/plain; charset=utf-8\r\nVary: Accept-Encoding\r\nX-Content-Type-Options: nosniff\r\nDate: Tue, 15 Dec 2026 09:48:14 GMT\r\nContent-Length: 19\r\nConnection: close\r\n\r\n404 page not found\n'
+  - probe: http-get-api-health
+    bytes: 251
+    data: 'HTTP/1.1 404 Not Found\r\nCache-Control: max-age=31536000\r\nContent-Type: text/plain; charset=utf-8\r\nVary: Accept-Encoding\r\nX-Content-Type-Options: nosniff\r\nDate: Tue, 15 Dec 2026 09:48:14 GMT\r\nContent-Length: 19\r\nConnection: close\r\n\r\n404 page not found\n'
+  - probe: http-get-api-version
+    bytes: 251
+    data: 'HTTP/1.1 404 Not Found\r\nCache-Control: max-age=31536000\r\nContent-Type: text/plain; charset=utf-8\r\nVary: Accept-Encoding\r\nX-Content-Type-Options: nosniff\r\nDate: Tue, 15 Dec 2026 09:48:14 GMT\r\nContent-Length: 19\r\nConnection: close\r\n\r\n404 page not found\n'
+  - probe: http-get-api-v1-version
+    bytes: 251
+    data: 'HTTP/1.1 404 Not Found\r\nCache-Control: max-age=31536000\r\nContent-Type: text/plain; charset=utf-8\r\nVary: Accept-Encoding\r\nX-Content-Type-Options: nosniff\r\nDate: Tue, 15 Dec 2026 09:48:14 GMT\r\nContent-Length: 19\r\nConnection: close\r\n\r\n404 page not found\n'
+  - probe: http-get-vault-health
+    bytes: 251
+    data: 'HTTP/1.1 404 Not Found\r\nCache-Control: max-age=31536000\r\nContent-Type: text/plain; charset=utf-8\r\nVary: Accept-Encoding\r\nX-Content-Type-Options: nosniff\r\nDate: Tue, 15 Dec 2026 09:48:14 GMT\r\nContent-Length: 19\r\nConnection: close\r\n\r\n404 page not found\n'
+  - probe: http-get-consul-version
+    bytes: 251
+    data: 'HTTP/1.1 404 Not Found\r\nCache-Control: max-age=31536000\r\nContent-Type: text/plain; charset=utf-8\r\nVary: Accept-Encoding\r\nX-Content-Type-Options: nosniff\r\nDate: Tue, 15 Dec 2026 09:48:14 GMT\r\nContent-Length: 19\r\nConnection: close\r\n\r\n404 page not found\n'
+  - probe: http-get-v2
+    bytes: 251
+    data: 'HTTP/1.1 404 Not Found\r\nCache-Control: max-age=31536000\r\nContent-Type: text/plain; charset=utf-8\r\nVary: Accept-Encoding\r\nX-Content-Type-Options: nosniff\r\nDate: Tue, 15 Dec 2026 09:48:14 GMT\r\nContent-Length: 19\r\nConnection: close\r\n\r\n404 page not found\n'
+  - probe: http-get-juice-shop-version
+    bytes: 251
+    data: 'HTTP/1.1 404 Not Found\r\nCache-Control: max-age=31536000\r\nContent-Type: text/plain; charset=utf-8\r\nVary: Accept-Encoding\r\nX-Content-Type-Options: nosniff\r\nDate: Tue, 15 Dec 2026 09:48:14 GMT\r\nContent-Length: 19\r\nConnection: close\r\n\r\n404 page not found\n'
+  - probe: http-get-prometheus-buildinfo
+    bytes: 251
+    data: 'HTTP/1.1 404 Not Found\r\nCache-Control: max-age=31536000\r\nContent-Type: text/plain; charset=utf-8\r\nVary: Accept-Encoding\r\nX-Content-Type-Options: nosniff\r\nDate: Tue, 15 Dec 2026 09:48:14 GMT\r\nContent-Length: 19\r\nConnection: close\r\n\r\n404 page not found\n'
+  - probe: http-get-portainer-status
+    bytes: 318
+    data: 'HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nX-Content-Type-Options: nosniff\r\nX-Csrf-Token: \r\nDate: Tue, 15 Dec 2026 09:48:14 GMT\r\nContent-Length: 141\r\nConnection: close\r\n\r\n{"Version":"2.21.5","InstanceID":"f5ceccde-abef-4c21-9a0d-db67c8a13f25","DemoEnvironment":{"enabled":false,"users":null,"environments":null}}'
+  - probe: redis-info
+    bytes: 103
+    data: 'HTTP/1.1 400 Bad Request\r\nContent-Type: text/plain; charset=utf-8\r\nConnection: close\r\n\r\n400 Bad Request'
+  - probe: memcached-version
+    bytes: 103
+    data: 'HTTP/1.1 400 Bad Request\r\nContent-Type: text/plain; charset=utf-8\r\nConnection: close\r\n\r\n400 Bad Request'
+  - probe: ldap-rootdse
+    bytes: 103
+    data: 'HTTP/1.1 400 Bad Request\r\nContent-Type: text/plain; charset=utf-8\r\nConnection: close\r\n\r\n400 Bad Request'
+  - probe: http-options
+    bytes: 16384
+    data: 'HTTP/1.1 200 OK\r\nAccept-Ranges: bytes\r\nCache-Control: max-age=31536000\r\nContent-Length: 18729\r\nContent-Type: text/html; charset=utf-8\r\nLast-Modified: Thu, 19 Dec 2024 21:13:14 GMT\r\nVary: Accept-Encoding\r\nX-Content-Type-Options: nosniff\r\nX-Csrf-Token: \r\nDate: Tue, 15 Dec 2026 09:48:41 GMT\r\nConnection: close\r\n\r\n<!doctype html><html lang="en" ng-app="portainer" ng-strict-di data-edition="CE"><head><meta charset="utf-8"/><title>Portainer</title><meta name="description" content=""/><meta name="author" content="Portainer.io"/><meta http-equiv="cache-control" content="no-cache"/><meta http-equiv="expires" content="0"/><meta http-equiv="pragma" content="no-cache"/><meta name="robots" content="noindex"/><base id="base"/><!--[if lt IE 9]>\n      <script src="//html5shim.googlecode.com/svn/trunk/html5.js"></script>\n    <![endif]--><link rel="apple-touch-icon" sizes="180x180" href="63a301f0574f1a696ce6.png"/><link rel="icon" type="image/png" sizes="32x32" href="2dcfc527d067d4ae3424.png"/><link rel="icon" type="image/png" '
+matches:
+  - probe: http-get
+    fingerprint_id: http-generic
+    product: HTTP server
+    generic: true
+  - probe: http-get-version
+    fingerprint_id: http-go-not-found
+    product: Go net/http server
+    generic: true
+  - probe: http-get-api-health
+    fingerprint_id: http-go-not-found
+    product: Go net/http server
+    generic: true
+  - probe: http-get-api-version
+    fingerprint_id: http-go-not-found
+    product: Go net/http server
+    generic: true
+  - probe: http-get-api-v1-version
+    fingerprint_id: http-go-not-found
+    product: Go net/http server
+    generic: true
+  - probe: http-get-vault-health
+    fingerprint_id: http-go-not-found
+    product: Go net/http server
+    generic: true
+  - probe: http-get-consul-version
+    fingerprint_id: http-go-not-found
+    product: Go net/http server
+    generic: true
+  - probe: http-get-v2
+    fingerprint_id: http-go-not-found
+    product: Go net/http server
+    generic: true
+  - probe: http-get-juice-shop-version
+    fingerprint_id: http-go-not-found
+    product: Go net/http server
+    generic: true
+  - probe: http-get-prometheus-buildinfo
+    fingerprint_id: http-go-not-found
+    product: Go net/http server
+    generic: true
+drafts:
+  - id: portainer-draft-1
+    service: http
+    probe: http-get
+    match: ^HTTP/1\.1 200
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: portainer/portainer-ce:2.21.5@sha256:bd8f7a6d98e2a512e18272c38914abd1e92d663451f3c925d502a8557a3b92d7
+      detail: draft from tools/observe; review before merging
+  - id: portainer-draft-1-title
+    service: http
+    probe: http-get
+    match: ^Portainer$
+    product: REVIEW
+    version: ""
+    part: title
+    layer: application
+    source:
+      kind: observed
+      image: portainer/portainer-ce:2.21.5@sha256:bd8f7a6d98e2a512e18272c38914abd1e92d663451f3c925d502a8557a3b92d7
+      detail: draft from tools/observe; review before merging
+  - id: portainer-draft-2
+    service: http
+    probe: http-get-version
+    match: ^HTTP/1\.1 404
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: portainer/portainer-ce:2.21.5@sha256:bd8f7a6d98e2a512e18272c38914abd1e92d663451f3c925d502a8557a3b92d7
+      detail: draft from tools/observe; review before merging
+  - id: portainer-draft-3
+    service: http
+    probe: http-get-api-health
+    match: ^HTTP/1\.1 404
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: portainer/portainer-ce:2.21.5@sha256:bd8f7a6d98e2a512e18272c38914abd1e92d663451f3c925d502a8557a3b92d7
+      detail: draft from tools/observe; review before merging
+  - id: portainer-draft-4
+    service: http
+    probe: http-get-api-version
+    match: ^HTTP/1\.1 404
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: portainer/portainer-ce:2.21.5@sha256:bd8f7a6d98e2a512e18272c38914abd1e92d663451f3c925d502a8557a3b92d7
+      detail: draft from tools/observe; review before merging
+  - id: portainer-draft-5
+    service: http
+    probe: http-get-api-v1-version
+    match: ^HTTP/1\.1 404
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: portainer/portainer-ce:2.21.5@sha256:bd8f7a6d98e2a512e18272c38914abd1e92d663451f3c925d502a8557a3b92d7
+      detail: draft from tools/observe; review before merging
+  - id: portainer-draft-6
+    service: http
+    probe: http-get-vault-health
+    match: ^HTTP/1\.1 404
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: portainer/portainer-ce:2.21.5@sha256:bd8f7a6d98e2a512e18272c38914abd1e92d663451f3c925d502a8557a3b92d7
+      detail: draft from tools/observe; review before merging
+  - id: portainer-draft-7
+    service: http
+    probe: http-get-consul-version
+    match: ^HTTP/1\.1 404
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: portainer/portainer-ce:2.21.5@sha256:bd8f7a6d98e2a512e18272c38914abd1e92d663451f3c925d502a8557a3b92d7
+      detail: draft from tools/observe; review before merging
+  - id: portainer-draft-8
+    service: http
+    probe: http-get-v2
+    match: ^HTTP/1\.1 404
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: portainer/portainer-ce:2.21.5@sha256:bd8f7a6d98e2a512e18272c38914abd1e92d663451f3c925d502a8557a3b92d7
+      detail: draft from tools/observe; review before merging
+  - id: portainer-draft-9
+    service: http
+    probe: http-get-juice-shop-version
+    match: ^HTTP/1\.1 404
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: portainer/portainer-ce:2.21.5@sha256:bd8f7a6d98e2a512e18272c38914abd1e92d663451f3c925d502a8557a3b92d7
+      detail: draft from tools/observe; review before merging
+  - id: portainer-draft-10
+    service: http
+    probe: http-get-prometheus-buildinfo
+    match: ^HTTP/1\.1 404
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: portainer/portainer-ce:2.21.5@sha256:bd8f7a6d98e2a512e18272c38914abd1e92d663451f3c925d502a8557a3b92d7
+      detail: draft from tools/observe; review before merging
+  - id: portainer-draft-11
+    service: http
+    probe: http-get-portainer-status
+    match: \{"Version":"(\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: portainer/portainer-ce:2.21.5@sha256:bd8f7a6d98e2a512e18272c38914abd1e92d663451f3c925d502a8557a3b92d7
+      detail: draft from tools/observe; review before merging
+  - id: portainer-draft-12
+    service: redis
+    probe: redis-info
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: portainer/portainer-ce:2.21.5@sha256:bd8f7a6d98e2a512e18272c38914abd1e92d663451f3c925d502a8557a3b92d7
+      detail: draft from tools/observe; review before merging
+  - id: portainer-draft-13
+    service: memcached
+    probe: memcached-version
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: portainer/portainer-ce:2.21.5@sha256:bd8f7a6d98e2a512e18272c38914abd1e92d663451f3c925d502a8557a3b92d7
+      detail: draft from tools/observe; review before merging
+  - id: portainer-draft-21
+    service: ldap
+    probe: ldap-rootdse
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: portainer/portainer-ce:2.21.5@sha256:bd8f7a6d98e2a512e18272c38914abd1e92d663451f3c925d502a8557a3b92d7
+      detail: draft from tools/observe; review before merging
+  - id: portainer-draft-24
+    service: http
+    probe: http-options
+    match: ^HTTP/1\.1 200
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: portainer/portainer-ce:2.21.5@sha256:bd8f7a6d98e2a512e18272c38914abd1e92d663451f3c925d502a8557a3b92d7
+      detail: draft from tools/observe; review before merging
+  - id: portainer-draft-24-title
+    service: http
+    probe: http-options
+    match: ^Portainer$
+    product: REVIEW
+    version: ""
+    part: title
+    layer: application
+    source:
+      kind: observed
+      image: portainer/portainer-ce:2.21.5@sha256:bd8f7a6d98e2a512e18272c38914abd1e92d663451f3c925d502a8557a3b92d7
+      detail: draft from tools/observe; review before merging

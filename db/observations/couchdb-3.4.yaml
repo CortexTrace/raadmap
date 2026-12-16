@@ -1,0 +1,110 @@
+# Observation by RaadMap's collector. Answers are quoted from the service
+# itself (untrusted). A contributor checks each draft before it moves into
+# db/couchdb.yaml with source {kind: observed, image: couchdb:3.4@sha256:d9b6609989f1d47822e84005946cecc2fd49e4be5e4f35da960d4379f6c60de0}.
+image: couchdb:3.4@sha256:d9b6609989f1d47822e84005946cecc2fd49e4be5e4f35da960d4379f6c60de0
+date: "2026-12-14"
+collector: tools/observe 0.1.0-dev
+family: couchdb
+setup:
+  port: 5984
+  env_keys:
+    - COUCHDB_USER
+    - COUCHDB_PASSWORD
+answers:
+  - probe: http-get
+    bytes: 502
+    data: 'HTTP/1.1 200 OK\r\nCache-Control: must-revalidate\r\nConnection: close\r\nContent-Length: 247\r\nContent-Type: application/json\r\nDate: Mon, 14 Dec 2026 13:05:06 GMT\r\nServer: CouchDB/3.4.3 (Erlang OTP/25)\r\nX-Couch-Request-ID: e046495ec0\r\nX-CouchDB-Body-Time: 0\r\n\r\n{"couchdb":"Welcome","version":"3.4.3","git_sha":"e12b967d7","uuid":"a40487f9d7bd523ff47ae4f19c2cf68e","features":["access-ready","partitioned","pluggable-storage-engines","reshard","scheduler"],"vendor":{"name":"The Apache Software Foundation"}}\n'
+  - probe: http-get-version
+    bytes: 326
+    data: 'HTTP/1.1 404 Object Not Found\r\nCache-Control: must-revalidate\r\nConnection: close\r\nContent-Length: 58\r\nContent-Type: application/json\r\nDate: Mon, 14 Dec 2026 13:05:06 GMT\r\nServer: CouchDB/3.4.3 (Erlang OTP/25)\r\nX-Couch-Request-ID: d6b7b33af0\r\nX-CouchDB-Body-Time: 0\r\n\r\n{"error":"not_found","reason":"Database does not exist."}\n'
+  - probe: http-get-api-health
+    bytes: 326
+    data: 'HTTP/1.1 404 Object Not Found\r\nCache-Control: must-revalidate\r\nConnection: close\r\nContent-Length: 58\r\nContent-Type: application/json\r\nDate: Mon, 14 Dec 2026 13:05:06 GMT\r\nServer: CouchDB/3.4.3 (Erlang OTP/25)\r\nX-Couch-Request-ID: 5091c727b0\r\nX-CouchDB-Body-Time: 0\r\n\r\n{"error":"not_found","reason":"Database does not exist."}\n'
+  - probe: http-get-api-version
+    bytes: 326
+    data: 'HTTP/1.1 404 Object Not Found\r\nCache-Control: must-revalidate\r\nConnection: close\r\nContent-Length: 58\r\nContent-Type: application/json\r\nDate: Mon, 14 Dec 2026 13:05:06 GMT\r\nServer: CouchDB/3.4.3 (Erlang OTP/25)\r\nX-Couch-Request-ID: 355786b630\r\nX-CouchDB-Body-Time: 0\r\n\r\n{"error":"not_found","reason":"Database does not exist."}\n'
+  - probe: http-get-api-v1-version
+    bytes: 326
+    data: 'HTTP/1.1 404 Object Not Found\r\nCache-Control: must-revalidate\r\nConnection: close\r\nContent-Length: 58\r\nContent-Type: application/json\r\nDate: Mon, 14 Dec 2026 13:05:06 GMT\r\nServer: CouchDB/3.4.3 (Erlang OTP/25)\r\nX-Couch-Request-ID: 10c72f1ed2\r\nX-CouchDB-Body-Time: 0\r\n\r\n{"error":"not_found","reason":"Database does not exist."}\n'
+  - probe: http-get-vault-health
+    bytes: 326
+    data: 'HTTP/1.1 404 Object Not Found\r\nCache-Control: must-revalidate\r\nConnection: close\r\nContent-Length: 58\r\nContent-Type: application/json\r\nDate: Mon, 14 Dec 2026 13:05:06 GMT\r\nServer: CouchDB/3.4.3 (Erlang OTP/25)\r\nX-Couch-Request-ID: 162a198e13\r\nX-CouchDB-Body-Time: 0\r\n\r\n{"error":"not_found","reason":"Database does not exist."}\n'
+  - probe: http-get-consul-version
+    bytes: 326
+    data: 'HTTP/1.1 404 Object Not Found\r\nCache-Control: must-revalidate\r\nConnection: close\r\nContent-Length: 58\r\nContent-Type: application/json\r\nDate: Mon, 14 Dec 2026 13:05:06 GMT\r\nServer: CouchDB/3.4.3 (Erlang OTP/25)\r\nX-Couch-Request-ID: 03719b28d6\r\nX-CouchDB-Body-Time: 0\r\n\r\n{"error":"not_found","reason":"Database does not exist."}\n'
+matches:
+  - probe: http-get
+    fingerprint_id: http-generic-server-header
+    product: CouchDB/3.4.3 (Erlang OTP/25)
+    generic: true
+drafts:
+  - id: couchdb-draft-1
+    service: http
+    probe: http-get
+    match: 'Server: CouchDB/(\d+(?:\.\d+)+)'
+    product: CouchDB
+    version: $1
+    source:
+      kind: observed
+      image: couchdb:3.4@sha256:d9b6609989f1d47822e84005946cecc2fd49e4be5e4f35da960d4379f6c60de0
+      detail: draft from tools/observe; review before merging
+  - id: couchdb-draft-2
+    service: http
+    probe: http-get-version
+    match: 'Server: CouchDB/(\d+(?:\.\d+)+)'
+    product: CouchDB
+    version: $1
+    source:
+      kind: observed
+      image: couchdb:3.4@sha256:d9b6609989f1d47822e84005946cecc2fd49e4be5e4f35da960d4379f6c60de0
+      detail: draft from tools/observe; review before merging
+  - id: couchdb-draft-3
+    service: http
+    probe: http-get-api-health
+    match: 'Server: CouchDB/(\d+(?:\.\d+)+)'
+    product: CouchDB
+    version: $1
+    source:
+      kind: observed
+      image: couchdb:3.4@sha256:d9b6609989f1d47822e84005946cecc2fd49e4be5e4f35da960d4379f6c60de0
+      detail: draft from tools/observe; review before merging
+  - id: couchdb-draft-4
+    service: http
+    probe: http-get-api-version
+    match: 'Server: CouchDB/(\d+(?:\.\d+)+)'
+    product: CouchDB
+    version: $1
+    source:
+      kind: observed
+      image: couchdb:3.4@sha256:d9b6609989f1d47822e84005946cecc2fd49e4be5e4f35da960d4379f6c60de0
+      detail: draft from tools/observe; review before merging
+  - id: couchdb-draft-5
+    service: http
+    probe: http-get-api-v1-version
+    match: 'Server: CouchDB/(\d+(?:\.\d+)+)'
+    product: CouchDB
+    version: $1
+    source:
+      kind: observed
+      image: couchdb:3.4@sha256:d9b6609989f1d47822e84005946cecc2fd49e4be5e4f35da960d4379f6c60de0
+      detail: draft from tools/observe; review before merging
+  - id: couchdb-draft-6
+    service: http
+    probe: http-get-vault-health
+    match: 'Server: CouchDB/(\d+(?:\.\d+)+)'
+    product: CouchDB
+    version: $1
+    source:
+      kind: observed
+      image: couchdb:3.4@sha256:d9b6609989f1d47822e84005946cecc2fd49e4be5e4f35da960d4379f6c60de0
+      detail: draft from tools/observe; review before merging
+  - id: couchdb-draft-7
+    service: http
+    probe: http-get-consul-version
+    match: 'Server: CouchDB/(\d+(?:\.\d+)+)'
+    product: CouchDB
+    version: $1
+    source:
+      kind: observed
+      image: couchdb:3.4@sha256:d9b6609989f1d47822e84005946cecc2fd49e4be5e4f35da960d4379f6c60de0
+      detail: draft from tools/observe; review before merging

@@ -1,0 +1,24 @@
+# The people behind RaadMap
+
+## Maker and maintainer
+
+Hassan A., Security Engineer, CortexTrace
+
+RaadMap is made by Hassan A. and the CortexTrace team. Hassan A. maintains it
+and decides what goes into it. GOVERNANCE.md says how decisions are made.
+
+Contact, for everything about RaadMap, security reports included:
+info@cortextrace.com
+
+## Contributors
+
+Everyone who contributes is recorded in the history of the repository, under
+the name each commit carries:
+
+    git shortlog --summary --numbered
+
+To be listed in this file as well, add a line with the name you want shown,
+below this paragraph and in alphabetical order, to a pull request of your
+own. Nobody is added without asking, and no address is published here.
+
+(No names yet: RaadMap has not been released.)

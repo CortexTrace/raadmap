@@ -1,0 +1,70 @@
+# Observation by RaadMap's collector. Answers are quoted from the service
+# itself (untrusted). A contributor checks each draft before it moves into
+# db/nginx.yaml with source {kind: observed, image: nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10}.
+image: nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10
+version: 'nginx version: nginx/1.27.5'
+date: "2026-12-14"
+collector: tools/observe 0.1.0-dev
+family: nginx
+answers:
+  - probe: http-get
+    bytes: 848
+    data: 'HTTP/1.1 200 OK\r\nServer: nginx/1.27.5\r\nDate: Mon, 14 Dec 2026 12:35:03 GMT\r\nContent-Type: text/html\r\nContent-Length: 615\r\nLast-Modified: Wed, 16 Apr 2025 12:55:34 GMT\r\nConnection: close\r\nETag: "67ffa8c6-267"\r\nAccept-Ranges: bytes\r\n\r\n<!DOCTYPE html>\n<html>\n<head>\n<title>Welcome to nginx!</title>\n<style>\nhtml { color-scheme: light dark; }\nbody { width: 35em; margin: 0 auto;\nfont-family: Tahoma, Verdana, Arial, sans-serif; }\n</style>\n</head>\n<body>\n<h1>Welcome to nginx!</h1>\n<p>If you see this page, the nginx web server is successfully installed and\nworking. Further configuration is required.</p>\n\n<p>For online documentation and support please refer to\n<a href="http://nginx.org/">nginx.org</a>.<br/>\nCommercial support is available at\n<a href="http://nginx.com/">nginx.com</a>.</p>\n\n<p><em>Thank you for using nginx.</em></p>\n</body>\n</html>\n'
+  - probe: redis-info
+    bytes: 309
+    data: 'HTTP/1.1 400 Bad Request\r\nServer: nginx/1.27.5\r\nDate: Mon, 14 Dec 2026 12:35:03 GMT\r\nContent-Type: text/html\r\nContent-Length: 157\r\nConnection: close\r\n\r\n<html>\r\n<head><title>400 Bad Request</title></head>\r\n<body>\r\n<center><h1>400 Bad Request</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n'
+  - probe: memcached-version
+    bytes: 309
+    data: 'HTTP/1.1 400 Bad Request\r\nServer: nginx/1.27.5\r\nDate: Mon, 14 Dec 2026 12:35:03 GMT\r\nContent-Type: text/html\r\nContent-Length: 157\r\nConnection: close\r\n\r\n<html>\r\n<head><title>400 Bad Request</title></head>\r\n<body>\r\n<center><h1>400 Bad Request</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n'
+  - probe: postgres-startup
+    bytes: 309
+    data: 'HTTP/1.1 400 Bad Request\r\nServer: nginx/1.27.5\r\nDate: Mon, 14 Dec 2026 12:35:03 GMT\r\nContent-Type: text/html\r\nContent-Length: 157\r\nConnection: close\r\n\r\n<html>\r\n<head><title>400 Bad Request</title></head>\r\n<body>\r\n<center><h1>400 Bad Request</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n'
+  - probe: mqtt-connect
+    bytes: 309
+    data: 'HTTP/1.1 400 Bad Request\r\nServer: nginx/1.27.5\r\nDate: Mon, 14 Dec 2026 12:35:03 GMT\r\nContent-Type: text/html\r\nContent-Length: 157\r\nConnection: close\r\n\r\n<html>\r\n<head><title>400 Bad Request</title></head>\r\n<body>\r\n<center><h1>400 Bad Request</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n'
+matches:
+  - probe: http-get
+    fingerprint_id: nginx-server-header
+    product: nginx
+    version: 1.27.5
+drafts:
+  - id: nginx-draft-2
+    service: redis
+    probe: redis-info
+    match: 'Server: nginx/(\d+(?:\.\d+)+)'
+    product: nginx
+    version: $1
+    source:
+      kind: observed
+      image: nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10
+      detail: draft from tools/observe; review before merging
+  - id: nginx-draft-3
+    service: memcached
+    probe: memcached-version
+    match: 'Server: nginx/(\d+(?:\.\d+)+)'
+    product: nginx
+    version: $1
+    source:
+      kind: observed
+      image: nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10
+      detail: draft from tools/observe; review before merging
+  - id: nginx-draft-4
+    service: postgresql
+    probe: postgres-startup
+    match: 'Server: nginx/(\d+(?:\.\d+)+)'
+    product: nginx
+    version: $1
+    source:
+      kind: observed
+      image: nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10
+      detail: draft from tools/observe; review before merging
+  - id: nginx-draft-5
+    service: mqtt
+    probe: mqtt-connect
+    match: 'Server: nginx/(\d+(?:\.\d+)+)'
+    product: nginx
+    version: $1
+    source:
+      kind: observed
+      image: nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10
+      detail: draft from tools/observe; review before merging

@@ -1,0 +1,253 @@
+# Observation by RaadMap's collector. Answers are quoted from the service
+# itself (untrusted). A contributor checks each draft before it moves into
+# db/envoy.yaml with source {kind: observed, image: envoyproxy/envoy:v1.32-latest@sha256:6bf0d37dd5e8eac4b37effe89a1aec4760f7f2ce860d1fd6af22147eb87a5058}.
+image: envoyproxy/envoy:v1.32-latest@sha256:6bf0d37dd5e8eac4b37effe89a1aec4760f7f2ce860d1fd6af22147eb87a5058
+version: 'version: 0c686a2237a51b1a07cdc4911dcf90c75f02f82d/1.32.13/Clean/RELEASE/BoringSSL'
+date: "2026-12-14"
+collector: tools/observe 0.1.0-dev
+family: envoy
+setup:
+  port: 10000
+  mounts:
+    - /etc/envoy
+answers:
+  - probe: http-get
+    bytes: 116
+    data: 'HTTP/1.1 404 Not Found\r\ndate: Mon, 14 Dec 2026 14:08:24 GMT\r\nserver: envoy\r\nconnection: close\r\ncontent-length: 0\r\n\r\n'
+  - probe: http-get-version
+    bytes: 116
+    data: 'HTTP/1.1 404 Not Found\r\ndate: Mon, 14 Dec 2026 14:08:24 GMT\r\nserver: envoy\r\nconnection: close\r\ncontent-length: 0\r\n\r\n'
+  - probe: http-get-api-health
+    bytes: 116
+    data: 'HTTP/1.1 404 Not Found\r\ndate: Mon, 14 Dec 2026 14:08:24 GMT\r\nserver: envoy\r\nconnection: close\r\ncontent-length: 0\r\n\r\n'
+  - probe: http-get-api-version
+    bytes: 116
+    data: 'HTTP/1.1 404 Not Found\r\ndate: Mon, 14 Dec 2026 14:08:25 GMT\r\nserver: envoy\r\nconnection: close\r\ncontent-length: 0\r\n\r\n'
+  - probe: http-get-api-v1-version
+    bytes: 116
+    data: 'HTTP/1.1 404 Not Found\r\ndate: Mon, 14 Dec 2026 14:08:25 GMT\r\nserver: envoy\r\nconnection: close\r\ncontent-length: 0\r\n\r\n'
+  - probe: http-get-vault-health
+    bytes: 116
+    data: 'HTTP/1.1 404 Not Found\r\ndate: Mon, 14 Dec 2026 14:08:25 GMT\r\nserver: envoy\r\nconnection: close\r\ncontent-length: 0\r\n\r\n'
+  - probe: http-get-consul-version
+    bytes: 116
+    data: 'HTTP/1.1 404 Not Found\r\ndate: Mon, 14 Dec 2026 14:08:25 GMT\r\nserver: envoy\r\nconnection: close\r\ncontent-length: 0\r\n\r\n'
+  - probe: redis-info
+    bytes: 156
+    data: 'HTTP/1.1 400 Bad Request\r\ncontent-length: 11\r\ncontent-type: text/plain\r\ndate: Mon, 14 Dec 2026 14:08:26 GMT\r\nserver: envoy\r\nconnection: close\r\n\r\nBad Request'
+  - probe: memcached-version
+    bytes: 156
+    data: 'HTTP/1.1 400 Bad Request\r\ncontent-length: 11\r\ncontent-type: text/plain\r\ndate: Mon, 14 Dec 2026 14:08:26 GMT\r\nserver: envoy\r\nconnection: close\r\n\r\nBad Request'
+  - probe: postgres-startup
+    bytes: 156
+    data: 'HTTP/1.1 400 Bad Request\r\ncontent-length: 11\r\ncontent-type: text/plain\r\ndate: Mon, 14 Dec 2026 14:08:26 GMT\r\nserver: envoy\r\nconnection: close\r\n\r\nBad Request'
+  - probe: mqtt-connect
+    bytes: 156
+    data: 'HTTP/1.1 400 Bad Request\r\ncontent-length: 11\r\ncontent-type: text/plain\r\ndate: Mon, 14 Dec 2026 14:08:27 GMT\r\nserver: envoy\r\nconnection: close\r\n\r\nBad Request'
+  - probe: mongodb-hello
+    bytes: 156
+    data: 'HTTP/1.1 400 Bad Request\r\ncontent-length: 11\r\ncontent-type: text/plain\r\ndate: Mon, 14 Dec 2026 14:08:27 GMT\r\nserver: envoy\r\nconnection: close\r\n\r\nBad Request'
+  - probe: bolt-handshake
+    bytes: 156
+    data: 'HTTP/1.1 400 Bad Request\r\ncontent-length: 11\r\ncontent-type: text/plain\r\ndate: Mon, 14 Dec 2026 14:08:31 GMT\r\nserver: envoy\r\nconnection: close\r\n\r\nBad Request'
+  - probe: kafka-apiversions
+    bytes: 156
+    data: 'HTTP/1.1 400 Bad Request\r\ncontent-length: 11\r\ncontent-type: text/plain\r\ndate: Mon, 14 Dec 2026 14:08:31 GMT\r\nserver: envoy\r\nconnection: close\r\n\r\nBad Request'
+  - probe: zookeeper-srvr
+    bytes: 156
+    data: 'HTTP/1.1 400 Bad Request\r\ncontent-length: 11\r\ncontent-type: text/plain\r\ndate: Mon, 14 Dec 2026 14:08:32 GMT\r\nserver: envoy\r\nconnection: close\r\n\r\nBad Request'
+  - probe: ldap-rootdse
+    bytes: 156
+    data: 'HTTP/1.1 400 Bad Request\r\ncontent-length: 11\r\ncontent-type: text/plain\r\ndate: Mon, 14 Dec 2026 14:08:32 GMT\r\nserver: envoy\r\nconnection: close\r\n\r\nBad Request'
+  - probe: dns-version-bind
+    bytes: 156
+    data: 'HTTP/1.1 400 Bad Request\r\ncontent-length: 11\r\ncontent-type: text/plain\r\ndate: Mon, 14 Dec 2026 14:08:32 GMT\r\nserver: envoy\r\nconnection: close\r\n\r\nBad Request'
+  - probe: smb-negotiate
+    bytes: 156
+    data: 'HTTP/1.1 400 Bad Request\r\ncontent-length: 11\r\ncontent-type: text/plain\r\ndate: Mon, 14 Dec 2026 14:08:32 GMT\r\nserver: envoy\r\nconnection: close\r\n\r\nBad Request'
+matches:
+  - probe: http-get
+    fingerprint_id: http-generic-server-header
+    product: envoy
+    generic: true
+drafts:
+  - id: envoy-draft-1
+    service: http
+    probe: http-get
+    match: ^HTTP/1\.1 404
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: envoyproxy/envoy:v1.32-latest@sha256:6bf0d37dd5e8eac4b37effe89a1aec4760f7f2ce860d1fd6af22147eb87a5058
+      detail: draft from tools/observe; review before merging
+  - id: envoy-draft-2
+    service: http
+    probe: http-get-version
+    match: ^HTTP/1\.1 404
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: envoyproxy/envoy:v1.32-latest@sha256:6bf0d37dd5e8eac4b37effe89a1aec4760f7f2ce860d1fd6af22147eb87a5058
+      detail: draft from tools/observe; review before merging
+  - id: envoy-draft-3
+    service: http
+    probe: http-get-api-health
+    match: ^HTTP/1\.1 404
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: envoyproxy/envoy:v1.32-latest@sha256:6bf0d37dd5e8eac4b37effe89a1aec4760f7f2ce860d1fd6af22147eb87a5058
+      detail: draft from tools/observe; review before merging
+  - id: envoy-draft-4
+    service: http
+    probe: http-get-api-version
+    match: ^HTTP/1\.1 404
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: envoyproxy/envoy:v1.32-latest@sha256:6bf0d37dd5e8eac4b37effe89a1aec4760f7f2ce860d1fd6af22147eb87a5058
+      detail: draft from tools/observe; review before merging
+  - id: envoy-draft-5
+    service: http
+    probe: http-get-api-v1-version
+    match: ^HTTP/1\.1 404
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: envoyproxy/envoy:v1.32-latest@sha256:6bf0d37dd5e8eac4b37effe89a1aec4760f7f2ce860d1fd6af22147eb87a5058
+      detail: draft from tools/observe; review before merging
+  - id: envoy-draft-6
+    service: http
+    probe: http-get-vault-health
+    match: ^HTTP/1\.1 404
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: envoyproxy/envoy:v1.32-latest@sha256:6bf0d37dd5e8eac4b37effe89a1aec4760f7f2ce860d1fd6af22147eb87a5058
+      detail: draft from tools/observe; review before merging
+  - id: envoy-draft-7
+    service: http
+    probe: http-get-consul-version
+    match: ^HTTP/1\.1 404
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: envoyproxy/envoy:v1.32-latest@sha256:6bf0d37dd5e8eac4b37effe89a1aec4760f7f2ce860d1fd6af22147eb87a5058
+      detail: draft from tools/observe; review before merging
+  - id: envoy-draft-8
+    service: redis
+    probe: redis-info
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: envoyproxy/envoy:v1.32-latest@sha256:6bf0d37dd5e8eac4b37effe89a1aec4760f7f2ce860d1fd6af22147eb87a5058
+      detail: draft from tools/observe; review before merging
+  - id: envoy-draft-9
+    service: memcached
+    probe: memcached-version
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: envoyproxy/envoy:v1.32-latest@sha256:6bf0d37dd5e8eac4b37effe89a1aec4760f7f2ce860d1fd6af22147eb87a5058
+      detail: draft from tools/observe; review before merging
+  - id: envoy-draft-10
+    service: postgresql
+    probe: postgres-startup
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: envoyproxy/envoy:v1.32-latest@sha256:6bf0d37dd5e8eac4b37effe89a1aec4760f7f2ce860d1fd6af22147eb87a5058
+      detail: draft from tools/observe; review before merging
+  - id: envoy-draft-11
+    service: mqtt
+    probe: mqtt-connect
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: envoyproxy/envoy:v1.32-latest@sha256:6bf0d37dd5e8eac4b37effe89a1aec4760f7f2ce860d1fd6af22147eb87a5058
+      detail: draft from tools/observe; review before merging
+  - id: envoy-draft-12
+    service: mongodb
+    probe: mongodb-hello
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: envoyproxy/envoy:v1.32-latest@sha256:6bf0d37dd5e8eac4b37effe89a1aec4760f7f2ce860d1fd6af22147eb87a5058
+      detail: draft from tools/observe; review before merging
+  - id: envoy-draft-14
+    service: bolt
+    probe: bolt-handshake
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: envoyproxy/envoy:v1.32-latest@sha256:6bf0d37dd5e8eac4b37effe89a1aec4760f7f2ce860d1fd6af22147eb87a5058
+      detail: draft from tools/observe; review before merging
+  - id: envoy-draft-15
+    service: kafka
+    probe: kafka-apiversions
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: envoyproxy/envoy:v1.32-latest@sha256:6bf0d37dd5e8eac4b37effe89a1aec4760f7f2ce860d1fd6af22147eb87a5058
+      detail: draft from tools/observe; review before merging
+  - id: envoy-draft-16
+    service: zookeeper
+    probe: zookeeper-srvr
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: envoyproxy/envoy:v1.32-latest@sha256:6bf0d37dd5e8eac4b37effe89a1aec4760f7f2ce860d1fd6af22147eb87a5058
+      detail: draft from tools/observe; review before merging
+  - id: envoy-draft-17
+    service: ldap
+    probe: ldap-rootdse
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: envoyproxy/envoy:v1.32-latest@sha256:6bf0d37dd5e8eac4b37effe89a1aec4760f7f2ce860d1fd6af22147eb87a5058
+      detail: draft from tools/observe; review before merging
+  - id: envoy-draft-18
+    service: dns
+    probe: dns-version-bind
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: envoyproxy/envoy:v1.32-latest@sha256:6bf0d37dd5e8eac4b37effe89a1aec4760f7f2ce860d1fd6af22147eb87a5058
+      detail: draft from tools/observe; review before merging
+  - id: envoy-draft-19
+    service: smb
+    probe: smb-negotiate
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: envoyproxy/envoy:v1.32-latest@sha256:6bf0d37dd5e8eac4b37effe89a1aec4760f7f2ce860d1fd6af22147eb87a5058
+      detail: draft from tools/observe; review before merging

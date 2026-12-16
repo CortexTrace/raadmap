@@ -1,0 +1,197 @@
+# Observation by RaadMap's collector. Answers are quoted from the service
+# itself (untrusted). A contributor checks each draft before it moves into
+# db/mysql.yaml with source {kind: observed, image: mariadb:10.11@sha256:aed943ea1f5904cc600bc1459fb25fe09b1a4cf76b6c1ef9a65af57a8b9f1738}.
+image: mariadb:10.11@sha256:aed943ea1f5904cc600bc1459fb25fe09b1a4cf76b6c1ef9a65af57a8b9f1738
+version: mariadbd  Ver 10.11.20-MariaDB-ubu2204 for debian-linux-gnu on aarch64 (mariadb.org binary distribution)
+date: "2026-12-14"
+collector: tools/observe 0.1.0-dev
+family: mysql
+setup:
+  port: 3306
+  env_keys:
+    - MARIADB_RANDOM_ROOT_PASSWORD
+answers:
+  - probe: greeting
+    bytes: 102
+    data: b\x00\x00\x00\n5.5.5-10.11.20-MariaDB-ubu2204\x00\x12\x00\x00\x00vA~w]LBE\x00\xfe\xf7-\x02\x00\xff\x81\x15\x00\x00\x00\x00\x00\x00\x1d\x00\x00\x00r3D<>aNDK*0S\x00mysql_native_password\x00
+  - probe: http-get
+    bytes: 139
+    data: b\x00\x00\x00\n5.5.5-10.11.20-MariaDB-ubu2204\x00\x14\x00\x00\x00`H&$#!{j\x00\xfe\xf7-\x02\x00\xff\x81\x15\x00\x00\x00\x00\x00\x00\x1d\x00\x00\x00$q-+0LpmS6T$\x00mysql_native_password\x00!\x00\x00\x01\xff\x84\x04#08S01Got packets out of order
+  - probe: redis-info
+    bytes: 139
+    data: b\x00\x00\x00\n5.5.5-10.11.20-MariaDB-ubu2204\x00\x15\x00\x00\x00X(\\v\\LEV\x00\xfe\xf7-\x02\x00\xff\x81\x15\x00\x00\x00\x00\x00\x00\x1d\x00\x00\x00`aG|\\:ICPLkW\x00mysql_native_password\x00!\x00\x00\x01\xff\x84\x04#08S01Got packets out of order
+  - probe: memcached-version
+    bytes: 139
+    data: b\x00\x00\x00\n5.5.5-10.11.20-MariaDB-ubu2204\x00\x16\x00\x00\x00TtlCI#r9\x00\xfe\xf7-\x02\x00\xff\x81\x15\x00\x00\x00\x00\x00\x00\x1d\x00\x00\x00cdO@1qi;+a*J\x00mysql_native_password\x00!\x00\x00\x01\xff\x84\x04#08S01Got packets out of order
+  - probe: postgres-startup
+    bytes: 139
+    data: b\x00\x00\x00\n5.5.5-10.11.20-MariaDB-ubu2204\x00\x17\x00\x00\x007`_<LIgN\x00\xfe\xf7-\x02\x00\xff\x81\x15\x00\x00\x00\x00\x00\x00\x1d\x00\x00\x000B>MHa2qc}k$\x00mysql_native_password\x00!\x00\x00\x01\xff\x84\x04#08S01Got packets out of order
+  - probe: mqtt-connect
+    bytes: 139
+    data: b\x00\x00\x00\n5.5.5-10.11.20-MariaDB-ubu2204\x00\x18\x00\x00\x002Lf=>];N\x00\xfe\xf7-\x02\x00\xff\x81\x15\x00\x00\x00\x00\x00\x00\x1d\x00\x00\x00UA%2kIiUNg=;\x00mysql_native_password\x00!\x00\x00\x01\xff\x84\x04#08S01Got packets out of order
+  - probe: mongodb-hello
+    bytes: 139
+    data: b\x00\x00\x00\n5.5.5-10.11.20-MariaDB-ubu2204\x00\x19\x00\x00\x00Qg4lCK/H\x00\xfe\xf7-\x02\x00\xff\x81\x15\x00\x00\x00\x00\x00\x00\x1d\x00\x00\x00]xdn}G*:'SMg\x00mysql_native_password\x00!\x00\x00\x01\xff\x84\x04#08S01Got packets out of order
+  - probe: amqp-header
+    bytes: 139
+    data: b\x00\x00\x00\n5.5.5-10.11.20-MariaDB-ubu2204\x00\x1a\x00\x00\x00Y)_%6#J.\x00\xfe\xf7-\x02\x00\xff\x81\x15\x00\x00\x00\x00\x00\x00\x1d\x00\x00\x00FSQz419i*/P$\x00mysql_native_password\x00!\x00\x00\x01\xff\x84\x04#08S01Got packets out of order
+  - probe: bolt-handshake
+    bytes: 139
+    data: b\x00\x00\x00\n5.5.5-10.11.20-MariaDB-ubu2204\x00\x1b\x00\x00\x00ga4|79W,\x00\xfe\xf7-\x02\x00\xff\x81\x15\x00\x00\x00\x00\x00\x00\x1d\x00\x00\x00s$SX@tJVOjF`\x00mysql_native_password\x00!\x00\x00\x01\xff\x84\x04#08S01Got packets out of order
+  - probe: kafka-apiversions
+    bytes: 139
+    data: b\x00\x00\x00\n5.5.5-10.11.20-MariaDB-ubu2204\x00\x1c\x00\x00\x00Tvsajpro\x00\xfe\xf7-\x02\x00\xff\x81\x15\x00\x00\x00\x00\x00\x00\x1d\x00\x00\x00S3D<>cWh*5h0\x00mysql_native_password\x00!\x00\x00\x01\xff\x84\x04#08S01Got packets out of order
+  - probe: zookeeper-srvr
+    bytes: 139
+    data: b\x00\x00\x00\n5.5.5-10.11.20-MariaDB-ubu2204\x00\x1d\x00\x00\x00my<^Bo){\x00\xfe\xf7-\x02\x00\xff\x81\x15\x00\x00\x00\x00\x00\x00\x1d\x00\x00\x00Tr`jr"K4br6T\x00mysql_native_password\x00!\x00\x00\x01\xff\x84\x04#08S01Got packets out of order
+  - probe: ldap-rootdse
+    bytes: 102
+    data: b\x00\x00\x00\n5.5.5-10.11.20-MariaDB-ubu2204\x00\x1e\x00\x00\x00!f`/f7|.\x00\xfe\xf7-\x02\x00\xff\x81\x15\x00\x00\x00\x00\x00\x00\x1d\x00\x00\x00lXRsnMv.zBvM\x00mysql_native_password\x00
+  - probe: dns-version-bind
+    bytes: 139
+    data: b\x00\x00\x00\n5.5.5-10.11.20-MariaDB-ubu2204\x00\x1f\x00\x00\x00wD.YTy&O\x00\xfe\xf7-\x02\x00\xff\x81\x15\x00\x00\x00\x00\x00\x00\x1d\x00\x00\x00:rQ|?cUbjon[\x00mysql_native_password\x00!\x00\x00\x01\xff\x84\x04#08S01Got packets out of order
+  - probe: smb-negotiate
+    bytes: 139
+    data: b\x00\x00\x00\n5.5.5-10.11.20-MariaDB-ubu2204\x00 \x00\x00\x00.:zxl4^\\\x00\xfe\xf7-\x02\x00\xff\x81\x15\x00\x00\x00\x00\x00\x00\x1d\x00\x00\x002$\\%AZ}(M*)0\x00mysql_native_password\x00!\x00\x00\x01\xff\x84\x04#08S01Got packets out of order
+matches: []
+drafts:
+  - id: mysql-draft-0
+    service: unknown
+    probe: greeting
+    match: (\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: mariadb:10.11@sha256:aed943ea1f5904cc600bc1459fb25fe09b1a4cf76b6c1ef9a65af57a8b9f1738
+      detail: draft from tools/observe; review before merging
+  - id: mysql-draft-1
+    service: http
+    probe: http-get
+    match: (\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: mariadb:10.11@sha256:aed943ea1f5904cc600bc1459fb25fe09b1a4cf76b6c1ef9a65af57a8b9f1738
+      detail: draft from tools/observe; review before merging
+  - id: mysql-draft-2
+    service: redis
+    probe: redis-info
+    match: (\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: mariadb:10.11@sha256:aed943ea1f5904cc600bc1459fb25fe09b1a4cf76b6c1ef9a65af57a8b9f1738
+      detail: draft from tools/observe; review before merging
+  - id: mysql-draft-3
+    service: memcached
+    probe: memcached-version
+    match: (\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: mariadb:10.11@sha256:aed943ea1f5904cc600bc1459fb25fe09b1a4cf76b6c1ef9a65af57a8b9f1738
+      detail: draft from tools/observe; review before merging
+  - id: mysql-draft-4
+    service: postgresql
+    probe: postgres-startup
+    match: (\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: mariadb:10.11@sha256:aed943ea1f5904cc600bc1459fb25fe09b1a4cf76b6c1ef9a65af57a8b9f1738
+      detail: draft from tools/observe; review before merging
+  - id: mysql-draft-5
+    service: mqtt
+    probe: mqtt-connect
+    match: (\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: mariadb:10.11@sha256:aed943ea1f5904cc600bc1459fb25fe09b1a4cf76b6c1ef9a65af57a8b9f1738
+      detail: draft from tools/observe; review before merging
+  - id: mysql-draft-6
+    service: mongodb
+    probe: mongodb-hello
+    match: (\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: mariadb:10.11@sha256:aed943ea1f5904cc600bc1459fb25fe09b1a4cf76b6c1ef9a65af57a8b9f1738
+      detail: draft from tools/observe; review before merging
+  - id: mysql-draft-7
+    service: amqp
+    probe: amqp-header
+    match: (\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: mariadb:10.11@sha256:aed943ea1f5904cc600bc1459fb25fe09b1a4cf76b6c1ef9a65af57a8b9f1738
+      detail: draft from tools/observe; review before merging
+  - id: mysql-draft-8
+    service: bolt
+    probe: bolt-handshake
+    match: (\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: mariadb:10.11@sha256:aed943ea1f5904cc600bc1459fb25fe09b1a4cf76b6c1ef9a65af57a8b9f1738
+      detail: draft from tools/observe; review before merging
+  - id: mysql-draft-9
+    service: kafka
+    probe: kafka-apiversions
+    match: (\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: mariadb:10.11@sha256:aed943ea1f5904cc600bc1459fb25fe09b1a4cf76b6c1ef9a65af57a8b9f1738
+      detail: draft from tools/observe; review before merging
+  - id: mysql-draft-10
+    service: zookeeper
+    probe: zookeeper-srvr
+    match: (\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: mariadb:10.11@sha256:aed943ea1f5904cc600bc1459fb25fe09b1a4cf76b6c1ef9a65af57a8b9f1738
+      detail: draft from tools/observe; review before merging
+  - id: mysql-draft-11
+    service: ldap
+    probe: ldap-rootdse
+    match: (\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: mariadb:10.11@sha256:aed943ea1f5904cc600bc1459fb25fe09b1a4cf76b6c1ef9a65af57a8b9f1738
+      detail: draft from tools/observe; review before merging
+  - id: mysql-draft-12
+    service: dns
+    probe: dns-version-bind
+    match: (\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: mariadb:10.11@sha256:aed943ea1f5904cc600bc1459fb25fe09b1a4cf76b6c1ef9a65af57a8b9f1738
+      detail: draft from tools/observe; review before merging
+  - id: mysql-draft-13
+    service: smb
+    probe: smb-negotiate
+    match: (\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: mariadb:10.11@sha256:aed943ea1f5904cc600bc1459fb25fe09b1a4cf76b6c1ef9a65af57a8b9f1738
+      detail: draft from tools/observe; review before merging

@@ -1,0 +1,39 @@
+# HashiCorp Consul, identified from the agent API. GET /v1/agent/version
+# needs no ACL token (https://developer.hashicorp.com/consul/api-docs/agent)
+# and names the version; releases without that endpoint answer any unknown
+# API path with Consul's own 404 text, which names the product only.
+# GET / only redirects to /ui/. Observed: Consul 1.20.6 and 1.15.10 in
+# development mode (see db/observations/consul-*.yaml).
+family: consul
+observed:
+  - image: hashicorp/consul:1.20@sha256:200471c74bc0965cd20c81eacc31a209873d5d9e599fe637ceb856b0cbbc518d
+    version: Consul v1.20.6
+    date: "2026-12-14"
+    notes: agent -dev -client 0.0.0.0
+  - image: hashicorp/consul:1.15@sha256:30f52cc8df790e09964657f791f53b0263057f22eae1c7fdc51547e0e18897d5
+    version: Consul v1.15.10
+    date: "2026-12-14"
+    notes: agent -dev -client 0.0.0.0; /v1/agent/version is not served by this release
+fingerprints:
+  - id: consul-agent-version
+    service: http
+    probe: http-get-consul-version
+    match: '(?s)^HTTP/1\.[01] 200 .*?\r\n\r\n\{\s*"SHA":\s*"[0-9a-f]*",\s*"BuildDate":\s*"[^"]*",\s*"HumanVersion":\s*"([0-9][0-9A-Za-z.+-]*)"'
+    product: HashiCorp Consul
+    version: $1
+    details:
+      - match: '(?im)^X-Consul-Default-Acl-Policy: ([a-z]+)\r?$'
+        text: default ACL policy $1
+    source:
+      kind: observed
+      image: hashicorp/consul:1.20@sha256:200471c74bc0965cd20c81eacc31a209873d5d9e599fe637ceb856b0cbbc518d
+      detail: '{"SHA": "a343c51a", "BuildDate": "...", "HumanVersion": "1.20.6", "FIPS": ""}.'
+  - id: consul-api-not-found
+    service: http
+    probe: http-get-consul-version
+    match: '(?s)^HTTP/1\.[01] 404 .*?\r\n\r\nInvalid URL path: not a recognized HTTP API endpoint\n'
+    product: HashiCorp Consul
+    source:
+      kind: observed
+      image: hashicorp/consul:1.15@sha256:30f52cc8df790e09964657f791f53b0263057f22eae1c7fdc51547e0e18897d5
+      detail: Consul 1.15.10 answers /v1/agent/version with this 404 text; Consul 1.20.6 sends the same text for other unknown /v1/ paths.

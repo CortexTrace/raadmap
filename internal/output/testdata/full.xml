@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<!-- RaadMap 0.1.0-dev scan report, started Tue Dec 15 07:20:00 2026 -->
+<nmaprun scanner="raadmap" args="raadmap -ports top1000 -user-agent &#39;lab scan&#39; localhost ::1 127.0.0.2" start="1797319200" startstr="Tue Dec 15 07:20:00 2026" version="0.1.0-dev" xmloutputversion="1.05" xmlns:raad="https://github.com/cortextrace/raadmap/xmlns/1">
+  <scaninfo type="connect" protocol="tcp" numservices="1000" services="1-996,3000,5000,6379,8443"></scaninfo>
+  <verbose level="0"></verbose>
+  <debugging level="0"></debugging>
+  <host starttime="1797319200" endtime="1797319212">
+    <status state="up" reason="syn-ack" reason_ttl="0"></status>
+    <address addr="127.0.0.1" addrtype="ipv4"></address>
+    <hostnames>
+      <hostname name="localhost" type="user"></hostname>
+      <hostname name="localhost" type="PTR"></hostname>
+      <hostname name="loopback.test" type="PTR"></hostname>
+    </hostnames>
+    <ports>
+      <extraports state="closed" count="991">
+        <extrareasons reason="conn-refused" count="991" proto="tcp" ports="1-21,24,26-79,81-110,112-442,444-996,6379"></extrareasons>
+      </extraports>
+      <port protocol="tcp" portid="22">
+        <state state="open" reason="syn-ack" reason_ttl="0"></state>
+        <service name="ssh" product="OpenSSH" version="9.6p1" extrainfo="Debian 4; protocol 2.0" ostype="Linux" method="probed" conf="10">
+          <cpe>cpe:/a:openbsd:openssh:9.6:p1</cpe>
+          <cpe>cpe:/o:linux:linux_kernel</cpe>
+        </service>
+        <raad:portdetail service="ssh" info="Debian-4; protocol 2.0" reason="connected" fingerprint_id="openssh-banner" vulnerabilities_matched="6" vulnerabilities_scoped="2" conditional="1">
+          <raad:ssh protocol="2.0" software="OpenSSH_9.6p1" comment="Debian-4" distribution="Debian" package_revision="4">
+            <raad:key_exchange name="sntrup761x25519-sha512@openssh.com" post_quantum="true"></raad:key_exchange>
+            <raad:key_exchange name="mlkem768x25519-sha256" post_quantum="true"></raad:key_exchange>
+            <raad:key_exchange name="curve25519-sha256" post_quantum="false"></raad:key_exchange>
+            <raad:key_exchange name="curve25519-sha256@libssh.org" post_quantum="false"></raad:key_exchange>
+            <raad:key_exchange name="ecdh-sha2-nistp256" post_quantum="false"></raad:key_exchange>
+            <raad:key_exchange name="diffie-hellman-group16-sha512" post_quantum="false"></raad:key_exchange>
+            <raad:host_key name="rsa-sha2-512"></raad:host_key>
+            <raad:host_key name="rsa-sha2-256"></raad:host_key>
+            <raad:host_key name="ecdsa-sha2-nistp256"></raad:host_key>
+            <raad:host_key name="ssh-ed25519"></raad:host_key>
+            <raad:cipher name="chacha20-poly1305@openssh.com"></raad:cipher>
+            <raad:cipher name="aes128-ctr"></raad:cipher>
+            <raad:cipher name="aes256-gcm@openssh.com"></raad:cipher>
+            <raad:mac name="umac-128-etm@openssh.com"></raad:mac>
+            <raad:mac name="hmac-sha2-256-etm@openssh.com"></raad:mac>
+            <raad:mac name="hmac-sha2-512"></raad:mac>
+            <raad:compression name="none"></raad:compression>
+            <raad:compression name="zlib@openssh.com"></raad:compression>
+          </raad:ssh>
+          <raad:cpe23 name="cpe:2.3:a:openbsd:openssh:9.6:p1:*:*:*:*:*:*"></raad:cpe23>
+          <raad:cpe23 name="cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*"></raad:cpe23>
+          <raad:vulnerability id="CVE-2099-0001" severity="critical" score="9.8" known_exploited="true" likelihood="0.942" match="version" confirmed="false" published="2099-01-02" summary="Invented example: a fault in the sign-in path lets a remote client run code before it signs in."></raad:vulnerability>
+          <raad:vulnerability id="CVE-2099-0006" severity="high" score="8.1" known_exploited="true" likelihood="0.61" match="version" confirmed="false" published="2099-06-07" summary="Invented example: the build made for one certification skips a check." condition="applies only to the edition or build &#34;fips&#34;, which this scan did not establish"></raad:vulnerability>
+          <raad:vulnerability id="CVE-2099-0002" severity="medium" score="5.9" known_exploited="false" likelihood="0.0123" match="version" confirmed="false" published="2099-02-03" summary="Invented example: the server accepts a weakened handshake."></raad:vulnerability>
+          <raad:vulnerability id="CVE-2099-0004" severity="critical" score="9.9" known_exploited="false" likelihood="0.004" match="version" confirmed="false" published="2099-04-05" summary="Invented example: the client program trusts a file name a server sends." scope="client"></raad:vulnerability>
+          <raad:evidence label="service response (untrusted, quoted as received)" probe="greeting" data="SSH-2.0-OpenSSH_9.6p1 Debian-4\r\n" truncated="false"></raad:evidence>
+        </raad:portdetail>
+      </port>
+      <port protocol="tcp" portid="23">
+        <state state="closed" reason="conn-refused" reason_ttl="0"></state>
+        <service name="telnet" method="table" conf="3"></service>
+        <raad:portdetail service="unknown" service_guess="telnet" reason="refused"></raad:portdetail>
+      </port>
+      <port protocol="tcp" portid="25">
+        <state state="filtered" reason="no-response" reason_ttl="0"></state>
+        <service name="smtp" method="table" conf="3"></service>
+        <raad:portdetail service="unknown" service_guess="smtp" reason="no-answer"></raad:portdetail>
+      </port>
+      <port protocol="tcp" portid="80">
+        <state state="open" reason="syn-ack" reason_ttl="0"></state>
+        <service name="http" product="nginx" method="probed" conf="10">
+          <cpe>cpe:/a:f5:nginx</cpe>
+        </service>
+        <raad:portdetail service="http" reason="connected" fingerprint_id="nginx-server-header-no-version">
+          <raad:http status="301" server="nginx" content_type="text/html" location="https://localhost/"></raad:http>
+          <raad:cpe23 name="cpe:2.3:a:f5:nginx:*:*:*:*:*:*:*:*"></raad:cpe23>
+          <raad:evidence label="service response (untrusted, quoted as received)" probe="http-get" data="HTTP/1.1 301 Moved Permanently\r\nServer: nginx\r\n\r\n" truncated="false"></raad:evidence>
+        </raad:portdetail>
+      </port>
+      <port protocol="tcp" portid="111">
+        <state state="filtered" reason="unreachable" reason_ttl="0"></state>
+        <raad:portdetail service="unknown" reason="unreachable"></raad:portdetail>
+      </port>
+      <port protocol="tcp" portid="443">
+        <state state="open" reason="syn-ack" reason_ttl="0"></state>
+        <service name="http" product="Grafana" version="11.4.0" tunnel="ssl" method="probed" conf="10">
+          <cpe>cpe:/a:grafana:grafana:11.4.0</cpe>
+          <cpe>cpe:/a:f5:nginx:1.27.5</cpe>
+          <cpe>cpe:/a:f5:nginx_open_source:1.27.5</cpe>
+        </service>
+        <raad:portdetail service="http" reason="connected" fingerprint_id="grafana-api-health" vulnerabilities_matched="2" vulnerabilities_scoped="1" ruled_out_total="2" ruled_out_known_exploited="1">
+          <raad:via product="nginx" version="1.27.5" fingerprint_id="nginx-server-header"></raad:via>
+          <raad:http status="200" title="Grafana" server="nginx/1.27.5" powered_by="Express" content_type="text/html; charset=UTF-8" generator="Grafana v11.4.0">
+            <raad:method name="GET"></raad:method>
+            <raad:method name="HEAD"></raad:method>
+            <raad:method name="OPTIONS"></raad:method>
+            <raad:header name="Content-Security-Policy" value="default-src &#39;self&#39;"></raad:header>
+            <raad:header name="Strict-Transport-Security" value="max-age=63072000; includeSubDomains"></raad:header>
+            <raad:header name="X-Content-Type-Options" value="nosniff"></raad:header>
+          </raad:http>
+          <raad:tls version="TLS 1.3" cipher_suite="TLS_AES_128_GCM_SHA256" key_exchange="X25519MLKEM768" post_quantum="true" alpn="h2">
+            <raad:certificate subject="CN=localhost" issuer="CN=Lab Test CA,O=Lab" key_type="ECDSA" key_bits="256" not_before="2026-10-25T12:15:55Z" not_after="2028-10-24T12:15:55Z" expired="false" self_signed="false">
+              <raad:dns_name name="localhost"></raad:dns_name>
+              <raad:dns_name name="*.localhost"></raad:dns_name>
+            </raad:certificate>
+          </raad:tls>
+          <raad:cpe23 name="cpe:2.3:a:grafana:grafana:11.4.0:*:*:*:*:*:*:*"></raad:cpe23>
+          <raad:cpe23 name="cpe:2.3:a:f5:nginx:1.27.5:*:*:*:*:*:*:*"></raad:cpe23>
+          <raad:cpe23 name="cpe:2.3:a:f5:nginx_open_source:1.27.5:*:*:*:*:*:*:*"></raad:cpe23>
+          <raad:vulnerability id="CVE-2099-0003" severity="high" score="7.5" known_exploited="false" likelihood="0.31" match="probe" confirmed="true" published="2099-03-04" summary="Invented example: the health endpoint discloses its configuration." product="Grafana"></raad:vulnerability>
+          <raad:vulnerability id="CVE-2099-0005" severity="high" score="8.2" known_exploited="false" match="version" confirmed="false" published="2099-05-06" summary="Invented example: a media module reads past the end of a crafted file." product="nginx" scope="module:ngx_http_mp4_module"></raad:vulnerability>
+          <raad:ruled_out id="CVE-2099-0007" severity="high" score="8.8" known_exploited="true" likelihood="0.87" published="2099-07-08" summary="Invented example: a file-sharing module follows a crafted path on one operating system." product="nginx" scope="module:ngx_http_dav_module" condition="applies only on Windows" ruled_out_by="port 22 of this address states Linux and Debian"></raad:ruled_out>
+          <raad:evidence label="service response (untrusted, quoted as received)" probe="http-get-api-health" over_tls="true" data="HTTP/1.1 200 OK\r\n\r\n{&#34;version&#34;:&#34;11.4.0&#34;}" truncated="false"></raad:evidence>
+        </raad:portdetail>
+      </port>
+      <port protocol="tcp" portid="3000">
+        <state state="open" reason="syn-ack" reason_ttl="0"></state>
+        <service name="http" product="HTTP server" method="probed" conf="10"></service>
+        <raad:portdetail service="http" reason="connected" fingerprint_id="http-generic">
+          <raad:http status="200" title="Lab shop" powered_by="Lab\\Shop" content_type="text/html"></raad:http>
+          <raad:evidence label="service response (untrusted, quoted as received)" probe="http-get" data="HTTP/1.1 200 OK\r\nX-Powered-By: Lab\\Shop\r\nContent-Type: text/html\r\n\r\n&lt;!doctype html&gt;\n&lt;html&gt;\n&lt;head&gt;\n&lt;title&gt;Lab shop&lt;/title&gt;\n&lt;/head&gt;\n&lt;body&gt;\n&lt;p&gt;An item for sale in the lab shop.&lt;/p&gt;\n&lt;p&gt;An item for sale in the lab shop.&lt;/p&gt;\n&lt;p&gt;An item for sale in the lab shop.&lt;" truncated="true"></raad:evidence>
+          <raad:answer label="service response (untrusted, quoted as received)" probe="http-get" data="HTTP/1.1 200 OK\r\nX-Powered-By: Lab\\Shop\r\nContent-Type: text/html\r\n\r\n&lt;!doctype html&gt;\n&lt;html&gt;\n&lt;head&gt;\n&lt;title&gt;Lab shop&lt;/title&gt;\n&lt;/head&gt;\n&lt;body&gt;\n&lt;p&gt;An item for sale in the lab shop.&lt;/p&gt;\n&lt;p&gt;An item for sale in the lab shop.&lt;/p&gt;\n&lt;p&gt;An item for sale in the lab shop.&lt;" truncated="true"></raad:answer>
+          <raad:answer label="service response (untrusted, quoted as received)" probe="http-get-version" data="HTTP/1.1 404 Not Found\r\n\r\n" truncated="false"></raad:answer>
+          <raad:answer label="service response (untrusted, quoted as received)" probe="http-get-api-health" data="HTTP/1.1 404 Not Found\r\n\r\n" truncated="false"></raad:answer>
+        </raad:portdetail>
+      </port>
+      <port protocol="tcp" portid="5000">
+        <state state="open" reason="syn-ack" reason_ttl="0"></state>
+        <service name="upnp" method="table" conf="3"></service>
+        <raad:portdetail service="unknown" service_guess="upnp" reason="connected" stopped_on_budget="true">
+          <raad:answer label="service response (untrusted, quoted as received)" probe="greeting" data="\x00\x1b[2J\xffhello" truncated="false"></raad:answer>
+        </raad:portdetail>
+      </port>
+      <port protocol="tcp" portid="8443">
+        <state state="open" reason="syn-ack" reason_ttl="0"></state>
+        <service name="tls" method="probed" conf="10"></service>
+        <raad:portdetail service="tls" reason="connected">
+          <raad:tls version="TLS 1.2" cipher_suite="TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256" key_exchange="X25519" post_quantum="false">
+            <raad:certificate subject="CN=old.test" issuer="CN=old.test" key_type="RSA" key_bits="2048" not_before="2024-01-01T00:00:00Z" not_after="2025-01-01T00:00:00Z" expired="true" self_signed="true"></raad:certificate>
+          </raad:tls>
+        </raad:portdetail>
+      </port>
+    </ports>
+    <times srtt="420" rttvar="0" to="0"></times>
+    <raad:hostdetail up="true" latency_ms="0.42" open="6" closed="992" filtered="2">
+      <raad:reverse_name name="localhost"></raad:reverse_name>
+      <raad:reverse_name name="loopback.test"></raad:reverse_name>
+      <raad:stated_os name="Debian"></raad:stated_os>
+      <raad:stated_os name="Linux"></raad:stated_os>
+      <raad:os_cpe name="cpe:2.3:o:debian:debian_linux:12:*:*:*:*:*:*:*"></raad:os_cpe>
+      <raad:os_cpe name="cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*"></raad:os_cpe>
+    </raad:hostdetail>
+  </host>
+  <host starttime="1797319200" endtime="1797319212">
+    <status state="up" reason="syn-ack" reason_ttl="0"></status>
+    <address addr="::1" addrtype="ipv6"></address>
+    <hostnames>
+      <hostname name="ip6-localhost" type="user"></hostname>
+    </hostnames>
+    <ports>
+      <extraports state="closed" count="999">
+        <extrareasons reason="conn-refused" count="999" proto="tcp" ports="1-996,3000,5000,8443"></extrareasons>
+      </extraports>
+      <port protocol="tcp" portid="6379">
+        <state state="open" reason="syn-ack" reason_ttl="0"></state>
+        <service name="redis" product="Redis" version="7.4.11" ostype="Linux" method="probed" conf="10">
+          <cpe>cpe:/a:redis:redis:7.4.11</cpe>
+          <cpe>cpe:/o:linux:linux_kernel</cpe>
+        </service>
+        <raad:portdetail service="redis" reason="connected" fingerprint_id="redis-info">
+          <raad:cpe23 name="cpe:2.3:a:redis:redis:7.4.11:*:*:*:*:*:*:*"></raad:cpe23>
+          <raad:cpe23 name="cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*"></raad:cpe23>
+          <raad:evidence label="service response (untrusted, quoted as received)" probe="redis-info" data="$622\r\n# Server\r\nredis_version:7.4.11\r\n" truncated="false"></raad:evidence>
+        </raad:portdetail>
+      </port>
+    </ports>
+    <times srtt="120500" rttvar="0" to="0"></times>
+    <raad:hostdetail up="true" latency_ms="120.5" open="1" closed="999" filtered="0">
+      <raad:stated_os name="Linux"></raad:stated_os>
+      <raad:neighbour hardware_address="00:00:5e:00:53:07" address_kind="universal" vendor="Example Networks" interface="lo0" maker="Example Networks" model="Lab Printer 9" workgroup="LAB">
+        <raad:found_by name="connection"></raad:found_by>
+        <raad:found_by name="neighbour-table"></raad:found_by>
+        <raad:found_by name="echo"></raad:found_by>
+        <raad:found_by name="multicast"></raad:found_by>
+        <raad:found_by name="datagram"></raad:found_by>
+        <raad:device_name name="lab-printer.local" source="mdns"></raad:device_name>
+        <raad:device_name name="LABPRINTER" source="netbios"></raad:device_name>
+        <raad:device_name name="Lab printer, second floor" source="upnp"></raad:device_name>
+        <raad:device_name name="printer.lab.test" source="reverse-dns"></raad:device_name>
+        <raad:announced_service name="_ipp._tcp"></raad:announced_service>
+        <raad:announced_service name="_http._tcp"></raad:announced_service>
+      </raad:neighbour>
+    </raad:hostdetail>
+  </host>
+  <host starttime="1797319200" endtime="1797319212">
+    <status state="down" reason="no-response" reason_ttl="0"></status>
+    <address addr="127.0.0.2" addrtype="ipv4"></address>
+    <hostnames></hostnames>
+    <ports>
+      <extraports state="filtered" count="1000">
+        <extrareasons reason="no-response" count="1000" proto="tcp" ports="1-996,3000,5000,6379,8443"></extrareasons>
+      </extraports>
+    </ports>
+    <raad:hostdetail up="false" open="0" closed="0" filtered="1000"></raad:hostdetail>
+  </host>
+  <runstats>
+    <finished time="1797319212" timestr="Tue Dec 15 07:20:12 2026" summary="RaadMap done at Tue Dec 15 07:20:12 2026; 3 addresses (2 up) scanned in 12.34 seconds" elapsed="12.34" exit="success"></finished>
+    <hosts up="2" down="1" total="3"></hosts>
+    <raad:totals hosts="3" ports="1000" open="7" closed="1991" filtered="1002" conditional="1" ruled_out_total="2" ruled_out_known_exploited="1"></raad:totals>
+    <raad:caveat kind="neighbour-table-partial" unread_rows="2" text="At least 2 row(s) of the neighbour table are in a form RaadMap could not read and were passed over: a device in one of them can be missed. The rest of the table was read."></raad:caveat>
+    <raad:caveat kind="neighbour-table-unread" reason="netlink: operation not permitted" text="The neighbour table could not be read, so devices are found by their answers alone: a device that answers nothing RaadMap sends can be missed. The reason given: netlink: operation not permitted"></raad:caveat>
+    <raad:caveat kind="ipv6-search-table-unread" reason="netlink: operation not permitted" text="The neighbour table could not be read, so the IPv6 devices this system already knew of are not looked for, only those that answered the all-nodes query. The reason given: netlink: operation not permitted"></raad:caveat>
+  </runstats>
+</nmaprun>

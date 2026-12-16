@@ -1,0 +1,151 @@
+# Observation by RaadMap's collector. Answers are quoted from the service
+# itself (untrusted). A contributor checks each draft before it moves into
+# db/vault.yaml with source {kind: observed, image: hashicorp/vault:1.18@sha256:750bb37c1638fa194ab37053a81618c61bb0491ddec6fccac87c07a8e6cd8166}.
+image: hashicorp/vault:1.18@sha256:750bb37c1638fa194ab37053a81618c61bb0491ddec6fccac87c07a8e6cd8166
+version: Vault v1.18.5 (2cb3755273dbd63f5b0f8ec50089b57ffd3fa330), built 2025-02-24T09:40:28Z
+date: "2026-12-14"
+collector: tools/observe 0.1.0-dev
+family: vault
+setup:
+  port: 8200
+  env_keys:
+    - SKIP_SETCAP
+    - VAULT_DEV_LISTEN_ADDRESS
+    - VAULT_DEV_ROOT_TOKEN_ID
+answers:
+  - probe: http-get
+    bytes: 296
+    data: 'HTTP/1.1 307 Temporary Redirect\r\nCache-Control: no-store\r\nContent-Type: text/html; charset=utf-8\r\nLocation: /ui/\r\nStrict-Transport-Security: max-age=31536000; includeSubDomains\r\nDate: Mon, 14 Dec 2026 13:45:31 GMT\r\nContent-Length: 40\r\nConnection: close\r\n\r\n<a href="/ui/">Temporary Redirect</a>.\n\n'
+  - probe: http-get-version
+    bytes: 296
+    data: 'HTTP/1.1 307 Temporary Redirect\r\nCache-Control: no-store\r\nContent-Type: text/html; charset=utf-8\r\nLocation: /ui/\r\nStrict-Transport-Security: max-age=31536000; includeSubDomains\r\nDate: Mon, 14 Dec 2026 13:45:31 GMT\r\nContent-Length: 40\r\nConnection: close\r\n\r\n<a href="/ui/">Temporary Redirect</a>.\n\n'
+  - probe: http-get-api-health
+    bytes: 296
+    data: 'HTTP/1.1 307 Temporary Redirect\r\nCache-Control: no-store\r\nContent-Type: text/html; charset=utf-8\r\nLocation: /ui/\r\nStrict-Transport-Security: max-age=31536000; includeSubDomains\r\nDate: Mon, 14 Dec 2026 13:45:31 GMT\r\nContent-Length: 40\r\nConnection: close\r\n\r\n<a href="/ui/">Temporary Redirect</a>.\n\n'
+  - probe: http-get-api-version
+    bytes: 296
+    data: 'HTTP/1.1 307 Temporary Redirect\r\nCache-Control: no-store\r\nContent-Type: text/html; charset=utf-8\r\nLocation: /ui/\r\nStrict-Transport-Security: max-age=31536000; includeSubDomains\r\nDate: Mon, 14 Dec 2026 13:45:31 GMT\r\nContent-Length: 40\r\nConnection: close\r\n\r\n<a href="/ui/">Temporary Redirect</a>.\n\n'
+  - probe: http-get-api-v1-version
+    bytes: 296
+    data: 'HTTP/1.1 307 Temporary Redirect\r\nCache-Control: no-store\r\nContent-Type: text/html; charset=utf-8\r\nLocation: /ui/\r\nStrict-Transport-Security: max-age=31536000; includeSubDomains\r\nDate: Mon, 14 Dec 2026 13:45:31 GMT\r\nContent-Length: 40\r\nConnection: close\r\n\r\n<a href="/ui/">Temporary Redirect</a>.\n\n'
+  - probe: http-get-vault-health
+    bytes: 608
+    data: 'HTTP/1.1 200 OK\r\nCache-Control: no-store\r\nContent-Type: application/json\r\nStrict-Transport-Security: max-age=31536000; includeSubDomains\r\nDate: Mon, 14 Dec 2026 13:45:31 GMT\r\nContent-Length: 391\r\nConnection: close\r\n\r\n{"initialized":true,"sealed":false,"standby":false,"performance_standby":false,"replication_performance_mode":"disabled","replication_dr_mode":"disabled","server_time_utc":1797255931,"version":"1.18.5","enterprise":false,"cluster_name":"vault-cluster-94a74682","cluster_id":"fa13aca7-9f69-12bd-7b3f-51f5dd924a68","echo_duration_ms":0,"clock_skew_ms":0,"replication_primary_canary_age_ms":0}\n'
+  - probe: http-get-consul-version
+    bytes: 256
+    data: 'HTTP/1.1 403 Forbidden\r\nCache-Control: no-store\r\nContent-Type: application/json\r\nStrict-Transport-Security: max-age=31536000; includeSubDomains\r\nDate: Mon, 14 Dec 2026 13:45:31 GMT\r\nContent-Length: 33\r\nConnection: close\r\n\r\n{"errors":["permission denied"]}\n'
+  - probe: redis-info
+    bytes: 103
+    data: 'HTTP/1.1 400 Bad Request\r\nContent-Type: text/plain; charset=utf-8\r\nConnection: close\r\n\r\n400 Bad Request'
+  - probe: memcached-version
+    bytes: 103
+    data: 'HTTP/1.1 400 Bad Request\r\nContent-Type: text/plain; charset=utf-8\r\nConnection: close\r\n\r\n400 Bad Request'
+  - probe: ldap-rootdse
+    bytes: 103
+    data: 'HTTP/1.1 400 Bad Request\r\nContent-Type: text/plain; charset=utf-8\r\nConnection: close\r\n\r\n400 Bad Request'
+matches:
+  - probe: http-get
+    fingerprint_id: http-generic
+    product: HTTP server
+    generic: true
+drafts:
+  - id: vault-draft-1
+    service: http
+    probe: http-get
+    match: ^HTTP/1\.1 307
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: hashicorp/vault:1.18@sha256:750bb37c1638fa194ab37053a81618c61bb0491ddec6fccac87c07a8e6cd8166
+      detail: draft from tools/observe; review before merging
+  - id: vault-draft-2
+    service: http
+    probe: http-get-version
+    match: ^HTTP/1\.1 307
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: hashicorp/vault:1.18@sha256:750bb37c1638fa194ab37053a81618c61bb0491ddec6fccac87c07a8e6cd8166
+      detail: draft from tools/observe; review before merging
+  - id: vault-draft-3
+    service: http
+    probe: http-get-api-health
+    match: ^HTTP/1\.1 307
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: hashicorp/vault:1.18@sha256:750bb37c1638fa194ab37053a81618c61bb0491ddec6fccac87c07a8e6cd8166
+      detail: draft from tools/observe; review before merging
+  - id: vault-draft-4
+    service: http
+    probe: http-get-api-version
+    match: ^HTTP/1\.1 307
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: hashicorp/vault:1.18@sha256:750bb37c1638fa194ab37053a81618c61bb0491ddec6fccac87c07a8e6cd8166
+      detail: draft from tools/observe; review before merging
+  - id: vault-draft-5
+    service: http
+    probe: http-get-api-v1-version
+    match: ^HTTP/1\.1 307
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: hashicorp/vault:1.18@sha256:750bb37c1638fa194ab37053a81618c61bb0491ddec6fccac87c07a8e6cd8166
+      detail: draft from tools/observe; review before merging
+  - id: vault-draft-6
+    service: http
+    probe: http-get-vault-health
+    match: \{"initialized":true,"sealed":false,"standby":false,"performance_standby":false,"replication_performance_mode":"disabled","replication_dr_mode":"disabled","server_time_utc":1797255931,"version":"(\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: hashicorp/vault:1.18@sha256:750bb37c1638fa194ab37053a81618c61bb0491ddec6fccac87c07a8e6cd8166
+      detail: draft from tools/observe; review before merging
+  - id: vault-draft-7
+    service: http
+    probe: http-get-consul-version
+    match: ^HTTP/1\.1 403
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: hashicorp/vault:1.18@sha256:750bb37c1638fa194ab37053a81618c61bb0491ddec6fccac87c07a8e6cd8166
+      detail: draft from tools/observe; review before merging
+  - id: vault-draft-8
+    service: redis
+    probe: redis-info
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: hashicorp/vault:1.18@sha256:750bb37c1638fa194ab37053a81618c61bb0491ddec6fccac87c07a8e6cd8166
+      detail: draft from tools/observe; review before merging
+  - id: vault-draft-9
+    service: memcached
+    probe: memcached-version
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: hashicorp/vault:1.18@sha256:750bb37c1638fa194ab37053a81618c61bb0491ddec6fccac87c07a8e6cd8166
+      detail: draft from tools/observe; review before merging
+  - id: vault-draft-17
+    service: ldap
+    probe: ldap-rootdse
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: hashicorp/vault:1.18@sha256:750bb37c1638fa194ab37053a81618c61bb0491ddec6fccac87c07a8e6cd8166
+      detail: draft from tools/observe; review before merging

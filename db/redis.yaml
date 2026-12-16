@@ -1,0 +1,69 @@
+# Redis and Redis-protocol servers, identified with the read-only INFO
+# command (https://redis.io/docs/latest/commands/info/).
+# Observed: Redis 7.4.11 and 7.4.8, Valkey 8.1.6, each with and without a
+# password, and Redis 7.4.11 behind TLS only (see db/observations/redis-*.yaml
+# and valkey-*.yaml).
+family: redis
+observed:
+  - image: redis:7-alpine@sha256:858f009f9709ce576febc734aa78b8f6d624b82571f9ddb6bda4377c833b3499
+    version: Redis 7.4.11
+    date: "2026-12-14"
+    notes: also observed with --requirepass set, and TLS-only (--tls-port, TLS 1.3), where INFO runs inside the TLS session
+  - image: redis:7.4-alpine@sha256:7aec734b2bb298a1d769fd8729f13b8514a41bf90fcdd1f38ec52267fbaa8ee6
+    version: Redis 7.4.8
+    date: "2026-12-14"
+  - image: valkey/valkey:8-alpine@sha256:1cb6b20b70d927560cc4cc5397b5f045e74aa603ff7696274778880bb6fadc75
+    version: Valkey 8.1.6
+    date: "2026-12-14"
+    notes: also observed with --requirepass set
+fingerprints:
+  # Valkey reports a Redis-compatible redis_version, so it must be checked
+  # before the Redis entry.
+  - id: valkey-info
+    service: redis
+    probe: redis-info
+    match: '(?s)^\$\d+\r\n# Server\r\n.*?\r\nserver_name:valkey\r\nvalkey_version:([0-9][0-9.]*)\r\n(?:.*?\r\nos:([A-Za-z]+))?'
+    product: Valkey
+    version: $1
+    os: $2
+    details:
+      - match: '^\$'
+        text: answers INFO without a password
+      - match: '\r\n(?:redis|server)_mode:([a-z]+)\r\n'
+        text: mode $1
+      - match: '\r\nos:([^\r\n]{1,60})\r\n'
+        text: host $1
+    source:
+      kind: observed
+      image: valkey/valkey:8-alpine@sha256:1cb6b20b70d927560cc4cc5397b5f045e74aa603ff7696274778880bb6fadc75
+      detail: INFO server answer without authentication.
+  - id: redis-info
+    service: redis
+    probe: redis-info
+    match: '(?s)^\$\d+\r\n# Server\r\nredis_version:([0-9][0-9.]*)\r\n(?:.*?\r\nos:([A-Za-z]+))?'
+    product: Redis
+    version: $1
+    os: $2
+    details:
+      - match: '^\$'
+        text: answers INFO without a password
+      - match: '\r\n(?:redis|server)_mode:([a-z]+)\r\n'
+        text: mode $1
+      - match: '\r\nos:([^\r\n]{1,60})\r\n'
+        text: host $1
+    source:
+      kind: observed
+      image: redis:7-alpine@sha256:858f009f9709ce576febc734aa78b8f6d624b82571f9ddb6bda4377c833b3499
+      detail: INFO server answer without authentication; identical layout on redis:7.4-alpine@sha256:7aec734b2bb298a1d769fd8729f13b8514a41bf90fcdd1f38ec52267fbaa8ee6.
+  - id: redis-noauth
+    service: redis
+    probe: redis-info
+    match: '^-NOAUTH Authentication required\.\r\n'
+    product: Redis or Valkey
+    details:
+      - match: '^-NOAUTH'
+        text: password required
+    source:
+      kind: observed
+      image: redis:7-alpine@sha256:858f009f9709ce576febc734aa78b8f6d624b82571f9ddb6bda4377c833b3499
+      detail: Server started with --requirepass; Valkey 8.1.6 (valkey/valkey:8-alpine@sha256:1cb6b20b70d927560cc4cc5397b5f045e74aa603ff7696274778880bb6fadc75) answers identically, so the product cannot be told apart.

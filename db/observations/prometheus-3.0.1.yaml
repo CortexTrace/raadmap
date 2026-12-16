@@ -1,0 +1,274 @@
+# Observation by RaadMap's collector. Answers are quoted from the service
+# itself (untrusted). A contributor checks each draft before it moves into
+# db/prometheus.yaml with source {kind: observed, image: prom/prometheus:v3.0.1@sha256:565ee86501224ebbb98fc10b332fa54440b100469924003359edf49cbce374bd}.
+image: prom/prometheus:v3.0.1@sha256:565ee86501224ebbb98fc10b332fa54440b100469924003359edf49cbce374bd
+version: 'prometheus, version 3.0.1 (branch: HEAD, revision: 1f56e8492c31a558ccea833027db4bd7f8b6d0e9)'
+date: "2026-12-15"
+collector: tools/observe 0.1.0-dev
+family: prometheus
+setup:
+  port: 9090
+detail:
+  http:
+    content_type: text/html; charset=utf-8
+    location: /query
+    methods:
+      - GET
+      - OPTIONS
+    status: 302
+    title: Prometheus Time Series Collection and Processing Server
+answers:
+  - probe: http-get
+    bytes: 185
+    data: 'HTTP/1.1 302 Found\r\nContent-Type: text/html; charset=utf-8\r\nLocation: /query\r\nDate: Tue, 15 Dec 2026 09:42:53 GMT\r\nContent-Length: 29\r\nConnection: close\r\n\r\n<a href="/query">Found</a>.\n\n'
+  - probe: http-get-redirect
+    bytes: 1889
+    data: 'HTTP/1.1 200 OK\r\nDate: Tue, 15 Dec 2026 09:42:53 GMT\r\nContent-Length: 1752\r\nContent-Type: text/html; charset=utf-8\r\nConnection: close\r\n\r\n<!doctype html>\n<html lang="en">\n  <head>\n    <meta charset="UTF-8" />\n    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />\n    <meta name="viewport" content="width=device-width, initial-scale=1.0" />\n\n    <!--\n      Placeholders replaced by Prometheus during serving:\n      -  is replaced and set to the consoles link if it exists.\n        It will render a "Consoles" link in the navbar when it is non-empty.\n      - false is replaced by a boolean indicating if Prometheus is running in agent mode.\n        It true, it will disable querying capacities in the UI and generally adapt the UI to the agent mode.\n        It has to be represented as a string, because booleans can be mangled to !1 in production builds.\n      - true is replaced by a boolean indicating whether Prometheus was ready at the time the\n        web app was served. It has to be represented as a string, because booleans can be mangled to !1 in\n        production builds.\n      - 5m is replaced by the default lookback delta duration used for queries.\n    -->\n    <script>\n      const GLOBAL_CONSOLES_LINK='''';\n      const GLOBAL_AGENT_MODE=''false'';\n      const GLOBAL_READY=''true'';\n      const GLOBAL_LOOKBACKDELTA=''5m'';\n    </script>\n\n    <!--\n        The Prometheus Time Series Collection and Processing Server magic value is replaced during serving by Prometheus.\n        We need it dynamic because it can be overridden by the command line flag `web.page-title`.\n    -->\n    <title>Prometheus Time Series Collection and Processing Server</title>\n    <script type="module" crossorigin src="./assets/index-1SrvQFrd.js"></script>\n    <link rel="stylesheet" crossorigin href="./assets/index-Bm6642QA.css">\n  </head>\n  <body>\n    <div id="root"></div>\n  </body>\n</html>\n'
+  - probe: http-get-version
+    bytes: 314
+    data: 'HTTP/1.1 200 OK\r\nDate: Tue, 15 Dec 2026 09:42:53 GMT\r\nContent-Length: 177\r\nContent-Type: text/plain; charset=utf-8\r\nConnection: close\r\n\r\n{"version":"3.0.1","revision":"1f56e8492c31a558ccea833027db4bd7f8b6d0e9","branch":"HEAD","buildUser":"root@9c13055ffc3c","buildDate":"20241128-17:23:49","goVersion":"go1.23.3"}\n'
+  - probe: http-get-api-health
+    bytes: 195
+    data: 'HTTP/1.1 404 Not Found\r\nContent-Type: text/plain; charset=utf-8\r\nX-Content-Type-Options: nosniff\r\nDate: Tue, 15 Dec 2026 09:42:53 GMT\r\nContent-Length: 19\r\nConnection: close\r\n\r\n404 page not found\n'
+  - probe: http-get-api-version
+    bytes: 195
+    data: 'HTTP/1.1 404 Not Found\r\nContent-Type: text/plain; charset=utf-8\r\nX-Content-Type-Options: nosniff\r\nDate: Tue, 15 Dec 2026 09:42:53 GMT\r\nContent-Length: 19\r\nConnection: close\r\n\r\n404 page not found\n'
+  - probe: http-get-api-v1-version
+    bytes: 195
+    data: 'HTTP/1.1 404 Not Found\r\nContent-Type: text/plain; charset=utf-8\r\nX-Content-Type-Options: nosniff\r\nDate: Tue, 15 Dec 2026 09:42:53 GMT\r\nContent-Length: 19\r\nConnection: close\r\n\r\n404 page not found\n'
+  - probe: http-get-vault-health
+    bytes: 195
+    data: 'HTTP/1.1 404 Not Found\r\nContent-Type: text/plain; charset=utf-8\r\nX-Content-Type-Options: nosniff\r\nDate: Tue, 15 Dec 2026 09:42:53 GMT\r\nContent-Length: 19\r\nConnection: close\r\n\r\n404 page not found\n'
+  - probe: http-get-consul-version
+    bytes: 195
+    data: 'HTTP/1.1 404 Not Found\r\nContent-Type: text/plain; charset=utf-8\r\nX-Content-Type-Options: nosniff\r\nDate: Tue, 15 Dec 2026 09:42:53 GMT\r\nContent-Length: 19\r\nConnection: close\r\n\r\n404 page not found\n'
+  - probe: http-get-v2
+    bytes: 195
+    data: 'HTTP/1.1 404 Not Found\r\nContent-Type: text/plain; charset=utf-8\r\nX-Content-Type-Options: nosniff\r\nDate: Tue, 15 Dec 2026 09:42:53 GMT\r\nContent-Length: 19\r\nConnection: close\r\n\r\n404 page not found\n'
+  - probe: http-get-juice-shop-version
+    bytes: 195
+    data: 'HTTP/1.1 404 Not Found\r\nContent-Type: text/plain; charset=utf-8\r\nX-Content-Type-Options: nosniff\r\nDate: Tue, 15 Dec 2026 09:42:53 GMT\r\nContent-Length: 19\r\nConnection: close\r\n\r\n404 page not found\n'
+  - probe: http-get-prometheus-buildinfo
+    bytes: 332
+    data: 'HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nDate: Tue, 15 Dec 2026 09:42:53 GMT\r\nContent-Length: 204\r\nConnection: close\r\n\r\n{"status":"success","data":{"version":"3.0.1","revision":"1f56e8492c31a558ccea833027db4bd7f8b6d0e9","branch":"HEAD","buildUser":"root@9c13055ffc3c","buildDate":"20241128-17:23:49","goVersion":"go1.23.3"}}'
+  - probe: redis-info
+    bytes: 103
+    data: 'HTTP/1.1 400 Bad Request\r\nContent-Type: text/plain; charset=utf-8\r\nConnection: close\r\n\r\n400 Bad Request'
+  - probe: memcached-version
+    bytes: 103
+    data: 'HTTP/1.1 400 Bad Request\r\nContent-Type: text/plain; charset=utf-8\r\nConnection: close\r\n\r\n400 Bad Request'
+  - probe: ldap-rootdse
+    bytes: 103
+    data: 'HTTP/1.1 400 Bad Request\r\nContent-Type: text/plain; charset=utf-8\r\nConnection: close\r\n\r\n400 Bad Request'
+  - probe: smb-negotiate
+    bytes: 103
+    data: 'HTTP/1.1 400 Bad Request\r\nContent-Type: text/plain; charset=utf-8\r\nConnection: close\r\n\r\n400 Bad Request'
+  - probe: http-options
+    bytes: 115
+    data: 'HTTP/1.1 200 OK\r\nAllow: GET, OPTIONS\r\nDate: Tue, 15 Dec 2026 09:43:17 GMT\r\nContent-Length: 0\r\nConnection: close\r\n\r\n'
+matches:
+  - probe: http-get
+    fingerprint_id: http-generic
+    product: HTTP server
+    generic: true
+  - probe: http-get-api-health
+    fingerprint_id: http-go-not-found
+    product: Go net/http server
+    generic: true
+  - probe: http-get-api-version
+    fingerprint_id: http-go-not-found
+    product: Go net/http server
+    generic: true
+  - probe: http-get-api-v1-version
+    fingerprint_id: http-go-not-found
+    product: Go net/http server
+    generic: true
+  - probe: http-get-vault-health
+    fingerprint_id: http-go-not-found
+    product: Go net/http server
+    generic: true
+  - probe: http-get-consul-version
+    fingerprint_id: http-go-not-found
+    product: Go net/http server
+    generic: true
+  - probe: http-get-v2
+    fingerprint_id: http-go-not-found
+    product: Go net/http server
+    generic: true
+  - probe: http-get-juice-shop-version
+    fingerprint_id: http-go-not-found
+    product: Go net/http server
+    generic: true
+drafts:
+  - id: prometheus-draft-1
+    service: http
+    probe: http-get
+    match: ^HTTP/1\.1 302
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: prom/prometheus:v3.0.1@sha256:565ee86501224ebbb98fc10b332fa54440b100469924003359edf49cbce374bd
+      detail: draft from tools/observe; review before merging
+  - id: prometheus-draft-2
+    service: http
+    probe: http-get-redirect
+    match: '    <meta name="viewport" content="width=device-width, initial-scale=(\d+(?:\.\d+)+)'
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: prom/prometheus:v3.0.1@sha256:565ee86501224ebbb98fc10b332fa54440b100469924003359edf49cbce374bd
+      detail: draft from tools/observe; review before merging
+  - id: prometheus-draft-2-title
+    service: http
+    probe: http-get-redirect
+    match: ^Prometheus Time Series Collection and Processing Server$
+    product: REVIEW
+    version: ""
+    part: title
+    layer: application
+    source:
+      kind: observed
+      image: prom/prometheus:v3.0.1@sha256:565ee86501224ebbb98fc10b332fa54440b100469924003359edf49cbce374bd
+      detail: draft from tools/observe; review before merging
+  - id: prometheus-draft-3
+    service: http
+    probe: http-get-version
+    match: \{"version":"(\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: prom/prometheus:v3.0.1@sha256:565ee86501224ebbb98fc10b332fa54440b100469924003359edf49cbce374bd
+      detail: draft from tools/observe; review before merging
+  - id: prometheus-draft-4
+    service: http
+    probe: http-get-api-health
+    match: ^HTTP/1\.1 404
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: prom/prometheus:v3.0.1@sha256:565ee86501224ebbb98fc10b332fa54440b100469924003359edf49cbce374bd
+      detail: draft from tools/observe; review before merging
+  - id: prometheus-draft-5
+    service: http
+    probe: http-get-api-version
+    match: ^HTTP/1\.1 404
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: prom/prometheus:v3.0.1@sha256:565ee86501224ebbb98fc10b332fa54440b100469924003359edf49cbce374bd
+      detail: draft from tools/observe; review before merging
+  - id: prometheus-draft-6
+    service: http
+    probe: http-get-api-v1-version
+    match: ^HTTP/1\.1 404
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: prom/prometheus:v3.0.1@sha256:565ee86501224ebbb98fc10b332fa54440b100469924003359edf49cbce374bd
+      detail: draft from tools/observe; review before merging
+  - id: prometheus-draft-7
+    service: http
+    probe: http-get-vault-health
+    match: ^HTTP/1\.1 404
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: prom/prometheus:v3.0.1@sha256:565ee86501224ebbb98fc10b332fa54440b100469924003359edf49cbce374bd
+      detail: draft from tools/observe; review before merging
+  - id: prometheus-draft-8
+    service: http
+    probe: http-get-consul-version
+    match: ^HTTP/1\.1 404
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: prom/prometheus:v3.0.1@sha256:565ee86501224ebbb98fc10b332fa54440b100469924003359edf49cbce374bd
+      detail: draft from tools/observe; review before merging
+  - id: prometheus-draft-9
+    service: http
+    probe: http-get-v2
+    match: ^HTTP/1\.1 404
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: prom/prometheus:v3.0.1@sha256:565ee86501224ebbb98fc10b332fa54440b100469924003359edf49cbce374bd
+      detail: draft from tools/observe; review before merging
+  - id: prometheus-draft-10
+    service: http
+    probe: http-get-juice-shop-version
+    match: ^HTTP/1\.1 404
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: prom/prometheus:v3.0.1@sha256:565ee86501224ebbb98fc10b332fa54440b100469924003359edf49cbce374bd
+      detail: draft from tools/observe; review before merging
+  - id: prometheus-draft-11
+    service: http
+    probe: http-get-prometheus-buildinfo
+    match: \{"status":"success","data":\{"version":"(\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: prom/prometheus:v3.0.1@sha256:565ee86501224ebbb98fc10b332fa54440b100469924003359edf49cbce374bd
+      detail: draft from tools/observe; review before merging
+  - id: prometheus-draft-12
+    service: redis
+    probe: redis-info
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: prom/prometheus:v3.0.1@sha256:565ee86501224ebbb98fc10b332fa54440b100469924003359edf49cbce374bd
+      detail: draft from tools/observe; review before merging
+  - id: prometheus-draft-13
+    service: memcached
+    probe: memcached-version
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: prom/prometheus:v3.0.1@sha256:565ee86501224ebbb98fc10b332fa54440b100469924003359edf49cbce374bd
+      detail: draft from tools/observe; review before merging
+  - id: prometheus-draft-21
+    service: ldap
+    probe: ldap-rootdse
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: prom/prometheus:v3.0.1@sha256:565ee86501224ebbb98fc10b332fa54440b100469924003359edf49cbce374bd
+      detail: draft from tools/observe; review before merging
+  - id: prometheus-draft-23
+    service: smb
+    probe: smb-negotiate
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: prom/prometheus:v3.0.1@sha256:565ee86501224ebbb98fc10b332fa54440b100469924003359edf49cbce374bd
+      detail: draft from tools/observe; review before merging
+  - id: prometheus-draft-24
+    service: http
+    probe: http-options
+    match: ^HTTP/1\.1 200
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: prom/prometheus:v3.0.1@sha256:565ee86501224ebbb98fc10b332fa54440b100469924003359edf49cbce374bd
+      detail: draft from tools/observe; review before merging

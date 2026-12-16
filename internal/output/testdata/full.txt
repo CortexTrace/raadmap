@@ -1,0 +1,197 @@
+RaadMap 0.1.0-dev scan report
+Started: 2026-12-15 07:20:00 UTC
+Command: raadmap -ports top1000 -user-agent 'lab scan' localhost ::1 127.0.0.2
+
+Scan report for localhost (127.0.0.1)
+Host is up (0.42 ms median latency).
+Reverse names: localhost, loopback.test
+Not shown: 991 closed tcp ports (refused)
+
+PORT      STATE     SERVICE   VERSION
+22/tcp    open      ssh       OpenSSH 9.6p1 Debian 4 (protocol 2.0; Linux)
+    Identifiers:        cpe:2.3:a:openbsd:openssh:9.6:p1:*:*:*:*:*:*,
+                        cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*
+    SSH
+      Identification:   protocol 2.0, software OpenSSH_9.6p1, comment Debian-4
+      Distribution:     Debian, package revision 4
+      Key exchange:     sntrup761x25519-sha512@openssh.com, mlkem768x25519-sha256,
+                        curve25519-sha256, curve25519-sha256@libssh.org, ecdh-sha2-nistp256,
+                        diffie-hellman-group16-sha512
+      Post-quantum:     sntrup761x25519-sha512@openssh.com, mlkem768x25519-sha256
+      Host keys:        rsa-sha2-512, rsa-sha2-256, ecdsa-sha2-nistp256, ssh-ed25519
+      Ciphers:          chacha20-poly1305@openssh.com, aes128-ctr, aes256-gcm@openssh.com
+      MACs:             umac-128-etm@openssh.com, hmac-sha2-256-etm@openssh.com, hmac-sha2-512
+      Compression:      none, zlib@openssh.com
+    Vulnerabilities (6 matched: 4 may apply to this service; 2 client-side or needing a module)
+      CVE-2099-0001  critical  9.8  KNOWN EXPLOITED  likelihood 94.2%  version match, not confirmed
+          Published 2099-01-02. Invented example: a fault in the sign-in path lets a remote client
+          run code before it signs in.
+      CVE-2099-0006  high      8.1  KNOWN EXPLOITED  likelihood 61.0%  version match, not confirmed
+          Condition: applies only to the edition or build "fips", which this scan did not establish.
+          Published 2099-06-07. Invented example: the build made for one certification skips a
+          check.
+      CVE-2099-0002  medium    5.9  likelihood 1.2%  version match, not confirmed
+          Published 2099-02-03. Invented example: the server accepts a weakened handshake.
+      Client-side: the published description of each names only client programs of the product and
+      none of its server, so it concerns the people who run those programs, not this service.
+      CVE-2099-0004  critical  9.9  likelihood 0.4%  version match, not confirmed  client-side
+          Published 2099-04-05. Invented example: the client program trusts a file name a server
+          sends.
+      and 2 more, 1 of them client-side or needing a module; none of them is known to be exploited.
+      The JSON lines and XML reports list 4 of the 6; scan with "--vuln-limit 0" for every one.
+      A version match is a lead to check, not a finding: a distribution may have fixed the fault
+      without changing the version number.
+23/tcp    closed    telnet?
+25/tcp    filtered  smtp?
+80/tcp    open      http      nginx
+    Identifiers:        cpe:2.3:a:f5:nginx:*:*:*:*:*:*:*:*
+    HTTP
+      Status:           301
+      Server:           nginx
+      Content type:     text/html
+      Redirects to:     https://localhost/
+111/tcp   filtered  unknown
+    Reason:             unreachable
+443/tcp   open      tls/http  Grafana 11.4.0
+    Front server:       nginx 1.27.5, in front of the application named above
+    Identifiers:        cpe:2.3:a:grafana:grafana:11.4.0:*:*:*:*:*:*:*,
+                        cpe:2.3:a:f5:nginx:1.27.5:*:*:*:*:*:*:*,
+                        cpe:2.3:a:f5:nginx_open_source:1.27.5:*:*:*:*:*:*:*
+    HTTP
+      Status:           200
+      Title:            Grafana
+      Server:           nginx/1.27.5
+      Powered by:       Express
+      Content type:     text/html; charset=UTF-8
+      Generator:        Grafana v11.4.0
+      Methods:          GET, HEAD, OPTIONS
+      Headers:          Content-Security-Policy: default-src 'self'
+                        Strict-Transport-Security: max-age=63072000; includeSubDomains
+                        X-Content-Type-Options: nosniff
+    TLS
+      Protocol:         TLS 1.3, cipher suite TLS_AES_128_GCM_SHA256, application protocol h2
+      Key exchange:     X25519MLKEM768 (post-quantum)
+      Subject:          CN=localhost
+      Issuer:           CN=Lab Test CA,O=Lab
+      Names:            localhost, *.localhost
+      Key:              ECDSA, 256 bits
+      Valid:            2026-10-25 to 2028-10-24 (expires in 679 days)
+    Vulnerabilities (2 matched: 1 may apply to this service; 1 client-side or needing a module; 1
+    ruled out, known to be exploited)
+      CVE-2099-0003  high  7.5  likelihood 31.0%  confirmed by a test  for Grafana
+          Published 2099-03-04. Invented example: the health endpoint discloses its configuration.
+      Needs a module: the published description of each places the fault in an optional module,
+      named on its line. It applies only where that module is loaded.
+      CVE-2099-0005  high  8.2  version match, not confirmed  needs ngx_http_mp4_module  for nginx
+          Published 2099-05-06. Invented example: a media module reads past the end of a crafted
+          file.
+      Ruled out: each entry below is known to be exploited, and its record is published under a
+      condition that was ruled out. It is not counted among the matches. Its Condition line says
+      what ruled it out, so that the ruling can be checked.
+      CVE-2099-0007  high  8.8  KNOWN EXPLOITED  likelihood 87.0%  needs ngx_http_dav_module
+          for nginx
+          Condition: applies only on Windows; ruled out because port 22 of this address states Linux
+          and Debian.
+          Published 2099-07-08. Invented example: a file-sharing module follows a crafted path on
+          one operating system.
+      A version match is a lead to check, not a finding: a distribution may have fixed the fault
+      without changing the version number.
+3000/tcp  open      http      HTTP server
+    HTTP
+      Status:           200
+      Title:            Lab shop
+      Powered by:       Lab\\Shop
+      Content type:     text/html
+    Not identified
+      No specific fingerprint in RaadMap's database matched this service.
+      Answers are quoted as received and are untrusted; \r, \n, \t and \xNN stand for bytes, and \\
+      for a backslash.
+        probe http-get, first 256 bytes:
+          HTTP/1.1 200 OK\r\n
+          X-Powered-By: Lab\\Shop\r\n
+          Content-Type: text/html\r\n
+          \r\n
+          <!doctype html>\n
+          <html>\n
+          <head>\n
+          <title>Lab shop</title>\n
+          </head>\n
+          <body>\n
+          <p>An item for sale in the lab shop.</p>\n
+          <p>An item for sale in the lab shop.</p>\n
+          <p>An item for sale in the lab shop.<
+        probes http-get-version, http-get-api-health:
+          HTTP/1.1 404 Not Found\r\n
+          \r\n
+      To describe it to RaadMap's database (docs/DATABASE.md), add an entry to db/<family>.yaml
+      naming the probe, a pattern that matches its answer, the product and where the knowledge came
+      from; or record a copy you run yourself with the collector, tools/observe.
+5000/tcp  open      upnp?
+    Not identified
+      No specific fingerprint in RaadMap's database matched this service.
+      Port 5000 is registered for "upnp"; that is a guess from the number, not an identification.
+      Answers are quoted as received and are untrusted; \r, \n, \t and \xNN stand for bytes, and \\
+      for a backslash.
+        probe greeting:
+          \x00\x1b[2J\xffhello
+      To describe it to RaadMap's database (docs/DATABASE.md), add an entry to db/<family>.yaml
+      naming the probe, a pattern that matches its answer, the product and where the knowledge came
+      from; or record a copy you run yourself with the collector, tools/observe.
+    Note: Identification stopped when the time allowed for one port ran out (-port-budget), so a
+    missing service or version may be the limit's doing, not the service's.
+8443/tcp  open      tls
+    TLS
+      Protocol:         TLS 1.2, cipher suite TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+      Key exchange:     X25519 (not post-quantum)
+      Subject:          CN=old.test
+      Issuer:           CN=old.test (self-signed)
+      Key:              RSA, 2048 bits
+      Valid:            2024-01-01 to 2025-01-01 (EXPIRED 713 days ago)
+
+Operating system: Debian, Linux (as the host's services state it; not measured)
+    Identifiers:        cpe:2.3:o:debian:debian_linux:12:*:*:*:*:*:*:*,
+                        cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*
+
+Scan report for ip6-localhost (::1)
+Host is up (120 ms median latency).
+Hardware address: 00:00:5e:00:53:07 (Example Networks)
+Found by: connection, neighbour-table, echo, multicast, datagram (interface lo0)
+Device names: lab-printer.local (mdns), LABPRINTER (netbios), Lab printer, second floor (upnp),
+              printer.lab.test (reverse-dns)
+Device: maker Example Networks, model Lab Printer 9
+Services announced: _ipp._tcp, _http._tcp
+Workgroup: LAB
+Not shown: 999 closed tcp ports (refused)
+
+PORT      STATE  SERVICE  VERSION
+6379/tcp  open   redis    Redis 7.4.11 (Linux)
+    Identifiers:        cpe:2.3:a:redis:redis:7.4.11:*:*:*:*:*:*:*,
+                        cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*
+
+Operating system: Linux (as the host's services state it; not measured)
+
+Scan report for 127.0.0.2
+Host did not answer: none of the 1000 ports tried accepted or refused a connection.
+Not shown: 1000 filtered tcp ports (no-answer or unreachable)
+
+Devices on the local network
+ADDRESS  HARDWARE ADDRESS   VENDOR            INTERFACE  LATENCY  FOUND BY                                                NAMES
+::1      00:00:5e:00:53:07  Example Networks  lo0        120 ms   connection, neighbour-table, echo, multicast, datagram  lab-printer.local, LABPRINTER, Lab print [...]
+1 device listed; 1 answered during the scan.
+
+RaadMap done: 3 addresses scanned (2 up), 1000 ports each: 7 open, 1991 closed, 1002 filtered.
+Services: 7 open ports listed; 5 identified, 3 of them with a version; 2 not identified.
+Vulnerabilities: 8 matched (5 may apply to the services found; 3 client-side or needing a module), 2
+known to be exploited; 7 not confirmed by a test; 1 ruled out, known to be exploited.
+Note: At least 2 row(s) of the neighbour table are in a form RaadMap could not read and were passed
+       over: a device in one of them can be missed. The rest of the table was read.
+Note: The neighbour table could not be read, so devices are found by their answers alone: a device
+       that answers nothing RaadMap sends can be missed. The reason given: netlink: operation not
+       permitted
+Note: The neighbour table could not be read, so the IPv6 devices this system already knew of are
+       not looked for, only those that answered the all-nodes query. The reason given: netlink:
+       operation not permitted
+Note: Vulnerabilities were matched on this machine against the local index built 2026-12-14;
+       nothing about a target was sent anywhere.
+Finished: 2026-12-15 07:20:12 UTC
+Elapsed: 12.34s

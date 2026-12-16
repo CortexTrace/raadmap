@@ -1,0 +1,22 @@
+# uvicorn, the ASGI server, identified from its Server header, which never
+# carries a version. Observed: uvicorn 0.34.0 and 0.30.6 serving a minimal
+# ASGI application (tools/observe/recipes/uvicorn), installed with pip into
+# the official python image at start (see db/observations/uvicorn-*.yaml).
+family: uvicorn
+observed:
+  - image: python:3.12-alpine@sha256:1b668429b3511ab407d8e00648891631b0b1a4d7e15e3ca70f38ab5b91ad4ab4
+    version: uvicorn 0.34.0 (pip uvicorn==0.34.0, CPython 3.12.15)
+    date: "2026-12-14"
+  - image: python:3.12-alpine@sha256:1b668429b3511ab407d8e00648891631b0b1a4d7e15e3ca70f38ab5b91ad4ab4
+    version: uvicorn 0.30.6 (pip uvicorn==0.30.6, CPython 3.12.15)
+    date: "2026-12-14"
+fingerprints:
+  - id: uvicorn-server-header
+    service: http
+    probe: http-get
+    match: '(?im)^server: uvicorn\r?$'
+    product: uvicorn
+    source:
+      kind: observed
+      image: python:3.12-alpine@sha256:1b668429b3511ab407d8e00648891631b0b1a4d7e15e3ca70f38ab5b91ad4ab4
+      detail: '"server: uvicorn" in lower case; identical with uvicorn 0.30.6.'

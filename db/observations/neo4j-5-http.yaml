@@ -1,0 +1,253 @@
+# Observation by RaadMap's collector. Answers are quoted from the service
+# itself (untrusted). A contributor checks each draft before it moves into
+# db/neo4j.yaml with source {kind: observed, image: neo4j:5-community@sha256:11840c0d05d796e092205eea604aec64d447e3f259fb7bde105d0adc14c8dd4f}.
+image: neo4j:5-community@sha256:11840c0d05d796e092205eea604aec64d447e3f259fb7bde105d0adc14c8dd4f
+version: 5.26.35
+date: "2026-12-14"
+collector: tools/observe 0.1.0-dev
+family: neo4j
+setup:
+  port: 7474
+  env_keys:
+    - NEO4J_AUTH
+answers:
+  - probe: http-get
+    bytes: 427
+    data: 'HTTP/1.1 200 OK\r\nDate: Mon, 14 Dec 2026 13:48:02 GMT\r\nAccess-Control-Allow-Origin: *\r\nContent-Type: application/json\r\nVary: Accept\r\nContent-Length: 253\r\nConnection: close\r\n\r\n{"bolt_routing":"neo4j://127.0.0.1:7687","query":"http://127.0.0.1:49426/db/{databaseName}/query/v2","transaction":"http://127.0.0.1:49426/db/{databaseName}/tx","bolt_direct":"bolt://127.0.0.1:7687","neo4j_version":"5.26.35","neo4j_edition":"community"}'
+  - probe: http-get-version
+    bytes: 261
+    data: 'HTTP/1.1 404 Not Found\r\nDate: Mon, 14 Dec 2026 13:48:02 GMT\r\nCache-Control: must-revalidate,no-cache,no-store\r\nContent-Type: application/json\r\nContent-Length: 77\r\nConnection: close\r\n\r\n{"errors":[{"code":"Neo.ClientError.Request.Invalid","message":"Not Found"}]}'
+  - probe: http-get-api-health
+    bytes: 261
+    data: 'HTTP/1.1 404 Not Found\r\nDate: Mon, 14 Dec 2026 13:48:02 GMT\r\nCache-Control: must-revalidate,no-cache,no-store\r\nContent-Type: application/json\r\nContent-Length: 77\r\nConnection: close\r\n\r\n{"errors":[{"code":"Neo.ClientError.Request.Invalid","message":"Not Found"}]}'
+  - probe: http-get-api-version
+    bytes: 261
+    data: 'HTTP/1.1 404 Not Found\r\nDate: Mon, 14 Dec 2026 13:48:02 GMT\r\nCache-Control: must-revalidate,no-cache,no-store\r\nContent-Type: application/json\r\nContent-Length: 77\r\nConnection: close\r\n\r\n{"errors":[{"code":"Neo.ClientError.Request.Invalid","message":"Not Found"}]}'
+  - probe: http-get-api-v1-version
+    bytes: 261
+    data: 'HTTP/1.1 404 Not Found\r\nDate: Mon, 14 Dec 2026 13:48:02 GMT\r\nCache-Control: must-revalidate,no-cache,no-store\r\nContent-Type: application/json\r\nContent-Length: 77\r\nConnection: close\r\n\r\n{"errors":[{"code":"Neo.ClientError.Request.Invalid","message":"Not Found"}]}'
+  - probe: http-get-vault-health
+    bytes: 261
+    data: 'HTTP/1.1 404 Not Found\r\nDate: Mon, 14 Dec 2026 13:48:02 GMT\r\nCache-Control: must-revalidate,no-cache,no-store\r\nContent-Type: application/json\r\nContent-Length: 77\r\nConnection: close\r\n\r\n{"errors":[{"code":"Neo.ClientError.Request.Invalid","message":"Not Found"}]}'
+  - probe: http-get-consul-version
+    bytes: 261
+    data: 'HTTP/1.1 404 Not Found\r\nDate: Mon, 14 Dec 2026 13:48:02 GMT\r\nCache-Control: must-revalidate,no-cache,no-store\r\nContent-Type: application/json\r\nContent-Length: 77\r\nConnection: close\r\n\r\n{"errors":[{"code":"Neo.ClientError.Request.Invalid","message":"Not Found"}]}'
+  - probe: redis-info
+    bytes: 565
+    data: 'HTTP/1.1 505 HTTP Version Not Supported\r\nDate: Mon, 14 Dec 2026 13:48:02 GMT\r\nCache-Control: must-revalidate,no-cache,no-store\r\nContent-Type: text/html;charset=iso-8859-1\r\nContent-Length: 370\r\n\r\n<html>\n<head>\n<meta http-equiv="Content-Type" content="text/html;charset=ISO-8859-1"/>\n<title>Error 505 HTTP/0.9 not supported</title>\n</head>\n<body>\n<h2>HTTP ERROR 505 HTTP/0.9 not supported</h2>\n<table>\n<tr><th>URI:</th><td>/badMessage</td></tr>\n<tr><th>STATUS:</th><td>505</td></tr>\n<tr><th>MESSAGE:</th><td>HTTP/0.9 not supported</td></tr>\n</table>\n\n</body>\n</html>\n'
+  - probe: memcached-version
+    bytes: 502
+    data: 'HTTP/1.1 400 Bad Request\r\nDate: Mon, 14 Dec 2026 13:48:02 GMT\r\nCache-Control: must-revalidate,no-cache,no-store\r\nContent-Type: text/html;charset=iso-8859-1\r\nContent-Length: 322\r\n\r\n<html>\n<head>\n<meta http-equiv="Content-Type" content="text/html;charset=ISO-8859-1"/>\n<title>Error 400 No URI</title>\n</head>\n<body>\n<h2>HTTP ERROR 400 No URI</h2>\n<table>\n<tr><th>URI:</th><td>/badMessage</td></tr>\n<tr><th>STATUS:</th><td>400</td></tr>\n<tr><th>MESSAGE:</th><td>No URI</td></tr>\n</table>\n\n</body>\n</html>\n'
+  - probe: postgres-startup
+    bytes: 562
+    data: 'HTTP/1.1 400 Bad Request\r\nDate: Mon, 14 Dec 2026 13:48:02 GMT\r\nCache-Control: must-revalidate,no-cache,no-store\r\nContent-Type: text/html;charset=iso-8859-1\r\nContent-Length: 382\r\n\r\n<html>\n<head>\n<meta http-equiv="Content-Type" content="text/html;charset=ISO-8859-1"/>\n<title>Error 400 Illegal character CNTL=0x0</title>\n</head>\n<body>\n<h2>HTTP ERROR 400 Illegal character CNTL=0x0</h2>\n<table>\n<tr><th>URI:</th><td>/badMessage</td></tr>\n<tr><th>STATUS:</th><td>400</td></tr>\n<tr><th>MESSAGE:</th><td>Illegal character CNTL=0x0</td></tr>\n</table>\n\n</body>\n</html>\n'
+  - probe: mqtt-connect
+    bytes: 565
+    data: 'HTTP/1.1 400 Bad Request\r\nDate: Mon, 14 Dec 2026 13:48:02 GMT\r\nCache-Control: must-revalidate,no-cache,no-store\r\nContent-Type: text/html;charset=iso-8859-1\r\nContent-Length: 385\r\n\r\n<html>\n<head>\n<meta http-equiv="Content-Type" content="text/html;charset=ISO-8859-1"/>\n<title>Error 400 Illegal character CNTL=0x10</title>\n</head>\n<body>\n<h2>HTTP ERROR 400 Illegal character CNTL=0x10</h2>\n<table>\n<tr><th>URI:</th><td>/badMessage</td></tr>\n<tr><th>STATUS:</th><td>400</td></tr>\n<tr><th>MESSAGE:</th><td>Illegal character CNTL=0x10</td></tr>\n</table>\n\n</body>\n</html>\n'
+  - probe: mongodb-hello
+    bytes: 562
+    data: 'HTTP/1.1 400 Bad Request\r\nDate: Mon, 14 Dec 2026 13:48:02 GMT\r\nCache-Control: must-revalidate,no-cache,no-store\r\nContent-Type: text/html;charset=iso-8859-1\r\nContent-Length: 382\r\n\r\n<html>\n<head>\n<meta http-equiv="Content-Type" content="text/html;charset=ISO-8859-1"/>\n<title>Error 400 Illegal character CNTL=0x0</title>\n</head>\n<body>\n<h2>HTTP ERROR 400 Illegal character CNTL=0x0</h2>\n<table>\n<tr><th>URI:</th><td>/badMessage</td></tr>\n<tr><th>STATUS:</th><td>400</td></tr>\n<tr><th>MESSAGE:</th><td>Illegal character CNTL=0x0</td></tr>\n</table>\n\n</body>\n</html>\n'
+  - probe: amqp-header
+    bytes: 562
+    data: 'HTTP/1.1 400 Bad Request\r\nDate: Mon, 14 Dec 2026 13:48:02 GMT\r\nCache-Control: must-revalidate,no-cache,no-store\r\nContent-Type: text/html;charset=iso-8859-1\r\nContent-Length: 382\r\n\r\n<html>\n<head>\n<meta http-equiv="Content-Type" content="text/html;charset=ISO-8859-1"/>\n<title>Error 400 Illegal character CNTL=0x0</title>\n</head>\n<body>\n<h2>HTTP ERROR 400 Illegal character CNTL=0x0</h2>\n<table>\n<tr><th>URI:</th><td>/badMessage</td></tr>\n<tr><th>STATUS:</th><td>400</td></tr>\n<tr><th>MESSAGE:</th><td>Illegal character CNTL=0x0</td></tr>\n</table>\n\n</body>\n</html>\n'
+  - probe: bolt-handshake
+    bytes: 568
+    data: 'HTTP/1.1 400 Bad Request\r\nDate: Mon, 14 Dec 2026 13:48:02 GMT\r\nCache-Control: must-revalidate,no-cache,no-store\r\nContent-Type: text/html;charset=iso-8859-1\r\nContent-Length: 388\r\n\r\n<html>\n<head>\n<meta http-equiv="Content-Type" content="text/html;charset=ISO-8859-1"/>\n<title>Error 400 Illegal character OTEXT=0xb0</title>\n</head>\n<body>\n<h2>HTTP ERROR 400 Illegal character OTEXT=0xb0</h2>\n<table>\n<tr><th>URI:</th><td>/badMessage</td></tr>\n<tr><th>STATUS:</th><td>400</td></tr>\n<tr><th>MESSAGE:</th><td>Illegal character OTEXT=0xb0</td></tr>\n</table>\n\n</body>\n</html>\n'
+  - probe: kafka-apiversions
+    bytes: 562
+    data: 'HTTP/1.1 400 Bad Request\r\nDate: Mon, 14 Dec 2026 13:48:02 GMT\r\nCache-Control: must-revalidate,no-cache,no-store\r\nContent-Type: text/html;charset=iso-8859-1\r\nContent-Length: 382\r\n\r\n<html>\n<head>\n<meta http-equiv="Content-Type" content="text/html;charset=ISO-8859-1"/>\n<title>Error 400 Illegal character CNTL=0x0</title>\n</head>\n<body>\n<h2>HTTP ERROR 400 Illegal character CNTL=0x0</h2>\n<table>\n<tr><th>URI:</th><td>/badMessage</td></tr>\n<tr><th>STATUS:</th><td>400</td></tr>\n<tr><th>MESSAGE:</th><td>Illegal character CNTL=0x0</td></tr>\n</table>\n\n</body>\n</html>\n'
+  - probe: ldap-rootdse
+    bytes: 562
+    data: 'HTTP/1.1 400 Bad Request\r\nDate: Mon, 14 Dec 2026 13:48:05 GMT\r\nCache-Control: must-revalidate,no-cache,no-store\r\nContent-Type: text/html;charset=iso-8859-1\r\nContent-Length: 382\r\n\r\n<html>\n<head>\n<meta http-equiv="Content-Type" content="text/html;charset=ISO-8859-1"/>\n<title>Error 400 Illegal character CNTL=0x2</title>\n</head>\n<body>\n<h2>HTTP ERROR 400 Illegal character CNTL=0x2</h2>\n<table>\n<tr><th>URI:</th><td>/badMessage</td></tr>\n<tr><th>STATUS:</th><td>400</td></tr>\n<tr><th>MESSAGE:</th><td>Illegal character CNTL=0x2</td></tr>\n</table>\n\n</body>\n</html>\n'
+  - probe: dns-version-bind
+    bytes: 562
+    data: 'HTTP/1.1 400 Bad Request\r\nDate: Mon, 14 Dec 2026 13:48:05 GMT\r\nCache-Control: must-revalidate,no-cache,no-store\r\nContent-Type: text/html;charset=iso-8859-1\r\nContent-Length: 382\r\n\r\n<html>\n<head>\n<meta http-equiv="Content-Type" content="text/html;charset=ISO-8859-1"/>\n<title>Error 400 Illegal character CNTL=0x0</title>\n</head>\n<body>\n<h2>HTTP ERROR 400 Illegal character CNTL=0x0</h2>\n<table>\n<tr><th>URI:</th><td>/badMessage</td></tr>\n<tr><th>STATUS:</th><td>400</td></tr>\n<tr><th>MESSAGE:</th><td>Illegal character CNTL=0x0</td></tr>\n</table>\n\n</body>\n</html>\n'
+  - probe: smb-negotiate
+    bytes: 562
+    data: 'HTTP/1.1 400 Bad Request\r\nDate: Mon, 14 Dec 2026 13:48:05 GMT\r\nCache-Control: must-revalidate,no-cache,no-store\r\nContent-Type: text/html;charset=iso-8859-1\r\nContent-Length: 382\r\n\r\n<html>\n<head>\n<meta http-equiv="Content-Type" content="text/html;charset=ISO-8859-1"/>\n<title>Error 400 Illegal character CNTL=0x0</title>\n</head>\n<body>\n<h2>HTTP ERROR 400 Illegal character CNTL=0x0</h2>\n<table>\n<tr><th>URI:</th><td>/badMessage</td></tr>\n<tr><th>STATUS:</th><td>400</td></tr>\n<tr><th>MESSAGE:</th><td>Illegal character CNTL=0x0</td></tr>\n</table>\n\n</body>\n</html>\n'
+matches:
+  - probe: http-get
+    fingerprint_id: http-generic
+    product: HTTP server
+    generic: true
+drafts:
+  - id: neo4j-draft-1
+    service: http
+    probe: http-get
+    match: \{"bolt_routing":"neo4j://(\d+(?:\.\d+)+)
+    product: neo4j
+    version: $1
+    source:
+      kind: observed
+      image: neo4j:5-community@sha256:11840c0d05d796e092205eea604aec64d447e3f259fb7bde105d0adc14c8dd4f
+      detail: draft from tools/observe; review before merging
+  - id: neo4j-draft-2
+    service: http
+    probe: http-get-version
+    match: ^HTTP/1\.1 404
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: neo4j:5-community@sha256:11840c0d05d796e092205eea604aec64d447e3f259fb7bde105d0adc14c8dd4f
+      detail: draft from tools/observe; review before merging
+  - id: neo4j-draft-3
+    service: http
+    probe: http-get-api-health
+    match: ^HTTP/1\.1 404
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: neo4j:5-community@sha256:11840c0d05d796e092205eea604aec64d447e3f259fb7bde105d0adc14c8dd4f
+      detail: draft from tools/observe; review before merging
+  - id: neo4j-draft-4
+    service: http
+    probe: http-get-api-version
+    match: ^HTTP/1\.1 404
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: neo4j:5-community@sha256:11840c0d05d796e092205eea604aec64d447e3f259fb7bde105d0adc14c8dd4f
+      detail: draft from tools/observe; review before merging
+  - id: neo4j-draft-5
+    service: http
+    probe: http-get-api-v1-version
+    match: ^HTTP/1\.1 404
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: neo4j:5-community@sha256:11840c0d05d796e092205eea604aec64d447e3f259fb7bde105d0adc14c8dd4f
+      detail: draft from tools/observe; review before merging
+  - id: neo4j-draft-6
+    service: http
+    probe: http-get-vault-health
+    match: ^HTTP/1\.1 404
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: neo4j:5-community@sha256:11840c0d05d796e092205eea604aec64d447e3f259fb7bde105d0adc14c8dd4f
+      detail: draft from tools/observe; review before merging
+  - id: neo4j-draft-7
+    service: http
+    probe: http-get-consul-version
+    match: ^HTTP/1\.1 404
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: neo4j:5-community@sha256:11840c0d05d796e092205eea604aec64d447e3f259fb7bde105d0adc14c8dd4f
+      detail: draft from tools/observe; review before merging
+  - id: neo4j-draft-8
+    service: redis
+    probe: redis-info
+    match: <title>Error 505 HTTP/(\d+(?:\.\d+)+)
+    product: HTTP
+    version: $1
+    source:
+      kind: observed
+      image: neo4j:5-community@sha256:11840c0d05d796e092205eea604aec64d447e3f259fb7bde105d0adc14c8dd4f
+      detail: draft from tools/observe; review before merging
+  - id: neo4j-draft-9
+    service: memcached
+    probe: memcached-version
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: neo4j:5-community@sha256:11840c0d05d796e092205eea604aec64d447e3f259fb7bde105d0adc14c8dd4f
+      detail: draft from tools/observe; review before merging
+  - id: neo4j-draft-10
+    service: postgresql
+    probe: postgres-startup
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: neo4j:5-community@sha256:11840c0d05d796e092205eea604aec64d447e3f259fb7bde105d0adc14c8dd4f
+      detail: draft from tools/observe; review before merging
+  - id: neo4j-draft-11
+    service: mqtt
+    probe: mqtt-connect
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: neo4j:5-community@sha256:11840c0d05d796e092205eea604aec64d447e3f259fb7bde105d0adc14c8dd4f
+      detail: draft from tools/observe; review before merging
+  - id: neo4j-draft-12
+    service: mongodb
+    probe: mongodb-hello
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: neo4j:5-community@sha256:11840c0d05d796e092205eea604aec64d447e3f259fb7bde105d0adc14c8dd4f
+      detail: draft from tools/observe; review before merging
+  - id: neo4j-draft-13
+    service: amqp
+    probe: amqp-header
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: neo4j:5-community@sha256:11840c0d05d796e092205eea604aec64d447e3f259fb7bde105d0adc14c8dd4f
+      detail: draft from tools/observe; review before merging
+  - id: neo4j-draft-14
+    service: bolt
+    probe: bolt-handshake
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: neo4j:5-community@sha256:11840c0d05d796e092205eea604aec64d447e3f259fb7bde105d0adc14c8dd4f
+      detail: draft from tools/observe; review before merging
+  - id: neo4j-draft-15
+    service: kafka
+    probe: kafka-apiversions
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: neo4j:5-community@sha256:11840c0d05d796e092205eea604aec64d447e3f259fb7bde105d0adc14c8dd4f
+      detail: draft from tools/observe; review before merging
+  - id: neo4j-draft-17
+    service: ldap
+    probe: ldap-rootdse
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: neo4j:5-community@sha256:11840c0d05d796e092205eea604aec64d447e3f259fb7bde105d0adc14c8dd4f
+      detail: draft from tools/observe; review before merging
+  - id: neo4j-draft-18
+    service: dns
+    probe: dns-version-bind
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: neo4j:5-community@sha256:11840c0d05d796e092205eea604aec64d447e3f259fb7bde105d0adc14c8dd4f
+      detail: draft from tools/observe; review before merging
+  - id: neo4j-draft-19
+    service: smb
+    probe: smb-negotiate
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: neo4j:5-community@sha256:11840c0d05d796e092205eea604aec64d447e3f259fb7bde105d0adc14c8dd4f
+      detail: draft from tools/observe; review before merging

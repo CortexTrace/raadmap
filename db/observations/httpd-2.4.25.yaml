@@ -1,0 +1,44 @@
+# Observation by RaadMap's collector. Answers are quoted from the service
+# itself (untrusted). A contributor checks each draft before it moves into
+# db/apache-httpd.yaml with source {kind: observed, image: httpd:2.4.25@sha256:8f58a3ef340038615498cead8b83fa3b31e4fe5c16961c6c3635e973ac9303ed}.
+image: httpd:2.4.25@sha256:8f58a3ef340038615498cead8b83fa3b31e4fe5c16961c6c3635e973ac9303ed
+version: 'Server version: Apache/2.4.25 (Unix)'
+date: "2026-12-14"
+collector: tools/observe 0.1.0-dev
+family: apache-httpd
+answers:
+  - probe: http-get
+    bytes: 289
+    data: 'HTTP/1.1 200 OK\r\nDate: Mon, 14 Dec 2026 12:35:52 GMT\r\nServer: Apache/2.4.25 (Unix)\r\nLast-Modified: Mon, 11 Jun 2007 18:53:14 GMT\r\nETag: "2d-432a5e4a73a80"\r\nAccept-Ranges: bytes\r\nContent-Length: 45\r\nConnection: close\r\nContent-Type: text/html\r\n\r\n<html><body><h1>It works!</h1></body></html>\n'
+  - probe: redis-info
+    bytes: 406
+    data: 'HTTP/1.1 400 Bad Request\r\nDate: Mon, 14 Dec 2026 12:35:52 GMT\r\nServer: Apache/2.4.25 (Unix)\r\nContent-Length: 226\r\nConnection: close\r\nContent-Type: text/html; charset=iso-8859-1\r\n\r\n<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">\n<html><head>\n<title>400 Bad Request</title>\n</head><body>\n<h1>Bad Request</h1>\n<p>Your browser sent a request that this server could not understand.<br />\n</p>\n</body></html>\n'
+  - probe: memcached-version
+    bytes: 406
+    data: 'HTTP/1.1 400 Bad Request\r\nDate: Mon, 14 Dec 2026 12:35:52 GMT\r\nServer: Apache/2.4.25 (Unix)\r\nContent-Length: 226\r\nConnection: close\r\nContent-Type: text/html; charset=iso-8859-1\r\n\r\n<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">\n<html><head>\n<title>400 Bad Request</title>\n</head><body>\n<h1>Bad Request</h1>\n<p>Your browser sent a request that this server could not understand.<br />\n</p>\n</body></html>\n'
+matches:
+  - probe: http-get
+    fingerprint_id: apache-httpd-server-header
+    product: Apache httpd
+    version: 2.4.25
+drafts:
+  - id: apache-httpd-draft-2
+    service: redis
+    probe: redis-info
+    match: 'Server: Apache/(\d+(?:\.\d+)+)'
+    product: Apache
+    version: $1
+    source:
+      kind: observed
+      image: httpd:2.4.25@sha256:8f58a3ef340038615498cead8b83fa3b31e4fe5c16961c6c3635e973ac9303ed
+      detail: draft from tools/observe; review before merging
+  - id: apache-httpd-draft-3
+    service: memcached
+    probe: memcached-version
+    match: 'Server: Apache/(\d+(?:\.\d+)+)'
+    product: Apache
+    version: $1
+    source:
+      kind: observed
+      image: httpd:2.4.25@sha256:8f58a3ef340038615498cead8b83fa3b31e4fe5c16961c6c3635e973ac9303ed
+      detail: draft from tools/observe; review before merging

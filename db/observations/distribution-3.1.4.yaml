@@ -1,0 +1,234 @@
+# Observation by RaadMap's collector. Answers are quoted from the service
+# itself (untrusted). A contributor checks each draft before it moves into
+# db/distribution.yaml with source {kind: observed, image: registry:3@sha256:478f5cb50b0be69cec368703677c25cfc92f69b47dc35ad0d79f797f461f00d2}.
+image: registry:3@sha256:478f5cb50b0be69cec368703677c25cfc92f69b47dc35ad0d79f797f461f00d2
+version: registry github.com/distribution/distribution/v3 3.1.4
+date: "2026-12-15"
+collector: tools/observe 0.1.0-dev
+family: distribution
+setup:
+  port: 5000
+detail:
+  http:
+    status: 200
+answers:
+  - probe: http-get
+    bytes: 119
+    data: 'HTTP/1.1 200 OK\r\nCache-Control: no-cache\r\nDate: Tue, 15 Dec 2026 09:39:01 GMT\r\nContent-Length: 0\r\nConnection: close\r\n\r\n'
+  - probe: http-get-version
+    bytes: 242
+    data: 'HTTP/1.1 404 Not Found\r\nContent-Type: text/plain; charset=utf-8\r\nDocker-Distribution-Api-Version: registry/2.0\r\nX-Content-Type-Options: nosniff\r\nDate: Tue, 15 Dec 2026 09:39:01 GMT\r\nContent-Length: 19\r\nConnection: close\r\n\r\n404 page not found\n'
+  - probe: http-get-api-health
+    bytes: 242
+    data: 'HTTP/1.1 404 Not Found\r\nContent-Type: text/plain; charset=utf-8\r\nDocker-Distribution-Api-Version: registry/2.0\r\nX-Content-Type-Options: nosniff\r\nDate: Tue, 15 Dec 2026 09:39:01 GMT\r\nContent-Length: 19\r\nConnection: close\r\n\r\n404 page not found\n'
+  - probe: http-get-api-version
+    bytes: 242
+    data: 'HTTP/1.1 404 Not Found\r\nContent-Type: text/plain; charset=utf-8\r\nDocker-Distribution-Api-Version: registry/2.0\r\nX-Content-Type-Options: nosniff\r\nDate: Tue, 15 Dec 2026 09:39:01 GMT\r\nContent-Length: 19\r\nConnection: close\r\n\r\n404 page not found\n'
+  - probe: http-get-api-v1-version
+    bytes: 242
+    data: 'HTTP/1.1 404 Not Found\r\nContent-Type: text/plain; charset=utf-8\r\nDocker-Distribution-Api-Version: registry/2.0\r\nX-Content-Type-Options: nosniff\r\nDate: Tue, 15 Dec 2026 09:39:01 GMT\r\nContent-Length: 19\r\nConnection: close\r\n\r\n404 page not found\n'
+  - probe: http-get-vault-health
+    bytes: 242
+    data: 'HTTP/1.1 404 Not Found\r\nContent-Type: text/plain; charset=utf-8\r\nDocker-Distribution-Api-Version: registry/2.0\r\nX-Content-Type-Options: nosniff\r\nDate: Tue, 15 Dec 2026 09:39:01 GMT\r\nContent-Length: 19\r\nConnection: close\r\n\r\n404 page not found\n'
+  - probe: http-get-consul-version
+    bytes: 242
+    data: 'HTTP/1.1 404 Not Found\r\nContent-Type: text/plain; charset=utf-8\r\nDocker-Distribution-Api-Version: registry/2.0\r\nX-Content-Type-Options: nosniff\r\nDate: Tue, 15 Dec 2026 09:39:01 GMT\r\nContent-Length: 19\r\nConnection: close\r\n\r\n404 page not found\n'
+  - probe: http-get-v2
+    bytes: 175
+    data: 'HTTP/1.1 200 OK\r\nContent-Length: 2\r\nContent-Type: application/json\r\nDocker-Distribution-Api-Version: registry/2.0\r\nDate: Tue, 15 Dec 2026 09:39:01 GMT\r\nConnection: close\r\n\r\n{}'
+  - probe: http-get-juice-shop-version
+    bytes: 242
+    data: 'HTTP/1.1 404 Not Found\r\nContent-Type: text/plain; charset=utf-8\r\nDocker-Distribution-Api-Version: registry/2.0\r\nX-Content-Type-Options: nosniff\r\nDate: Tue, 15 Dec 2026 09:39:01 GMT\r\nContent-Length: 19\r\nConnection: close\r\n\r\n404 page not found\n'
+  - probe: http-get-prometheus-buildinfo
+    bytes: 242
+    data: 'HTTP/1.1 404 Not Found\r\nContent-Type: text/plain; charset=utf-8\r\nDocker-Distribution-Api-Version: registry/2.0\r\nX-Content-Type-Options: nosniff\r\nDate: Tue, 15 Dec 2026 09:39:01 GMT\r\nContent-Length: 19\r\nConnection: close\r\n\r\n404 page not found\n'
+  - probe: redis-info
+    bytes: 103
+    data: 'HTTP/1.1 400 Bad Request\r\nContent-Type: text/plain; charset=utf-8\r\nConnection: close\r\n\r\n400 Bad Request'
+  - probe: memcached-version
+    bytes: 103
+    data: 'HTTP/1.1 400 Bad Request\r\nContent-Type: text/plain; charset=utf-8\r\nConnection: close\r\n\r\n400 Bad Request'
+  - probe: ldap-rootdse
+    bytes: 103
+    data: 'HTTP/1.1 400 Bad Request\r\nContent-Type: text/plain; charset=utf-8\r\nConnection: close\r\n\r\n400 Bad Request'
+  - probe: http-options
+    bytes: 119
+    data: 'HTTP/1.1 200 OK\r\nCache-Control: no-cache\r\nDate: Tue, 15 Dec 2026 09:39:28 GMT\r\nContent-Length: 0\r\nConnection: close\r\n\r\n'
+matches:
+  - probe: http-get
+    fingerprint_id: http-generic
+    product: HTTP server
+    generic: true
+  - probe: http-get-version
+    fingerprint_id: http-go-not-found
+    product: Go net/http server
+    generic: true
+  - probe: http-get-api-health
+    fingerprint_id: http-go-not-found
+    product: Go net/http server
+    generic: true
+  - probe: http-get-api-version
+    fingerprint_id: http-go-not-found
+    product: Go net/http server
+    generic: true
+  - probe: http-get-api-v1-version
+    fingerprint_id: http-go-not-found
+    product: Go net/http server
+    generic: true
+  - probe: http-get-vault-health
+    fingerprint_id: http-go-not-found
+    product: Go net/http server
+    generic: true
+  - probe: http-get-consul-version
+    fingerprint_id: http-go-not-found
+    product: Go net/http server
+    generic: true
+  - probe: http-get-juice-shop-version
+    fingerprint_id: http-go-not-found
+    product: Go net/http server
+    generic: true
+  - probe: http-get-prometheus-buildinfo
+    fingerprint_id: http-go-not-found
+    product: Go net/http server
+    generic: true
+drafts:
+  - id: distribution-draft-1
+    service: http
+    probe: http-get
+    match: ^HTTP/1\.1 200
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: registry:3@sha256:478f5cb50b0be69cec368703677c25cfc92f69b47dc35ad0d79f797f461f00d2
+      detail: draft from tools/observe; review before merging
+  - id: distribution-draft-2
+    service: http
+    probe: http-get-version
+    match: 'Docker-Distribution-Api-Version: registry/(\d+(?:\.\d+)+)'
+    product: registry
+    version: $1
+    source:
+      kind: observed
+      image: registry:3@sha256:478f5cb50b0be69cec368703677c25cfc92f69b47dc35ad0d79f797f461f00d2
+      detail: draft from tools/observe; review before merging
+  - id: distribution-draft-3
+    service: http
+    probe: http-get-api-health
+    match: 'Docker-Distribution-Api-Version: registry/(\d+(?:\.\d+)+)'
+    product: registry
+    version: $1
+    source:
+      kind: observed
+      image: registry:3@sha256:478f5cb50b0be69cec368703677c25cfc92f69b47dc35ad0d79f797f461f00d2
+      detail: draft from tools/observe; review before merging
+  - id: distribution-draft-4
+    service: http
+    probe: http-get-api-version
+    match: 'Docker-Distribution-Api-Version: registry/(\d+(?:\.\d+)+)'
+    product: registry
+    version: $1
+    source:
+      kind: observed
+      image: registry:3@sha256:478f5cb50b0be69cec368703677c25cfc92f69b47dc35ad0d79f797f461f00d2
+      detail: draft from tools/observe; review before merging
+  - id: distribution-draft-5
+    service: http
+    probe: http-get-api-v1-version
+    match: 'Docker-Distribution-Api-Version: registry/(\d+(?:\.\d+)+)'
+    product: registry
+    version: $1
+    source:
+      kind: observed
+      image: registry:3@sha256:478f5cb50b0be69cec368703677c25cfc92f69b47dc35ad0d79f797f461f00d2
+      detail: draft from tools/observe; review before merging
+  - id: distribution-draft-6
+    service: http
+    probe: http-get-vault-health
+    match: 'Docker-Distribution-Api-Version: registry/(\d+(?:\.\d+)+)'
+    product: registry
+    version: $1
+    source:
+      kind: observed
+      image: registry:3@sha256:478f5cb50b0be69cec368703677c25cfc92f69b47dc35ad0d79f797f461f00d2
+      detail: draft from tools/observe; review before merging
+  - id: distribution-draft-7
+    service: http
+    probe: http-get-consul-version
+    match: 'Docker-Distribution-Api-Version: registry/(\d+(?:\.\d+)+)'
+    product: registry
+    version: $1
+    source:
+      kind: observed
+      image: registry:3@sha256:478f5cb50b0be69cec368703677c25cfc92f69b47dc35ad0d79f797f461f00d2
+      detail: draft from tools/observe; review before merging
+  - id: distribution-draft-8
+    service: http
+    probe: http-get-v2
+    match: 'Docker-Distribution-Api-Version: registry/(\d+(?:\.\d+)+)'
+    product: registry
+    version: $1
+    source:
+      kind: observed
+      image: registry:3@sha256:478f5cb50b0be69cec368703677c25cfc92f69b47dc35ad0d79f797f461f00d2
+      detail: draft from tools/observe; review before merging
+  - id: distribution-draft-9
+    service: http
+    probe: http-get-juice-shop-version
+    match: 'Docker-Distribution-Api-Version: registry/(\d+(?:\.\d+)+)'
+    product: registry
+    version: $1
+    source:
+      kind: observed
+      image: registry:3@sha256:478f5cb50b0be69cec368703677c25cfc92f69b47dc35ad0d79f797f461f00d2
+      detail: draft from tools/observe; review before merging
+  - id: distribution-draft-10
+    service: http
+    probe: http-get-prometheus-buildinfo
+    match: 'Docker-Distribution-Api-Version: registry/(\d+(?:\.\d+)+)'
+    product: registry
+    version: $1
+    source:
+      kind: observed
+      image: registry:3@sha256:478f5cb50b0be69cec368703677c25cfc92f69b47dc35ad0d79f797f461f00d2
+      detail: draft from tools/observe; review before merging
+  - id: distribution-draft-11
+    service: redis
+    probe: redis-info
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: registry:3@sha256:478f5cb50b0be69cec368703677c25cfc92f69b47dc35ad0d79f797f461f00d2
+      detail: draft from tools/observe; review before merging
+  - id: distribution-draft-12
+    service: memcached
+    probe: memcached-version
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: registry:3@sha256:478f5cb50b0be69cec368703677c25cfc92f69b47dc35ad0d79f797f461f00d2
+      detail: draft from tools/observe; review before merging
+  - id: distribution-draft-20
+    service: ldap
+    probe: ldap-rootdse
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: registry:3@sha256:478f5cb50b0be69cec368703677c25cfc92f69b47dc35ad0d79f797f461f00d2
+      detail: draft from tools/observe; review before merging
+  - id: distribution-draft-23
+    service: http
+    probe: http-options
+    match: ^HTTP/1\.1 200
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: registry:3@sha256:478f5cb50b0be69cec368703677c25cfc92f69b47dc35ad0d79f797f461f00d2
+      detail: draft from tools/observe; review before merging

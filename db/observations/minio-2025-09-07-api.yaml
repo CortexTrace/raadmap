@@ -1,0 +1,211 @@
+# Observation by RaadMap's collector. Answers are quoted from the service
+# itself (untrusted). A contributor checks each draft before it moves into
+# db/minio.yaml with source {kind: observed, image: quay.io/minio/minio:latest@sha256:14cea493d9a34af32f524e538b8346cf79f3321eff8e708c1e2960462bd8936e}.
+image: quay.io/minio/minio:latest@sha256:14cea493d9a34af32f524e538b8346cf79f3321eff8e708c1e2960462bd8936e
+version: minio version RELEASE.2025-09-07T16-13-09Z (commit-id=07c3a429bfed433e49018cb0f78a52145d4bedeb)
+date: "2026-12-15"
+collector: tools/observe 0.1.0-dev
+family: minio
+setup:
+  port: 9000
+  command:
+    - server
+    - /data
+detail:
+  http:
+    content_type: application/xml
+    headers:
+      Strict-Transport-Security: max-age=31536000; includeSubDomains
+      X-Content-Type-Options: nosniff
+      X-XSS-Protection: 1; mode=block
+    server: MinIO
+    status: 403
+answers:
+  - probe: http-get
+    bytes: 760
+    data: 'HTTP/1.1 403 Forbidden\r\nAccept-Ranges: bytes\r\nContent-Length: 254\r\nContent-Type: application/xml\r\nServer: MinIO\r\nStrict-Transport-Security: max-age=31536000; includeSubDomains\r\nVary: Origin\r\nVary: Accept-Encoding\r\nX-Amz-Id-2: dd9025bab4ad464b049177c95eb6ebf374d3b3fd1af9251148b658df7ac2e3e8\r\nX-Amz-Request-Id: 18F163B85E201891\r\nX-Content-Type-Options: nosniff\r\nX-Ratelimit-Limit: 4201\r\nX-Ratelimit-Remaining: 4201\r\nX-Xss-Protection: 1; mode=block\r\nDate: Tue, 15 Dec 2026 09:36:09 GMT\r\nConnection: close\r\n\r\n<?xml version="1.0" encoding="UTF-8"?>\n<Error><Code>AccessDenied</Code><Message>Access Denied.</Message><Resource>/</Resource><RequestId>18F163B85E201891</RequestId><HostId>dd9025bab4ad464b049177c95eb6ebf374d3b3fd1af9251148b658df7ac2e3e8</HostId></Error>'
+  - probe: http-get-version
+    bytes: 799
+    data: 'HTTP/1.1 403 Forbidden\r\nAccept-Ranges: bytes\r\nContent-Length: 293\r\nContent-Type: application/xml\r\nServer: MinIO\r\nStrict-Transport-Security: max-age=31536000; includeSubDomains\r\nVary: Origin\r\nVary: Accept-Encoding\r\nX-Amz-Id-2: dd9025bab4ad464b049177c95eb6ebf374d3b3fd1af9251148b658df7ac2e3e8\r\nX-Amz-Request-Id: 18F163B85E31D806\r\nX-Content-Type-Options: nosniff\r\nX-Ratelimit-Limit: 4201\r\nX-Ratelimit-Remaining: 4201\r\nX-Xss-Protection: 1; mode=block\r\nDate: Tue, 15 Dec 2026 09:36:09 GMT\r\nConnection: close\r\n\r\n<?xml version="1.0" encoding="UTF-8"?>\n<Error><Code>AccessDenied</Code><Message>Access Denied.</Message><BucketName>version</BucketName><Resource>/version</Resource><RequestId>18F163B85E31D806</RequestId><HostId>dd9025bab4ad464b049177c95eb6ebf374d3b3fd1af9251148b658df7ac2e3e8</HostId></Error>'
+  - probe: http-get-api-health
+    bytes: 815
+    data: 'HTTP/1.1 403 Forbidden\r\nAccept-Ranges: bytes\r\nContent-Length: 309\r\nContent-Type: application/xml\r\nServer: MinIO\r\nStrict-Transport-Security: max-age=31536000; includeSubDomains\r\nVary: Origin\r\nVary: Accept-Encoding\r\nX-Amz-Id-2: dd9025bab4ad464b049177c95eb6ebf374d3b3fd1af9251148b658df7ac2e3e8\r\nX-Amz-Request-Id: 18F163B85E3CDC03\r\nX-Content-Type-Options: nosniff\r\nX-Ratelimit-Limit: 4201\r\nX-Ratelimit-Remaining: 4201\r\nX-Xss-Protection: 1; mode=block\r\nDate: Tue, 15 Dec 2026 09:36:09 GMT\r\nConnection: close\r\n\r\n<?xml version="1.0" encoding="UTF-8"?>\n<Error><Code>AccessDenied</Code><Message>Access Denied.</Message><Key>health</Key><BucketName>api</BucketName><Resource>/api/health</Resource><RequestId>18F163B85E3CDC03</RequestId><HostId>dd9025bab4ad464b049177c95eb6ebf374d3b3fd1af9251148b658df7ac2e3e8</HostId></Error>'
+  - probe: http-get-api-version
+    bytes: 817
+    data: 'HTTP/1.1 403 Forbidden\r\nAccept-Ranges: bytes\r\nContent-Length: 311\r\nContent-Type: application/xml\r\nServer: MinIO\r\nStrict-Transport-Security: max-age=31536000; includeSubDomains\r\nVary: Origin\r\nVary: Accept-Encoding\r\nX-Amz-Id-2: dd9025bab4ad464b049177c95eb6ebf374d3b3fd1af9251148b658df7ac2e3e8\r\nX-Amz-Request-Id: 18F163B85E4D7D2C\r\nX-Content-Type-Options: nosniff\r\nX-Ratelimit-Limit: 4201\r\nX-Ratelimit-Remaining: 4201\r\nX-Xss-Protection: 1; mode=block\r\nDate: Tue, 15 Dec 2026 09:36:09 GMT\r\nConnection: close\r\n\r\n<?xml version="1.0" encoding="UTF-8"?>\n<Error><Code>AccessDenied</Code><Message>Access Denied.</Message><Key>version</Key><BucketName>api</BucketName><Resource>/api/version</Resource><RequestId>18F163B85E4D7D2C</RequestId><HostId>dd9025bab4ad464b049177c95eb6ebf374d3b3fd1af9251148b658df7ac2e3e8</HostId></Error>'
+  - probe: http-get-api-v1-version
+    bytes: 823
+    data: 'HTTP/1.1 403 Forbidden\r\nAccept-Ranges: bytes\r\nContent-Length: 317\r\nContent-Type: application/xml\r\nServer: MinIO\r\nStrict-Transport-Security: max-age=31536000; includeSubDomains\r\nVary: Origin\r\nVary: Accept-Encoding\r\nX-Amz-Id-2: dd9025bab4ad464b049177c95eb6ebf374d3b3fd1af9251148b658df7ac2e3e8\r\nX-Amz-Request-Id: 18F163B85E56C0C1\r\nX-Content-Type-Options: nosniff\r\nX-Ratelimit-Limit: 4201\r\nX-Ratelimit-Remaining: 4201\r\nX-Xss-Protection: 1; mode=block\r\nDate: Tue, 15 Dec 2026 09:36:09 GMT\r\nConnection: close\r\n\r\n<?xml version="1.0" encoding="UTF-8"?>\n<Error><Code>AccessDenied</Code><Message>Access Denied.</Message><Key>v1/version</Key><BucketName>api</BucketName><Resource>/api/v1/version</Resource><RequestId>18F163B85E56C0C1</RequestId><HostId>dd9025bab4ad464b049177c95eb6ebf374d3b3fd1af9251148b658df7ac2e3e8</HostId></Error>'
+  - probe: http-get-vault-health
+    bytes: 723
+    data: 'HTTP/1.1 400 Bad Request\r\nAccept-Ranges: bytes\r\nContent-Length: 292\r\nContent-Type: application/xml\r\nServer: MinIO\r\nStrict-Transport-Security: max-age=31536000; includeSubDomains\r\nVary: Origin\r\nX-Amz-Id-2: dd9025bab4ad464b049177c95eb6ebf374d3b3fd1af9251148b658df7ac2e3e8\r\nX-Amz-Request-Id: 18F163B85E6E5972\r\nX-Content-Type-Options: nosniff\r\nX-Xss-Protection: 1; mode=block\r\nDate: Tue, 15 Dec 2026 09:36:09 GMT\r\nConnection: close\r\n\r\n<?xml version="1.0" encoding="UTF-8"?>\n<Error><Code>InvalidBucketName</Code><Message>The specified bucket is not valid.</Message><Resource>/v1/sys/health</Resource><RequestId>18F163B85E6E5972</RequestId><HostId>dd9025bab4ad464b049177c95eb6ebf374d3b3fd1af9251148b658df7ac2e3e8</HostId></Error>'
+  - probe: http-get-consul-version
+    bytes: 726
+    data: 'HTTP/1.1 400 Bad Request\r\nAccept-Ranges: bytes\r\nContent-Length: 295\r\nContent-Type: application/xml\r\nServer: MinIO\r\nStrict-Transport-Security: max-age=31536000; includeSubDomains\r\nVary: Origin\r\nX-Amz-Id-2: dd9025bab4ad464b049177c95eb6ebf374d3b3fd1af9251148b658df7ac2e3e8\r\nX-Amz-Request-Id: 18F163B85E778F85\r\nX-Content-Type-Options: nosniff\r\nX-Xss-Protection: 1; mode=block\r\nDate: Tue, 15 Dec 2026 09:36:09 GMT\r\nConnection: close\r\n\r\n<?xml version="1.0" encoding="UTF-8"?>\n<Error><Code>InvalidBucketName</Code><Message>The specified bucket is not valid.</Message><Resource>/v1/agent/version</Resource><RequestId>18F163B85E778F85</RequestId><HostId>dd9025bab4ad464b049177c95eb6ebf374d3b3fd1af9251148b658df7ac2e3e8</HostId></Error>'
+  - probe: http-get-v2
+    bytes: 713
+    data: 'HTTP/1.1 400 Bad Request\r\nAccept-Ranges: bytes\r\nContent-Length: 282\r\nContent-Type: application/xml\r\nServer: MinIO\r\nStrict-Transport-Security: max-age=31536000; includeSubDomains\r\nVary: Origin\r\nX-Amz-Id-2: dd9025bab4ad464b049177c95eb6ebf374d3b3fd1af9251148b658df7ac2e3e8\r\nX-Amz-Request-Id: 18F163B85E8F96E3\r\nX-Content-Type-Options: nosniff\r\nX-Xss-Protection: 1; mode=block\r\nDate: Tue, 15 Dec 2026 09:36:09 GMT\r\nConnection: close\r\n\r\n<?xml version="1.0" encoding="UTF-8"?>\n<Error><Code>InvalidBucketName</Code><Message>The specified bucket is not valid.</Message><Resource>/v2/</Resource><RequestId>18F163B85E8F96E3</RequestId><HostId>dd9025bab4ad464b049177c95eb6ebf374d3b3fd1af9251148b658df7ac2e3e8</HostId></Error>'
+  - probe: http-get-juice-shop-version
+    bytes: 855
+    data: 'HTTP/1.1 403 Forbidden\r\nAccept-Ranges: bytes\r\nContent-Length: 349\r\nContent-Type: application/xml\r\nServer: MinIO\r\nStrict-Transport-Security: max-age=31536000; includeSubDomains\r\nVary: Origin\r\nVary: Accept-Encoding\r\nX-Amz-Id-2: dd9025bab4ad464b049177c95eb6ebf374d3b3fd1af9251148b658df7ac2e3e8\r\nX-Amz-Request-Id: 18F163B85E9AB567\r\nX-Content-Type-Options: nosniff\r\nX-Ratelimit-Limit: 4201\r\nX-Ratelimit-Remaining: 4201\r\nX-Xss-Protection: 1; mode=block\r\nDate: Tue, 15 Dec 2026 09:36:09 GMT\r\nConnection: close\r\n\r\n<?xml version="1.0" encoding="UTF-8"?>\n<Error><Code>AccessDenied</Code><Message>Access Denied.</Message><Key>admin/application-version</Key><BucketName>rest</BucketName><Resource>/rest/admin/application-version</Resource><RequestId>18F163B85E9AB567</RequestId><HostId>dd9025bab4ad464b049177c95eb6ebf374d3b3fd1af9251148b658df7ac2e3e8</HostId></Error>'
+  - probe: http-get-prometheus-buildinfo
+    bytes: 841
+    data: 'HTTP/1.1 403 Forbidden\r\nAccept-Ranges: bytes\r\nContent-Length: 335\r\nContent-Type: application/xml\r\nServer: MinIO\r\nStrict-Transport-Security: max-age=31536000; includeSubDomains\r\nVary: Origin\r\nVary: Accept-Encoding\r\nX-Amz-Id-2: dd9025bab4ad464b049177c95eb6ebf374d3b3fd1af9251148b658df7ac2e3e8\r\nX-Amz-Request-Id: 18F163B85EA771D2\r\nX-Content-Type-Options: nosniff\r\nX-Ratelimit-Limit: 4201\r\nX-Ratelimit-Remaining: 4201\r\nX-Xss-Protection: 1; mode=block\r\nDate: Tue, 15 Dec 2026 09:36:09 GMT\r\nConnection: close\r\n\r\n<?xml version="1.0" encoding="UTF-8"?>\n<Error><Code>AccessDenied</Code><Message>Access Denied.</Message><Key>v1/status/buildinfo</Key><BucketName>api</BucketName><Resource>/api/v1/status/buildinfo</Resource><RequestId>18F163B85EA771D2</RequestId><HostId>dd9025bab4ad464b049177c95eb6ebf374d3b3fd1af9251148b658df7ac2e3e8</HostId></Error>'
+  - probe: redis-info
+    bytes: 103
+    data: 'HTTP/1.1 400 Bad Request\r\nContent-Type: text/plain; charset=utf-8\r\nConnection: close\r\n\r\n400 Bad Request'
+  - probe: memcached-version
+    bytes: 103
+    data: 'HTTP/1.1 400 Bad Request\r\nContent-Type: text/plain; charset=utf-8\r\nConnection: close\r\n\r\n400 Bad Request'
+  - probe: ldap-rootdse
+    bytes: 103
+    data: 'HTTP/1.1 400 Bad Request\r\nContent-Type: text/plain; charset=utf-8\r\nConnection: close\r\n\r\n400 Bad Request'
+  - probe: http-options
+    bytes: 108
+    data: 'HTTP/1.1 200 OK\r\nVary: Origin\r\nDate: Tue, 15 Dec 2026 09:36:36 GMT\r\nContent-Length: 0\r\nConnection: close\r\n\r\n'
+matches:
+  - probe: http-get
+    fingerprint_id: http-generic-server-header
+    product: MinIO
+    generic: true
+drafts:
+  - id: minio-draft-1
+    service: http
+    probe: http-get
+    match: <\?xml version="(\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: quay.io/minio/minio:latest@sha256:14cea493d9a34af32f524e538b8346cf79f3321eff8e708c1e2960462bd8936e
+      detail: draft from tools/observe; review before merging
+  - id: minio-draft-2
+    service: http
+    probe: http-get-version
+    match: <\?xml version="(\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: quay.io/minio/minio:latest@sha256:14cea493d9a34af32f524e538b8346cf79f3321eff8e708c1e2960462bd8936e
+      detail: draft from tools/observe; review before merging
+  - id: minio-draft-3
+    service: http
+    probe: http-get-api-health
+    match: <\?xml version="(\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: quay.io/minio/minio:latest@sha256:14cea493d9a34af32f524e538b8346cf79f3321eff8e708c1e2960462bd8936e
+      detail: draft from tools/observe; review before merging
+  - id: minio-draft-4
+    service: http
+    probe: http-get-api-version
+    match: <\?xml version="(\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: quay.io/minio/minio:latest@sha256:14cea493d9a34af32f524e538b8346cf79f3321eff8e708c1e2960462bd8936e
+      detail: draft from tools/observe; review before merging
+  - id: minio-draft-5
+    service: http
+    probe: http-get-api-v1-version
+    match: <\?xml version="(\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: quay.io/minio/minio:latest@sha256:14cea493d9a34af32f524e538b8346cf79f3321eff8e708c1e2960462bd8936e
+      detail: draft from tools/observe; review before merging
+  - id: minio-draft-6
+    service: http
+    probe: http-get-vault-health
+    match: <\?xml version="(\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: quay.io/minio/minio:latest@sha256:14cea493d9a34af32f524e538b8346cf79f3321eff8e708c1e2960462bd8936e
+      detail: draft from tools/observe; review before merging
+  - id: minio-draft-7
+    service: http
+    probe: http-get-consul-version
+    match: <\?xml version="(\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: quay.io/minio/minio:latest@sha256:14cea493d9a34af32f524e538b8346cf79f3321eff8e708c1e2960462bd8936e
+      detail: draft from tools/observe; review before merging
+  - id: minio-draft-8
+    service: http
+    probe: http-get-v2
+    match: <\?xml version="(\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: quay.io/minio/minio:latest@sha256:14cea493d9a34af32f524e538b8346cf79f3321eff8e708c1e2960462bd8936e
+      detail: draft from tools/observe; review before merging
+  - id: minio-draft-9
+    service: http
+    probe: http-get-juice-shop-version
+    match: <\?xml version="(\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: quay.io/minio/minio:latest@sha256:14cea493d9a34af32f524e538b8346cf79f3321eff8e708c1e2960462bd8936e
+      detail: draft from tools/observe; review before merging
+  - id: minio-draft-10
+    service: http
+    probe: http-get-prometheus-buildinfo
+    match: <\?xml version="(\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: quay.io/minio/minio:latest@sha256:14cea493d9a34af32f524e538b8346cf79f3321eff8e708c1e2960462bd8936e
+      detail: draft from tools/observe; review before merging
+  - id: minio-draft-11
+    service: redis
+    probe: redis-info
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: quay.io/minio/minio:latest@sha256:14cea493d9a34af32f524e538b8346cf79f3321eff8e708c1e2960462bd8936e
+      detail: draft from tools/observe; review before merging
+  - id: minio-draft-12
+    service: memcached
+    probe: memcached-version
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: quay.io/minio/minio:latest@sha256:14cea493d9a34af32f524e538b8346cf79f3321eff8e708c1e2960462bd8936e
+      detail: draft from tools/observe; review before merging
+  - id: minio-draft-20
+    service: ldap
+    probe: ldap-rootdse
+    match: ^HTTP/1\.1 400
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: quay.io/minio/minio:latest@sha256:14cea493d9a34af32f524e538b8346cf79f3321eff8e708c1e2960462bd8936e
+      detail: draft from tools/observe; review before merging
+  - id: minio-draft-23
+    service: http
+    probe: http-options
+    match: ^HTTP/1\.1 200
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: quay.io/minio/minio:latest@sha256:14cea493d9a34af32f524e538b8346cf79f3321eff8e708c1e2960462bd8936e
+      detail: draft from tools/observe; review before merging
