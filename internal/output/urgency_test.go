@@ -154,10 +154,7 @@ func TestWritersListInReportingOrder(t *testing.T) {
 	}
 	report := reportOf(rec)
 
-	var lines bytes.Buffer
-	if err := WriteReport(&lines, FormatJSONLines, report); err != nil {
-		t.Fatal(err)
-	}
+	lines := bytes.NewBuffer(renderLines(t, report))
 	var port Record
 	if err := json.Unmarshal(bytes.SplitN(lines.Bytes(), []byte("\n"), 2)[0], &port); err != nil {
 		t.Fatal(err)
@@ -278,15 +275,12 @@ func TestEveryListingFormatSaysHowManyMatched(t *testing.T) {
 	wantWrapped(t, text,
 		"Vulnerabilities (109 matched: 51 may apply to this service; 58 client-side or needing a module)",
 		"and 99 more, 56 of them client-side or needing a module; none of them is known to be exploited. "+
-			`The JSON lines and XML reports list 15 of the 109; scan with "--vuln-limit 0" for every one.`,
+			`The JSON lines, XML and HTML reports list 15 of the 109; scan with "--vuln-limit 0" for every one.`,
 		"Vulnerabilities: 109 matched (51 may apply to the services found; 58 client-side or needing a module), "+
 			"3 known to be exploited; 109 not confirmed by a test.",
 	)
 
-	var lines bytes.Buffer
-	if err := WriteReport(&lines, FormatJSONLines, report); err != nil {
-		t.Fatal(err)
-	}
+	lines := bytes.NewBuffer(renderLines(t, report))
 	var port Record
 	if err := json.Unmarshal(bytes.SplitN(lines.Bytes(), []byte("\n"), 2)[0], &port); err != nil {
 		t.Fatal(err)

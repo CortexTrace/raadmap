@@ -8,9 +8,19 @@ import (
 	"unicode/utf8"
 )
 
-// textOf renders a report as text with the given options.
+// wordingWidth is the width the tests of wording read the report at when
+// they ask for none. They hold what a line says, and at this width the
+// lines they quote are whole. Where the report breaks a line at its own
+// width is held by the golden files and by the tests that name a width.
+const wordingWidth = 100
+
+// textOf renders a report as text with the given options, at wordingWidth
+// when the options name no width.
 func textOf(t *testing.T, r Report, o TextOptions) string {
 	t.Helper()
+	if o.Width == 0 {
+		o.Width = wordingWidth
+	}
 	var buf bytes.Buffer
 	if err := WriteText(&buf, r, o); err != nil {
 		t.Fatal(err)
@@ -34,7 +44,7 @@ func TestTextReportSaysWhatTheTaskAsksFor(t *testing.T) {
 		"Scan report for localhost (127.0.0.1)",
 		"Host is up (0.42 ms median latency).",
 		"Reverse names: localhost, loopback.test",
-		"Not shown: 991 closed tcp ports (refused)",
+		"Not shown: 990 closed tcp ports (refused)",
 		"PORT      STATE     SERVICE   VERSION",
 		"22/tcp    open      ssh       OpenSSH 9.6p1 Debian 4 (protocol 2.0; Linux)",
 		"443/tcp   open      tls/http  Grafana 11.4.0",
@@ -50,12 +60,12 @@ func TestTextReportSaysWhatTheTaskAsksFor(t *testing.T) {
 		"CVE-2099-0001  critical  9.8  KNOWN EXPLOITED  likelihood 94.2%  version match, not confirmed",
 		"CVE-2099-0003  high  7.5  likelihood 31.0%  confirmed by a test",
 		"A version match is a lead to check, not a finding",
-		`Port 5000 is registered for "upnp"; that is a guess from the number, not an identification.`,
+		`Registered for: "upnp", a guess from port 5000, not an identification.`,
 		"docs/DATABASE.md",
 		"Note: Identification stopped when the time allowed for one port ran out (-port-budget)",
 		"Operating system: Debian, Linux (as the host's services state it; not measured)",
 		"Host did not answer: none of the 1000 ports tried accepted or refused a connection.",
-		"RaadMap done: 3 addresses scanned (2 up), 1000 ports each: 7 open, 1991 closed, 1002 filtered.",
+		"RaadMap done: 3 addresses scanned (2 up), 1000 ports each: 8 open, 1990 closed, 1002 filtered.",
 		"Elapsed: 12.34s",
 	)
 }
@@ -84,7 +94,7 @@ func TestTextDetailLevels(t *testing.T) {
 			t.Errorf("the brief report prints detail under a port: %q", section)
 		}
 	}
-	wantLines(t, brief, "22/tcp    open      ssh       OpenSSH 9.6p1 Debian 4 (protocol 2.0; Linux)", "Not shown: 991 closed")
+	wantLines(t, brief, "22/tcp    open      ssh       OpenSSH 9.6p1 Debian 4 (protocol 2.0; Linux)", "Not shown: 990 closed")
 
 	standard := textOf(t, fullReport(), TextOptions{})
 	full := textOf(t, fullReport(), TextOptions{Detail: DetailFull})
@@ -121,7 +131,7 @@ func TestTextCutsLongListsAndSaysSo(t *testing.T) {
 	ssh.VulnerabilitiesMatched, ssh.VulnerabilitiesScoped = 0, 0
 	standard := textOf(t, r, TextOptions{})
 	wantWrapped(t, standard, "and 23 more", "Vulnerabilities (64 matched: 63 may apply to this service; 1 client-side or needing a module)",
-		"and 54 more; none of them is known to be exploited. The JSON lines and XML reports list every one.")
+		"and 54 more; none of them is known to be exploited. The JSON lines, XML and HTML reports list every one.")
 	if !strings.Contains(standard, "CVE-2099-0004") {
 		t.Error("the cut must keep the highest-scored entry, whatever its scope")
 	}
@@ -147,8 +157,10 @@ func TestTextWrapsAtTheWidthAsked(t *testing.T) {
 	for _, width := range []int{60, 80, 100, 140} {
 		inDevices := false
 		for _, line := range strings.Split(textOf(t, fullReport(), TextOptions{Width: width}), "\n") {
-			// The rows of a table are never broken: neither a port's nor,
-			// from its title to the blank line after it, a device's.
+			// The rows of the table of devices are never broken, from its
+			// title to the blank line after it, and neither are the
+			// headings of a table of ports. A port's row is: its version
+			// continues under the VERSION column.
 			switch {
 			case line == devicesTitle:
 				inDevices = true
@@ -158,12 +170,36 @@ func TestTextWrapsAtTheWidthAsked(t *testing.T) {
 			// A single word longer than the room left (an identifier, an
 			// algorithm name) is never broken, so allow for the longest.
 			if over := utf8.RuneCountInString(line) - width; over > 0 && strings.Count(strings.TrimSpace(line), " ") > 1 &&
-				!strings.HasPrefix(line, "PORT") && !strings.Contains(line, "/tcp ") && !inDevices {
+				!strings.HasPrefix(line, "PORT") && !inDevices {
 				words := strings.Fields(line)
 				if last := words[len(words)-1]; utf8.RuneCountInString(last) < over {
 					t.Errorf("width %d: line of %d characters: %q", width, utf8.RuneCountInString(line), line)
 				}
 			}
+		}
+	}
+}
+
+// TestALongVersionContinuesUnderItsColumn checks the row of a port whose
+// version is wider than the report: the version is wrapped, each further
+// line starts under the VERSION column, and the columns before it are as
+// they are in every other row.
+func TestALongVersionContinuesUnderItsColumn(t *testing.T) {
+	r := Report{Records: []Record{
+		{Host: "127.0.0.1", IP: "127.0.0.1", Port: 22, Protocol: ProtocolTCP, State: StateOpen, Service: "ssh", Product: "OpenSSH"},
+		{Host: "127.0.0.1", IP: "127.0.0.1", Port: 25, Protocol: ProtocolTCP, State: StateOpen, Service: "smtp",
+			Product: "Postfix", Info: "host name mail.lab.test; message size limit 10240000 bytes; VRFY offered"},
+	}}
+	text := textOf(t, r, TextOptions{Width: 60, Detail: DetailBrief})
+	wantLines(t, text,
+		"PORT    STATE  SERVICE  VERSION\n"+
+			"22/tcp  open   ssh      OpenSSH\n"+
+			"25/tcp  open   smtp     Postfix (host name mail.lab.test;\n"+
+			"                        message size limit 10240000 bytes;\n"+
+			"                        VRFY offered)\n")
+	for _, line := range strings.Split(text, "\n") {
+		if utf8.RuneCountInString(line) > 60 {
+			t.Errorf("a line of %d characters in a report 60 wide: %q", utf8.RuneCountInString(line), line)
 		}
 	}
 }
@@ -229,8 +265,8 @@ func TestWrapQuotedKeepsEscapesWhole(t *testing.T) {
 }
 
 func TestWriteReportRefusesAnUnknownFormat(t *testing.T) {
-	err := WriteReport(new(bytes.Buffer), "html", Report{})
-	if err == nil || !strings.Contains(err.Error(), `"html" is not available`) || !strings.Contains(err.Error(), "text, jsonl, xml, grep") {
+	err := WriteReport(new(bytes.Buffer), "pdf", Report{})
+	if err == nil || !strings.Contains(err.Error(), `"pdf" is not available`) || !strings.Contains(err.Error(), "text, jsonl, xml, grep, html") {
 		t.Errorf("error = %v", err)
 	}
 }

@@ -1,0 +1,910 @@
+# converted-http-cookie: fingerprints converted from a permissively licensed collection
+# listed in THIRD_PARTY.md, as each entry's source records. tools/convert
+# makes this file; do not edit it by hand. RaadMap's own entries are tried
+# before these, so where both match an answer RaadMap's own wins.
+family: converted-http-cookie
+fingerprints:
+  - id: converted-http-cookie-cloudflare-load-balancer
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^__cfd?uid=
+    product: CloudFlare Load Balancer
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "CloudFlare web load balancer endpoint"
+  - id: converted-http-cookie-amazon-application-load-balancer
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^(AWSALB(?:TG)?(?:CORS)?)=
+    product: Amazon Application Load Balancer
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "Amazon Application Load Balancer"
+  - id: converted-http-cookie-amazon-elastic-load-balancer
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^(AWSELB(?:CORS)?)=
+    product: Amazon Elastic Load Balancer
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "Amazon Elastic Load Balancer"
+  - id: converted-http-cookie-php
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^(PHPSESSI(?:D|ON))=
+    product: PHP
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "PHP - http://www.php.net/ref.session"
+  - id: converted-http-cookie-microsoft-iis
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^(ASPSESSIONID[A-Z]+|ASP\.NET_SessionId|\.ASPXANONYMOUS)=
+    product: Microsoft IIS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "Microsoft IIS (ASP.NET)\n      http://msdn2.microsoft.com/en-us/library/ms953828.aspx\n      http://msdn2.microsoft.com/en-us/library/91ka2e6a.aspx"
+  - id: converted-http-cookie-adobe-coldfusion
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^(CFCLIENT_[^=]+|CFGLOBALS|CFID|CFTOKEN)=
+    product: Adobe ColdFusion
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "Adobe (Macromedia) ColdFusion uses various cookies"
+  - id: converted-http-cookie-array-networks-secure-access-gateway
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^ANsession\d+=(\S+);
+    product: Array Networks Secure Access Gateway
+    details:
+      - match: (?m)^ANsession\d+=(\S+);
+        text: device VPN
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "Array Networks Secure Access Gateway / SSL VPN"
+  - id: converted-http-cookie-apache-httpd
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^Apache=(\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3})\.[0-9]+(?:\.[0-9]+)?;
+    product: Apache httpd
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "Apache with session ID containing IP and timestamp (timestamp can be micros, millis or seconds)"
+  - id: converted-http-cookie-apache-httpd-2
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^Apache=[0-9a-z]{8}\.[0-9a-z]{13};
+    product: Apache httpd
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "Apache with opaque session ID"
+  - id: converted-http-cookie-apache-jserv
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^JServSessionIdroot=
+    product: Apache JServ
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "Apache JServ"
+  - id: converted-http-cookie-atg-dynamo
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^(ATG_SESSION_ID|DYN_USER_CONFIRM|DYN_USER_ID)=
+    product: ATG Dynamo
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "ATG Dynamo"
+  - id: converted-http-cookie-mozilla-bugzilla
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^Bugzilla_login_request_cookie=
+    product: Mozilla Bugzilla
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "Bugzilla"
+  - id: converted-http-cookie-bea-weblogic
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^WebLogicSession=
+    product: BEA WebLogic
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "BEA WebLogic (no timestamp)"
+  - id: converted-http-cookie-blue-coat-proxy
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^(BCSI-CS-[0-9A-Za-z]+)=
+    product: Blue Coat Proxy
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "BlueCoat Proxy"
+  - id: converted-http-cookie-cakephp
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^CAKEPHP=
+    product: CakePHP
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "CakePHP - http://www.cakephp.org/"
+  - id: converted-http-cookie-cisco-11000-series-content-service-switc
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^ARPT=([A-Z]+)([0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3})[A-Z]+
+    product: Cisco 11000 Series Content Service Switch
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "Cisco 11000 Series Content Service Switch (CSS)"
+  - id: converted-http-cookie-cisco-11000-series-content-service-switc-2
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^ARPT=
+    product: Cisco 11000 Series Content Service Switch
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "Cisco 11000 Series Content Service Switch (CSS) - catch all variant"
+  - id: converted-http-cookie-cisco-http
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^webvpn(?:c|context|_portal|Lang|login|SharePoint)?=
+    product: Cisco HTTP
+    os: Cisco Adaptive Security Appliance
+    details:
+      - match: (?m)^webvpn(?:c|context|_portal|Lang|login|SharePoint)?=
+        text: device Cisco Adaptive Security Appliance
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "Cisco ASA VPN"
+  - id: converted-http-cookie-citrix-application-protection-system-ent
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^st8id=
+    product: Citrix Application Protection System, Enterprise
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "Citrix Application Protection System, Enterprise - http://support.citrix.com/article/CTX109330"
+  - id: converted-http-cookie-citrix-netscaler
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^NSC_(?:AAAC|BASEURL|CERT|DLGE|EPAC|TASS|TEMP|TMA[APS]|PERS|USER)=
+    product: Citrix NetScaler
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "Citrix NetScaler"
+  - id: converted-http-cookie-pulse-connect-secure
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^DSSignInURL=/
+    product: Pulse Connect Secure
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "Pulse Secure VPN"
+  - id: converted-http-cookie-dokuwiki
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^DokuWiki=
+    product: Dokuwiki
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "Dokuwiki"
+  - id: converted-http-cookie-ektron-cms400-net
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^(EktGUID|ecm)=
+    product: Ektron CMS400.NET
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "Ektron CMS400.net"
+  - id: converted-http-cookie-atlassian-fisheye
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^FESESSIONID=
+    product: Atlassian Fisheye
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "Atlanssian's Fisheye"
+  - id: converted-http-cookie-atlassian-bitbucket
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^BITBUCKETSESSIONID=
+    product: Atlassian Bitbucket
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "Atlassian Bitbucket"
+  - id: converted-http-cookie-f5-big-ip-ltm
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)(?i)^(BIGipServer([^=]+))=
+    product: F5 BIG-IP LTM
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "F5 BIG-IP LTM - Server variant"
+  - id: converted-http-cookie-gogs
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^i_like_gogits=
+    product: Gogs
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "Gogs"
+  - id: converted-http-cookie-f5-big-ip-ltm-2
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^(BigIPCookie[^=]*)=
+    product: F5 BIG-IP LTM
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "F5 BIG-IP LTM"
+  - id: converted-http-cookie-flyspray
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^flyspray_project=
+    product: Flyspray
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "Flyspray"
+  - id: converted-http-cookie-gitea
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^i_like_gitea=
+    product: Gitea
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "Gitea"
+  - id: converted-http-cookie-gitlab
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^_gitlab_session=
+    product: GitLab
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "GitLab"
+  - id: converted-http-cookie-haproxy
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^SERVERID=([A-Za-z0-9\-_]+)
+    product: HAProxy
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "HAProxy - http://haproxy.1wt.eu/download/1.2/doc/architecture.txt"
+  - id: converted-http-cookie-ibm-tivoli-access-manager-for-e-business
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^(AMWEBJCT!([^!]+)!([^=]+))=
+    product: IBM Tivoli Access Manager for e-business WebSEAL
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "IBM Tivoli Access Manager for e-business WebSEAL\n      http://publib.boulder.ibm.com/infocenter/tivihelp/v2r1/index.jsp?topic=/com.ibm.itame.doc/am60_webseal_admin180.htm"
+  - id: converted-http-cookie-ibm-tivoli-access-manager-for-e-business-2
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^(PD-S-SESSION-ID|PD-H-SESSION-ID|PD_STATEFUL_[^=]+)=
+    product: IBM Tivoli Access Manager for e-business WebSEAL
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "IBM Tivoli Access Manager for e-business WebSeal\n      http://publib.boulder.ibm.com/infocenter/tivihelp/v2r1/index.jsp?topic=/com.ibm.itame.doc/am60_webseal_admin117.htm"
+  - id: converted-http-cookie-ibm-websphere-load-balancer
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^IBMCBR=
+    product: IBM WebSphere Load Balancer
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "IBM WebSphere Load Balancer"
+  - id: converted-http-cookie-joom-fish
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^(mbfcookie(?:\[lang\])?)=
+    product: Joom!Fish
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "Joom!Fish http://www.joomfish.net/"
+  - id: converted-http-cookie-mastodon
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^_mastodon_session=
+    product: Mastodon
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "Mastodon"
+  - id: converted-http-cookie-microsoft-commerce-server
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^(MSCSAuth|MSCSProfile)=
+    product: Microsoft Commerce Server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "Microsoft Commerce Server - http://msdn2.microsoft.com/en-us/library/ms953828.aspx"
+  - id: converted-http-cookie-nextcloud-server
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^(nc_sameSiteCookiestrict|nc_sameSiteCookielax|oc_sessionPassphrase)=
+    product: Nextcloud Server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "Nextcloud"
+  - id: converted-http-cookie-nortel-alteon-web-switch
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^AlteonP=
+    product: Nortel Alteon Web Switch
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "Nortel Alteon Web Switch"
+  - id: converted-http-cookie-observium
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^OBSID=
+    product: Observium
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "Observium"
+  - id: converted-http-cookie-fatwire-content-server
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^((?:SS_X_)?CSINTERSESSIONID)=
+    product: FatWire Content Server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "OpenMarket/FatWire Content Server (www.fatwire.com)"
+  - id: converted-http-cookie-oversee-webserver
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^parkinglot=
+    product: Oversee Webserver
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "Oversee Webserver"
+  - id: converted-http-cookie-phacility-phabricator
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^phsid=
+    product: Phacility Phabricator
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "Phabricator"
+  - id: converted-http-cookie-realmedia-openadstream
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^RMID=
+    product: RealMedia OpenAdStream
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "RealMedia OpenAdStream"
+  - id: converted-http-cookie-roxen-webserver
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^RoxenUserID=
+    product: Roxen WebServer
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "Roxen WebServer"
+  - id: converted-http-cookie-siebel-crm
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^_sn=
+    product: Siebel CRM
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "Siebel CRM"
+  - id: converted-http-cookie-sun-java-system-web-server
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^NSES40Session=
+    product: Sun Java System Web Server
+    version: "4.0"
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "Netscape Enterprise Server (subsequently iPlanet Web Server, Sun ONE Web Server, presently Sun Java System Web Server)"
+  - id: converted-http-cookie-redmine
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^_redmine_session=
+    product: Redmine
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "Redmine"
+  - id: converted-http-cookie-sage-x3-syracuse-web-server
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^(syracuse\.sid\.\d+)=
+    product: Sage X3 Syracuse Web Server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "Sage X3 Syracuse Web Server"
+  - id: converted-http-cookie-sun-java-system-application-server
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^(GX_SESSION_ID|JROUTE)=
+    product: Sun Java System Application Server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "Sun Java System Application Server (formerly iPlanet Application Server, Sun ONE Application Server)"
+  - id: converted-http-cookie-typo3-cms
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^fe_typo_user=
+    product: TYPO3 CMS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "TYPO3 CMS - http://typo3.com/"
+  - id: converted-http-cookie-unica-nettracker
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^SaneID=
+    product: Unica NetTracker
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "Unica NetTracker - http://netinsight.unica.com/Products/NetTracker.cfm"
+  - id: converted-http-cookie-google-urchin-tracking-module
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^(__utm[a-z])=
+    product: Google Urchin Tracking Module
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "Urchin Tracking Module - http://www.google.com/support/urchin45/bin/answer.py?answer=28307&topic=7425"
+  - id: converted-http-cookie-silver-peak-sd-wan-web-application
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)vxoaSessionID=
+    product: Silver Peak SD-WAN web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "Silver Peak Appliance"
+  - id: converted-http-cookie-vignette
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^(vgncontext|vgnvisitor|ssuid)=
+    product: Vignette
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "Vignette"
+  - id: converted-http-cookie-plain-black-webgui
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^wgSession=
+    product: Plain Black WebGUI
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "Plain Black WebGUI - http://www.plainblack.com/webgui"
+  - id: converted-http-cookie-webtrends
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^(WEBTRENDS_?ID)=
+    product: WebTrends
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "WebTrends"
+  - id: converted-http-cookie-zimbra-collaboration
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^(ZM_(?:TEST|LOGIN_CSRF)|ZA_(?:SKIN|TEST))=
+    product: Zimbra Collaboration
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "Zimbra Collaboration"
+  - id: converted-http-cookie-zope
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^_ZopeId=
+    product: Zope
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "Zope"
+  - id: converted-http-cookie-oracle-application-server-portal
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^portal=([0-9]+\.[0-9]+\.[0-9]+)
+    product: Oracle Application Server Portal
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "OracleAS Portal default cookie name - http://download.oracle.com/docs/cd/B14099_19/portal.1014/b19305/cg_app_f.htm"
+  - id: converted-http-cookie-hp-smh
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^Compaq-HMMD=[^;]+;
+    product: HP SMH
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "HP System Management Homepage (SMH)"
+  - id: converted-http-cookie-arachni
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)_arachni_webui_session=
+    product: Arachni
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "Arachni Security Scanner"
+  - id: converted-http-cookie-lime-technologies-unraid
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^unraid_
+    product: Lime Technologies Unraid
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "Unraid"
+  - id: converted-http-cookie-laravel
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^laravel_session=
+    product: Laravel
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "Laravel PHP web application framework"
+  - id: converted-http-cookie-phpmyadmin
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^phpMyAdmin=
+    product: phpMyAdmin
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "phpMyAdmin web interface for MySQL and MariaDB"
+  - id: converted-http-cookie-adminer
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^(adminer_(?:sid|key))=
+    product: Adminer
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "Adminer database management tool"
+  - id: converted-http-cookie-mongo-express
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^mongo-express=
+    product: mongo-express
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "mongo-express web-based MongoDB admin interface"
+  - id: converted-http-cookie-manageengine-admanager-plus
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^(JSESSIONIDADMP|admpcsrf)=
+    product: ManageEngine ADManager Plus
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "ManageEngine ADManager Plus"
+  - id: converted-http-cookie-manageengine-adaudit-plus
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^(JSESSIONIDADAP|adapcsrf)=
+    product: ManageEngine ADAudit Plus
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "ManageEngine ADAudit Plus"
+  - id: converted-http-cookie-manageengine-adselfservice-plus
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^(JSESSIONIDADSSP|adscsrf)=
+    product: ManageEngine ADSelfService Plus
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "ManageEngine ADSelfService Plus"
+  - id: converted-http-cookie-manageengine-ad360
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^ad360csrf=
+    product: ManageEngine AD360
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "ManageEngine Active Directory 360 (AD360)"
+  - id: converted-http-cookie-manageengine-analytics-plus
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^ZROPJSESSIONID=
+    product: ManageEngine Analytics Plus
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "ManageEngine Analytics Plus"
+  - id: converted-http-cookie-dotcms
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^(dmid|opvc|sitevisitscookie)=
+    product: dotCMS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "dotCMS Content Management Platform"
+  - id: converted-http-cookie-qdpm
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^qdPM8=
+    product: qdPM
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "qdPM - project management tool"
+  - id: converted-http-cookie-mgt-commerce-gmbh-cloudpanel
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^cloudpanel=
+    product: MGT-COMMERCE GmbH CloudPanel
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "CloudPanel - server control panel"
+  - id: converted-http-cookie-control-web-panel
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^cwpsrv-[0-9a-f]{32}=
+    product: Control Web Panel
+    os: Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "Control Web Panel (CWP) (formerly CentOS Web Panel) - web hosting control panel"
+  - id: converted-http-cookie-filerun
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^FileRunSID=
+    product: FileRun
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "FileRun - self-hosted Google Drive alternative"
+  - id: converted-http-cookie-progress-moveit-transfer
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^(DMZCookieTest|MIDMZLang|siLockLongTermInstID)=
+    product: Progress MOVEit Transfer
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "Progress MOVEit Transfer (formerly MOVEit DMZ, MOVEit File Transfer)"
+  - id: converted-http-cookie-roundcube-webmail
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^roundcube_sessid=
+    product: Roundcube Webmail
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "Roundcube Webmail"
+  - id: converted-http-cookie-n-able-n-central
+    service: http
+    probe: http-get
+    part: header:Set-Cookie
+    layer: application
+    match: (?m)^ncentral_version=(\d+\.\d+\.\d+\.\d+)
+    product: N-able N-central
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_cookies.xml, "N-able N-central"

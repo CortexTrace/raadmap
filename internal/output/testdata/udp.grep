@@ -1,0 +1,6 @@
+# RaadMap 0.1.0-dev scan started Tue Dec 15 07:20:00 2026 as: raadmap -sU -sT -p T:53,80,U:top100 127.0.0.1 127.0.0.2
+Host: 127.0.0.1 ()	Status: Up
+Host: 127.0.0.1 ()	Ports: 53/open/tcp//dns//CoreDNS 1.12.0/, 53/open/udp//dns//CoreDNS 1.12.0/, 69/closed/udp//tftp?///, 161/open|filtered/udp//snmp?///, 500/filtered/udp//isakmp?///	Ignored State: closed (1)	Ignored UDP State: closed (96)
+Host: 127.0.0.2 ()	Status: Down
+Host: 127.0.0.2 ()	Ignored State: filtered (2)	Ignored UDP State: open|filtered (100)
+# RaadMap done at Tue Dec 15 07:20:12 2026 -- 2 addresses (1 up) scanned in 12.34 seconds

@@ -1,0 +1,3062 @@
+# Product identifiers of the converted fingerprints.
+#
+# Every product a db/converted-*.yaml file reports has a row here, in the
+# layout of db/cpe.yaml. An identifier is the one the converted collection
+# itself gives for the product; it was not checked against the dictionary
+# the way the rows of db/cpe.yaml were. A product RaadMap's own table
+# already lists is not repeated here: the converted entry reports it under
+# the own table's name. tools/convert makes this file; do not edit it by
+# hand.
+dictionary:
+  name: Identifiers given by the converted collections
+  url: https://github.com/CortexTrace/raadmap/blob/main/THIRD_PARTY.md
+  checked: "2026-12-17"
+products:
+  - product: $1 $2 web application
+    none: the name is text the service sends
+  - product: $1 EmWeb
+    none: the name is text the service sends
+  - product: $1 FTP server
+    none: the name is text the service sends
+  - product: $1 IntelliSlot Web Card web application
+    none: the name is text the service sends
+  - product: $1 SNMP agent
+    none: the name is text the service sends
+  - product: $1 telnet server
+    none: the name is text the service sends
+  - product: $2 SNMP agent
+    none: the name is text the service sends
+  - product: $3 bsnmpd
+    none: the name is text the service sends
+  - product: $3 SNMP agent
+    none: the name is text the service sends
+  - product: $4 SNMP agent
+    none: the name is text the service sends
+  - product: $5 $6 telnet server
+    none: the name is text the service sends
+  - product: 2N Telekomunikace IP Camera TLS server
+    none: the converted collection gives no identifier
+  - product: 3Com $1 SNMP agent
+    none: the name is text the service sends
+  - product: 3Com HiPer Access Router Card SNMP agent
+    none: the converted collection gives no identifier
+  - product: 3Com SuperStack 3 Firewall SNMP agent
+    none: the converted collection gives no identifier
+  - product: 3Com SuperStack 3 SNMP agent
+    none: the converted collection gives no identifier
+  - product: 3Com SuperStack II SNMP agent
+    none: the converted collection gives no identifier
+  - product: 3Com Switch web application
+    none: the converted collection gives no identifier
+  - product: 3Com WX NOS SSH
+    none: the converted collection gives no identifier
+  - product: 3CX Web Server
+    cpe:
+      - a:3cx:3cx_web_server
+  - product: A.K.I Software PMail Server
+    none: the converted collection gives no identifier
+  - product: Aastra $1 SIP server
+    none: the name is text the service sends
+  - product: Accelerated Technology Nucleus SNMP Agent
+    none: the converted collection gives no identifier
+  - product: ACME micro_httpd
+    cpe:
+      - a:acme:micro_httpd
+  - product: ACME mini_httpd
+    cpe:
+      - a:acme:mini_httpd
+  - product: ACME thttpd
+    cpe:
+      - a:acme:thttpd
+  - product: ACT Security IP Camera telnet server
+    none: the converted collection gives no identifier
+  - product: Adaptec ASM
+    none: the converted collection gives no identifier
+  - product: ADB-4820CD telnet server
+    none: the converted collection gives no identifier
+  - product: ADC iScale
+    none: the converted collection gives no identifier
+  - product: AdminDroid Office 365 Reporter
+    none: the converted collection gives no identifier
+  - product: Adminer
+    cpe:
+      - a:adminer:adminer
+  - product: Adobe ColdFusion
+    cpe:
+      - a:adobe:coldfusion
+  - product: ADSL Modem web application
+    none: the converted collection gives no identifier
+  - product: ADTRAN $1 web application
+    none: the name is text the service sends
+  - product: Adtran NetVanta
+    none: the converted collection gives no identifier
+  - product: Adtran Netvanta RomCliSecure SSH
+    none: the converted collection gives no identifier
+  - product: ADTRAN Router TLS server
+    none: the converted collection gives no identifier
+  - product: Advanced Web Server
+    none: the converted collection gives no identifier
+  - product: Aerohive Access Point TLS server
+    none: the converted collection gives no identifier
+  - product: Aerohive WAP web application
+    none: the converted collection gives no identifier
+  - product: Agilent 33220A Waveform Generator web application
+    none: the converted collection gives no identifier
+  - product: Agilent 53230A Frequency Counter web application
+    none: the converted collection gives no identifier
+  - product: Agilent E5810 Gateway Device web application
+    none: the converted collection gives no identifier
+  - product: Agilent License Manager
+    none: the converted collection gives no identifier
+  - product: Agilent N5172B Signal Generator web application
+    none: the converted collection gives no identifier
+  - product: AIOHTTP
+    cpe:
+      - a:aiohttp_project:aiohttp
+  - product: Aircookie WLED
+    none: the converted collection gives no identifier
+  - product: AirDefense Sensor TLS server
+    none: the converted collection gives no identifier
+  - product: AirMagnet SmartEdge Sensor TLS server
+    none: the converted collection gives no identifier
+  - product: Airties $1 telnet server
+    none: the name is text the service sends
+  - product: Akamai AnswerX
+    none: the converted collection gives no identifier
+  - product: Akamai GHost
+    cpe:
+      - a:akamai:akamaighost
+  - product: ALCATEL $2 FTP server
+    none: the name is text the service sends
+  - product: ALCATEL $3 telnet server
+    none: the name is text the service sends
+  - product: Alentis Electronics NetPing web application
+    none: the converted collection gives no identifier
+  - product: Algo $1 SIP server
+    none: the name is text the service sends
+  - product: Alibaba Object Storage Service
+    none: the converted collection gives no identifier
+  - product: Allegro Software RomPager
+    none: the converted collection gives no identifier
+  - product: Allegro Software RomSShell
+    none: the converted collection gives no identifier
+  - product: AllegroSoft RomSShell SSH
+    none: the converted collection gives no identifier
+  - product: Allen-Bradley $1 web application
+    none: the name is text the service sends
+  - product: Allworx $1 SNMP agent
+    none: the name is text the service sends
+  - product: Alpha Technologies Novus UPS telnet server
+    none: the converted collection gives no identifier
+  - product: Alpha Technologies Novus UPS web application
+    none: the converted collection gives no identifier
+  - product: Alt-N MDaemon
+    cpe:
+      - a:altn:mdaemon
+  - product: ALU DNS
+    none: the converted collection gives no identifier
+  - product: AMAG Technology Symmetry EN-2DBC web application
+    none: the converted collection gives no identifier
+  - product: Amazon Application Load Balancer
+    none: the converted collection gives no identifier
+  - product: Amazon Aurora MySQL
+    cpe:
+      - a:amazon:aurora_mysql
+  - product: Amazon CloudFront Load Balancer
+    cpe:
+      - a:amazon:amazon_cloudfront
+  - product: Amazon Drive
+    none: the converted collection gives no identifier
+  - product: Amazon Elastic Load Balancer
+    none: the converted collection gives no identifier
+  - product: Amazon Elastic Load Balancing
+    cpe:
+      - a:amazon:elastic_load_balancing
+  - product: Amazon FTP Server
+    none: the converted collection gives no identifier
+  - product: Amazon OpenSearch
+    cpe:
+      - a:amazon:opensearch
+  - product: Amazon S3
+    cpe:
+      - a:amazon:amazon_simple_storage_service
+  - product: Amazon SimpleDB
+    none: the converted collection gives no identifier
+  - product: Amazon Snowball
+    none: the converted collection gives no identifier
+  - product: AMI MegaRAC TLS server
+    none: the converted collection gives no identifier
+  - product: AMTDatasouth Fastmark M5 FTP server
+    none: the converted collection gives no identifier
+  - product: AnalogX Proxy
+    cpe:
+      - a:analogx:proxy
+  - product: Android Debug Database
+    none: the converted collection gives no identifier
+  - product: ANNKE IP Camera web server
+    none: the converted collection gives no identifier
+  - product: AnyBus CC EtherNet/IP web application
+    none: the converted collection gives no identifier
+  - product: Apache ActiveMQ
+    cpe:
+      - a:apache:activemq
+  - product: Apache Airflow
+    cpe:
+      - a:apache:airflow
+  - product: Apache APISIX
+    none: the converted collection gives no identifier
+  - product: Apache Druid
+    cpe:
+      - a:apache:druid
+  - product: Apache Flink
+    cpe:
+      - a:apache:flink
+  - product: Apache James
+    cpe:
+      - a:apache:james
+  - product: Apache JServ
+    none: the converted collection gives no identifier
+  - product: Apache Nexus Repository Manager
+    none: the converted collection gives no identifier
+  - product: Apache Solr
+    cpe:
+      - a:apache:solr
+  - product: Apache Spark
+    cpe:
+      - a:apache:spark
+  - product: Apache Superset
+    cpe:
+      - a:apache:superset
+  - product: APC AOS
+    none: the converted collection gives no identifier
+  - product: APC AOS cryptlib SSH
+    none: the converted collection gives no identifier
+  - product: APC ConnectUPS Web Card web application
+    none: the converted collection gives no identifier
+  - product: APC FTP
+    none: the converted collection gives no identifier
+  - product: APC HTTP
+    none: the converted collection gives no identifier
+  - product: APC Power Device TLS server
+    none: the converted collection gives no identifier
+  - product: APC UPS telnet server
+    none: the converted collection gives no identifier
+  - product: APC UPS web application
+    none: the converted collection gives no identifier
+  - product: Apple AirTunes
+    none: the converted collection gives no identifier
+  - product: Apple CUPS
+    cpe:
+      - a:apple:cups
+  - product: Apple Open Directory
+    none: the converted collection gives no identifier
+  - product: AppleShare IP Mail Server
+    none: the converted collection gives no identifier
+  - product: Aprelium Technologies Abyss Web Server X1
+    cpe:
+      - a:aprelium:abyss_web_server_x1
+  - product: Aprelium Technologies Abyss Web Server X2
+    none: the converted collection gives no identifier
+  - product: Aptinex $1 Relay Controller web application
+    none: the name is text the service sends
+  - product: Arachni
+    none: the converted collection gives no identifier
+  - product: Araknis Networks $2 TLS server
+    none: the name is text the service sends
+  - product: Arescom WAP telnet server
+    none: the converted collection gives no identifier
+  - product: ArGoSoft Mail Server
+    cpe:
+      - a:argosoft:mail_server
+  - product: Array Networks Secure Access Gateway
+    none: the converted collection gives no identifier
+  - product: Array Networks SmartDNS
+    none: the converted collection gives no identifier
+  - product: Array Networks SSH server
+    none: the converted collection gives no identifier
+  - product: Array Networks web server
+    none: the converted collection gives no identifier
+  - product: ARRIS
+    none: the converted collection gives no identifier
+  - product: ARRIS 2wire
+    none: the converted collection gives no identifier
+  - product: ARRIS Net-DK Web Server
+    none: the converted collection gives no identifier
+  - product: Aruba Networks $2 SNMP agent
+    none: the name is text the service sends
+  - product: Aruba Networks Captive Portal TLS server
+    none: the converted collection gives no identifier
+  - product: Aruba Networks ClearPass Policy Manager
+    cpe:
+      - a:arubanetworks:clearpass_policy_manager
+  - product: Aspen
+    cpe:
+      - a:aspen:aspen
+  - product: Asterisk PBX
+    none: the converted collection gives no identifier
+  - product: Asus $1 FTP server
+    none: the name is text the service sends
+  - product: Asus $1 telnet server
+    none: the name is text the service sends
+  - product: Asus Device web application
+    none: the converted collection gives no identifier
+  - product: ASUS Nexus Player TLS server
+    none: the converted collection gives no identifier
+  - product: Asus WAP web application
+    none: the converted collection gives no identifier
+  - product: ATEN $1 web application
+    none: the name is text the service sends
+  - product: ATG Dynamo
+    none: the converted collection gives no identifier
+  - product: Atlassian Bitbucket
+    cpe:
+      - a:atlassian:bitbucket
+  - product: Atlassian Confluence
+    cpe:
+      - a:atlassian:confluence_server
+  - product: Atlassian Fisheye
+    cpe:
+      - a:atlassian:fisheye
+  - product: Atlassian Jira
+    cpe:
+      - a:atlassian:jira
+  - product: Atrium Software MERCUR
+    none: the converted collection gives no identifier
+  - product: ATT VPN Gateway TLS server
+    none: the converted collection gives no identifier
+  - product: ATT VPN Gateway web application
+    none: the converted collection gives no identifier
+  - product: Attachmate Reflection
+    none: the converted collection gives no identifier
+  - product: Attachmate Reflection for Secure IT
+    cpe:
+      - a:attachmate:reflection_for_secure_it
+  - product: Attivio Active Intelligence Engine
+    none: the converted collection gives no identifier
+  - product: AudioCodes $1 SIP server
+    none: the name is text the service sends
+  - product: Avaya Aura Communication Manager
+    cpe:
+      - a:avaya:aura_communication_manager
+  - product: Avaya CU360 TLS server
+    none: the converted collection gives no identifier
+  - product: Avigilon $1 TLS server
+    none: the name is text the service sends
+  - product: Avigilon IP Camera RTSP server
+    none: the converted collection gives no identifier
+  - product: Avleen Vig bashttpd
+    none: the converted collection gives no identifier
+  - product: AVM $1 FTP server
+    none: the name is text the service sends
+  - product: AVM $1 SIP server
+    none: the name is text the service sends
+  - product: AVM Powerline web application
+    none: the converted collection gives no identifier
+  - product: AVM SIP server
+    none: the converted collection gives no identifier
+  - product: AVM WAP web application
+    none: the converted collection gives no identifier
+  - product: AVM WLAN Repeater web application
+    none: the converted collection gives no identifier
+  - product: Avocent AutoView $1 web application
+    none: the name is text the service sends
+  - product: Avocent DSView
+    cpe:
+      - a:avocent:dsview
+  - product: Avocent KVM TLS server
+    none: the converted collection gives no identifier
+  - product: Avocent Mergepoint TLS server
+    none: the converted collection gives no identifier
+  - product: AVT Ethernet Relay Module web application
+    none: the converted collection gives no identifier
+  - product: AVTECH Device Manager
+    none: the converted collection gives no identifier
+  - product: AVTECH HTTPD
+    none: the converted collection gives no identifier
+  - product: AVTECH Room Alert $1 web application
+    none: the name is text the service sends
+  - product: AVTECH TemPageR $1 web application
+    none: the name is text the service sends
+  - product: AWS SFTP Service
+    none: the converted collection gives no identifier
+  - product: Axigen Mail
+    none: the converted collection gives no identifier
+  - product: Axis $1 FTP server
+    none: the name is text the service sends
+  - product: Axis $1 SIP server
+    none: the name is text the service sends
+  - product: AXIS IP Camera TLS server
+    none: the converted collection gives no identifier
+  - product: AXIS IP Camera web application
+    none: the converted collection gives no identifier
+  - product: Axonius Asset Management TLS server
+    none: the converted collection gives no identifier
+  - product: Axonius Asset Management web application
+    none: the converted collection gives no identifier
+  - product: axTLS
+    cpe:
+      - a:axtls_project:axtls
+  - product: Axway SecureTransport
+    cpe:
+      - a:axway:securetransport
+  - product: Azul Systems Zing Vision
+    none: the converted collection gives no identifier
+  - product: Ballerina
+    cpe:
+      - a:ballerina:ballerina
+  - product: Bandura Labs PoliWall TLS server
+    none: the converted collection gives no identifier
+  - product: Bangteng Kangle
+    none: the converted collection gives no identifier
+  - product: Barco ClickShare TLS server
+    none: the converted collection gives no identifier
+  - product: Barco ClickShare web application
+    none: the converted collection gives no identifier
+  - product: Barix Instreamer web application
+    none: the converted collection gives no identifier
+  - product: Barracuda Email Security Gateway
+    none: the converted collection gives no identifier
+  - product: Baxter SIGMA Spectrum Infusion System telnet server
+    none: the converted collection gives no identifier
+  - product: BEA WebLogic
+    cpe:
+      - a:bea:weblogic_server
+  - product: Bftpd
+    cpe:
+      - a:bftpd_project:bftpd
+  - product: Bigfoot Email Tools
+    none: the converted collection gives no identifier
+  - product: Bird Home Automation Device TLS server
+    none: the converted collection gives no identifier
+  - product: Bitvise WinSSHD
+    none: the converted collection gives no identifier
+  - product: Bitwarden Server
+    cpe:
+      - a:bitwarden:server
+  - product: BlackBox web application
+    none: the converted collection gives no identifier
+  - product: Blue Coat NetCache
+    none: the converted collection gives no identifier
+  - product: Blue Coat Proxy
+    none: the converted collection gives no identifier
+  - product: BlueCat Network Appliance web server
+    none: the converted collection gives no identifier
+  - product: BlueCoat Telnet Proxy
+    none: the converted collection gives no identifier
+  - product: Boa
+    cpe:
+      - a:boa:boa
+  - product: Bobcat Helium Miner web application
+    none: the converted collection gives no identifier
+  - product: Bomgar Support Appliance web application
+    none: the converted collection gives no identifier
+  - product: Bosch $1 telnet server
+    none: the name is text the service sends
+  - product: Bosch Alarm Panel web application
+    none: the converted collection gives no identifier
+  - product: Bosch AutoDome TLS server
+    none: the converted collection gives no identifier
+  - product: Bosch AutoDome web application
+    none: the converted collection gives no identifier
+  - product: Bosch DVR web server
+    none: the converted collection gives no identifier
+  - product: Bosch TLS server
+    none: the converted collection gives no identifier
+  - product: Bose Network Audio web application
+    none: the converted collection gives no identifier
+  - product: BrightSign Digital Signage Player web application
+    none: the converted collection gives no identifier
+  - product: Broadband Router telnet server
+    none: the converted collection gives no identifier
+  - product: Broadband Router web application
+    none: the converted collection gives no identifier
+  - product: Broadcom Management Service
+    none: the converted collection gives no identifier
+  - product: Brocade $1 SNMP agent
+    none: the name is text the service sends
+  - product: Brocade $2 SNMP agent
+    none: the name is text the service sends
+  - product: Brocade SNMP agent
+    none: the converted collection gives no identifier
+  - product: Brocade Switch SNMP agent
+    none: the converted collection gives no identifier
+  - product: Brocade Virtual Traffic Manager web application
+    none: the converted collection gives no identifier
+  - product: Brother $1 web application
+    none: the name is text the service sends
+  - product: BT IntraStore
+    none: the converted collection gives no identifier
+  - product: Buffalo Print Server telnet server
+    none: the converted collection gives no identifier
+  - product: CA Management Agent
+    none: the converted collection gives no identifier
+  - product: Cacti
+    cpe:
+      - a:cacti:cacti
+  - product: CakePHP
+    none: the converted collection gives no identifier
+  - product: Calient Photonic Switch web application
+    none: the converted collection gives no identifier
+  - product: Calnex Paragon-100G web application
+    none: the converted collection gives no identifier
+  - product: Cambium Networks $1 TLS server
+    none: the name is text the service sends
+  - product: Cambium Networks WLAN AP TLS server
+    none: the converted collection gives no identifier
+  - product: Canon $1 TLS server
+    none: the name is text the service sends
+  - product: Canon $1 web application
+    none: the name is text the service sends
+  - product: Canon HTTP
+    none: the converted collection gives no identifier
+  - product: Canon Printer TLS server
+    none: the converted collection gives no identifier
+  - product: Canon ScanFront TLS server
+    none: the converted collection gives no identifier
+  - product: Carnegie Mellon University Cyrus IMAP
+    cpe:
+      - a:cmu:cyrus_imap_server
+  - product: Carnegie Mellon University Cyrus POP
+    none: the converted collection gives no identifier
+  - product: Caucho Resin
+    cpe:
+      - a:caucho:resin
+  - product: CDVI Access Control web application
+    none: the converted collection gives no identifier
+  - product: Celery Flower
+    none: the converted collection gives no identifier
+  - product: Cellopoint E-mail Firewall
+    none: the converted collection gives no identifier
+  - product: Ceph Dashboard
+    none: the converted collection gives no identifier
+  - product: Cerberus FTP Server SSH
+    none: the converted collection gives no identifier
+  - product: Cesanta Mongoose
+    cpe:
+      - a:cesanta:mongoose
+  - product: Chainpoint Node
+    none: the converted collection gives no identifier
+  - product: Check Point DNS
+    none: the converted collection gives no identifier
+  - product: Check Point Firewall-1
+    cpe:
+      - a:checkpoint:firewall-1
+  - product: Cherokee
+    cpe:
+      - a:cherokee-project:cherokee
+  - product: CherryPy
+    cpe:
+      - a:cherrypy:cherrypy
+  - product: Cisco $1 SIP server
+    none: the name is text the service sends
+  - product: Cisco $1 SNMP agent
+    none: the name is text the service sends
+  - product: Cisco $1 TLS server
+    none: the name is text the service sends
+  - product: Cisco $1 web application
+    none: the name is text the service sends
+  - product: Cisco $2 SNMP agent
+    none: the name is text the service sends
+  - product: Cisco $2 TLS server
+    none: the name is text the service sends
+  - product: Cisco 11000 Series Content Service Switch
+    none: the converted collection gives no identifier
+  - product: Cisco Adaptive Security Appliance SNMP agent
+    none: the converted collection gives no identifier
+  - product: Cisco Adaptive Security Appliance TLS server
+    none: the converted collection gives no identifier
+  - product: Cisco APIC
+    cpe:
+      - a:cisco:application_policy_infrastructure_controller
+  - product: Cisco AppDynamics web application
+    none: the converted collection gives no identifier
+  - product: Cisco ASDM
+    none: the converted collection gives no identifier
+  - product: Cisco ATA $1 SIP server
+    none: the name is text the service sends
+  - product: Cisco Catalyst 1900 telnet server
+    none: the converted collection gives no identifier
+  - product: Cisco Catalyst web application
+    none: the converted collection gives no identifier
+  - product: Cisco CP SIP server
+    none: the converted collection gives no identifier
+  - product: Cisco Crosswork SON Appliance web application
+    none: the converted collection gives no identifier
+  - product: Cisco DNA Center web application
+    none: the converted collection gives no identifier
+  - product: Cisco Expressway
+    cpe:
+      - a:cisco:expressway
+  - product: Cisco Firepower TLS server
+    none: the converted collection gives no identifier
+  - product: Cisco FTP server
+    none: the converted collection gives no identifier
+  - product: Cisco HTTP
+    none: the converted collection gives no identifier
+  - product: Cisco IMC TLS server
+    none: the converted collection gives no identifier
+  - product: Cisco IMC web application
+    none: the converted collection gives no identifier
+  - product: Cisco Internet Phone Adapter SIP server
+    none: the converted collection gives no identifier
+  - product: Cisco IOS
+    none: the converted collection gives no identifier
+  - product: Cisco IOS/PIX sshd
+    none: the converted collection gives no identifier
+  - product: Cisco IP Camera web application
+    none: the converted collection gives no identifier
+  - product: Cisco MDS 9000 web application
+    none: the converted collection gives no identifier
+  - product: Cisco MediaSense
+    cpe:
+      - a:cisco:mediasense
+  - product: Cisco Meeting Management web application
+    none: the converted collection gives no identifier
+  - product: Cisco NAM SNMP agent
+    none: the converted collection gives no identifier
+  - product: Cisco NFVIS web application
+    none: the converted collection gives no identifier
+  - product: Cisco Prime Collaboration Manager TLS server
+    none: the converted collection gives no identifier
+  - product: Cisco Router SNMP agent
+    none: the converted collection gives no identifier
+  - product: Cisco Router telnet server
+    none: the converted collection gives no identifier
+  - product: Cisco Router TLS server
+    none: the converted collection gives no identifier
+  - product: Cisco SNMP agent
+    none: the converted collection gives no identifier
+  - product: Cisco SPA SIP server
+    none: the converted collection gives no identifier
+  - product: Cisco SPA112 SIP server
+    none: the converted collection gives no identifier
+  - product: Cisco SPA122 SIP server
+    none: the converted collection gives no identifier
+  - product: Cisco SRP SIP server
+    none: the converted collection gives no identifier
+  - product: Cisco SSH
+    none: the converted collection gives no identifier
+  - product: Cisco Stealthwatch web application
+    none: the converted collection gives no identifier
+  - product: Cisco TelePresence MCU web application
+    none: the converted collection gives no identifier
+  - product: Cisco TelePresence TLS server
+    none: the converted collection gives no identifier
+  - product: Cisco telnet server
+    none: the converted collection gives no identifier
+  - product: Cisco UCS Manager web application
+    none: the converted collection gives no identifier
+  - product: Cisco Unified SIP Phone $1 SIP server
+    none: the name is text the service sends
+  - product: Cisco VBrick Rev web application
+    none: the converted collection gives no identifier
+  - product: Cisco Video Conferencing SNMP agent
+    none: the converted collection gives no identifier
+  - product: Cisco vManage web application
+    none: the converted collection gives no identifier
+  - product: Cisco VoIP TLS server
+    none: the converted collection gives no identifier
+  - product: Cisco VoIP web application
+    none: the converted collection gives no identifier
+  - product: Cisco web application
+    none: the converted collection gives no identifier
+  - product: Cisco Wireless LAN Controller TLS server
+    none: the converted collection gives no identifier
+  - product: Cisco Wireless LAN Controller web application
+    none: the converted collection gives no identifier
+  - product: Cisco Wireless Router SIP server
+    none: the converted collection gives no identifier
+  - product: Citrix Application Protection System, Enterprise
+    none: the converted collection gives no identifier
+  - product: Citrix NetScaler
+    cpe:
+      - a:citrix:netscaler
+  - product: Citrix NetScaler Gateway
+    cpe:
+      - a:citrix:netscaler_gateway
+  - product: Citrix NetScaler Insight Center
+    none: the converted collection gives no identifier
+  - product: Citrix NetScaler SDX Gateway
+    none: the converted collection gives no identifier
+  - product: Citrix STUN Server
+    none: the converted collection gives no identifier
+  - product: Citrix Web PN Server
+    none: the converted collection gives no identifier
+  - product: Citrix XenServer
+    cpe:
+      - a:citrix:xenserver
+  - product: CleanBrowsing DNS
+    none: the converted collection gives no identifier
+  - product: Clearswift MAILsweeper
+    none: the converted collection gives no identifier
+  - product: Cleo $1
+    none: the name is text the service sends
+  - product: Clipcomm KWS-1043N telnet server
+    none: the converted collection gives no identifier
+  - product: Cloudera SmartSense Tool
+    none: the converted collection gives no identifier
+  - product: CloudFlare Load Balancer
+    cpe:
+      - a:cloudflare:load_balancing
+  - product: CockroachDB
+    none: the converted collection gives no identifier
+  - product: Comcast Xfinity Broadband Router web server
+    none: the converted collection gives no identifier
+  - product: Communigate Pro
+    cpe:
+      - a:communigate:communigate_pro
+  - product: ConnectWise Control
+    cpe:
+      - a:connectwise:control
+  - product: ConnectWise R1Soft Server Backup Manager
+    none: the converted collection gives no identifier
+  - product: Control Solutions $1 telnet server
+    none: the name is text the service sends
+  - product: Control Web Panel
+    cpe:
+      - a:control-webpanel:webpanel
+  - product: CoreFTP SSH
+    none: the converted collection gives no identifier
+  - product: Couchbase Server
+    cpe:
+      - a:couchbase:couchbase_server
+  - product: Couchbase Sync Gateway
+    cpe:
+      - a:couchbase:sync_gateway
+  - product: Covenant
+    none: the converted collection gives no identifier
+  - product: cPanel
+    cpe:
+      - a:cpanel:cpanel
+  - product: cPanel Service Daemon
+    cpe:
+      - a:cpanel:cpanel
+  - product: cPanel WHM
+    cpe:
+      - a:cpanel:whm
+  - product: Cradlepoint HTTP
+    none: the converted collection gives no identifier
+  - product: Crestron $1 SNMP agent
+    none: the name is text the service sends
+  - product: Crestron $1 TLS server
+    none: the name is text the service sends
+  - product: Crestron $1 web application
+    none: the name is text the service sends
+  - product: Crestron Mercury SIP server
+    none: the converted collection gives no identifier
+  - product: Crestron Mercury TLS server
+    none: the converted collection gives no identifier
+  - product: Crestron Video Conferencing TLS server
+    none: the converted collection gives no identifier
+  - product: Crestron Video Conferencing web application
+    none: the converted collection gives no identifier
+  - product: Crestron Video Conferencing web server
+    none: the converted collection gives no identifier
+  - product: Critical Path Messaging Server
+    none: the converted collection gives no identifier
+  - product: CrowCPP Crow
+    cpe:
+      - a:crowcpp:crow
+  - product: CrushFTP Web Interface
+    cpe:
+      - a:crushftp:crushftp
+  - product: CSM Internet Mail Scanner
+    none: the converted collection gives no identifier
+  - product: Cyberoam Appliance TLS server
+    none: the converted collection gives no identifier
+  - product: CyberPower Power Device FTP server
+    none: the converted collection gives no identifier
+  - product: cz.nic Knot DNS
+    cpe:
+      - a:knot-dns:knot_dns
+  - product: D-Link $1 web application
+    none: the name is text the service sends
+  - product: D-Link $1 web server
+    none: the name is text the service sends
+  - product: D-Link alphapd
+    none: the converted collection gives no identifier
+  - product: D-Link DCS-825L TLS server
+    none: the converted collection gives no identifier
+  - product: D-Link ipGENADevice
+    none: the converted collection gives no identifier
+  - product: D-Link ipUPnP
+    none: the converted collection gives no identifier
+  - product: D-Link SIP server
+    none: the converted collection gives no identifier
+  - product: Dahua IP Camera RTSP server
+    none: the converted collection gives no identifier
+  - product: Dan Kaminsky OzymanDNS
+    none: the converted collection gives no identifier
+  - product: darkhttpd
+    cpe:
+      - a:darkhttpd_project:darkhttpd
+  - product: darkstat
+    none: the converted collection gives no identifier
+  - product: Data Domain DD OS web application
+    none: the converted collection gives no identifier
+  - product: Datalogic Mobile Handheld Scanner web application
+    none: the converted collection gives no identifier
+  - product: Dell $1
+    none: the name is text the service sends
+  - product: Dell $1 TLS server
+    none: the name is text the service sends
+  - product: Dell $3 FTP server
+    none: the name is text the service sends
+  - product: Dell EqualLogic TLS server
+    none: the converted collection gives no identifier
+  - product: Dell iDRAC TLS server
+    none: the converted collection gives no identifier
+  - product: Dell iDRAC web application
+    none: the converted collection gives no identifier
+  - product: Dell OpenManage
+    cpe:
+      - a:dell:openmanage
+  - product: Dell OpenManage Switch web application
+    none: the converted collection gives no identifier
+  - product: Dell OpenManage TLS server
+    none: the converted collection gives no identifier
+  - product: Dell PowerVault 124T web application
+    none: the converted collection gives no identifier
+  - product: Deutsche Telekom $1 FTP server
+    none: the name is text the service sends
+  - product: Device telnet server
+    none: the converted collection gives no identifier
+  - product: Device42 Discovery web application
+    none: the converted collection gives no identifier
+  - product: Dialogic Media Gateway SIP server
+    none: the converted collection gives no identifier
+  - product: Digi $1 web application
+    none: the name is text the service sends
+  - product: Digium VoIP web application
+    none: the converted collection gives no identifier
+  - product: DirectLOGIC ECOM100 web application
+    none: the converted collection gives no identifier
+  - product: djbdns
+    none: the converted collection gives no identifier
+  - product: DOCSIS Cable Modem telnet server
+    none: the converted collection gives no identifier
+  - product: Dokuwiki
+    cpe:
+      - a:dokuwiki:dokuwiki
+  - product: dotCMS
+    cpe:
+      - a:dotcms:dotcms
+  - product: Double Precision Courier IMAP
+    none: the converted collection gives no identifier
+  - product: Double Precision Courier POP
+    none: the converted collection gives no identifier
+  - product: DrayTek DNS
+    none: the converted collection gives no identifier
+  - product: DrayTek Router TLS server
+    none: the converted collection gives no identifier
+  - product: DrayTek SSH server
+    none: the converted collection gives no identifier
+  - product: DrayTek Vigor SSH
+    none: the converted collection gives no identifier
+  - product: DrayTek Vigor telnet server
+    none: the converted collection gives no identifier
+  - product: DrayTek web application
+    none: the converted collection gives no identifier
+  - product: Dreamhost FTP Server
+    none: the converted collection gives no identifier
+  - product: Dropbear sshd
+    none: the converted collection gives no identifier
+  - product: Drupal CMS
+    cpe:
+      - a:drupal:drupal
+  - product: DSL Modem web application
+    none: the converted collection gives no identifier
+  - product: DSL Router telnet server
+    none: the converted collection gives no identifier
+  - product: Duo Access Gateway web application
+    none: the converted collection gives no identifier
+  - product: Duo Network Gateway web application
+    none: the converted collection gives no identifier
+  - product: DVR web application
+    none: the converted collection gives no identifier
+  - product: DVR web server
+    none: the converted collection gives no identifier
+  - product: Eagle Eye Networks Bridge web application
+    none: the converted collection gives no identifier
+  - product: Eaton ConnectUPS
+    none: the converted collection gives no identifier
+  - product: Eaton UPS web application
+    none: the converted collection gives no identifier
+  - product: Ecelerity Mail Server
+    none: the converted collection gives no identifier
+  - product: EFI Fiery Print Server
+    none: the converted collection gives no identifier
+  - product: Ektron CMS400.NET
+    none: the converted collection gives no identifier
+  - product: ELAN HDIPCam TLS server
+    none: the converted collection gives no identifier
+  - product: ELAN Home Controller FTP server
+    none: the converted collection gives no identifier
+  - product: ELAN Home Controller web application
+    none: the converted collection gives no identifier
+  - product: ELAN Home Controller web server
+    none: the converted collection gives no identifier
+  - product: Elastic Kibana
+    cpe:
+      - a:elastic:kibana
+  - product: Eltek Power Device web application
+    none: the converted collection gives no identifier
+  - product: Eltex $1 SIP server
+    none: the name is text the service sends
+  - product: Eltex $1 telnet server
+    none: the name is text the service sends
+  - product: Eltex $1 web application
+    none: the name is text the service sends
+  - product: Eltex $1 web server
+    none: the name is text the service sends
+  - product: Eltex NTP-2 web application
+    none: the converted collection gives no identifier
+  - product: Eltex NTP-RG-1402G web application
+    none: the converted collection gives no identifier
+  - product: Eltex NV$1 telnet server
+    none: the name is text the service sends
+  - product: Eltex VoIP Gateway SIP server
+    none: the converted collection gives no identifier
+  - product: Embedthis Appweb
+    cpe:
+      - a:embedthis:appweb
+  - product: EmbedThis GoAhead Webserver
+    cpe:
+      - a:embedthis:goahead
+  - product: Emby Web Client
+    none: the converted collection gives no identifier
+  - product: EMC Celerra
+    none: the converted collection gives no identifier
+  - product: EMC Isilon InsightIQ web application
+    none: the converted collection gives no identifier
+  - product: EMC Isilon OneFS web application
+    none: the converted collection gives no identifier
+  - product: EMC RecoverPoint TLS server
+    none: the converted collection gives no identifier
+  - product: Emerson Rack PDU Card web application
+    none: the converted collection gives no identifier
+  - product: EMWAC Internet Mail Services
+    none: the converted collection gives no identifier
+  - product: enGenius DuraFon SIP server
+    none: the converted collection gives no identifier
+  - product: Erlang/OTP SSH Server
+    none: the converted collection gives no identifier
+  - product: ESMTP
+    none: the converted collection gives no identifier
+  - product: etherpad
+    cpe:
+      - a:etherpad:etherpad
+  - product: Eudora Internet Mail Server
+    none: the converted collection gives no identifier
+  - product: Evolis Printer web application
+    none: the converted collection gives no identifier
+  - product: exim
+    cpe:
+      - a:exim:exim
+  - product: ExtraHop Discover TLS server
+    none: the converted collection gives no identifier
+  - product: Extron $1 MediaLink Controller web server
+    none: the name is text the service sends
+  - product: Extron IP Link Control Processor TLS server
+    none: the converted collection gives no identifier
+  - product: Extron MediaLink Controller TLS server
+    none: the converted collection gives no identifier
+  - product: Extron ShareLink Pro TLS server
+    none: the converted collection gives no identifier
+  - product: Extron TouchLink Control Panel TLS server
+    none: the converted collection gives no identifier
+  - product: F-Secure WinNT SSH
+    none: the converted collection gives no identifier
+  - product: F5 BIG-IP LTM
+    cpe:
+      - a:f5:big-ip_local_traffic_manager
+  - product: Facebook Proxygen
+    cpe:
+      - a:facebook:proxygen
+  - product: FastHTTP
+    cpe:
+      - a:fasthttp_project:fasthttp
+  - product: FatPipe Networks IPVPN web application
+    none: the converted collection gives no identifier
+  - product: FatPipe Networks MPVPN web application
+    none: the converted collection gives no identifier
+  - product: FatPipe Networks SDWAN web application
+    none: the converted collection gives no identifier
+  - product: FatPipe Networks WARP web application
+    none: the converted collection gives no identifier
+  - product: FatWire Content Server
+    none: the converted collection gives no identifier
+  - product: Fidelis CommandPost TLS server
+    none: the converted collection gives no identifier
+  - product: Fidelix Web Server
+    none: the converted collection gives no identifier
+  - product: FileRun
+    cpe:
+      - a:filerun:filerun
+  - product: Filezilla-Project FileZilla Server
+    cpe:
+      - a:filezilla-project:filezilla_server
+  - product: FireEye Appliance TLS server
+    none: the converted collection gives no identifier
+  - product: FireEye IA Appliance TLS server
+    none: the converted collection gives no identifier
+  - product: FireEye IA Appliance web application
+    none: the converted collection gives no identifier
+  - product: Firefly Media Server
+    none: the converted collection gives no identifier
+  - product: Floosietek FTGate
+    none: the converted collection gives no identifier
+  - product: Flussonic Media Server
+    none: the converted collection gives no identifier
+  - product: Flyspray
+    cpe:
+      - a:flyspray:flyspray
+  - product: Folding@home Work Server
+    none: the converted collection gives no identifier
+  - product: Force10 Switch SSH
+    none: the converted collection gives no identifier
+  - product: Fortinet Firewall telnet server
+    none: the converted collection gives no identifier
+  - product: Fortinet Firewall TLS server
+    none: the converted collection gives no identifier
+  - product: Fortinet Firewall web application
+    none: the converted collection gives no identifier
+  - product: Fortinet FortiMail TLS server
+    none: the converted collection gives no identifier
+  - product: Fortinet FortiManager TLS server
+    none: the converted collection gives no identifier
+  - product: Fortinet FortiVoice
+    cpe:
+      - a:fortinet:fortivoice
+  - product: Fortinet web server
+    none: the converted collection gives no identifier
+  - product: FortiSSH SSH
+    none: the converted collection gives no identifier
+  - product: Fortra GoAnywhere MFT
+    cpe:
+      - a:helpsystems:goanywhere_managed_file_transfer
+  - product: Foscam IP Camera RTSP server
+    none: the converted collection gives no identifier
+  - product: Foundry HTTP
+    none: the converted collection gives no identifier
+  - product: Freebox Device TLS server
+    none: the converted collection gives no identifier
+  - product: Freebox Device web application
+    none: the converted collection gives no identifier
+  - product: Freebox Device web server
+    none: the converted collection gives no identifier
+  - product: Freebox RTSP server
+    none: the converted collection gives no identifier
+  - product: FreePBX PBX
+    none: the converted collection gives no identifier
+  - product: FreeSWITCH
+    cpe:
+      - a:freeswitch:freeswitch
+  - product: FreSSH
+    none: the converted collection gives no identifier
+  - product: FreSSH SSH
+    none: the converted collection gives no identifier
+  - product: frp
+    none: the converted collection gives no identifier
+  - product: FTP Masquerading as SFTPCloud
+    none: the converted collection gives no identifier
+  - product: FTPD
+    none: the converted collection gives no identifier
+  - product: FUHO DVR web server
+    none: the converted collection gives no identifier
+  - product: Fujitsu $1 web application
+    none: the name is text the service sends
+  - product: Fujitsu Eternus web application
+    none: the converted collection gives no identifier
+  - product: Fujitsu Siemens RemoteView
+    none: the converted collection gives no identifier
+  - product: FUPPES
+    none: the converted collection gives no identifier
+  - product: gdnsd
+    cpe:
+      - a:gdnsd:gdnsd
+  - product: Gene6 FTP Server
+    none: the converted collection gives no identifier
+  - product: Genetec AutoVu SharpV web application
+    none: the converted collection gives no identifier
+  - product: Genivia gSOAP
+    cpe:
+      - a:genivia:gsoap
+  - product: GFI Kerio Connect
+    none: the converted collection gives no identifier
+  - product: GFI Kerio Control
+    cpe:
+      - a:gfi:kerio_control
+  - product: GigaBlue Quad Plus Receiver web application
+    none: the converted collection gives no identifier
+  - product: Gigamon GigaVUE TLS server
+    none: the converted collection gives no identifier
+  - product: Gigamon GigaVUE web application
+    none: the converted collection gives no identifier
+  - product: Gigaset DX800A SIP server
+    none: the converted collection gives no identifier
+  - product: GitHub Enterprise
+    none: the converted collection gives no identifier
+  - product: GitLab
+    cpe:
+      - a:gitlab:gitlab
+  - product: GlobalScape Secure FTP Server
+    none: the converted collection gives no identifier
+  - product: Globalscape SSH
+    none: the converted collection gives no identifier
+  - product: GNU inetutils ftpd
+    none: the converted collection gives no identifier
+  - product: GNU SmbFTPD
+    none: the converted collection gives no identifier
+  - product: GoGogate Device web application
+    none: the converted collection gives no identifier
+  - product: Gogs
+    cpe:
+      - a:gogs:gogs
+  - product: Google Chromecast TLS server
+    none: the converted collection gives no identifier
+  - product: Google Fiber Network Box web application
+    none: the converted collection gives no identifier
+  - product: Google Front End
+    none: the converted collection gives no identifier
+  - product: Google Gerrit
+    cpe:
+      - a:google:gerrit
+  - product: Google OnHub web application
+    none: the converted collection gives no identifier
+  - product: Google Urchin Tracking Module
+    none: the converted collection gives no identifier
+  - product: Google Web Services
+    cpe:
+      - a:google:web_server
+  - product: Gordano NTMail
+    none: the converted collection gives no identifier
+  - product: Grandstream $1 SIP server
+    none: the name is text the service sends
+  - product: Grandstream $1 telnet server
+    none: the name is text the service sends
+  - product: Grandstream $1 web server
+    none: the name is text the service sends
+  - product: Grandstream GXP1610 SIP server
+    none: the converted collection gives no identifier
+  - product: Grandstream GXP1615 SIP server
+    none: the converted collection gives no identifier
+  - product: Grandstream GXP1625 SIP server
+    none: the converted collection gives no identifier
+  - product: Grandstream GXP1628 SIP server
+    none: the converted collection gives no identifier
+  - product: Grandstream GXP2200 SIP server
+    none: the converted collection gives no identifier
+  - product: Grandstream HT801 SIP server
+    none: the converted collection gives no identifier
+  - product: Grandstream HT802 SIP server
+    none: the converted collection gives no identifier
+  - product: Grandstream HT812 SIP server
+    none: the converted collection gives no identifier
+  - product: Grandstream HT813 SIP server
+    none: the converted collection gives no identifier
+  - product: Grandstream HT814 SIP server
+    none: the converted collection gives no identifier
+  - product: Grandstream HT818 SIP server
+    none: the converted collection gives no identifier
+  - product: Grandstream UCM6202 SIP server
+    none: the converted collection gives no identifier
+  - product: Grandstream UCM6204 SIP server
+    none: the converted collection gives no identifier
+  - product: Grandstream UCM6208 SIP server
+    none: the converted collection gives no identifier
+  - product: Graylog
+    cpe:
+      - a:graylog:graylog
+  - product: Greenbone Security Scanner
+    none: the converted collection gives no identifier
+  - product: Greenwave Systems Verizon FiOS Router TLS server
+    none: the converted collection gives no identifier
+  - product: GStreamer RTSP Server
+    none: the converted collection gives no identifier
+  - product: Gude $1 web application
+    none: the name is text the service sends
+  - product: H3C SSH
+    none: the converted collection gives no identifier
+  - product: H3C telnet server
+    none: the converted collection gives no identifier
+  - product: Hadoop Web Admin
+    none: the converted collection gives no identifier
+  - product: Haivision Makito X Decoder web application
+    none: the converted collection gives no identifier
+  - product: Hak5 Cloud C2
+    none: the converted collection gives no identifier
+  - product: Hanwha Techwin IP Camera web application
+    none: the converted collection gives no identifier
+  - product: HAProxy Stats Server
+    none: the converted collection gives no identifier
+  - product: HeiTel DVR web server
+    none: the converted collection gives no identifier
+  - product: Hikvision DVR TLS server
+    none: the converted collection gives no identifier
+  - product: Hikvision telnet server
+    none: the converted collection gives no identifier
+  - product: Hikvision Web Server
+    none: the converted collection gives no identifier
+  - product: HiSilicon Cross Web Server
+    none: the converted collection gives no identifier
+  - product: home.pl Idea Web Server
+    none: the converted collection gives no identifier
+  - product: Honeywell Thermal Label Printer $1 FTP server
+    none: the name is text the service sends
+  - product: Honeywell Thermal Label Printer $1 SNMP agent
+    none: the name is text the service sends
+  - product: HP $1 web application
+    none: the name is text the service sends
+  - product: HP 3PAR TLS server
+    none: the converted collection gives no identifier
+  - product: HP BladeSystems
+    none: the converted collection gives no identifier
+  - product: HP FTPD
+    none: the converted collection gives no identifier
+  - product: HP HTTP
+    none: the converted collection gives no identifier
+  - product: HP iLO
+    none: the converted collection gives no identifier
+  - product: HP iLO (Integrated Lights-Out) sshd
+    none: the converted collection gives no identifier
+  - product: HP iLO 3 web application
+    none: the converted collection gives no identifier
+  - product: HP iLO 4 web application
+    none: the converted collection gives no identifier
+  - product: HP iLO TLS server
+    none: the converted collection gives no identifier
+  - product: HP iLO web application
+    none: the converted collection gives no identifier
+  - product: HP ISEE
+    none: the converted collection gives no identifier
+  - product: HP JetDirect
+    none: the converted collection gives no identifier
+  - product: HP OpenView
+    cpe:
+      - a:hp:openview
+  - product: HP Printer TLS server
+    none: the converted collection gives no identifier
+  - product: HP SMH
+    none: the converted collection gives no identifier
+  - product: HP SSH Server
+    none: the converted collection gives no identifier
+  - product: HP Switch telnet server
+    none: the converted collection gives no identifier
+  - product: HP TCPIP POP server
+    none: the converted collection gives no identifier
+  - product: HP UPS web application
+    none: the converted collection gives no identifier
+  - product: HP VMS SFTP Server
+    none: the converted collection gives no identifier
+  - product: HP Web Jetadmin
+    cpe:
+      - a:hp:web_jetadmin
+  - product: HPE $1 web application
+    none: the name is text the service sends
+  - product: HPE $2 web application
+    none: the name is text the service sends
+  - product: HPE BladeSystem Onboard Administrator web application
+    none: the converted collection gives no identifier
+  - product: HPE SimpliVity OmniStack web application
+    none: the converted collection gives no identifier
+  - product: HPE System Management web application
+    none: the converted collection gives no identifier
+  - product: HPE Virtual Connect Manager web application
+    none: the converted collection gives no identifier
+  - product: HTTP
+    none: the converted collection gives no identifier
+  - product: Huawei $1
+    none: the name is text the service sends
+  - product: Huawei Broadband Router web server
+    none: the converted collection gives no identifier
+  - product: Huawei EchoLife Home Gateway SIP server
+    none: the converted collection gives no identifier
+  - product: Huawei EchoLife Home Gateway web application
+    none: the converted collection gives no identifier
+  - product: Huawei Home Gateway SIP server
+    none: the converted collection gives no identifier
+  - product: Huawei Home Gateway web application
+    none: the converted collection gives no identifier
+  - product: Huawei Router telnet server
+    none: the converted collection gives no identifier
+  - product: Huawei SIP server
+    none: the converted collection gives no identifier
+  - product: Huawei SNMP agent
+    none: the converted collection gives no identifier
+  - product: Huawei Softswitch SIP server
+    none: the converted collection gives no identifier
+  - product: Huawei SSH server
+    none: the converted collection gives no identifier
+  - product: Huawei SSH Service
+    none: the converted collection gives no identifier
+  - product: Huawei Universal Media Gateway SSH server
+    none: the converted collection gives no identifier
+  - product: Huawei VRP
+    none: the converted collection gives no identifier
+  - product: Huawei VRP SSH
+    none: the converted collection gives no identifier
+  - product: Hubitat Elevation TLS server
+    none: the converted collection gives no identifier
+  - product: Hydra
+    cpe:
+      - a:hydra_project:hydra
+  - product: Hypervisor SNMP agent
+    none: the converted collection gives no identifier
+  - product: Hypervisor TLS server
+    none: the converted collection gives no identifier
+  - product: IBHsofte IBHLink S7++ web application
+    none: the converted collection gives no identifier
+  - product: IBM $1 TLS server
+    none: the name is text the service sends
+  - product: IBM 4690 FTP Server
+    none: the converted collection gives no identifier
+  - product: IBM DNS
+    none: the converted collection gives no identifier
+  - product: IBM Domino
+    cpe:
+      - a:ibm:lotus_domino
+  - product: IBM HTTP Server
+    cpe:
+      - a:ibm:http_server
+  - product: IBM HTTPD
+    none: the converted collection gives no identifier
+  - product: IBM Lotus Domino
+    cpe:
+      - a:ibm:lotus_domino
+  - product: IBM Lotus Expeditor Server
+    none: the converted collection gives no identifier
+  - product: IBM Lotus Sametime
+    cpe:
+      - a:ibm:lotus_sametime
+  - product: IBM Network Printer Manager
+    none: the converted collection gives no identifier
+  - product: IBM Tivoli Access Manager for e-business WebSEAL
+    none: the converted collection gives no identifier
+  - product: IBM Tivoli Storage FlashCopy Manager
+    cpe:
+      - a:ibm:tivoli_storage_flashcopy_manager
+  - product: IBM Tivoli Storage Manager
+    cpe:
+      - a:ibm:tivoli_storage_manager
+  - product: IBM VM
+    none: the converted collection gives no identifier
+  - product: IBM WebSphere
+    cpe:
+      - a:ibm:websphere
+  - product: IBM WebSphere Load Balancer
+    none: the converted collection gives no identifier
+  - product: IBM z/OS FTP Server
+    none: the converted collection gives no identifier
+  - product: Idea FTP Server
+    none: the converted collection gives no identifier
+  - product: Ignite Realtime OpenFire
+    cpe:
+      - a:igniterealtime:openfire
+  - product: IMAP
+    none: the converted collection gives no identifier
+  - product: Incognito DNS
+    none: the converted collection gives no identifier
+  - product: INDECT CarDetector web application
+    none: the converted collection gives no identifier
+  - product: Indigo Security IP Camera RTSP server
+    none: the converted collection gives no identifier
+  - product: Inductive Automation Ignition Gateway
+    none: the converted collection gives no identifier
+  - product: InfluxData Chronograf
+    none: the converted collection gives no identifier
+  - product: Ingate SIParator Firewall SIP server
+    none: the converted collection gives no identifier
+  - product: Intel(R) Active Management Technology
+    none: the converted collection gives no identifier
+  - product: Intel(R) Standard Manageability
+    cpe:
+      - a:intel:standard_manageability
+  - product: Intermec Thermal Label Printer $1 SNMP agent
+    none: the name is text the service sends
+  - product: Internet Archive ArchiveTeam Warrior web application
+    none: the converted collection gives no identifier
+  - product: Inveo Lantick Ethernet Relay Controller web application
+    none: the converted collection gives no identifier
+  - product: IP Camera web application
+    none: the converted collection gives no identifier
+  - product: IP Camera web server
+    none: the converted collection gives no identifier
+  - product: iPlanet Messaging Server IMAP Protocol
+    none: the converted collection gives no identifier
+  - product: IPS SNMP agent
+    none: the converted collection gives no identifier
+  - product: Ipswitch IMail Server
+    cpe:
+      - a:ipswitch:imail_server
+  - product: Ipswitch WS_FTP
+    cpe:
+      - a:ipswitch:ws_ftp
+  - product: IQinVision $1 web application
+    none: the name is text the service sends
+  - product: iRobot Roomba TLS server
+    none: the converted collection gives no identifier
+  - product: Istio Envoy
+    none: the converted collection gives no identifier
+  - product: iTach IP2IR web application
+    none: the converted collection gives no identifier
+  - product: iXsystems FreeNAS
+    none: the converted collection gives no identifier
+  - product: J9155A SNMP agent
+    none: the converted collection gives no identifier
+  - product: Jamf Pro
+    cpe:
+      - a:jamf:jamf
+  - product: JC-HTTPD
+    none: the converted collection gives no identifier
+  - product: JC-SHTTPD
+    none: the converted collection gives no identifier
+  - product: Jellyfin Media Server
+    none: the converted collection gives no identifier
+  - product: Jellyseerr
+    none: the converted collection gives no identifier
+  - product: JetBrains TeamCity
+    cpe:
+      - a:jetbrains:teamcity
+  - product: JFrog Artifactory
+    cpe:
+      - a:jfrog:artifactory
+  - product: Joom!Fish
+    none: the converted collection gives no identifier
+  - product: Juniper $1 SNMP agent
+    none: the name is text the service sends
+  - product: Juniper NetScreen
+    none: the converted collection gives no identifier
+  - product: Juniper NetScreen telnet server
+    none: the converted collection gives no identifier
+  - product: Jupyter Notebook
+    cpe:
+      - a:jupyter:notebook
+  - product: Jupyter Server
+    cpe:
+      - a:jupyter:jupyter_server
+  - product: JupyterHub
+    cpe:
+      - a:jupyter:jupyterhub
+  - product: KACE K1000 web application
+    none: the converted collection gives no identifier
+  - product: KACE Support Appliance web application
+    none: the converted collection gives no identifier
+  - product: Kaeser Compressors Sigma Control 2 web application
+    none: the converted collection gives no identifier
+  - product: Kamailio
+    cpe:
+      - a:kamailio:kamailio
+  - product: Keenetic Router telnet server
+    none: the converted collection gives no identifier
+  - product: Kerio ESMTP
+    none: the converted collection gives no identifier
+  - product: Kerio NNTP
+    none: the converted collection gives no identifier
+  - product: Keweon DNS
+    none: the converted collection gives no identifier
+  - product: Keyper Key Management web application
+    none: the converted collection gives no identifier
+  - product: Keysight 33521A Waveform Generator web application
+    none: the converted collection gives no identifier
+  - product: Keysight 34972A Data Logger web application
+    none: the converted collection gives no identifier
+  - product: Keysight EXA Signal Analyzer web application
+    none: the converted collection gives no identifier
+  - product: Keysight MXA Signal Analyzer web application
+    none: the converted collection gives no identifier
+  - product: KNX Device
+    none: the converted collection gives no identifier
+  - product: Kodi Media Server
+    cpe:
+      - a:kodi:kodi
+  - product: Kojoney SSH Honeypot
+    none: the converted collection gives no identifier
+  - product: Konftel VoIP SIP server
+    none: the converted collection gives no identifier
+  - product: Kong Gateway
+    cpe:
+      - a:konghq:kong_gateway
+  - product: Konica Minolta KM FTPD
+    none: the converted collection gives no identifier
+  - product: Kubernetes
+    cpe:
+      - a:kubernetes:kubernetes
+  - product: Kubernetes Dashboard
+    none: the converted collection gives no identifier
+  - product: Kubernetes minikube
+    cpe:
+      - a:kubernetes:minikube
+  - product: Kubernetes NGINX Ingress Controller
+    cpe:
+      - a:kubernetes:nginx_ingress_controller
+  - product: Kyocera $1 FTP server
+    none: the name is text the service sends
+  - product: Kyocera KM-MFP-HTTP
+    none: the converted collection gives no identifier
+  - product: Kyocera Mita Printer SNMP agent
+    none: the converted collection gives no identifier
+  - product: LANcom LCOS sshd
+    none: the converted collection gives no identifier
+  - product: Lancom SSH
+    none: the converted collection gives no identifier
+  - product: LANCOM Systems 883 VoIP TLS server
+    none: the converted collection gives no identifier
+  - product: LANCOM Systems SSH
+    none: the converted collection gives no identifier
+  - product: LANDesk Management Agent
+    none: the converted collection gives no identifier
+  - product: Lansweeper
+    cpe:
+      - a:lansweeper:lansweeper
+  - product: Lantronix $1 telnet server
+    none: the name is text the service sends
+  - product: Lantronix $1 web application
+    none: the name is text the service sends
+  - product: Lantronix SLS TLS server
+    none: the converted collection gives no identifier
+  - product: Lantronix UDS telnet server
+    none: the converted collection gives no identifier
+  - product: Lantronix UDS web application
+    none: the converted collection gives no identifier
+  - product: Laravel
+    cpe:
+      - a:laravel:laravel
+  - product: Lencore Sound Manager 2 web application
+    none: the converted collection gives no identifier
+  - product: Lenovo XCC TLS server
+    none: the converted collection gives no identifier
+  - product: Lexmark $1 FTP server
+    none: the name is text the service sends
+  - product: Lexmark $2 FTP server
+    none: the name is text the service sends
+  - product: LibreNMS
+    cpe:
+      - a:librenms:librenms
+  - product: libssh
+    cpe:
+      - a:libssh:libssh
+  - product: libssh SSH
+    none: the converted collection gives no identifier
+  - product: libupnp
+    none: the converted collection gives no identifier
+  - product: Lidarr
+    none: the converted collection gives no identifier
+  - product: Liebert iCOM Control Panel web application
+    none: the converted collection gives no identifier
+  - product: Liebert Power Device telnet server
+    none: the converted collection gives no identifier
+  - product: Liebert Power Device web application
+    none: the converted collection gives no identifier
+  - product: Lifesize TelePresence TLS server
+    none: the converted collection gives no identifier
+  - product: Lifesize TelePresence web application
+    none: the converted collection gives no identifier
+  - product: LigoWave $1 SNMP agent
+    none: the name is text the service sends
+  - product: Ligowave Infinity Controler TLS server
+    none: the converted collection gives no identifier
+  - product: LigoWave WAP TLS server
+    none: the converted collection gives no identifier
+  - product: Lime Technologies Unraid
+    none: the converted collection gives no identifier
+  - product: Linksys $1 web application
+    none: the name is text the service sends
+  - product: Linksys BRCM400
+    none: the converted collection gives no identifier
+  - product: Linksys RT31P2 SIP server
+    none: the converted collection gives no identifier
+  - product: Linksys WAP web application
+    none: the converted collection gives no identifier
+  - product: Linksys WAP web server
+    none: the converted collection gives no identifier
+  - product: LINX $1 web application
+    none: the name is text the service sends
+  - product: LiteSpeed Web Server
+    cpe:
+      - a:litespeedtech:litespeed_web_server
+  - product: Logitech Squeezebox
+    none: the converted collection gives no identifier
+  - product: Lorex NR900 web application
+    none: the converted collection gives no identifier
+  - product: Lotus Domino
+    cpe:
+      - a:ibm:lotus_domino
+  - product: Loxone Miniserver web server
+    none: the converted collection gives no identifier
+  - product: Lynx Technology Twonky Media Server
+    cpe:
+      - a:lynxtechnology:twonky_server
+  - product: Lyris ListManager
+    none: the converted collection gives no identifier
+  - product: Ma Jian ESMTP
+    none: the converted collection gives no identifier
+  - product: Macromedia JRun
+    cpe:
+      - a:macromedia:jrun
+  - product: MagTek Excella web application
+    none: the converted collection gives no identifier
+  - product: Mail-Max
+    none: the converted collection gives no identifier
+  - product: MailEnable
+    cpe:
+      - a:mailenable:mailenable
+  - product: MailEnable Mail Server
+    cpe:
+      - a:mailenable:mailenable
+  - product: ManageEngine Access Manager Plus
+    cpe:
+      - a:zohocorp:manageengine_access_manager_plus
+  - product: ManageEngine AD360
+    cpe:
+      - a:zohocorp:manageengine_ad360
+  - product: ManageEngine ADAudit Plus
+    cpe:
+      - a:zohocorp:manageengine_adaudit_plus
+  - product: ManageEngine ADManager Plus
+    cpe:
+      - a:zohocorp:manageengine_admanager_plus
+  - product: ManageEngine ADSelfService Plus
+    cpe:
+      - a:zohocorp:manageengine_adselfservice_plus
+  - product: ManageEngine Analytics Plus
+    cpe:
+      - a:zohocorp:manageengine_analytics_plus
+  - product: ManageEngine AssetExplorer
+    cpe:
+      - a:zohocorp:manageengine_assetexplorer
+  - product: ManageEngine Desktop Central
+    cpe:
+      - a:manageengine:desktop_central
+  - product: ManageEngine Endpoint Central
+    cpe:
+      - a:zohocorp:manageengine_desktop_central
+  - product: ManageEngine OpManager
+    cpe:
+      - a:zohocorp:manageengine_opmanager
+  - product: ManageEngine PAM360
+    cpe:
+      - a:zohocorp:manageengine_pam360
+  - product: ManageEngine Password Manager Pro
+    cpe:
+      - a:zohocorp:manageengine_password_manager_pro
+  - product: ManageEngine ServiceDesk Plus
+    cpe:
+      - a:zohocorp:manageengine_servicedesk_plus
+  - product: ManageEngine ServiceDesk Plus MSP
+    cpe:
+      - a:zohocorp:manageengine_servicedesk_plus_msp
+  - product: ManageEngine SupportCenter Plus
+    cpe:
+      - a:zohocorp:manageengine_supportcenter_plus
+  - product: MariaDB MaxScale
+    none: the converted collection gives no identifier
+  - product: Mastodon
+    none: the converted collection gives no identifier
+  - product: Maverick SSH Service
+    none: the converted collection gives no identifier
+  - product: Mayan-EDMS Mayan EDMS
+    cpe:
+      - a:mayan-edms:mayan_edms
+  - product: Mbedthis Software Appweb
+    none: the converted collection gives no identifier
+  - product: McAfee ePolicy Orchestrator
+    cpe:
+      - a:mcafee:epolicy_orchestrator
+  - product: McAfee WebShield
+    cpe:
+      - a:mcafee:webshield
+  - product: Media5 Corporation SIP Stack
+    none: the converted collection gives no identifier
+  - product: Merak Mail Server
+    none: the converted collection gives no identifier
+  - product: Mercury Mail Transport System
+    none: the converted collection gives no identifier
+  - product: Mercury Security EP-series TLS server
+    none: the converted collection gives no identifier
+  - product: Mercury Security EP-series web server
+    none: the converted collection gives no identifier
+  - product: Merit LILIN PDR M800 web server
+    none: the converted collection gives no identifier
+  - product: Merit LILIN web application
+    none: the converted collection gives no identifier
+  - product: Merlin
+    none: the converted collection gives no identifier
+  - product: Mersive SolsticePod TLS server
+    none: the converted collection gives no identifier
+  - product: Mersive SolsticePod web server
+    none: the converted collection gives no identifier
+  - product: Metabase
+    cpe:
+      - a:metabase:metabase
+  - product: MetaInfo Sendmail
+    none: the converted collection gives no identifier
+  - product: MeterSphere
+    cpe:
+      - a:metersphere:metersphere
+  - product: MGT-COMMERCE GmbH CloudPanel
+    none: the converted collection gives no identifier
+  - product: Michael Tokarev rbldnsd
+    none: the converted collection gives no identifier
+  - product: Microplex emHTTPD
+    none: the converted collection gives no identifier
+  - product: Microsoft $1
+    none: the name is text the service sends
+  - product: Microsoft .NET Remoting
+    none: the converted collection gives no identifier
+  - product: Microsoft .NET Remoting httpd
+    none: the converted collection gives no identifier
+  - product: Microsoft Azure App Service on Azure Stack
+    cpe:
+      - a:microsoft:azure_app_service_on_azure_stack
+  - product: Microsoft Azure Application Gateway
+    none: the converted collection gives no identifier
+  - product: Microsoft Commerce Server
+    cpe:
+      - a:microsoft:commerce_server
+  - product: Microsoft DNS
+    none: the converted collection gives no identifier
+  - product: Microsoft E-mail Services
+    none: the converted collection gives no identifier
+  - product: Microsoft Exchange 2000 Server
+    cpe:
+      - a:microsoft:exchange_server
+  - product: Microsoft Exchange 2003 Server
+    cpe:
+      - a:microsoft:exchange_server
+  - product: Microsoft Exchange 2007 Server
+    cpe:
+      - a:microsoft:exchange_server
+  - product: Microsoft Exchange Server
+    cpe:
+      - a:microsoft:exchange_server
+  - product: Microsoft Exchange Server 5.5
+    cpe:
+      - a:microsoft:exchange_server
+  - product: Microsoft FTP
+    none: the converted collection gives no identifier
+  - product: Microsoft HTTP
+    none: the converted collection gives no identifier
+  - product: Microsoft IIS
+    cpe:
+      - a:microsoft:iis
+  - product: Microsoft Kestrel web server
+    none: the converted collection gives no identifier
+  - product: Microsoft PWS
+    cpe:
+      - a:microsoft:personal_web_server
+  - product: Microsoft Windows CE Web Server
+    none: the converted collection gives no identifier
+  - product: Microsoft Windows Media Player
+    cpe:
+      - a:microsoft:windows_media_player
+  - product: Microsoft Windows Media Server
+    none: the converted collection gives no identifier
+  - product: Microsoft XBMC
+    none: the converted collection gives no identifier
+  - product: MicroStrategy Collaboration Server
+    none: the converted collection gives no identifier
+  - product: MikroTik $1 SNMP agent
+    none: the name is text the service sends
+  - product: MikroTik FTP
+    none: the converted collection gives no identifier
+  - product: MikroTik HttpProxy
+    none: the converted collection gives no identifier
+  - product: MikroTik Router telnet server
+    none: the converted collection gives no identifier
+  - product: MikroTik Router web application
+    none: the converted collection gives no identifier
+  - product: MikroTik RouterOS SSH
+    none: the converted collection gives no identifier
+  - product: MikroTik Switch web application
+    none: the converted collection gives no identifier
+  - product: MiniDLNA
+    none: the converted collection gives no identifier
+  - product: Miniflux
+    cpe:
+      - a:miniflux:miniflux
+  - product: Mirasvit Cache Warmer
+    cpe:
+      - a:mirasvit:cache_warmer
+  - product: Mitel $1 SIP server
+    none: the name is text the service sends
+  - product: Mitel Border GW SIP server
+    none: the converted collection gives no identifier
+  - product: mitmproxy
+    cpe:
+      - a:mitmproxy:mitmproxy
+  - product: MITRE CALDERA
+    cpe:
+      - a:mitre:caldera
+  - product: Mobotix IP Camera web application
+    none: the converted collection gives no identifier
+  - product: Mocana Embedded SSH Server
+    none: the converted collection gives no identifier
+  - product: Mocana SSH
+    none: the converted collection gives no identifier
+  - product: MoinMoin
+    cpe:
+      - a:moinmo:moinmoin
+  - product: mongo-express
+    cpe:
+      - a:mongo-express_project:mongo-express
+  - product: Moodle
+    cpe:
+      - a:moodle:moodle
+  - product: Mort Bay Jetty
+    cpe:
+      - a:mortbay:jetty
+  - product: Motorola $1 TLS server
+    none: the name is text the service sends
+  - product: MOVEit Transfer SFTP
+    none: the converted collection gives no identifier
+  - product: Moxa $1 telnet server
+    none: the name is text the service sends
+  - product: Moxa EDR-G902 telnet server
+    none: the converted collection gives no identifier
+  - product: Moxa EDR-G903 telnet server
+    none: the converted collection gives no identifier
+  - product: Moxa httpd
+    none: the converted collection gives no identifier
+  - product: Moxa NPort web application
+    none: the converted collection gives no identifier
+  - product: Mozilla Bugzilla
+    cpe:
+      - a:mozilla:bugzilla
+  - product: MPI Technologies $1 FTP server
+    none: the name is text the service sends
+  - product: MRV Communications Device Server telnet server
+    none: the converted collection gives no identifier
+  - product: Multicraft
+    none: the converted collection gives no identifier
+  - product: N-able N-central
+    cpe:
+      - a:n-able:n-central
+  - product: Nagios Log Server
+    none: the converted collection gives no identifier
+  - product: Nagios Network Analyzer
+    none: the converted collection gives no identifier
+  - product: Nanoleaf Device web application
+    none: the converted collection gives no identifier
+  - product: NAS SNMP agent
+    none: the converted collection gives no identifier
+  - product: NcFTPd Server
+    none: the converted collection gives no identifier
+  - product: NEC $1 SIP server
+    none: the name is text the service sends
+  - product: NEC $1 TLS server
+    none: the name is text the service sends
+  - product: NEC SL2100 SIP server
+    none: the converted collection gives no identifier
+  - product: NEC SV8100 SIP server
+    none: the converted collection gives no identifier
+  - product: NEC SV9100 SIP server
+    none: the converted collection gives no identifier
+  - product: NEC Univerge web server
+    none: the converted collection gives no identifier
+  - product: Nepenthes
+    none: the converted collection gives no identifier
+  - product: Nero SIPPS IP Phone
+    none: the converted collection gives no identifier
+  - product: NetApp Data ONTAP SSH
+    none: the converted collection gives no identifier
+  - product: NetApp Data ONTAP SSH server
+    none: the converted collection gives no identifier
+  - product: NetApp Data ONTAP telnet server
+    none: the converted collection gives no identifier
+  - product: NetApp Data ONTAP web server
+    none: the converted collection gives no identifier
+  - product: NetData
+    cpe:
+      - a:netdata:netdata
+  - product: Netgate pfSense
+    cpe:
+      - a:netgate:pfsense
+  - product: Netgear $1 web application
+    none: the name is text the service sends
+  - product: Netgear D Series TLS server
+    none: the converted collection gives no identifier
+  - product: Netgear MiniUPnPd
+    none: the converted collection gives no identifier
+  - product: Netgear Orbi micro TLS server
+    none: the converted collection gives no identifier
+  - product: Netgear Prosafe Plus web application
+    none: the converted collection gives no identifier
+  - product: Netgear R Series TLS server
+    none: the converted collection gives no identifier
+  - product: Netgear ReadyNAS web application
+    none: the converted collection gives no identifier
+  - product: Netgear Router web application
+    none: the converted collection gives no identifier
+  - product: Netia Spot web application
+    none: the converted collection gives no identifier
+  - product: Netscape Commerce Server
+    cpe:
+      - a:netscape:commerce_server
+  - product: Netscape FastTrack Server
+    cpe:
+      - a:netscape:fasttrack_server
+  - product: Netscape Messaging Server
+    cpe:
+      - a:netscape:messaging_server
+  - product: NetScreen SSH
+    none: the converted collection gives no identifier
+  - product: Netwave IP Camera web server
+    none: the converted collection gives no identifier
+  - product: NetWin SurgeFTP
+    cpe:
+      - a:netwin:surgeftp
+  - product: Neustar Resolver
+    none: the converted collection gives no identifier
+  - product: Nextcloud Server
+    cpe:
+      - a:nextcloud:nextcloud_server
+  - product: NFT S7 DALI Gateway web application
+    none: the converted collection gives no identifier
+  - product: Nightmare Software Medusa
+    none: the converted collection gives no identifier
+  - product: ninenines Cowboy
+    none: the converted collection gives no identifier
+  - product: NLnet Labs unbound
+    cpe:
+      - a:nlnetlabs:unbound
+  - product: Nokia $3 telnet server
+    none: the name is text the service sends
+  - product: Nokia-Siemens FlexiPacket Hub web application
+    none: the converted collection gives no identifier
+  - product: Nominum AuthServ
+    none: the converted collection gives no identifier
+  - product: Nominum CacheServe
+    none: the converted collection gives no identifier
+  - product: Nortel Alteon Web Switch
+    none: the converted collection gives no identifier
+  - product: Nortel CallPilot
+    cpe:
+      - a:nortel:callpilot
+  - product: Norton Antivirus for Gateways
+    none: the converted collection gives no identifier
+  - product: Novell GroupWise
+    cpe:
+      - a:novell:groupwise
+  - product: Novell NetWare Enterprise Web Server
+    cpe:
+      - a:novell:netware_enterprise_web_server
+  - product: Novell NetWare HTTP Server
+    none: the converted collection gives no identifier
+  - product: Novell NetWare HTTP Stack
+    none: the converted collection gives no identifier
+  - product: noVNC
+    cpe:
+      - a:novnc:novnc
+  - product: ntopng
+    cpe:
+      - a:ntop:ntopng
+  - product: Nuuo DVR web application
+    none: the converted collection gives no identifier
+  - product: NVIDIA $1 SNMP agent
+    none: the name is text the service sends
+  - product: NVIDIA SHIELD TLS server
+    none: the converted collection gives no identifier
+  - product: Observium
+    cpe:
+      - a:observium:observium
+  - product: Oce Express WebTools
+    none: the converted collection gives no identifier
+  - product: Octopus Deploy
+    none: the converted collection gives no identifier
+  - product: Ollama
+    cpe:
+      - a:ollama:ollama
+  - product: ollama-auth-proxy
+    none: the converted collection gives no identifier
+  - product: OllamaProxy
+    none: the converted collection gives no identifier
+  - product: OpenBSD OpenSMTPD
+    cpe:
+      - a:openbsd:opensmtpd
+  - product: Opengear Management Console
+    none: the converted collection gives no identifier
+  - product: openHAB
+    cpe:
+      - a:openhab:openhab
+  - product: OpenKM
+    cpe:
+      - a:openkm:openkm
+  - product: OpenMediaVault
+    cpe:
+      - a:openmediavault:openmediavault
+  - product: OpenNAC TLS server
+    none: the converted collection gives no identifier
+  - product: OpenResty
+    cpe:
+      - a:openresty:openresty
+  - product: OpenSER
+    none: the converted collection gives no identifier
+  - product: OpenSIPS
+    cpe:
+      - a:opensips:opensips
+  - product: OpenSSH Service
+    none: the converted collection gives no identifier
+  - product: OpenStack Horizon
+    cpe:
+      - a:openstack:horizon
+  - product: OpenVPN Access Server
+    cpe:
+      - a:openvpn:openvpn_access_server
+  - product: OPNSense
+    cpe:
+      - a:opnsense:opnsense
+  - product: OPNsense Firewall TLS server
+    none: the converted collection gives no identifier
+  - product: Oracle Access Manager
+    cpe:
+      - a:oracle:access_manager
+  - product: Oracle Application Server
+    cpe:
+      - a:oracle:application_server
+  - product: Oracle Application Server Containers
+    none: the converted collection gives no identifier
+  - product: Oracle Application Server Portal
+    cpe:
+      - a:oracle:application_server_portal
+  - product: Oracle Application Server Web Cache
+    cpe:
+      - a:oracle:application_server_web_cache
+  - product: Oracle Fusion Middleware
+    cpe:
+      - a:oracle:fusion_middleware
+  - product: Oracle GlassFish Server
+    cpe:
+      - a:oracle:glassfish_server
+  - product: Oracle GoAhead Webserver
+    none: the converted collection gives no identifier
+  - product: Oracle HTTP Server
+    cpe:
+      - a:oracle:http_server
+  - product: Oracle ILOM
+    none: the converted collection gives no identifier
+  - product: Oracle ILOM TLS server
+    none: the converted collection gives no identifier
+  - product: Oracle ILOM web application
+    none: the converted collection gives no identifier
+  - product: Oracle iPlanet Web Server
+    cpe:
+      - a:oracle:iplanet_web_server
+  - product: Oracle MySQL Proxy
+    none: the converted collection gives no identifier
+  - product: Oracle Secure Global Desktop
+    cpe:
+      - a:oracle:secure_global_desktop
+  - product: Oracle Transportation Management
+    cpe:
+      - a:oracle:transportation_management
+  - product: Oracle Web Cache
+    cpe:
+      - a:oracle:web_cache
+  - product: Oracle XML DB
+    none: the converted collection gives no identifier
+  - product: Oversee Webserver
+    none: the converted collection gives no identifier
+  - product: OWASP Zed Attack Proxy
+    cpe:
+      - a:owasp:zed_attack_proxy
+  - product: ownCloud Server
+    cpe:
+      - a:owncloud:owncloud
+  - product: PalletsProjects Werkzeug
+    cpe:
+      - a:palletsprojects:werkzeug
+  - product: Palo Alto Networks $1 SNMP agent
+    none: the name is text the service sends
+  - product: Palo Alto Networks Firewall TLS server
+    none: the converted collection gives no identifier
+  - product: Palo Alto Networks PA Firewall
+    none: the converted collection gives no identifier
+  - product: Palo Alto Networks Panorama Server
+    none: the converted collection gives no identifier
+  - product: Panasonic $1 web application
+    none: the name is text the service sends
+  - product: Panasonic KX-NS1000 web server
+    none: the converted collection gives no identifier
+  - product: PaperCut web application
+    none: the converted collection gives no identifier
+  - product: Paperless-ng
+    none: the converted collection gives no identifier
+  - product: Paperless-ngx
+    none: the converted collection gives no identifier
+  - product: Papermerge
+    cpe:
+      - a:papermerge:papermerge
+  - product: Parallels Plesk
+    cpe:
+      - a:parallels:parallels_plesk_panel
+  - product: Paramiko
+    cpe:
+      - a:paramiko:paramiko
+  - product: Paramiko Python SSH
+    none: the converted collection gives no identifier
+  - product: Patton SHDSL Router web application
+    none: the converted collection gives no identifier
+  - product: Paul Smith Computer Services VPOP3
+    none: the converted collection gives no identifier
+  - product: Pelco UPnP
+    none: the converted collection gives no identifier
+  - product: Percona Server
+    cpe:
+      - a:percona:percona_server
+  - product: perl
+    cpe:
+      - a:perl:perl
+  - product: pfSense
+    cpe:
+      - a:pfsense:pfsense
+  - product: pfSense Firewall TLS server
+    none: the converted collection gives no identifier
+  - product: Phacility Phabricator
+    cpe:
+      - a:phacility:phabricator
+  - product: Philips Hue TLS server
+    none: the converted collection gives no identifier
+  - product: Philips Hue web application
+    none: the converted collection gives no identifier
+  - product: Phoenix Contact $1 telnet server
+    none: the name is text the service sends
+  - product: PHP
+    cpe:
+      - a:php:php
+  - product: phpMyAdmin
+    cpe:
+      - a:phpmyadmin:phpmyadmin
+  - product: Pi-hole
+    cpe:
+      - a:pi-hole:pi-hole
+  - product: PIAF Virtual Appliance web application
+    none: the converted collection gives no identifier
+  - product: Plain Black WebGUI
+    none: the converted collection gives no identifier
+  - product: Plixer Scrutinizer web application
+    none: the converted collection gives no identifier
+  - product: Polatis $2 TLS server
+    none: the name is text the service sends
+  - product: Poly $1 web application
+    none: the name is text the service sends
+  - product: Polycom $1 $2 SIP server
+    none: the name is text the service sends
+  - product: Polycom $1 telnet server
+    none: the name is text the service sends
+  - product: Polycom $1 web application
+    none: the name is text the service sends
+  - product: Polycom Eagle Eye Director II TLS server
+    none: the converted collection gives no identifier
+  - product: Polycom HDX $1 SIP server
+    none: the name is text the service sends
+  - product: Polycom RealPresence Group $1 SIP server
+    none: the name is text the service sends
+  - product: Polycom RealPresence Trio $1 SIP server
+    none: the name is text the service sends
+  - product: Polycom SoundPoint
+    none: the converted collection gives no identifier
+  - product: Polycom SoundPoint TLS server
+    none: the converted collection gives no identifier
+  - product: Polycom Video Conferencing telnet server
+    none: the converted collection gives no identifier
+  - product: Polycom VoIP web application
+    none: the converted collection gives no identifier
+  - product: Polycom VVX $1 web application
+    none: the name is text the service sends
+  - product: POP3 Protocol
+    none: the converted collection gives no identifier
+  - product: port25 PowerMTA
+    none: the converted collection gives no identifier
+  - product: Post.Office
+    none: the converted collection gives no identifier
+  - product: Power Measurement Ltd. telnet server
+    none: the converted collection gives no identifier
+  - product: PowerDNS
+    none: the converted collection gives no identifier
+  - product: PowerDNS Authoritative Server
+    cpe:
+      - a:powerdns:authoritative_server
+  - product: PowerDNS Recursor
+    cpe:
+      - a:powerdns:recursor
+  - product: Pragma FortressSSH SSH
+    none: the converted collection gives no identifier
+  - product: Pragma Systems FortressSSH Server
+    none: the converted collection gives no identifier
+  - product: Process Software MultiNet
+    none: the converted collection gives no identifier
+  - product: ProFTPD
+    cpe:
+      - a:proftpd:proftpd
+  - product: ProFTPD mod_sftp SSH
+    none: the converted collection gives no identifier
+  - product: Progress MOVEit Transfer
+    cpe:
+      - a:progress:moveit_transfer
+  - product: Progress OpenEdge Explorer
+    cpe:
+      - a:progress:openedge
+  - product: ProRat
+    none: the converted collection gives no identifier
+  - product: ProSoft Technology RadioLinx web application
+    none: the converted collection gives no identifier
+  - product: Prowlarr
+    none: the converted collection gives no identifier
+  - product: Proxmox Virtual Environment
+    cpe:
+      - a:proxmox:virtual_environment
+  - product: PRTG Network Monitor
+    none: the converted collection gives no identifier
+  - product: Psion Teklogix CommServer telnet server
+    none: the converted collection gives no identifier
+  - product: Psion Teklogix CommServer web application
+    none: the converted collection gives no identifier
+  - product: Pulse Connect Secure
+    cpe:
+      - a:pulsesecure:pulse_connect_secure
+  - product: Pure Storage Appliance web application
+    none: the converted collection gives no identifier
+  - product: PureFTPd Pure-FTPd
+    cpe:
+      - a:pureftpd:pure-ftpd
+  - product: PuTTY
+    none: the converted collection gives no identifier
+  - product: Python Software Foundation BaseHTTP
+    none: the converted collection gives no identifier
+  - product: Python Software Foundation SimpleHTTP
+    none: the converted collection gives no identifier
+  - product: Python Software Foundation WSGIServer
+    none: the converted collection gives no identifier
+  - product: Q-SYS Licensing Manager
+    none: the converted collection gives no identifier
+  - product: qdPM
+    cpe:
+      - a:qdpm:qdpm
+  - product: QNAP Systems Storage TLS server
+    none: the converted collection gives no identifier
+  - product: QPC Software QVT/Net
+    none: the converted collection gives no identifier
+  - product: QTSS
+    none: the converted collection gives no identifier
+  - product: Qualcomm Qpopper
+    none: the converted collection gives no identifier
+  - product: RabbitMQ Management Server
+    none: the converted collection gives no identifier
+  - product: Radarr
+    none: the converted collection gives no identifier
+  - product: Radware SSH
+    none: the converted collection gives no identifier
+  - product: Rapid7 InsightVM
+    cpe:
+      - a:rapid7:insightvm
+  - product: Rapid7 Metasploit
+    cpe:
+      - a:rapid7:metasploit
+  - product: Rapid7 Nexpose
+    cpe:
+      - a:rapid7:nexpose
+  - product: raptor
+    none: the converted collection gives no identifier
+  - product: RealMedia HTTP
+    none: the converted collection gives no identifier
+  - product: RealMedia OpenAdStream
+    none: the converted collection gives no identifier
+  - product: RealNetworks RealServer
+    none: the converted collection gives no identifier
+  - product: RealVNC
+    cpe:
+      - a:realvnc:realvnc
+  - product: Red Hat JBoss AS
+    cpe:
+      - a:redhat:jboss_wildfly_application_server
+  - product: Red Hat JBoss EAP
+    cpe:
+      - a:redhat:jboss_enterprise_application_platform
+  - product: Red Hat Open Stack Platform Director
+    none: the converted collection gives no identifier
+  - product: Red Hat WildFly
+    cpe:
+      - a:redhat:wildfly
+  - product: Redline $1 TLS server
+    none: the name is text the service sends
+  - product: Redline Wireless Radio telnet server
+    none: the converted collection gives no identifier
+  - product: Redmine
+    cpe:
+      - a:redmine:redmine
+  - product: Rhino Software Serv-U
+    none: the converted collection gives no identifier
+  - product: Ricoh $1 FTP server
+    none: the name is text the service sends
+  - product: Ricoh $1 SNMP agent
+    none: the name is text the service sends
+  - product: Rifatron DVR telnet server
+    none: the converted collection gives no identifier
+  - product: RIPE DNS
+    none: the converted collection gives no identifier
+  - product: Riverbed Steelhead web application
+    none: the converted collection gives no identifier
+  - product: Rockliffe MailSite
+    none: the converted collection gives no identifier
+  - product: Rockwell Automation PLC-5 web application
+    none: the converted collection gives no identifier
+  - product: Rohde & Schwarz Test Instrument web application
+    none: the converted collection gives no identifier
+  - product: Roku Media Server web application
+    none: the converted collection gives no identifier
+  - product: Roku web server
+    none: the converted collection gives no identifier
+  - product: Roundcube Webmail
+    cpe:
+      - a:roundcube:webmail
+  - product: Router telnet server
+    none: the converted collection gives no identifier
+  - product: Roxen WebServer
+    none: the converted collection gives no identifier
+  - product: RStudio Connect
+    cpe:
+      - a:rstudio:connect
+  - product: RTU web server
+    none: the converted collection gives no identifier
+  - product: Ruby-Lang WEBrick
+    cpe:
+      - a:ruby-lang:webrick
+  - product: Ruckus Access Point TLS server
+    none: the converted collection gives no identifier
+  - product: Ruckus WAP web application
+    none: the converted collection gives no identifier
+  - product: Ruckus Zone Director TLS server
+    none: the converted collection gives no identifier
+  - product: Ruijie SSH
+    none: the converted collection gives no identifier
+  - product: Ruijie SSH server
+    none: the converted collection gives no identifier
+  - product: Ruijie telnet server
+    none: the converted collection gives no identifier
+  - product: Ruijie web application
+    none: the converted collection gives no identifier
+  - product: Rundeck
+    cpe:
+      - a:pagerduty:rundeck
+  - product: Rundeck Enterprise
+    none: the converted collection gives no identifier
+  - product: S2 Netbox web application
+    none: the converted collection gives no identifier
+  - product: S2 NetVR web application
+    none: the converted collection gives no identifier
+  - product: S2 Network Node web application
+    none: the converted collection gives no identifier
+  - product: SABnzbd
+    cpe:
+      - a:sabnzbd:sabnzbd
+  - product: SafeNet Sentinel Keys Server
+    none: the converted collection gives no identifier
+  - product: SafeNet Sentinel Protection Server
+    none: the converted collection gives no identifier
+  - product: Sage X3 Syracuse Web Server
+    none: the converted collection gives no identifier
+  - product: SalesAgility SuiteCRM
+    cpe:
+      - a:salesagility:suitecrm
+  - product: Samba SWAT
+    none: the converted collection gives no identifier
+  - product: Samsung $1 TLS server
+    none: the name is text the service sends
+  - product: Samsung DVR web application
+    none: the converted collection gives no identifier
+  - product: Sangoma $1 SIP server
+    none: the name is text the service sends
+  - product: Sangoma Switchvox
+    none: the converted collection gives no identifier
+  - product: SAP Internet Graphics Server
+    cpe:
+      - a:sap:internet_graphics_server
+  - product: SAP Message Server
+    none: the converted collection gives no identifier
+  - product: SAP NetWeaver Application Server
+    cpe:
+      - a:sap:netweaver_application_server
+  - product: SAP NetWeaver Application Server ABAP
+    cpe:
+      - a:sap:netweaver_application_server_abap
+  - product: SAP NetWeaver Application Server Java
+    cpe:
+      - a:sap:netweaver_application_server_java
+  - product: SAP NetWeaver Internet Communication Manager
+    none: the converted collection gives no identifier
+  - product: SAP NetWeaver Web AS
+    none: the converted collection gives no identifier
+  - product: SAP SMTP
+    none: the converted collection gives no identifier
+  - product: SAP SQL Anywhere
+    cpe:
+      - a:sap:sql_anywhere
+  - product: SapporoWorks BlackJumboDog
+    none: the converted collection gives no identifier
+  - product: Satelitech telnet server
+    none: the converted collection gives no identifier
+  - product: SATO Printer FTP server
+    none: the converted collection gives no identifier
+  - product: Savin $1 FTP server
+    none: the name is text the service sends
+  - product: SBLIM sfcb
+    none: the converted collection gives no identifier
+  - product: Schneider Electric Device web application
+    none: the converted collection gives no identifier
+  - product: ScriptLogic Desktop Authority
+    none: the converted collection gives no identifier
+  - product: Seagate Storage TLS server
+    none: the converted collection gives no identifier
+  - product: Seattle Labs SLMail
+    none: the converted collection gives no identifier
+  - product: Secure Tencent Gateway
+    none: the converted collection gives no identifier
+  - product: SecureConnect VPN TLS server
+    none: the converted collection gives no identifier
+  - product: Segger J-Link Pro web application
+    none: the converted collection gives no identifier
+  - product: SEH Technology $1 web application
+    none: the name is text the service sends
+  - product: Sendmail
+    cpe:
+      - a:sendmail:sendmail
+  - product: Sercomm web application
+    none: the converted collection gives no identifier
+  - product: SerenityOS WebServer
+    none: the converted collection gives no identifier
+  - product: Serv-U FTP Server
+    cpe:
+      - a:solarwinds:serv-u_ftp_server
+  - product: Serv-U SSH Server
+    none: the converted collection gives no identifier
+  - product: Server Technology $1 FTP server
+    none: the name is text the service sends
+  - product: Server Technology $1 SNMP agent
+    none: the name is text the service sends
+  - product: Server Technology $1 web application
+    none: the name is text the service sends
+  - product: Server Technology Sentry Switched CDU web application
+    none: the converted collection gives no identifier
+  - product: Sharp $1 FTP server
+    none: the name is text the service sends
+  - product: Sharp $1 web application
+    none: the name is text the service sends
+  - product: ShellInABox
+    none: the converted collection gives no identifier
+  - product: Shelly $1 web application
+    none: the name is text the service sends
+  - product: Shelly Color Bulb web application
+    none: the converted collection gives no identifier
+  - product: Shelly Device web application
+    none: the converted collection gives no identifier
+  - product: Shenzhen Reecam Tech. Ltd. ReeCam web server
+    none: the converted collection gives no identifier
+  - product: ShoreTel VoIP Switch SIP server
+    none: the converted collection gives no identifier
+  - product: Siebel CRM
+    none: the converted collection gives no identifier
+  - product: Siemens $1 SNMP agent
+    none: the name is text the service sends
+  - product: Siemens $1 web application
+    none: the name is text the service sends
+  - product: Siemens VoIP TLS server
+    none: the converted collection gives no identifier
+  - product: SiliconDust HDHomeRun web application
+    none: the converted collection gives no identifier
+  - product: Silver Peak SD-WAN TLS server
+    none: the converted collection gives no identifier
+  - product: Silver Peak SD-WAN web application
+    none: the converted collection gives no identifier
+  - product: SIP server
+    none: the converted collection gives no identifier
+  - product: Siqura Video Encoder web application
+    none: the converted collection gives no identifier
+  - product: SMA Solar Technology Ag WebBox telnet server
+    none: the converted collection gives no identifier
+  - product: SMA Sunny WebBox
+    none: the converted collection gives no identifier
+  - product: SMC Networks $1 telnet server
+    none: the name is text the service sends
+  - product: SMTP
+    none: the converted collection gives no identifier
+  - product: Sofrel $1 FTP server
+    none: the name is text the service sends
+  - product: Softing S7/S5 OPC Server
+    none: the converted collection gives no identifier
+  - product: Software House iSTAR Ultra TLS server
+    none: the converted collection gives no identifier
+  - product: SolarWinds Kiwi Syslog
+    none: the converted collection gives no identifier
+  - product: SolarWinds Orion Platform
+    cpe:
+      - a:solarwinds:orion_platform
+  - product: SolarWinds Serv-U FTP Server
+    cpe:
+      - a:solarwinds:serv-u_ftp_server
+  - product: SolarWinds Virtualization Manager
+    cpe:
+      - a:solarwinds:virtualization_manager
+  - product: SonarQube
+    none: the converted collection gives no identifier
+  - product: Sonarr
+    none: the converted collection gives no identifier
+  - product: SonicWall $1 SNMP agent
+    none: the name is text the service sends
+  - product: SonicWall $2 SNMP agent
+    none: the name is text the service sends
+  - product: SonicWall Email Security
+    cpe:
+      - a:sonicwall:email_security
+  - product: SonicWall HTTP
+    none: the converted collection gives no identifier
+  - product: SonicWall Network Security Appliance TLS server
+    none: the converted collection gives no identifier
+  - product: SonicWall SonicPoint web application
+    none: the converted collection gives no identifier
+  - product: SonicWall SSL-VPN
+    none: the converted collection gives no identifier
+  - product: SonicWall Universal Management Appliance
+    cpe:
+      - a:sonicwall:universal_management_appliance
+  - product: Sonos Bridge web server
+    none: the converted collection gives no identifier
+  - product: Sonos PLAY web server
+    none: the converted collection gives no identifier
+  - product: Sonos Sub web server
+    none: the converted collection gives no identifier
+  - product: Sonos Wireless Dock web server
+    none: the converted collection gives no identifier
+  - product: Sony AV Receiver web server
+    none: the converted collection gives no identifier
+  - product: Sony IP Camera RTSP server
+    none: the converted collection gives no identifier
+  - product: Sony Network Camera web application
+    none: the converted collection gives no identifier
+  - product: Sony PMS
+    none: the converted collection gives no identifier
+  - product: Sony Smart TV TLS server
+    none: the converted collection gives no identifier
+  - product: Sophos Appliance TLS server
+    none: the converted collection gives no identifier
+  - product: Sophos Email Appliance
+    none: the converted collection gives no identifier
+  - product: Sphera Qpopper
+    none: the converted collection gives no identifier
+  - product: Spiceworks Help Desk Server
+    none: the converted collection gives no identifier
+  - product: Spiceworks Network Monitor
+    none: the converted collection gives no identifier
+  - product: SPIP
+    cpe:
+      - a:spip:spip
+  - product: Spirent Communications TestCenter IQ
+    none: the converted collection gives no identifier
+  - product: Splunk
+    cpe:
+      - a:splunk:splunk
+  - product: Splunk web server
+    none: the converted collection gives no identifier
+  - product: SpotterRF Drone Detector TLS server
+    none: the converted collection gives no identifier
+  - product: SpotterRF Drone Detector web application
+    none: the converted collection gives no identifier
+  - product: SSH Bitvise Service
+    none: the converted collection gives no identifier
+  - product: SSH server
+    none: the converted collection gives no identifier
+  - product: SSH Tectia Server
+    cpe:
+      - a:ssh:tectia_server
+  - product: Standard Networks MOVEit DMZ
+    cpe:
+      - a:ipswitch:moveit_dmz
+  - product: STARFACE PBX
+    none: the converted collection gives no identifier
+  - product: Steinsvik $1 web application
+    none: the name is text the service sends
+  - product: Sun GlassFish Server
+    none: the converted collection gives no identifier
+  - product: Sun Integrated Lights Out Manager
+    none: the converted collection gives no identifier
+  - product: Sun Internet Mail Server
+    none: the converted collection gives no identifier
+  - product: Sun Java System Application Server
+    cpe:
+      - a:sun:java_system_application_server
+  - product: Sun Java System Application Server Platform Edition
+    none: the converted collection gives no identifier
+  - product: Sun Java System Web Proxy Server
+    cpe:
+      - a:sun:java_system_web_proxy_server
+  - product: Sun Java System Web Server
+    cpe:
+      - a:sun:java_system_web_server
+  - product: Sun SSH
+    none: the converted collection gives no identifier
+  - product: SunSSH
+    none: the converted collection gives no identifier
+  - product: Super Micro IPMI TLS server
+    none: the converted collection gives no identifier
+  - product: Supervisord Supervisor
+    cpe:
+      - a:supervisord:supervisor
+  - product: Swagger UI
+    cpe:
+      - a:smartbear:swagger_ui
+  - product: Switch SNMP agent
+    none: the converted collection gives no identifier
+  - product: Symantec Endpoint Protection Manager
+    cpe:
+      - a:symantec:endpoint_protection_manager
+  - product: Symantec Key Management Server web application
+    none: the converted collection gives no identifier
+  - product: Symantec Mail Security for SMTP
+    cpe:
+      - a:symantec:mail_security_for_smtp
+  - product: Symantec Messaging Gateway
+    cpe:
+      - a:symantec:messaging_gateway
+  - product: Symplified IAM TLS server
+    none: the converted collection gives no identifier
+  - product: Synology DNS Server
+    cpe:
+      - a:synology:dns_server
+  - product: Synology NAS TLS server
+    none: the converted collection gives no identifier
+  - product: Synology NAS web application
+    none: the converted collection gives no identifier
+  - product: Synology NAS web server
+    none: the converted collection gives no identifier
+  - product: Synology Router web application
+    none: the converted collection gives no identifier
+  - product: Synology Storage TLS server
+    none: the converted collection gives no identifier
+  - product: Synology Web Station
+    cpe:
+      - a:synology:web_station
+  - product: Systech Internet Payment Gateway web server
+    none: the converted collection gives no identifier
+  - product: Tableau Server
+    cpe:
+      - a:tableau:tableau_server
+  - product: Talend Restlet
+    cpe:
+      - a:talend:restlet
+  - product: Taobao Tengine
+    none: the converted collection gives no identifier
+  - product: TBS FTP Server
+    none: the converted collection gives no identifier
+  - product: TeamSpeak
+    cpe:
+      - a:teamspeak:teamspeak
+  - product: TeamSpeak 3 ServerQuery
+    none: the converted collection gives no identifier
+  - product: Technicolor $1 SIP server
+    none: the name is text the service sends
+  - product: Technicolor Router TLS server
+    none: the converted collection gives no identifier
+  - product: Technicolor TG789vac SIP server
+    none: the converted collection gives no identifier
+  - product: Telliris IVR TLS server
+    none: the converted collection gives no identifier
+  - product: Telnet
+    none: the converted collection gives no identifier
+  - product: Tenable Appliance web application
+    none: the converted collection gives no identifier
+  - product: Tenable Core TLS server
+    none: the converted collection gives no identifier
+  - product: Tenable Nessus
+    cpe:
+      - a:tenable:nessus
+  - product: Thin
+    none: the converted collection gives no identifier
+  - product: Thomson $1 SIP server
+    none: the name is text the service sends
+  - product: Thomson Broadband Router web application
+    none: the converted collection gives no identifier
+  - product: Thomson SpeedTouch
+    none: the converted collection gives no identifier
+  - product: TigerVNC
+    cpe:
+      - a:tigervnc:tigervnc
+  - product: TightVNC Desktop
+    cpe:
+      - a:tightvnc:tightvnc
+  - product: Tildeslash Monit
+    cpe:
+      - a:tildeslash:monit
+  - product: Tilgin Vood SIP server
+    none: the converted collection gives no identifier
+  - product: Tintro Storage Appliance TLS server
+    none: the converted collection gives no identifier
+  - product: TinyGS
+    none: the converted collection gives no identifier
+  - product: Tinyproxy
+    cpe:
+      - a:tinyproxy_project:tinyproxy
+  - product: TinySSH
+    none: the converted collection gives no identifier
+  - product: TIS FWTK
+    none: the converted collection gives no identifier
+  - product: Tivo DVR web application
+    none: the converted collection gives no identifier
+  - product: Tivo DVR web server
+    none: the converted collection gives no identifier
+  - product: TLS server
+    none: the converted collection gives no identifier
+  - product: tnftpd
+    none: the converted collection gives no identifier
+  - product: Tobit Software ESMTP
+    none: the converted collection gives no identifier
+  - product: Tokutek MariaDB
+    none: the converted collection gives no identifier
+  - product: Tor
+    cpe:
+      - a:torproject:tor
+  - product: TornadoWeb Tornado
+    cpe:
+      - a:tornadoweb:tornado
+  - product: Toshiba $1 SNMP agent
+    none: the name is text the service sends
+  - product: Toshiba e-STUDIO FTP server
+    none: the converted collection gives no identifier
+  - product: Totemomail SMTP
+    none: the converted collection gives no identifier
+  - product: TP-LINK $1 telnet server
+    none: the name is text the service sends
+  - product: TP-LINK $1 web application
+    none: the name is text the service sends
+  - product: TP-LINK $2
+    none: the name is text the service sends
+  - product: TP-LINK Device web server
+    none: the converted collection gives no identifier
+  - product: TP-LINK FTP server
+    none: the converted collection gives no identifier
+  - product: TP-LINK IP Camera web application
+    none: the converted collection gives no identifier
+  - product: TP-LINK Router web server
+    none: the converted collection gives no identifier
+  - product: TP-LINK SIP server
+    none: the converted collection gives no identifier
+  - product: TransmissionBT Transmission
+    cpe:
+      - a:transmissionbt:transmission
+  - product: Treck TCP/IP
+    none: the converted collection gives no identifier
+  - product: Tridium Niagara AX
+    cpe:
+      - a:tridium:niagara_ax
+  - product: Truen IP Camera TLS server
+    none: the converted collection gives no identifier
+  - product: TUX Web Server
+    none: the converted collection gives no identifier
+  - product: TVersity Media Server
+    none: the converted collection gives no identifier
+  - product: Twisted FTPD
+    none: the converted collection gives no identifier
+  - product: Twisted Matrix Labs ESMTP
+    none: the converted collection gives no identifier
+  - product: TwistedMatrix Twisted Web
+    cpe:
+      - a:twistedmatrix:twistedweb
+  - product: TYPO3 CMS
+    none: the converted collection gives no identifier
+  - product: Ubee Broadband Router web application
+    none: the converted collection gives no identifier
+  - product: Ubiquiti $1 SNMP agent
+    none: the name is text the service sends
+  - product: Ubiquiti airCube web application
+    none: the converted collection gives no identifier
+  - product: Ubiquiti airCube web server
+    none: the converted collection gives no identifier
+  - product: Ubiquiti AmpliFi web application
+    none: the converted collection gives no identifier
+  - product: Ubiquiti Camera TLS server
+    none: the converted collection gives no identifier
+  - product: Ubiquiti CloudKey TLS server
+    none: the converted collection gives no identifier
+  - product: Ubiquiti EdgeRouter X TLS server
+    none: the converted collection gives no identifier
+  - product: Ubiquiti EdgeSwitch web application
+    none: the converted collection gives no identifier
+  - product: Ubiquiti IP Camera TLS server
+    none: the converted collection gives no identifier
+  - product: Ubiquiti Router TLS server
+    none: the converted collection gives no identifier
+  - product: Ubiquiti UCG Fiber SNMP agent
+    none: the converted collection gives no identifier
+  - product: Ubiquiti UCG Max SNMP agent
+    none: the converted collection gives no identifier
+  - product: Ubiquiti UCG Ultra SNMP agent
+    none: the converted collection gives no identifier
+  - product: Ubiquiti UDM Pro Max SNMP agent
+    none: the converted collection gives no identifier
+  - product: Ubiquiti UDM Pro SNMP agent
+    none: the converted collection gives no identifier
+  - product: Ubiquiti UDM SE SNMP agent
+    none: the converted collection gives no identifier
+  - product: Ubiquiti UDM SNMP agent
+    none: the converted collection gives no identifier
+  - product: Ubiquiti UDR SNMP agent
+    none: the converted collection gives no identifier
+  - product: Ubiquiti UDR7 SNMP agent
+    none: the converted collection gives no identifier
+  - product: Ubiquiti UniFi
+    cpe:
+      - a:ui:unifi
+  - product: Ubiquiti UniFi Cloud Key web application
+    none: the converted collection gives no identifier
+  - product: Ubiquiti UniFi NVR web application
+    none: the converted collection gives no identifier
+  - product: Ubiquiti UniFi Security Gateway web application
+    none: the converted collection gives no identifier
+  - product: Ubiquiti UniFi SNMP agent
+    none: the converted collection gives no identifier
+  - product: Ubiquiti UniFi Video
+    cpe:
+      - a:ui:unifi_video
+  - product: Ubiquiti UNMS
+    none: the converted collection gives no identifier
+  - product: Ubiquiti Video Controller TLS server
+    none: the converted collection gives no identifier
+  - product: Ubiquiti WAP TLS server
+    none: the converted collection gives no identifier
+  - product: Ubiquiti web application
+    none: the converted collection gives no identifier
+  - product: Ubiquiti Wireless Controller TLS server
+    none: the converted collection gives no identifier
+  - product: ucftpd
+    none: the converted collection gives no identifier
+  - product: Unauthenticated Java Message Broker
+    none: the converted collection gives no identifier
+  - product: Unica NetTracker
+    none: the converted collection gives no identifier
+  - product: Unify $1 $2 SIP server
+    none: the name is text the service sends
+  - product: Unify OpenScape Desk Phone $1 SIP server
+    none: the name is text the service sends
+  - product: UPnP
+    none: the converted collection gives no identifier
+  - product: Vaddio DocCam telnet server
+    none: the converted collection gives no identifier
+  - product: Vaddio DocCam TLS server
+    none: the converted collection gives no identifier
+  - product: Valcom $1 SIP server
+    none: the name is text the service sends
+  - product: VanDyke Software VShell
+    cpe:
+      - a:vandyke:vshell
+  - product: VanDyke VShell SSH
+    none: the converted collection gives no identifier
+  - product: Varnish Cache
+    cpe:
+      - a:varnish_cache_project:varnish_cache
+  - product: Vaultwarden
+    none: the converted collection gives no identifier
+  - product: VBrick $1
+    none: the name is text the service sends
+  - product: VBrick Video Encoder $1 SNMP agent
+    none: the name is text the service sends
+  - product: Vermillion FTP Daemon
+    none: the converted collection gives no identifier
+  - product: Vignette
+    none: the converted collection gives no identifier
+  - product: Vircom VOPMail
+    none: the converted collection gives no identifier
+  - product: Vizio Smart TV TLS server
+    none: the converted collection gives no identifier
+  - product: VMware Authentication Daemon
+    none: the converted collection gives no identifier
+  - product: VMware Horizon
+    cpe:
+      - a:vmware:horizon
+  - product: VMware Hypervisor TLS server
+    none: the converted collection gives no identifier
+  - product: VMware Hypervisor web application
+    none: the converted collection gives no identifier
+  - product: VMware Site Recovery Manager
+    none: the converted collection gives no identifier
+  - product: VMware vCenter
+    cpe:
+      - a:vmware:vcenter_server
+  - product: VMware vCenter Converter
+    cpe:
+      - a:vmware:vcenter_converter
+  - product: VMware View
+    cpe:
+      - a:vmware:view
+  - product: VMware vmauthd
+    none: the converted collection gives no identifier
+  - product: VNC
+    none: the converted collection gives no identifier
+  - product: vsFTPd Extended
+    none: the converted collection gives no identifier
+  - product: VTUN Server
+    none: the converted collection gives no identifier
+  - product: WAP web application
+    none: the converted collection gives no identifier
+  - product: Washington University WU-FTPD
+    none: the converted collection gives no identifier
+  - product: WatchGuard Firewall TLS server
+    none: the converted collection gives no identifier
+  - product: WatchGuard Fireware XTM
+    cpe:
+      - a:watchguard:fireware_xtm
+  - product: Web application
+    none: the converted collection gives no identifier
+  - product: Web server
+    none: the converted collection gives no identifier
+  - product: Webmin
+    cpe:
+      - a:webmin:webmin
+  - product: Webmin Usermin
+    cpe:
+      - a:webmin:usermin
+  - product: WebTrends
+    none: the converted collection gives no identifier
+  - product: WeOnlyDo SSH
+    none: the converted collection gives no identifier
+  - product: WeOnlyDo SSH Server
+    none: the converted collection gives no identifier
+  - product: Western Digital My Book Live FTP server
+    none: the converted collection gives no identifier
+  - product: WFTPServer Wing FTP Server
+    cpe:
+      - a:wftpserver:wing_ftp_server
+  - product: Wifx LORIX ONE web application
+    none: the converted collection gives no identifier
+  - product: Wildix SIP Gateway SIP server
+    none: the converted collection gives no identifier
+  - product: Wind River Rapid Logic
+    none: the converted collection gives no identifier
+  - product: Wind River WebServer
+    none: the converted collection gives no identifier
+  - product: Wing FTP Service
+    none: the converted collection gives no identifier
+  - product: WinRoute
+    none: the converted collection gives no identifier
+  - product: WinWebMail
+    none: the converted collection gives no identifier
+  - product: Wowza Media Systems $1
+    none: the name is text the service sends
+  - product: Wowza Streaming Engine
+    cpe:
+      - a:wowza:streaming_engine
+  - product: WRQ Reflection for Secure IT SSH
+    none: the converted collection gives no identifier
+  - product: WS_FTP SSH
+    none: the converted collection gives no identifier
+  - product: WS_FTP-SSH Service
+    none: the converted collection gives no identifier
+  - product: WSO2 API Manager
+    cpe:
+      - a:wso2:api_manager
+  - product: WSO2 Carbon
+    cpe:
+      - a:wso2:carbon
+  - product: WSO2 Enterprise Integrator
+    cpe:
+      - a:wso2:enterprise_integrator
+  - product: WSO2 Identity Server
+    cpe:
+      - a:wso2:identity_server
+  - product: Wyze Plug Outdoor web application
+    none: the converted collection gives no identifier
+  - product: XAMPP Server
+    none: the converted collection gives no identifier
+  - product: Xerox $1 FTP server
+    none: the name is text the service sends
+  - product: Xerox $1 SNMP agent
+    none: the name is text the service sends
+  - product: Xerox $1 web application
+    none: the name is text the service sends
+  - product: Xerox Document Centre web server
+    none: the converted collection gives no identifier
+  - product: Xerox EWS
+    none: the converted collection gives no identifier
+  - product: Xerox Printer SNMP agent
+    none: the converted collection gives no identifier
+  - product: Xiongmai Technology uc-httpd
+    cpe:
+      - a:xiongmaitech:uc-httpd
+  - product: Xiph Icecast
+    cpe:
+      - a:xiph:icecast
+  - product: Xitami HTTP
+    none: the converted collection gives no identifier
+  - product: Xlight FTP
+    none: the converted collection gives no identifier
+  - product: Xlight FTP Server
+    none: the converted collection gives no identifier
+  - product: Xlight FTP Server SSH
+    none: the converted collection gives no identifier
+  - product: XRoads SD-WAN Appliance web application
+    none: the converted collection gives no identifier
+  - product: Xytronix Ethernet Relay Controller web application
+    none: the converted collection gives no identifier
+  - product: Yamaha $2 web server
+    none: the name is text the service sends
+  - product: Yamaha RT
+    none: the converted collection gives no identifier
+  - product: Yealink VoIP TLS server
+    none: the converted collection gives no identifier
+  - product: Youngzsoft CCProxy
+    none: the converted collection gives no identifier
+  - product: Youngzsoft CMailServer
+    none: the converted collection gives no identifier
+  - product: Zabbix
+    cpe:
+      - a:zabbix:zabbix
+  - product: Zaphoyd Studios WebSocket++
+    cpe:
+      - a:zaphoyd:websocketpp
+  - product: Zebra $1 FTP server
+    none: the name is text the service sends
+  - product: ZebraNet PrintServer SNMP agent
+    none: the converted collection gives no identifier
+  - product: Zed Shaw Mongrel
+    cpe:
+      - a:zed_shaw:mongrel
+  - product: Zimbra Collaboration
+    cpe:
+      - a:zimbra:collaboration
+  - product: Zimbra Collaboration Server
+    cpe:
+      - a:zimbra:collaboration_server
+  - product: ZMailer
+    none: the converted collection gives no identifier
+  - product: Zope
+    none: the converted collection gives no identifier
+  - product: ZTE $1
+    none: the name is text the service sends
+  - product: ZTE $1 SIP server
+    none: the name is text the service sends
+  - product: ZTE $1 telnet server
+    none: the name is text the service sends
+  - product: ZTE $1 web application
+    none: the name is text the service sends
+  - product: ZTE web application
+    none: the converted collection gives no identifier
+  - product: Zyxel $1 TLS server
+    none: the name is text the service sends
+  - product: Zyxel DNS
+    none: the converted collection gives no identifier
+  - product: Zyxel FTPD
+    none: the converted collection gives no identifier
+  - product: Zyxel Router SIP server
+    none: the converted collection gives no identifier
+  - product: Zyxel Router telnet server
+    none: the converted collection gives no identifier
+  - product: Zyxel telnet server
+    none: the converted collection gives no identifier
+  - product: Zyxel USG20-VPN web application
+    none: the converted collection gives no identifier
+  - product: Zyxel USG40 web application
+    none: the converted collection gives no identifier
+  - product: Zyxel USG60 web application
+    none: the converted collection gives no identifier
+  - product: Zyxel Zywall
+    none: the converted collection gives no identifier
+  - product: ZyXEL ZyWALL SSH
+    none: the converted collection gives no identifier

@@ -148,6 +148,13 @@ func (fs fakeScan) record(ip string, port int) (output.Record, bool) {
 // left at zero get values that suit a fast, fixed-rate test.
 func scanFake(t *testing.T, ctx context.Context, f *fakeNet, cfg Config, hosts []string, portList []int) fakeScan {
 	t.Helper()
+	return scanWith(t, ctx, f.dial, cfg, hosts, portList)
+}
+
+// scanWith is scanFake with the dialler given, for a test that wraps the
+// in-memory network's own.
+func scanWith(t *testing.T, ctx context.Context, dial dialFunc, cfg Config, hosts []string, portList []int) fakeScan {
+	t.Helper()
 	if cfg.Rate == 0 {
 		cfg.Rate, cfg.MinRate = fakeRate, fakeRate
 	}
@@ -171,7 +178,7 @@ func scanFake(t *testing.T, ctx context.Context, f *fakeNet, cfg Config, hosts [
 	if err != nil {
 		t.Fatal(err)
 	}
-	s.dialTCP = f.dial
+	s.dialTCP = dial
 	s.localPauses = []time.Duration{time.Millisecond, time.Millisecond}
 	tgts := make([]targets.Target, len(hosts))
 	for i, h := range hosts {

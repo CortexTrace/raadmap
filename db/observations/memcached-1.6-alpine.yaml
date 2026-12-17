@@ -3,26 +3,74 @@
 # db/memcached.yaml with source {kind: observed, image: memcached:1.6-alpine@sha256:9924dbe5afe16c70bec5e61ff080891a2d7717c4b8ff0326982d0c3639dfd673}.
 image: memcached:1.6-alpine@sha256:9924dbe5afe16c70bec5e61ff080891a2d7717c4b8ff0326982d0c3639dfd673
 version: memcached 1.6.46
-date: "2026-12-14"
+date: "2026-12-17"
 collector: tools/observe 0.1.0-dev
 family: memcached
+setup:
+  port: 11211
 answers:
-  - probe: redis-info
-    bytes: 7
-    data: ERROR\r\n
   - probe: memcached-version
     bytes: 16
     data: VERSION 1.6.46\r\n
+  - probe: memcached-stats
+    bytes: 2253
+    data: STAT pid 1\r\nSTAT uptime 934\r\nSTAT time 1797502601\r\nSTAT version 1.6.46\r\nSTAT libevent 2.1.13-stable\r\nSTAT pointer_size 64\r\nSTAT rusage_user 0.092732\r\nSTAT rusage_system 0.051757\r\nSTAT max_connections 1024\r\nSTAT curr_connections 2\r\nSTAT total_connections 83\r\nSTAT rejected_connections 0\r\nSTAT connection_structures 4\r\nSTAT response_obj_oom 0\r\nSTAT response_obj_count 1\r\nSTAT response_obj_bytes 65536\r\nSTAT read_buf_count 8\r\nSTAT read_buf_bytes 131072\r\nSTAT read_buf_bytes_free 49152\r\nSTAT read_buf_oom 0\r\nSTAT reserved_fds 20\r\nSTAT cmd_get 0\r\nSTAT cmd_set 0\r\nSTAT cmd_flush 0\r\nSTAT cmd_touch 0\r\nSTAT cmd_meta 0\r\nSTAT get_hits 0\r\nSTAT get_misses 0\r\nSTAT get_expired 0\r\nSTAT get_flushed 0\r\nSTAT delete_misses 0\r\nSTAT delete_hits 0\r\nSTAT incr_misses 0\r\nSTAT incr_hits 0\r\nSTAT decr_misses 0\r\nSTAT decr_hits 0\r\nSTAT cas_misses 0\r\nSTAT cas_hits 0\r\nSTAT cas_badval 0\r\nSTAT touch_hits 0\r\nSTAT touch_misses 0\r\nSTAT store_too_large 0\r\nSTAT store_no_memory 0\r\nSTAT auth_cmds 0\r\nSTAT auth_errors 0\r\nSTAT bytes_read 9051\r\nSTAT bytes_written 12198\r\nSTAT limit_maxbytes 67108864\r\nSTAT accepting_conns 1\r\nSTAT listen_disabled_num 0\r\nSTAT time_in_listen_disabled_us 0\r\nSTAT threads 4\r\nSTAT conn_yields 0\r\nSTAT hash_power_level 16\r\nSTAT hash_bytes 524288\r\nSTAT hash_is_expanding 0\r\nSTAT slab_reassign_rescues 0\r\nSTAT slab_reassign_chunk_rescues 0\r\nSTAT slab_reassign_inline_reclaim 0\r\nSTAT slab_reassign_busy_items 0\r\nSTAT slab_reassign_busy_deletes 0\r\nSTAT slab_reassign_busy_nomem 0\r\nSTAT slab_reassign_last_busy_status none\r\nSTAT slab_reassign_running 0\r\nSTAT slabs_moved 0\r\nSTAT lru_crawler_running 0\r\nSTAT lru_crawler_starts 5\r\nSTAT lru_maintainer_juggles 982\r\nSTAT malloc_fails 0\r\nSTAT log_worker_dropped 0\r\nSTAT log_worker_written 0\r\nSTAT log_watcher_skipped 0\r\nSTAT log_watcher_sent 0\r\nSTAT log_watchers 0\r\nSTAT unexpected_napi_ids 0\r\nSTAT round_robin_fallback 0\r\nSTAT bytes 0\r\nSTAT curr_items 0\r\nSTAT total_items 0\r\nSTAT slab_global_page_pool 0\r\nSTAT expired_unfetched 0\r\nSTAT evicted_unfetched 0\r\nSTAT evicted_active 0\r\nSTAT evictions 0\r\nSTAT reclaimed 0\r\nSTAT crawler_reclaimed 0\r\nSTAT crawler_items_checked 0\r\nSTAT lrutail_reflocked 0\r\nSTAT moves_to_cold 0\r\nSTAT moves_to_warm 0\r\nSTAT moves_within_lru 0\r\nSTAT direct_reclaims 0\r\nSTAT lru_bumps_dropped 0\r\nEND\r\n
+  - probe: redis-info
+    bytes: 7
+    data: ERROR\r\n
+  - probe: ldap-rootdse
+    bytes: 45
+    data: ERROR\r\nCLIENT_ERROR bad command line format\r\n
+  - probe: rtsp-options
+    bytes: 59
+    data: ERROR\r\nERROR\r\nERROR\r\nCLIENT_ERROR bad command line format\r\n
+  - probe: sip-options
+    bytes: 115
+    data: ERROR\r\nERROR\r\nERROR\r\nERROR\r\nERROR\r\nERROR\r\nERROR\r\nERROR\r\nERROR\r\nERROR\r\nERROR\r\nCLIENT_ERROR bad command line format\r\n
 matches:
   - probe: memcached-version
     fingerprint_id: memcached-version
     product: memcached
     version: 1.6.46
+  - probe: memcached-stats
+    fingerprint_id: memcached-stats
+    product: memcached
+    version: 1.6.46
 drafts:
-  - id: memcached-draft-2
+  - id: memcached-draft-4
     service: redis
     probe: redis-info
     match: ^ERROR\x0d\x0a
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: memcached:1.6-alpine@sha256:9924dbe5afe16c70bec5e61ff080891a2d7717c4b8ff0326982d0c3639dfd673
+      detail: draft from tools/observe; review before merging
+  - id: memcached-draft-12
+    service: ldap
+    probe: ldap-rootdse
+    match: ^ERROR\x0d\x0aCLIEN
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: memcached:1.6-alpine@sha256:9924dbe5afe16c70bec5e61ff080891a2d7717c4b8ff0326982d0c3639dfd673
+      detail: draft from tools/observe; review before merging
+  - id: memcached-draft-15
+    service: rtsp
+    probe: rtsp-options
+    match: ^ERROR\x0d\x0aERROR
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: memcached:1.6-alpine@sha256:9924dbe5afe16c70bec5e61ff080891a2d7717c4b8ff0326982d0c3639dfd673
+      detail: draft from tools/observe; review before merging
+  - id: memcached-draft-16
+    service: sip
+    probe: sip-options
+    match: ^ERROR\x0d\x0aERROR
     product: REVIEW
     version: ""
     source:

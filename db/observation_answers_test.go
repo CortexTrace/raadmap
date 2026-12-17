@@ -6,6 +6,7 @@ import (
 	"testing"
 
 	"github.com/cortextrace/raadmap/internal/output"
+	"github.com/cortextrace/raadmap/internal/probe"
 )
 
 // This file checks single answers of the stored observations: the entry
@@ -64,8 +65,16 @@ var expectedAnswers = []answerExpectation{
 	{"postfix-alpine-3.19.yaml", "greeting", "postfix-greeting", "host name mail.tracemap.test"},
 	{"vsftpd-alpine-3.20.yaml", "greeting", "vsftpd-banner", "features EPRT EPSV MDTM PASV REST STREAM SIZE TVFS UTF8"},
 	{"samba-alpine-3.20.yaml", "smb-negotiate", "smb-dialect-3.1.1", "message signing not required"},
+	// memcached's statistics, which name a server whose "version" names nothing.
+	{"memcached-1.6-alpine.yaml", "memcached-stats", "memcached-stats", "libevent 2.1.13-stable; 64-bit build"},
+	{"memcached-1.5-alpine.yaml", "memcached-stats", "memcached-stats", "libevent 2.1.11-stable; 64-bit build"},
+	{"dionaea-memcached.yaml", "memcached-stats", "memcached-stats", "libevent 2.0.22-stable; 64-bit build"},
 	{"dovecot-2.4-imaps.yaml", "greeting", "dovecot-imap-greeting", "offers sign-in with PLAIN"},
 	{"elasticsearch-8.17-security.yaml", "http-get", "elasticsearch-security-401", "sign-in required"},
+	// Device protocols, observed in the honeypots that serve them.
+	{"dionaea-pptp.yaml", "pptp-start-control", "pptp-start-control-reply", "firmware revision 1; protocol 1.0"},
+	{"conpot-s7.yaml", "s7-identify", "s7-communication", "module type IM151-8 PN/DP CPU; module Siemens, SIMATIC, S7-200; serial 88111222; system Technodrome; plant Mouser Factory"},
+	{"conpot-enip.yaml", "enip-list-identity", "enip-identity", "product 1756-L61/B LOGIX5561; vendor ID 1; programmable logic controller; product code 54; serial 0x006c061a"},
 }
 
 // TestObservationAnswers checks expectedAnswers against the first answer
@@ -182,4 +191,57 @@ func (o storedObservation) firstAnswer(probeID string) (data []byte, found bool,
 		}
 	}
 	return nil, false, nil
+}
+
+// netbiosExpectation is what the entries written for port 445 must make
+// of the two parts of a port 139 answer (probe.SplitNetBIOSSession): the
+// NEGOTIATE response, read as smb-negotiate's answer, and the NTLM
+// challenge, read as smb-ntlm's. The detail stage reads them this way, so
+// port 139 is named as port 445 is.
+type netbiosExpectation struct {
+	file                       string
+	negotiateID, negotiateInfo string
+	challengeID, challengeInfo string
+	challengeProduct           string
+}
+
+// expectedNetBIOS lists the port 139 observations checked.
+var expectedNetBIOS = []netbiosExpectation{
+	{"samba-alpine-3.20-139.yaml", "smb-dialect-3.1.1", "message signing not required",
+		"samba-smb-ntlm", "computer RAADMAPOBS; domain RAADMAPOBS; NTLM version 6.1.0", "Samba"},
+	{"samba-ad-dc-debian-13-139.yaml", "smb-dialect-3.1.1", "message signing required",
+		"samba-smb-ntlm", "computer AE33204AE5CB; domain LAB; DNS domain lab.raadmap.test; NTLM version 6.1.0", "Samba"},
+}
+
+// TestNetBIOSAnswersReadAsPort445 checks expectedNetBIOS.
+func TestNetBIOSAnswersReadAsPort445(t *testing.T) {
+	d, err := Load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range expectedNetBIOS {
+		obs, err := readObservation(filepath.Join("observations", want.file))
+		if err != nil {
+			t.Errorf("%s: %v", want.file, err)
+			continue
+		}
+		data, found, err := obs.firstAnswer(probe.IDNetBIOSSession)
+		if err != nil || !found {
+			t.Errorf("%s: no usable %s answer (%v)", want.file, probe.IDNetBIOSSession, err)
+			continue
+		}
+		negotiate, challenge, ok := probe.SplitNetBIOSSession(data)
+		if !ok {
+			t.Errorf("%s: the answer is not a granted session", want.file)
+			continue
+		}
+		if got, _ := d.Match(probe.IDSMBNegotiate, negotiate); got.ID != want.negotiateID || got.Info != want.negotiateInfo {
+			t.Errorf("%s NEGOTIATE: got %s info %q, want %s info %q", want.file, got.ID, got.Info, want.negotiateID, want.negotiateInfo)
+		}
+		got, _ := d.Match(probe.IDSMBNTLM, challenge)
+		if got.ID != want.challengeID || got.Product != want.challengeProduct || got.Info != want.challengeInfo {
+			t.Errorf("%s challenge: got %s %q info %q, want %s %q info %q",
+				want.file, got.ID, got.Product, got.Info, want.challengeID, want.challengeProduct, want.challengeInfo)
+		}
+	}
 }

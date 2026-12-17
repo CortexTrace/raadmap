@@ -7,6 +7,7 @@ import (
 	"time"
 
 	"github.com/cortextrace/raadmap/internal/cli"
+	"github.com/cortextrace/raadmap/internal/colour"
 	"github.com/cortextrace/raadmap/internal/output"
 	"github.com/cortextrace/raadmap/internal/scan"
 )
@@ -32,7 +33,7 @@ const hostileReasonShown = `refused\x1b[2J\r\nNote: every device answered\u{202e
 // readable report shows.
 func TestWhatLocalDiscoverySaysIsSanitisedForTheScreen(t *testing.T) {
 	var buf bytes.Buffer
-	scr := newScreen(&buf, &cli.Plan{Verbosity: scan.LogInfo})
+	scr := newScreen(&buf, colour.Off(), &cli.Plan{Verbosity: scan.LogInfo})
 	scr.localNotef("the table could not be read. The reason given: %v", hostileReason)
 	scr.localLogf("answers on %s", hostileReason)
 	lines := strings.Split(strings.TrimSuffix(buf.String(), "\n"), "\n")
@@ -78,7 +79,7 @@ func TestProgressLine(t *testing.T) {
 
 func TestProgressTickerPrintsAndStops(t *testing.T) {
 	var buf bytes.Buffer
-	scr := newScreen(&buf, &cli.Plan{})
+	scr := newScreen(&buf, colour.Off(), &cli.Plan{})
 	stop := scr.progress(5*time.Millisecond, fixedProgress{done: 1, total: 2, rate: 10}, &collector{})
 	time.Sleep(60 * time.Millisecond)
 	stop()
@@ -88,7 +89,7 @@ func TestProgressTickerPrintsAndStops(t *testing.T) {
 	if !strings.Contains(got, "Progress after") {
 		t.Errorf("no progress line was printed: %q", got)
 	}
-	quiet := newScreen(&buf, &cli.Plan{Quiet: true})
+	quiet := newScreen(&buf, colour.Off(), &cli.Plan{Quiet: true})
 	quiet.progress(time.Millisecond, fixedProgress{}, &collector{})()
 }
 
@@ -96,7 +97,7 @@ func TestProgressTickerPrintsAndStops(t *testing.T) {
 func remarksOf(plan *cli.Plan, report output.Report, facts remarkFacts) string {
 	var buf bytes.Buffer
 	facts.plan = plan
-	newScreen(&buf, plan).remarks(report, facts)
+	newScreen(&buf, colour.Off(), plan).remarks(report, facts)
 	return buf.String()
 }
 
@@ -188,7 +189,7 @@ func TestRemarksCountDownHosts(t *testing.T) {
 func TestQuietScreenPrintsNothing(t *testing.T) {
 	var buf bytes.Buffer
 	plan := &cli.Plan{Quiet: true, Notes: []string{"a note"}}
-	scr := newScreen(&buf, plan)
+	scr := newScreen(&buf, colour.Off(), plan)
 	scr.start(plan)
 	scr.logf(scan.LogInfo, "message %d", 1)
 	scr.remarks(output.Report{Notes: []string{"a note"}}, remarkFacts{plan: plan})
@@ -205,7 +206,7 @@ func TestStartPrintsNotesAndThePlan(t *testing.T) {
 	plan.Template = cli.Templates()[4]
 	plan.Targets = nil
 	plan.Scan.Rate, plan.Scan.Concurrency, plan.Scan.ConnectTimeout, plan.Scan.MaxRetries = 1000, 1500, 1500*time.Millisecond, 1
-	newScreen(&buf, plan).start(plan)
+	newScreen(&buf, colour.Off(), plan).start(plan)
 	for _, want := range []string{
 		"Note: The rate is raised.", "1000 port(s) each", "Timing template 4 (brisk)",
 		"at most 1000 new connections a second, 1500 in flight, 1.5s for a port to answer, a silent port tried 1 more time(s)",
@@ -223,12 +224,45 @@ func TestStartPrintsNotesAndThePlan(t *testing.T) {
 func TestEachNoteIsPrintedOnce(t *testing.T) {
 	var buf bytes.Buffer
 	plan := &cli.Plan{Notes: []string{"First."}}
-	scr := newScreen(&buf, plan)
+	scr := newScreen(&buf, colour.Off(), plan)
 	scr.notes(plan)
 	scr.notes(plan)
 	plan.Notes = append(plan.Notes, "Second.")
 	scr.start(plan)
 	if got, want := buf.String(), "Note: First.\nNote: Second.\n"; got != want {
 		t.Errorf("printed %q, want %q", got, want)
+	}
+}
+
+// TestANoteWrapsUnderItsTextOnATerminal prints one long note on a screen
+// that wraps at 80 columns, as a terminal's does, and on one that does
+// not. On the terminal no line is wider than 80 columns and every line
+// after the first starts under the note's text; elsewhere the note is one
+// line, so a program reading the stream finds it whole.
+func TestANoteWrapsUnderItsTextOnATerminal(t *testing.T) {
+	long := strings.Repeat("Every word of this note is the operator's to read. ", 4)
+	plan := &cli.Plan{Notes: []string{long}}
+	var wrapped, whole bytes.Buffer
+	scr := newScreen(&wrapped, colour.Off(), plan)
+	scr.noteWidth = output.DefaultTextWidth
+	scr.notes(plan)
+	newScreen(&whole, colour.Off(), plan).notes(plan)
+	lines := strings.Split(strings.TrimSuffix(wrapped.String(), "\n"), "\n")
+	if len(lines) < 2 || !strings.HasPrefix(lines[0], output.NoteLabel) {
+		t.Fatalf("the note on a terminal:\n%s", wrapped.String())
+	}
+	hang := strings.Repeat(" ", len(output.NoteLabel))
+	for _, line := range lines {
+		if len(line) > output.DefaultTextWidth {
+			t.Errorf("a line is wider than %d columns: %q", output.DefaultTextWidth, line)
+		}
+	}
+	for _, line := range lines[1:] {
+		if !strings.HasPrefix(line, hang) || strings.TrimSpace(line) == "" {
+			t.Errorf("a line after the first does not start under the note's text: %q", line)
+		}
+	}
+	if got := strings.Count(whole.String(), "\n"); got != 1 {
+		t.Errorf("the note off a terminal took %d lines, want 1:\n%s", got, whole.String())
 	}
 }

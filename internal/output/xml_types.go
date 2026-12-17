@@ -50,7 +50,7 @@ type xmlRun struct {
 	// DetailNamespace declares the prefix of RaadMap's own elements.
 	DetailNamespace safeText `xml:"xmlns:raad,attr"`
 	// ScanInfo says how the ports were scanned and which.
-	ScanInfo xmlScanInfo `xml:"scaninfo"`
+	ScanInfo []xmlScanInfo `xml:"scaninfo"`
 	// Verbose and Debugging are the levels of extra output, which RaadMap
 	// does not have; readers expect the elements.
 	Verbose   xmlLevel `xml:"verbose"`
@@ -91,10 +91,36 @@ type xmlHost struct {
 	HostNames xmlHostNames `xml:"hostnames"`
 	// Ports holds the ports; absent when nothing is known of any.
 	Ports *xmlPorts `xml:"ports,omitempty"`
+	// Trace is the route traced to the address (--traceroute); absent when
+	// none was traced.
+	Trace *xmlTrace `xml:"trace,omitempty"`
 	// Times carries the latency; absent when none was measured.
 	Times *xmlTimes `xml:"times,omitempty"`
 	// Detail is RaadMap's own detail about the address.
 	Detail xmlHostDetail `xml:"raad:hostdetail"`
+}
+
+// xmlTrace is the route traced to an address: what was sent, then each hop
+// that answered, nearest first. A hop that did not answer has no element;
+// its distance is the gap in the ttl attributes.
+type xmlTrace struct {
+	// Port and Proto say what was sent: a port and "tcp", "sctp" or
+	// "udp", or "icmp" with no port. Probe names the probe within the
+	// protocol (Route.Probe), in RaadMap's own namespace.
+	Port  int      `xml:"port,attr,omitempty"`
+	Proto safeText `xml:"proto,attr"`
+	Probe safeText `xml:"raad:probe,attr,omitempty"`
+	// Hops are the hops that answered.
+	Hops []xmlHop `xml:"hop"`
+}
+
+// xmlHop is one hop of a route: its distance, its address, the round trip
+// of its answer in milliseconds and its first name.
+type xmlHop struct {
+	TTL    int      `xml:"ttl,attr"`
+	IPAddr safeText `xml:"ipaddr,attr"`
+	RTT    safeText `xml:"rtt,attr"`
+	Host   safeText `xml:"host,attr,omitempty"`
 }
 
 // xmlStatus is whether an address answered and how that is known.
@@ -130,9 +156,11 @@ type xmlPorts struct {
 
 // xmlExtraPorts counts the ports in one state that are not listed.
 type xmlExtraPorts struct {
-	State   safeText        `xml:"state,attr"`
-	Count   int             `xml:"count,attr"`
-	Reasons xmlExtraReasons `xml:"extrareasons"`
+	State safeText `xml:"state,attr"`
+	Count int      `xml:"count,attr"`
+	// Reasons says why the ports are in their state: one element for a
+	// reason they share, or one for each reason with its own count.
+	Reasons []xmlExtraReasons `xml:"extrareasons"`
 }
 
 // xmlExtraReasons says why the ports of an xmlExtraPorts are in their state.
@@ -186,12 +214,14 @@ type xmlService struct {
 
 // xmlTimes carries an address's latency.
 type xmlTimes struct {
-	// SRTT is the median latency in microseconds. RTTVar and To are always
-	// zero: RaadMap measures no variance and adapts no timeout, but readers
-	// expect the attributes.
+	// SRTT is the median latency in microseconds, and RTTVar and To are
+	// zero, when every port is waited for the same time; readers expect
+	// the attributes all the same. When the wait adapts to the address
+	// (Host.Wait), the three are the smoothed round-trip time, its
+	// variance and the wait worked out from them, in microseconds.
 	SRTT   int64 `xml:"srtt,attr"`
-	RTTVar int   `xml:"rttvar,attr"`
-	To     int   `xml:"to,attr"`
+	RTTVar int64 `xml:"rttvar,attr"`
+	To     int64 `xml:"to,attr"`
 }
 
 // xmlRunStats closes the document with when the scan ended and its totals.

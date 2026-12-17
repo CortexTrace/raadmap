@@ -18,8 +18,9 @@ const (
 	portSMB       = 445   // IANA microsoft-ds (SMB over direct TCP)
 )
 
-// userAgentProduct names RaadMap in protocols that carry a client name.
-const userAgentProduct = "RaadMap/" + Version
+// userAgentProduct names RaadMap in protocols that carry a client name. It
+// is a variable because Version is one (catalogue.go).
+var userAgentProduct = "RaadMap/" + Version
 
 // ---------------------------------------------------------------------------
 // MongoDB: OP_MSG "hello" then "buildInfo"
@@ -301,6 +302,16 @@ var ldapRootDSE = Probe{
 
 // ldapRootDSERequest builds the SearchRequest message.
 func ldapRootDSERequest() []byte {
+	attrs := append(ber(berOctetString, []byte("*")), ber(berOctetString, []byte("+"))...)
+	return ldapSearchMessage(ldapSearchMsgID, ber(ldapFilterPres, []byte("objectClass")), attrs)
+}
+
+// ldapSearchMessage builds an LDAPMessage holding a base-scope
+// SearchRequest of the root DSE (the empty DN) with the given filter and
+// list of attribute descriptions, each already encoded (RFC 4511 s4.2 and
+// s4.5.1). The search follows no alias, sets no limit and asks for values
+// as well as types.
+func ldapSearchMessage(msgID byte, filter, attrs []byte) []byte {
 	var op []byte
 	op = append(op, ber(berOctetString, nil)...)      // baseObject ""
 	op = append(op, ber(berEnumerated, []byte{0})...) // scope baseObject
@@ -308,10 +319,9 @@ func ldapRootDSERequest() []byte {
 	op = append(op, ber(berInteger, []byte{0})...)    // sizeLimit
 	op = append(op, ber(berInteger, []byte{0})...)    // timeLimit
 	op = append(op, ber(berBoolean, []byte{0})...)    // typesOnly FALSE
-	op = append(op, ber(ldapFilterPres, []byte("objectClass"))...)
-	attrs := append(ber(berOctetString, []byte("*")), ber(berOctetString, []byte("+"))...)
+	op = append(op, filter...)
 	op = append(op, ber(berSequence, attrs)...)
-	msg := append(ber(berInteger, []byte{ldapSearchMsgID}), ber(ldapSearchReq, op)...)
+	msg := append(ber(berInteger, []byte{msgID}), ber(ldapSearchReq, op)...)
 	return ber(berSequence, msg)
 }
 
@@ -366,6 +376,14 @@ var dnsVersionBind = Probe{
 
 // dnsVersionBindQuery builds the length-prefixed query message.
 func dnsVersionBindQuery() []byte {
+	msg := dnsVersionBindMessage()
+	return append(binary.BigEndian.AppendUint16(nil, uint16(len(msg))), msg...)
+}
+
+// dnsVersionBindMessage builds the query message without the length prefix
+// of DNS over TCP, which is how it travels in one UDP datagram (RFC 1035
+// s4.2.1).
+func dnsVersionBindMessage() []byte {
 	msg := binary.BigEndian.AppendUint16(nil, DNSQueryID)
 	msg = binary.BigEndian.AppendUint16(msg, 0) // standard query, no recursion
 	msg = binary.BigEndian.AppendUint16(msg, dnsQuestions)
@@ -376,8 +394,7 @@ func dnsVersionBindQuery() []byte {
 	}
 	msg = append(msg, 0)
 	msg = binary.BigEndian.AppendUint16(msg, dnsTypeTXT)
-	msg = binary.BigEndian.AppendUint16(msg, dnsClassCH)
-	return append(binary.BigEndian.AppendUint16(nil, uint16(len(msg))), msg...)
+	return binary.BigEndian.AppendUint16(msg, dnsClassCH)
 }
 
 // ---------------------------------------------------------------------------

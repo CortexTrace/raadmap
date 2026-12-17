@@ -1,0 +1,609 @@
+# converted-network: fingerprints converted from a permissively licensed collection
+# listed in THIRD_PARTY.md, as each entry's source records. tools/convert
+# makes this file; do not edit it by hand. RaadMap's own entries are tried
+# before these, so where both match an answer RaadMap's own wins.
+family: converted-network
+fingerprints:
+  - id: converted-network-aws-sftp-service
+    service: ssh
+    probe: greeting
+    match: (?:(?i)AWS_SFTP)
+    product: AWS SFTP Service
+    source:
+      kind: third-party
+      entry: nuclei-templates
+      detail: network/detection/aws-sftp-detect.yaml, "aws-sftp-detect"
+  - id: converted-network-axigen-mail
+    service: axigen
+    probe: greeting
+    match: (?:Axigen ESMTP|AXIGEN)
+    product: Axigen Mail
+    source:
+      kind: third-party
+      entry: nuclei-templates
+      detail: network/detection/axigen-mail-server-detect.yaml, "axigen-mail-server-detect"
+  - id: converted-network-ssh-bitvise-service
+    service: ssh
+    probe: greeting
+    match: (?:(?i)Bitvise)
+    product: SSH Bitvise Service
+    source:
+      kind: third-party
+      entry: nuclei-templates
+      detail: network/detection/bitvise-ssh-detect.yaml, "bitvise-detect"
+  - id: converted-network-bluecoat-telnet-proxy
+    service: telnet
+    probe: greeting
+    match: (?:Blue Coat telnet proxy)
+    product: BlueCoat Telnet Proxy
+    source:
+      kind: third-party
+      entry: nuclei-templates
+      detail: network/detection/bluecoat-telnet-proxy-detect.yaml, "bluecoat-telnet-proxy-detect"
+  - id: converted-network-microsoft-net-remoting-httpd
+    service: microsoft
+    probe: greeting
+    match: '(?:Server: MS \.NET Remoting)'
+    product: Microsoft .NET Remoting httpd
+    source:
+      kind: third-party
+      entry: nuclei-templates
+      detail: network/detection/dotnet-remoting-service-detect.yaml, "dotnet-remoting-service-detect"
+  - id: converted-network-erlang-otp-ssh-server
+    service: ssh
+    probe: greeting
+    match: (?:SSH-2\.0-Erlang)
+    product: Erlang/OTP SSH Server
+    source:
+      kind: third-party
+      entry: nuclei-templates
+      detail: network/detection/erlang-otp-ssh-detect.yaml, "erlang-otp-ssh-detect"
+  - id: converted-network-esmtp
+    service: smtp
+    probe: greeting
+    match: (?s)(?:ESMTP Postfix.*220|220.*ESMTP Postfix)
+    product: ESMTP
+    source:
+      kind: third-party
+      entry: nuclei-templates
+      detail: network/detection/esmtp-detect.yaml, "esmtp-detect"
+  - id: converted-network-exim
+    service: smtp
+    probe: greeting
+    match: (?:ESMTP Exim)
+    product: exim
+    source:
+      kind: third-party
+      entry: nuclei-templates
+      detail: network/detection/exim-detect.yaml, "exim-detect"
+  - id: converted-network-gnu-inetutils-ftpd
+    service: ftp
+    probe: greeting
+    match: (?:SmartGateway FTP server)
+    product: GNU inetutils ftpd
+    source:
+      kind: third-party
+      entry: nuclei-templates
+      detail: network/detection/gnu-inetutils-ftpd-detect.yaml, "gnu-inetutils-ftpd-detect"
+  - id: converted-network-huawei-ssh-service
+    service: ssh
+    probe: greeting
+    match: (?:(?i)SSH-2.0-HUAWEI)
+    product: Huawei SSH Service
+    source:
+      kind: third-party
+      entry: nuclei-templates
+      detail: network/detection/huawei-ssh-detect.yaml, "huawei-ssh-detect"
+  - id: converted-network-imap
+    service: imap
+    probe: greeting
+    match: (?s)(?:OK .*IMAP4rev1|IMAP4rev1.*OK )
+    product: IMAP
+    source:
+      kind: third-party
+      entry: nuclei-templates
+      detail: network/detection/imap-detect.yaml, "imap-detect"
+  - id: converted-network-iplanet-messaging-server-imap-protocol
+    service: imap
+    probe: greeting
+    match: (?:iPlanet Messaging Server)
+    product: iPlanet Messaging Server IMAP Protocol
+    source:
+      kind: third-party
+      entry: nuclei-templates
+      detail: network/detection/iplanet-imap-detect.yaml, "iplanet-imap-detect"
+  - id: converted-network-maverick-ssh-service
+    service: ssh
+    probe: greeting
+    match: (?:(?i)Maverick)
+    product: Maverick SSH Service
+    source:
+      kind: third-party
+      entry: nuclei-templates
+      detail: network/detection/maverick-ssh-detect.yaml, "maverick-ssh-detect"
+  - id: converted-network-microsoft-ftp
+    service: ftp
+    probe: greeting
+    match: (?:Microsoft FTP Service)
+    product: Microsoft FTP
+    source:
+      kind: third-party
+      entry: nuclei-templates
+      detail: network/detection/microsoft-ftp-service.yaml, "microsoft-ftp-service"
+  - id: converted-network-mikrotik-ftp
+    service: ftp
+    probe: greeting
+    match: (?:MikroTik FTP)
+    product: MikroTik FTP
+    source:
+      kind: third-party
+      entry: nuclei-templates
+      detail: network/detection/mikrotik-ftp-server-detect.yaml, "mikrotik-ftp-server-detect"
+  - id: converted-network-moveit-transfer-sftp
+    service: ssh
+    probe: greeting
+    match: (?:(?i)MOVEit)
+    product: MOVEit Transfer SFTP
+    source:
+      kind: third-party
+      entry: nuclei-templates
+      detail: network/detection/moveit-sftp-detect.yaml, "moveit-sftp-detect"
+  - id: converted-network-mysql
+    service: mysql
+    probe: greeting
+    match: (?:(?i)mysql)
+    product: MySQL
+    source:
+      kind: third-party
+      entry: nuclei-templates
+      detail: network/detection/mysql-detect.yaml, "mysql-detect"
+  - id: converted-network-openssh-service
+    service: ssh
+    probe: greeting
+    match: (?:(?i)OpenSSH)
+    product: OpenSSH Service
+    source:
+      kind: third-party
+      entry: nuclei-templates
+      detail: network/detection/openssh-detect.yaml, "openssh-detect"
+  - id: converted-network-pop3-protocol
+    service: pop3
+    probe: greeting
+    match: (?:\+OK Dovecot ready|POP3)
+    product: POP3 Protocol
+    source:
+      kind: third-party
+      entry: nuclei-templates
+      detail: network/detection/pop3-detect.yaml, "pop3-detect"
+  - id: converted-network-proftpd
+    service: ftp
+    probe: greeting
+    match: (?:ProFTPD Server)
+    product: ProFTPD
+    source:
+      kind: third-party
+      entry: nuclei-templates
+      detail: network/detection/proftpd-server-detect.yaml, "proftpd-server-detect"
+  - id: converted-network-smtp
+    service: smtp
+    probe: greeting
+    match: (?:SMTP)
+    product: SMTP
+    source:
+      kind: third-party
+      entry: nuclei-templates
+      detail: network/detection/smtp-detect.yaml, "smtp-detect"
+  - id: converted-network-3com-wx-nos-ssh
+    service: ssh
+    probe: greeting
+    match: (?s)(?:SSH-.*NOS-SSH|NOS-SSH.*SSH-)
+    product: 3Com WX NOS SSH
+    source:
+      kind: third-party
+      entry: nuclei-templates
+      detail: network/detection/ssh/3com-wx-nos-ssh-detect.yaml, "3com-wx-nos-ssh-detect"
+  - id: converted-network-adtran-netvanta-romclisecure-ssh
+    service: ssh
+    probe: greeting
+    match: (?s)(?:SSH-.*RomCliSecure|RomCliSecure.*SSH-)
+    product: Adtran Netvanta RomCliSecure SSH
+    source:
+      kind: third-party
+      entry: nuclei-templates
+      detail: network/detection/ssh/adtran-netvanta-romclisecure-ssh-detect.yaml, "adtran-netvanta-romclisecure-ssh-detect"
+  - id: converted-network-allegrosoft-romsshell-ssh
+    service: ssh
+    probe: greeting
+    match: (?s)(?:SSH-.*RomSShell|RomSShell.*SSH-)
+    product: AllegroSoft RomSShell SSH
+    source:
+      kind: third-party
+      entry: nuclei-templates
+      detail: network/detection/ssh/allegrosoft-romsshell-detect.yaml, "allegrosoft-romsshell-detect"
+  - id: converted-network-apc-aos-cryptlib-ssh
+    service: ssh
+    probe: greeting
+    match: (?s)(?:SSH-.*cryptlib|cryptlib.*SSH-)
+    product: APC AOS cryptlib SSH
+    source:
+      kind: third-party
+      entry: nuclei-templates
+      detail: network/detection/ssh/apc-aos-cryptlib-ssh-detect.yaml, "apc-aos-cryptlib-ssh-detect"
+  - id: converted-network-bitvise-winsshd
+    service: ssh
+    probe: greeting
+    match: (?s)(?:SSH-.*WinSSHD|WinSSHD.*SSH-)
+    product: Bitvise WinSSHD
+    source:
+      kind: third-party
+      entry: nuclei-templates
+      detail: network/detection/ssh/bitvise-winsshd-detect.yaml, "bitvise-winsshd-detect"
+  - id: converted-network-cerberus-ftp-server-ssh
+    service: ssh
+    probe: greeting
+    match: (?s)(?:SSH-.*CerberusFTPServer|CerberusFTPServer.*SSH-)
+    product: Cerberus FTP Server SSH
+    source:
+      kind: third-party
+      entry: nuclei-templates
+      detail: network/detection/ssh/cerberus-ftp-ssh-detect.yaml, "cerberus-ftp-ssh-detect"
+  - id: converted-network-cisco-ssh
+    service: ssh
+    probe: greeting
+    match: (?s)(?:SSH-.*Cisco-|Cisco-.*SSH-)
+    product: Cisco SSH
+    source:
+      kind: third-party
+      entry: nuclei-templates
+      detail: network/detection/ssh/cisco-ssh-detect.yaml, "cisco-ssh-detect"
+  - id: converted-network-coreftp-ssh
+    service: ssh
+    probe: greeting
+    match: (?s)(?:SSH-.*CoreFTP|CoreFTP.*SSH-)
+    product: CoreFTP SSH
+    source:
+      kind: third-party
+      entry: nuclei-templates
+      detail: network/detection/ssh/coreftp-ssh-detect.yaml, "coreftp-ssh-detect"
+  - id: converted-network-draytek-vigor-ssh
+    service: ssh
+    probe: greeting
+    match: (?s)(?:SSH-.*DraySSH|DraySSH.*SSH-)
+    product: DrayTek Vigor SSH
+    source:
+      kind: third-party
+      entry: nuclei-templates
+      detail: network/detection/ssh/draytek-vigor-ssh-detect.yaml, "draytek-vigor-ssh-detect"
+  - id: converted-network-f-secure-winnt-ssh
+    service: ssh
+    probe: greeting
+    match: (?s)(?:SSH-.*F-Secure|F-Secure.*SSH-)
+    product: F-Secure WinNT SSH
+    source:
+      kind: third-party
+      entry: nuclei-templates
+      detail: network/detection/ssh/f-secure-winnt-ssh-detect.yaml, "f-secure-winnt-ssh-detect"
+  - id: converted-network-force10-switch-ssh
+    service: ssh
+    probe: greeting
+    match: (?s)(?:SSH-.*force10networks|force10networks.*SSH-)
+    product: Force10 Switch SSH
+    source:
+      kind: third-party
+      entry: nuclei-templates
+      detail: network/detection/ssh/force10-switch-ssh-detect.yaml, "force10-switch-ssh-detect"
+  - id: converted-network-fortissh-ssh
+    service: ssh
+    probe: greeting
+    match: (?s)(?:SSH-.*FortiSSH|FortiSSH.*SSH-)
+    product: FortiSSH SSH
+    source:
+      kind: third-party
+      entry: nuclei-templates
+      detail: network/detection/ssh/forti-ssh-detect.yaml, "forti-ssh-detect"
+  - id: converted-network-fressh-ssh
+    service: ssh
+    probe: greeting
+    match: (?s)(?:SSH-.*FreSSH|FreSSH.*SSH-)
+    product: FreSSH SSH
+    source:
+      kind: third-party
+      entry: nuclei-templates
+      detail: network/detection/ssh/fressh-detect.yaml, "fressh-detect"
+  - id: converted-network-ftp-masquerading-as-sftpcloud
+    service: ssh
+    probe: greeting
+    match: (?s)(?:SSH-.*SFTPCloud|SFTPCloud.*SSH-)
+    product: FTP Masquerading as SFTPCloud
+    source:
+      kind: third-party
+      entry: nuclei-templates
+      detail: network/detection/ssh/ftp-masquerading-sftpcloud-detect.yaml, "ftp-masquerading-sftpcloud-detect"
+  - id: converted-network-globalscape-ssh
+    service: ssh
+    probe: greeting
+    match: (?s)(?:SSH-.*Globalscape|Globalscape.*SSH-)
+    product: Globalscape SSH
+    source:
+      kind: third-party
+      entry: nuclei-templates
+      detail: network/detection/ssh/globalscape-ssh-detect.yaml, "globalscape-ssh-detect"
+  - id: converted-network-huawei-vrp-ssh
+    service: ssh
+    probe: greeting
+    match: (?s)(?:SSH-.*VRP|VRP.*SSH-)
+    product: Huawei VRP SSH
+    source:
+      kind: third-party
+      entry: nuclei-templates
+      detail: network/detection/ssh/huawei-vrp-ssh-detect.yaml, "huawei-vrp-ssh-detect"
+  - id: converted-network-kojoney-ssh-honeypot
+    service: ssh
+    probe: greeting
+    match: (?s)(?:SSH-.*Twisted|Twisted.*SSH-)
+    product: Kojoney SSH Honeypot
+    source:
+      kind: third-party
+      entry: nuclei-templates
+      detail: network/detection/ssh/kojoney-ssh-honeypot-detect.yaml, "kojoney-ssh-honeypot-detect"
+  - id: converted-network-lancom-ssh
+    service: ssh
+    probe: greeting
+    match: (?s)(?:SSH-.*lancom|lancom.*SSH-)
+    product: Lancom SSH
+    source:
+      kind: third-party
+      entry: nuclei-templates
+      detail: network/detection/ssh/lancom-ssh-detect.yaml, "lancom-ssh-detect"
+  - id: converted-network-libssh-ssh
+    service: ssh
+    probe: greeting
+    match: (?s)(?:SSH-.*libssh|libssh.*SSH-)
+    product: libssh SSH
+    source:
+      kind: third-party
+      entry: nuclei-templates
+      detail: network/detection/ssh/libssh-detect.yaml, "libssh-detect"
+  - id: converted-network-mikrotik-routeros-ssh
+    service: ssh
+    probe: greeting
+    match: (?s)(?:SSH-.*ROSSSH|ROSSSH.*SSH-)
+    product: MikroTik RouterOS SSH
+    source:
+      kind: third-party
+      entry: nuclei-templates
+      detail: network/detection/ssh/mikrotik-ssh-detect.yaml, "mikrotik-ssh-detect"
+  - id: converted-network-mocana-ssh
+    service: ssh
+    probe: greeting
+    match: (?s)(?:SSH-.*Mocana|Mocana.*SSH-)
+    product: Mocana SSH
+    source:
+      kind: third-party
+      entry: nuclei-templates
+      detail: network/detection/ssh/mocana-ssh-detect.yaml, "mocana-ssh-detect"
+  - id: converted-network-netapp-data-ontap-ssh
+    service: ssh
+    probe: greeting
+    match: (?s)(?:SSH-.*Data ONTAP|Data ONTAP.*SSH-)
+    product: NetApp Data ONTAP SSH
+    source:
+      kind: third-party
+      entry: nuclei-templates
+      detail: network/detection/ssh/netapp-data-ontap-ssh-detect.yaml, "netapp-data-ontap-ssh-detect"
+  - id: converted-network-netscreen-ssh
+    service: ssh
+    probe: greeting
+    match: (?s)(?:SSH-.*NetScreen|NetScreen.*SSH-)
+    product: NetScreen SSH
+    source:
+      kind: third-party
+      entry: nuclei-templates
+      detail: network/detection/ssh/netscreen-ssh-detect.yaml, "netscreen-ssh-detect"
+  - id: converted-network-paramiko-python-ssh
+    service: ssh
+    probe: greeting
+    match: (?s)(?:SSH-.*paramiko|paramiko.*SSH-)
+    product: Paramiko Python SSH
+    source:
+      kind: third-party
+      entry: nuclei-templates
+      detail: network/detection/ssh/paramiko-ssh-detect.yaml, "paramiko-ssh-detect"
+  - id: converted-network-pragma-fortressssh-ssh
+    service: ssh
+    probe: greeting
+    match: (?s)(?:SSH-.*FortressSSH|FortressSSH.*SSH-)
+    product: Pragma FortressSSH SSH
+    source:
+      kind: third-party
+      entry: nuclei-templates
+      detail: network/detection/ssh/pragma-fortressssh-detect.yaml, "pragma-fortressssh-detect"
+  - id: converted-network-proftpd-mod-sftp-ssh
+    service: ssh
+    probe: greeting
+    match: (?s)(?:SSH-.*mod_sftp|mod_sftp.*SSH-)
+    product: ProFTPD mod_sftp SSH
+    source:
+      kind: third-party
+      entry: nuclei-templates
+      detail: network/detection/ssh/proftpd-mod-sftp-detect.yaml, "proftpd-mod-sftp-detect"
+  - id: converted-network-radware-ssh
+    service: ssh
+    probe: greeting
+    match: (?s)(?:SSH-.*Radware|Radware.*SSH-)
+    product: Radware SSH
+    source:
+      kind: third-party
+      entry: nuclei-templates
+      detail: network/detection/ssh/radware-ssh-detect.yaml, "radware-ssh-detect"
+  - id: converted-network-serv-u-ssh-server
+    service: ssh
+    probe: greeting
+    match: (?s)(?:SSH-.*Serv-U|Serv-U.*SSH-)
+    product: Serv-U SSH Server
+    source:
+      kind: third-party
+      entry: nuclei-templates
+      detail: network/detection/ssh/serv-u-ssh-detect.yaml, "serv-u-ssh-detect"
+  - id: converted-network-sunssh
+    service: ssh
+    probe: greeting
+    match: (?s)(?:SSH-.*Sun_SSH|Sun_SSH.*SSH-)
+    product: SunSSH
+    source:
+      kind: third-party
+      entry: nuclei-templates
+      detail: network/detection/ssh/sunssh-detect.yaml, "sunssh-detect"
+  - id: converted-network-vandyke-vshell-ssh
+    service: ssh
+    probe: greeting
+    match: (?s)(?:SSH-.*VShell|VShell.*SSH-)
+    product: VanDyke VShell SSH
+    source:
+      kind: third-party
+      entry: nuclei-templates
+      detail: network/detection/ssh/vandyke-vshell-detect.yaml, "vandyke-vshell-detect"
+  - id: converted-network-weonlydo-ssh
+    service: ssh
+    probe: greeting
+    match: (?s)(?:SSH-.*WeOnlyDo|WeOnlyDo.*SSH-)
+    product: WeOnlyDo SSH
+    source:
+      kind: third-party
+      entry: nuclei-templates
+      detail: network/detection/ssh/weonlydo-ssh-detect.yaml, "weonlydo-ssh-detect"
+  - id: converted-network-wrq-reflection-for-secure-it-ssh
+    service: ssh
+    probe: greeting
+    match: (?s)(?:SSH-.*WRQReflectionForSecureIT|WRQReflectionForSecureIT.*SSH-)
+    product: WRQ Reflection for Secure IT SSH
+    source:
+      kind: third-party
+      entry: nuclei-templates
+      detail: network/detection/ssh/wrq-reflection-secure-it-ssh-detect.yaml, "wrq-reflection-secure-it-ssh-detect"
+  - id: converted-network-ws-ftp-ssh
+    service: ssh
+    probe: greeting
+    match: (?s)(?:SSH-.*WS_FTP|WS_FTP.*SSH-)
+    product: WS_FTP SSH
+    source:
+      kind: third-party
+      entry: nuclei-templates
+      detail: network/detection/ssh/ws-ftp-ssh-detect.yaml, "ws-ftp-ssh-detect"
+  - id: converted-network-xlight-ftp-server-ssh
+    service: ssh
+    probe: greeting
+    match: (?s)(?:SSH-.*xlightftpd|xlightftpd.*SSH-)
+    product: Xlight FTP Server SSH
+    source:
+      kind: third-party
+      entry: nuclei-templates
+      detail: network/detection/ssh/xlight-ftp-ssh-detect.yaml, "xlight-ftp-ssh-detect"
+  - id: converted-network-zyxel-zywall-ssh
+    service: ssh
+    probe: greeting
+    match: (?s)(?:SSH-.*Zyxel|Zyxel.*SSH-)
+    product: ZyXEL ZyWALL SSH
+    source:
+      kind: third-party
+      entry: nuclei-templates
+      detail: network/detection/ssh/zyxel-zywall-ssh-detect.yaml, "zyxel-zywall-ssh-detect"
+  - id: converted-network-dropbear-sshd
+    service: ssh
+    probe: greeting
+    match: (?:dropbear)
+    product: Dropbear sshd
+    source:
+      kind: third-party
+      entry: nuclei-templates
+      detail: network/detection/sshd-dropbear-detect.yaml, "sshd-dropbear-detect"
+  - id: converted-network-teamspeak-3-serverquery
+    service: teamspeak3
+    probe: greeting
+    match: (?s)(?:TS3.*TeamSpeak 3 ServerQuery interface|TeamSpeak 3 ServerQuery interface.*TS3)
+    product: TeamSpeak 3 ServerQuery
+    source:
+      kind: third-party
+      entry: nuclei-templates
+      detail: network/detection/teamspeak3-detect.yaml, "teamspeak3-detect"
+  - id: converted-network-telnet
+    service: telnet
+    probe: greeting
+    match: (?s)(?:Telnet.*Login authentication|Login authentication.*Telnet)
+    product: Telnet
+    source:
+      kind: third-party
+      entry: nuclei-templates
+      detail: network/detection/telnet-detect.yaml, "telnet-detect"
+  - id: converted-network-totemomail-smtp
+    service: mail
+    probe: greeting
+    match: (?:totemomail)
+    product: Totemomail SMTP
+    source:
+      kind: third-party
+      entry: nuclei-templates
+      detail: network/detection/totemomail-smtp-detect.yaml, "totemomail-smtp-detect"
+  - id: converted-network-unauthenticated-java-message-broker
+    service: jms
+    probe: greeting
+    match: (?s)(?:101 imqbroker.*cluster_discovery|cluster_discovery.*101 imqbroker)
+    product: Unauthenticated Java Message Broker
+    source:
+      kind: third-party
+      entry: nuclei-templates
+      detail: network/detection/unauth-java-message-broker-detect.yaml, "unauth-java-message-broker-detect"
+  - id: converted-network-vmware-authentication-daemon
+    service: vmware
+    probe: greeting
+    match: (?s)(?:ServerDaemonProtocol:SOAP.*MKSDisplayProtocol:VNC|MKSDisplayProtocol:VNC.*ServerDaemonProtocol:SOAP)
+    product: VMware Authentication Daemon
+    source:
+      kind: third-party
+      entry: nuclei-templates
+      detail: network/detection/vmware-authentication-daemon-detect.yaml, "vmware-authentication-daemon"
+  - id: converted-network-vnc
+    service: vnc
+    probe: greeting
+    match: (?:RFB)
+    product: VNC
+    source:
+      kind: third-party
+      entry: nuclei-templates
+      detail: network/detection/vnc-service-detect.yaml, "vnc-service-detect"
+  - id: converted-network-vtun-server
+    service: vtun
+    probe: greeting
+    match: (?:VTUN server)
+    product: VTUN Server
+    source:
+      kind: third-party
+      entry: nuclei-templates
+      detail: network/detection/vtun-server.yaml, "vtun-server"
+  - id: converted-network-wing-ftp-service
+    service: ftp
+    probe: greeting
+    match: (?:Wing FTP Server)
+    product: Wing FTP Service
+    source:
+      kind: third-party
+      entry: nuclei-templates
+      detail: network/detection/wing-ftp-detect.yaml, "wing-ftp-detect"
+  - id: converted-network-ws-ftp-ssh-service
+    service: ssh
+    probe: greeting
+    match: (?:(?i)WS_FTP-SSH)
+    product: WS_FTP-SSH Service
+    source:
+      kind: third-party
+      entry: nuclei-templates
+      detail: network/detection/ws_ftp-ssh-detect.yaml, "ws_ftp-ssh-detect"
+  - id: converted-network-xlight-ftp
+    service: ftp
+    probe: greeting
+    match: (?:Xlight FTP Server)
+    product: Xlight FTP
+    source:
+      kind: third-party
+      entry: nuclei-templates
+      detail: network/detection/xlight-ftp-service-detect.yaml, "xlight-ftp-service-detect"

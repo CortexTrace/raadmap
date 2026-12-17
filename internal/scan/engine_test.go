@@ -173,8 +173,10 @@ func TestUnreachableIsFilteredAndNotRetried(t *testing.T) {
 	if n := f.attemptsOn(hostA, 7001); n != 1 {
 		t.Errorf("unreachable port tried %d times, want 1", n)
 	}
-	if got.host(t, hostA).Up {
-		t.Error("a host the network reported unreachable must not count as up")
+	// With host discovery skipped the host is scanned as up, and the
+	// report says it is up only because it was told to be.
+	if h := got.host(t, hostA); h.FoundBy != output.FoundAssumed || h.FoundReason != output.ReasonSkipDiscovery {
+		t.Errorf("a host the network reported unreachable counts as having answered: %+v", h)
 	}
 }
 

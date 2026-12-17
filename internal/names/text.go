@@ -10,12 +10,11 @@ import (
 // section 2.3.4).
 const maxHostNameLen = 253
 
-// cleanText makes text a device supplied safe to keep: control
-// characters, escape sequences and characters that reorder or hide text
-// are removed, white space is folded, and the result is cut to
-// maxTextRunes.
+// cleanText bounds text a device supplied: white space is folded and the
+// result is cut to maxTextRunes, and every other character is kept as the
+// device sent it (safetext.Field), for the output formats to escape.
 func cleanText(s string) string {
-	return safetext.Clean(s, maxTextRunes)
+	return safetext.Field(s, maxTextRunes)
 }
 
 // isHostName reports whether name is made only of the characters a host

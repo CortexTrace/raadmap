@@ -93,18 +93,18 @@ func TestReasonsSayHowADeviceAnswered(t *testing.T) {
 // up stays a port's answer when it has one, in the text and in the XML.
 func TestAPortAnswerOutranksTheNeighbour(t *testing.T) {
 	h := Host{IP: "192.0.2.1", Up: true, Closed: 3, Neighbour: &Neighbour{Methods: []string{MethodNeighbourTable}}}
-	if got := upReason(h); got != "a port refused a connection" {
+	if got := upReason(ScanConnect, h); got != "a port refused a connection" {
 		t.Errorf("upReason = %q", got)
 	}
-	if got := xmlStatusOf(h); got.Reason != xmlReasonRefused {
+	if got := xmlStatusOf(ScanConnect, h); got.Reason != xmlReasonRefused {
 		t.Errorf("XML reason = %q", got.Reason)
 	}
 	h.Closed = 0
-	if got := xmlStatusOf(h); got.State != xmlHostUp || got.Reason != MethodNeighbourTable {
+	if got := xmlStatusOf(ScanConnect, h); got.State != xmlHostUp || got.Reason != MethodNeighbourTable {
 		t.Errorf("XML status of a device only the neighbour table shows = %+v", got)
 	}
 	h.Neighbour.Methods = []string{MethodConnection}
-	if got := xmlStatusOf(h); got.Reason != xmlReasonRefused {
+	if got := xmlStatusOf(ScanConnect, h); got.Reason != xmlReasonRefused {
 		t.Errorf("XML reason of a device found by connection alone = %q", got.Reason)
 	}
 }
@@ -148,7 +148,7 @@ func TestLineFormCarriesTheHardwareAddress(t *testing.T) {
 }
 
 func TestJSONHostLineCarriesTheNeighbour(t *testing.T) {
-	lines := strings.Split(strings.TrimSpace(string(render(t, FormatJSONLines, devicesReport()))), "\n")
+	lines := strings.Split(strings.TrimSpace(string(renderLines(t, devicesReport()))), "\n")
 	var printer struct {
 		IP        string     `json:"ip"`
 		Neighbour *Neighbour `json:"neighbour"`

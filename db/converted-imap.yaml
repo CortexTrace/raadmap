@@ -1,0 +1,210 @@
+# converted-imap: fingerprints converted from a permissively licensed collection
+# listed in THIRD_PARTY.md, as each entry's source records. tools/convert
+# makes this file; do not edit it by hand. RaadMap's own entries are tried
+# before these, so where both match an answer RaadMap's own wins.
+family: converted-imap
+fingerprints:
+  - id: converted-imap-microsoft-exchange-server-5-5
+    service: imap
+    probe: greeting
+    part: banner
+    match: (?m)^Microsoft Exchange IMAP4rev1 server version (5\.5\.\d{4}\.\d+) \((.*)\) ready$
+    product: Microsoft Exchange Server 5.5
+    version: $1
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: imap_banners.xml, "Microsoft Exchange Server 5.5"
+  - id: converted-imap-microsoft-exchange-2000-server
+    service: imap
+    probe: greeting
+    part: banner
+    match: (?m)^Microsoft Exchange 2000 IMAP4rev1 server version (6\.0\.\d{4}\.\d+) \((.*)\) ready\.$
+    product: Microsoft Exchange 2000 Server
+    version: $1
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: imap_banners.xml, "Microsoft Exchange Server 2000"
+  - id: converted-imap-microsoft-exchange-2003-server
+    service: imap
+    probe: greeting
+    part: banner
+    match: (?m)^Microsoft Exchange Server 2003 IMAP4rev1 server version (6\.5\.\d{4}\.\d+) \((.*)\) ready\.$
+    product: Microsoft Exchange 2003 Server
+    version: $1
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: imap_banners.xml, "Microsoft Exchange Server 2003"
+  - id: converted-imap-microsoft-exchange-2003-server-2
+    service: imap
+    probe: greeting
+    part: banner
+    match: (?m)^Der Microsoft Exchange Server 2003 IMAP4rev1-Server, Version (6\.5\.\d{4}\.\d+) \((.*)\),
+    product: Microsoft Exchange 2003 Server
+    version: $1
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: imap_banners.xml, "Microsoft Exchange Server 2003, German"
+  - id: converted-imap-microsoft-exchange-2007-server
+    service: imap
+    probe: greeting
+    part: banner
+    match: (?m)^Microsoft Exchange Server 2007 IMAP4 service ready$
+    product: Microsoft Exchange 2007 Server
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: imap_banners.xml, "Microsoft Exchange Server 2007"
+  - id: converted-imap-microsoft-exchange-server
+    service: imap
+    probe: greeting
+    part: banner
+    match: (?m)^The Microsoft Exchange IMAP4 service is ready\.?$
+    product: Microsoft Exchange Server
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: imap_banners.xml, "Microsoft Exchange Server"
+  - id: converted-imap-ibm-lotus-domino
+    service: imap
+    probe: greeting
+    part: banner
+    match: (?m)^Domino IMAP4 Server Release (\d+\.\d+.*) ready (.+)$
+    product: IBM Lotus Domino
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: imap_banners.xml, "IBM Lotus Notes/Domino"
+  - id: converted-imap-ibm-lotus-domino-2
+    service: imap
+    probe: greeting
+    part: banner
+    match: (?m)^Domino IMAP4 Server V\.?(\d+\.\d+.*) ready (.+)$
+    product: IBM Lotus Domino
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: imap_banners.xml, "IBM Lotus Notes/Domino - variant 2"
+  - id: converted-imap-dovecot
+    service: imap
+    probe: greeting
+    part: banner
+    match: (?m)^(?:\[CAPABILITY [^\]]{1,645}\] )?[dD]ovecot (?:DA )?ready\.$
+    product: Dovecot
+    source:
+      kind: third-party
+      entry: Recog
+      detail: imap_banners.xml, "Dovecot Secure IMAP Server"
+  - id: converted-imap-dovecot-2
+    service: imap
+    probe: greeting
+    part: banner
+    match: (?m)^(?:\[CAPABILITY [^\]]{1,645}\] )?Dovecot \(Ubuntu\) ready\.$
+    product: Dovecot
+    os: Ubuntu Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: imap_banners.xml, "Dovecot Secure IMAP Server - Ubuntu variant"
+  - id: converted-imap-dovecot-3
+    service: imap
+    probe: greeting
+    part: banner
+    match: (?m)^(?:\[CAPABILITY [^\]]{1,645}\] )?Dovecot \(Debian\) ready\.$
+    product: Dovecot
+    os: Debian Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: imap_banners.xml, "Dovecot Secure IMAP Server - Debian variant"
+  - id: converted-imap-dovecot-4
+    service: imap
+    probe: greeting
+    part: banner
+    match: (?m)^(?:\[CAPABILITY [^\]]{1,645}\] )?Dovecot \(Raspbian\) ready\.$
+    product: Dovecot
+    os: Raspbian Linux
+    details:
+      - match: (?m)^(?:\[CAPABILITY [^\]]{1,645}\] )?Dovecot \(Raspbian\) ready\.$
+        text: device Raspberry Pi
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: imap_banners.xml, "Dovecot Secure IMAP Server - Raspbian variant"
+  - id: converted-imap-double-precision-courier-imap
+    service: imap
+    probe: greeting
+    part: banner
+    match: (?m)^(?:\[CAPABILITY [^\]]{1,645}\] )?Courier-IMAP ready. Copyright \d+-\d+
+    product: Double Precision Courier IMAP
+    source:
+      kind: third-party
+      entry: Recog
+      detail: imap_banners.xml, "Courier MTA IMAP"
+  - id: converted-imap-nortel-callpilot
+    service: imap
+    probe: greeting
+    part: banner
+    match: (?m)^(\S{1,512}) CallPilot IMAP4rev1 v(\S+) server ready\.?$
+    product: Nortel CallPilot
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: imap_banners.xml, "Nortel CallPilot"
+  - id: converted-imap-zimbra-collaboration
+    service: imap
+    probe: greeting
+    part: banner
+    match: (?m)^(\S{1,512}) Zimbra IMAP4rev1 server ready\.?$
+    product: Zimbra Collaboration
+    source:
+      kind: third-party
+      entry: Recog
+      detail: imap_banners.xml, "Zimbra Collaboration IMAP"
+  - id: converted-imap-zimbra-collaboration-2
+    service: imap
+    probe: greeting
+    part: banner
+    match: (?m)^(\S{1,512}) Zimbra (\S+) IMAP4rev1 server ready\.?$
+    product: Zimbra Collaboration
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: imap_banners.xml, "Zimbra Collaboration IMAP with service version"
+  - id: converted-imap-carnegie-mellon-university-cyrus-imap
+    service: imap
+    probe: greeting
+    part: banner
+    match: '(?m)^(?:\[CAPABILITY [^\]]{1,645}\] )?(\S{1,512}) Cyrus IMAP4 v(\d+\.\d+.*)-OS X(?: Server)? ([\d\.]+).* server ready$'
+    product: Carnegie Mellon University Cyrus IMAP
+    version: $2
+    os: Apple Mac OS X $3
+    source:
+      kind: third-party
+      entry: Recog
+      detail: imap_banners.xml, "CMU Cyrus IMAP on Mac OS X"
+  - id: converted-imap-carnegie-mellon-university-cyrus-imap-2
+    service: imap
+    probe: greeting
+    part: banner
+    match: (?m)^(?:\[CAPABILITY [^\]]{1,645}\] )?(\S{1,512}) Cyrus IMAP4? (?:\S+ )?v?(\d+\.\d+.*) server ready$
+    product: Carnegie Mellon University Cyrus IMAP
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: imap_banners.xml, "CMU Cyrus IMAP"

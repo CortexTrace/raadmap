@@ -45,14 +45,32 @@ const (
 	baselineWeight = 0.2
 )
 
+// signal is what one finished attempt tells the pacer about the pace.
+type signal int
+
+const (
+	// signalAnswered is an attempt that drew a reply, from the host or
+	// from the network, or that was never really made: no sign of a
+	// network that cannot keep up.
+	signalAnswered signal = iota
+	// signalDropped is an attempt that waited the whole timeout and drew
+	// nothing. It is the silence the pacer weighs as possible congestion.
+	signalDropped
+	// signalNeutral is an attempt that drew nothing on a shortened wait.
+	// It may only have stopped listening before a slow answer came, so it
+	// counts neither way: it neither speeds the pace up nor slows it down.
+	signalNeutral
+)
+
 // epoch is a batch of connection attempts started under one rate.
 type epoch struct {
 	// gen is the pacer generation the epoch was started under, and rate the
 	// rate in force then.
 	gen  uint64
 	rate float64
-	// started, resolved and unanswered count its attempts.
-	started, resolved, unanswered int
+	// started, resolved and unanswered count its attempts; neutral counts
+	// those that ended with signalNeutral and are left out of its share.
+	started, resolved, unanswered, neutral int
 	// sealed means no further attempt joins the epoch.
 	sealed bool
 	// careful means the epoch spans carefulSpan, so its unanswered share
@@ -63,7 +81,9 @@ type epoch struct {
 // pacer chooses the rate the limiter runs at. It never exceeds the ceiling
 // the operator set and never falls below the floor.
 //
-// The signal it reads is the share of attempts that got no answer. Silence
+// The signal it reads is the share of attempts that got no answer in the
+// whole timeout; an attempt given up sooner, on the adaptive wait, is left
+// out of the count (signalNeutral). Silence
 // has two causes that look the same at first: a filter that drops packets,
 // which is normal and no reason to slow down, and a network or host that
 // cannot keep up, which is. The pacer tells them apart by experiment: when
@@ -160,14 +180,17 @@ func (p *pacer) quantum() int {
 	return max(epochMinAttempts, int(p.rate*span.Seconds()))
 }
 
-// end records how an attempt finished: answered (accepted, refused or
-// reported unreachable) or not. Every sealed epoch whose attempts have all
-// finished, and which no unfinished epoch precedes, is then judged.
-func (p *pacer) end(e *epoch, answered bool) {
+// end records how an attempt finished (see signal). Every sealed epoch
+// whose attempts have all finished, and which no unfinished epoch precedes,
+// is then judged.
+func (p *pacer) end(e *epoch, sig signal) {
 	p.mu.Lock()
 	e.resolved++
-	if !answered {
+	switch sig {
+	case signalDropped:
 		e.unanswered++
+	case signalNeutral:
+		e.neutral++
 	}
 	note := ""
 	for len(p.sealed) > 0 && p.sealed[0].resolved == p.sealed[0].started {
@@ -213,19 +236,26 @@ func (p *pacer) report(note string, rate float64) {
 
 // judge reads one finished epoch and adjusts the rate. It returns a note
 // for the log when the rate changed. The caller holds the lock.
+//
+// Only the attempts that said something about the pace are counted: an
+// epoch whose every attempt was neutral is passed over, and one that was
+// partly neutral moves the baseline in proportion to the attempts that
+// counted.
 func (p *pacer) judge(e *epoch) string {
-	if e.gen < p.lowerGen {
+	counted := e.started - e.neutral
+	if e.gen < p.lowerGen || counted == 0 {
 		return ""
 	}
 	current := e.gen == p.gen
-	share := float64(e.unanswered) / float64(e.started)
+	share := float64(e.unanswered) / float64(counted)
 	if !p.haveBaseline {
 		p.baseline, p.haveBaseline = share, true
 		return p.climbIf(current)
 	}
-	excess := float64(e.unanswered) - p.baseline*float64(e.started)
-	if excess < max(minExcess, excessShare*float64(e.started)) {
-		p.baseline += baselineWeight * (share - p.baseline)
+	excess := float64(e.unanswered) - p.baseline*float64(counted)
+	if excess < max(minExcess, excessShare*float64(counted)) {
+		weight := baselineWeight * float64(counted) / float64(e.started)
+		p.baseline += weight * (share - p.baseline)
 		if current {
 			p.probing, p.noHelp = false, 0
 			p.clearAlarm()

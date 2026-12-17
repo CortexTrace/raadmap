@@ -1,0 +1,87 @@
+# Observation by RaadMap's collector. Answers are quoted from the service
+# itself (untrusted). A contributor checks each draft before it moves into
+# db/honeypots.yaml with source {kind: observed, image: dinotools/dionaea:latest@sha256:6f06d0a6035c865cb60ef51bd96ff3b1f25ee4bfcd852dad3f551bc2d93464ca}.
+image: dinotools/dionaea:latest@sha256:6f06d0a6035c865cb60ef51bd96ff3b1f25ee4bfcd852dad3f551bc2d93464ca
+date: "2026-12-17"
+collector: tools/observe 0.1.0-dev
+family: honeypots
+setup:
+  port: 11211
+  platform: linux/amd64
+detail:
+  info: libevent 2.0.22-stable; 64-bit build
+answers:
+  - probe: memcached-version
+    bytes: 7
+    data: ERROR\r\n
+  - probe: memcached-stats
+    bytes: 1231
+    data: STAT pid 3402\r\nSTAT uptime 792\r\nSTAT time 1797502478\r\nSTAT version 1.4.25\r\nSTAT libevent 2.0.22-stable\r\nSTAT pointer_size 64\r\nSTAT rusage_user 0.550000\r\nSTAT rusage_system 0.253000\r\nSTAT curr_items 217\r\nSTAT total_items 463\r\nSTAT bytes 19937\r\nSTAT curr_connections 497\r\nSTAT total_connections 401\r\nSTAT connection_structures 483\r\nSTAT reserved_fds 447\r\nSTAT cmd_get 362\r\nSTAT cmd_set 427\r\nSTAT cmd_flush 432\r\nSTAT cmd_touch 480\r\nSTAT get_hits 374\r\nSTAT get_misses 362\r\nSTAT delete_misses 373\r\nSTAT delete_hits 361\r\nSTAT incr_misses 446\r\nSTAT incr_hits 404\r\nSTAT decr_misses 446\r\nSTAT decr_hits 420\r\nSTAT cas_misses 359\r\nSTAT cas_hits 430\r\nSTAT cas_badval 387\r\nSTAT touch_hits 448\r\nSTAT touch_misses 461\r\nSTAT auth_cmds 431\r\nSTAT auth_errors 361\r\nSTAT evictions 398\r\nSTAT reclaimed 437\r\nSTAT bytes_read 396\r\nSTAT bytes_written 418\r\nSTAT limit_maxbytes 495\r\nSTAT accepting_conns 1\r\nSTAT listen_disabled_num 379\r\nSTAT time_in_listen_disabled_us 474\r\nSTAT threads 457\r\nSTAT conn_yields 500\r\nSTAT hash_power_level 413\r\nSTAT hash_
+  - probe: http-get
+    bytes: 7
+    data: ERROR\r\n
+  - probe: redis-info
+    bytes: 7
+    data: ERROR\r\n
+  - probe: rtsp-options
+    bytes: 7
+    data: ERROR\r\n
+  - probe: sip-options
+    bytes: 7
+    data: ERROR\r\n
+matches:
+  - probe: memcached-stats
+    fingerprint_id: memcached-stats
+    product: memcached
+    version: 1.4.25
+drafts:
+  - id: honeypots-draft-1
+    service: memcached
+    probe: memcached-version
+    match: ^ERROR\x0d\x0a
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: dinotools/dionaea:latest@sha256:6f06d0a6035c865cb60ef51bd96ff3b1f25ee4bfcd852dad3f551bc2d93464ca
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-3
+    service: http
+    probe: http-get
+    match: ^ERROR\x0d\x0a
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: dinotools/dionaea:latest@sha256:6f06d0a6035c865cb60ef51bd96ff3b1f25ee4bfcd852dad3f551bc2d93464ca
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-4
+    service: redis
+    probe: redis-info
+    match: ^ERROR\x0d\x0a
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: dinotools/dionaea:latest@sha256:6f06d0a6035c865cb60ef51bd96ff3b1f25ee4bfcd852dad3f551bc2d93464ca
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-15
+    service: rtsp
+    probe: rtsp-options
+    match: ^ERROR\x0d\x0a
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: dinotools/dionaea:latest@sha256:6f06d0a6035c865cb60ef51bd96ff3b1f25ee4bfcd852dad3f551bc2d93464ca
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-16
+    service: sip
+    probe: sip-options
+    match: ^ERROR\x0d\x0a
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: dinotools/dionaea:latest@sha256:6f06d0a6035c865cb60ef51bd96ff3b1f25ee4bfcd852dad3f551bc2d93464ca
+      detail: draft from tools/observe; review before merging

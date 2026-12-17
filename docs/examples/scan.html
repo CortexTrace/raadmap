@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; style-src &#39;sha256-3Uhi9QXcm/KVIJ8JO&#43;Fsj4siNk3rrIMgDAwn83Noqso=&#39;; script-src &#39;sha256-RCbqe1JMNbrpxNUZxZkh3DWgY6wNZfIBlGr1kMWqYow=&#39;; base-uri &#39;none&#39;; form-action &#39;none&#39;">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="RaadMap 0.1.0-dev">
+<title>RaadMap scan report</title>
+<style>/* The style sheet of RaadMap's HTML report. It is written into the page
+   itself; the page's policy allows it by its hash and allows no other. */
+
+:root {
+  color-scheme: light dark;
+  --page: #f4f6f8;
+  --surface: #ffffff;
+  --sunken: #eef1f4;
+  --ink: #17212b;
+  --muted: #55626f;
+  --line: #d5dbe2;
+  --link: #0a58a6;
+  --head: #10263a;
+  --head-ink: #ffffff;
+  --head-muted: #b9c7d4;
+  --good: #0b6e4f;
+  --warn: #8a5300;
+  --alert: #a3123a;
+  /* Severity: four steps that differ in lightness as well as in hue, and
+     that keep apart on the blue to yellow axis, which the common forms of
+     colour blindness leave intact. Every band is also named in words. */
+  --critical: #5c1048;
+  --critical-ink: #ffffff;
+  --high: #b3360b;
+  --high-ink: #ffffff;
+  --medium: #f2b632;
+  --medium-ink: #231a00;
+  --low: #2b6cb0;
+  --low-ink: #ffffff;
+  --unrated: #66717d;
+  --unrated-ink: #ffffff;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0e1318;
+    --surface: #161d25;
+    --sunken: #1d2630;
+    --ink: #e7ecf1;
+    --muted: #9eabb8;
+    --line: #2b3743;
+    --link: #7fbcff;
+    --head: #0a1926;
+    --head-ink: #f2f6fa;
+    --head-muted: #9eb1c3;
+    --good: #5fd0a7;
+    --warn: #f0b860;
+    --alert: #ff8fa8;
+    --critical: #8a2a70;
+    --high: #d9541f;
+    --medium: #f2b632;
+    --low: #3f86d0;
+    --unrated: #7b8794;
+  }
+}
+
+* { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 15px/1.5 var(--sans);
+  overflow-wrap: anywhere;
+}
+
+a { color: var(--link); }
+
+code, pre, .code { font-family: var(--mono); font-size: 0.9em; }
+
+.masthead {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem max(1.25rem, calc((100% - 78rem) / 2));
+  background: var(--head);
+  color: var(--head-ink);
+}
+
+.masthead h1 { margin: 0; font-size: 1.6rem; font-weight: 650; letter-spacing: -0.01em; }
+
+.masthead .byline { margin: 0.15rem 0 0; color: var(--head-muted); }
+
+.mark { flex: none; width: 2.75rem; height: 2.75rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+
+.mark .dot { fill: currentColor; stroke: none; }
+
+main, footer { max-width: 80rem; margin: 0 auto; padding: 0 1.25rem; }
+
+main > section {
+  margin: 1.25rem 0;
+  padding: 1.1rem 1.25rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+h2 { margin: 0 0 0.75rem; font-size: 1.2rem; font-weight: 650; }
+
+h3 { margin: 1.25rem 0 0.5rem; font-size: 1.05rem; font-weight: 650; }
+
+h4 { margin: 0 0 0.5rem; font-size: 0.95rem; font-weight: 650; }
+
+h5 { margin: 0 0 0.35rem; font-size: 0.8rem; font-weight: 650; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+
+p { margin: 0.5rem 0; }
+
+.remark { color: var(--muted); font-size: 0.93em; max-width: 62rem; }
+
+/* Labelled lines: the label in a narrow column and the value beside it. */
+.facts { display: grid; grid-template-columns: minmax(8rem, max-content) 1fr; gap: 0.3rem 1rem; margin: 0.5rem 0; }
+
+.facts dt { color: var(--muted); }
+
+.facts dd { margin: 0; min-width: 0; }
+
+.facts.wide { grid-template-columns: minmax(12rem, max-content) 1fr; }
+
+/* The totals of the scan. */
+.figures, .scale { display: grid; gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
+
+.figures { grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); }
+
+.scale { grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); }
+
+.figure, .band { padding: 0.8rem 0.9rem; background: var(--sunken); border-radius: 6px; border-left: 0.4rem solid var(--line); }
+
+.figure .value, .band .value { display: block; font-size: 1.9rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+
+.figure .label, .band .label { display: block; font-weight: 600; }
+
+.band .label { text-transform: capitalize; }
+
+.figure .detail, .band .detail { display: block; color: var(--muted); font-size: 0.87em; }
+
+.tone-good { border-left-color: var(--good); }
+.tone-good .value { color: var(--good); }
+.tone-warn { border-left-color: var(--warn); }
+.tone-warn .value { color: var(--warn); }
+.tone-alert { border-left-color: var(--alert); }
+.tone-alert .value { color: var(--alert); }
+
+.band.sev-critical { border-left-color: var(--critical); }
+.band.sev-high { border-left-color: var(--high); }
+.band.sev-medium { border-left-color: var(--medium); }
+.band.sev-low { border-left-color: var(--low); }
+.band.sev-unrated { border-left-color: var(--unrated); }
+
+/* Tables. A wide one scrolls inside its own box, never the page. */
+.scroll { overflow-x: auto; }
+
+table { width: 100%; border-collapse: collapse; font-size: 0.93em; }
+
+th, td { padding: 0.45rem 0.6rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+
+thead th { font-size: 0.8rem; font-weight: 650; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); white-space: nowrap; border-bottom-width: 2px; }
+
+tbody th { font-weight: 650; }
+
+.number { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.reason { white-space: nowrap; }
+
+th.code, td.code { font-weight: 500; }
+
+.ports td.code { font-size: 0.8em; color: var(--muted); min-width: 14rem; }
+
+.state, .sev, .kev { display: inline-block; padding: 0.05rem 0.5rem; border-radius: 999px; font-size: 0.82em; font-weight: 650; white-space: nowrap; border: 1px solid transparent; }
+
+.host-up, .port-open { background: var(--good); color: var(--surface); }
+.host-down, .port-closed, .port-filtered, .port-other { background: transparent; color: var(--muted); border-color: var(--muted); }
+.port-filtered { border-style: dashed; }
+
+.sev { text-transform: capitalize; min-width: 4.6rem; text-align: center; border-radius: 4px; }
+.sev.sev-critical { background: var(--critical); color: var(--critical-ink); }
+.sev.sev-high { background: var(--high); color: var(--high-ink); }
+.sev.sev-medium { background: var(--medium); color: var(--medium-ink); }
+.sev.sev-low { background: var(--low); color: var(--low-ink); }
+.sev.sev-unrated { background: var(--unrated); color: var(--unrated-ink); }
+
+.kev { background: transparent; color: var(--alert); border-color: var(--alert); border-radius: 4px; text-transform: uppercase; letter-spacing: 0.03em; font-size: 0.75em; }
+
+.likelihood, .published { color: var(--muted); }
+
+.likelihood { display: block; white-space: nowrap; }
+
+/* One host. */
+.host { margin-top: 1.5rem; padding-top: 1rem; border-top: 2px solid var(--line); }
+
+.host:first-of-type { margin-top: 0; padding-top: 0; border-top: 0; }
+
+.host h3 { margin-top: 0; font-size: 1.15rem; }
+
+.host h3 .state { vertical-align: 0.12em; margin-right: 0.3rem; }
+
+/* Beneath a port's row: its vulnerabilities, what it states, its answers. */
+.ports .detail > td { padding: 0.25rem 0.6rem 1rem 1.5rem; background: var(--sunken); }
+
+.ports tbody.port > tr:first-child > * { border-bottom-color: transparent; }
+
+.ports tbody.port > tr:last-child > * { border-bottom-color: var(--line); }
+
+.vulnerabilities { margin: 0.6rem 0; }
+
+.vulnerabilities .count { font-weight: 400; color: var(--muted); }
+
+.entries { background: var(--surface); border: 1px solid var(--line); margin: 0.4rem 0 0.6rem; }
+
+.entries tr.exploited > th { box-shadow: inset 0.25rem 0 0 var(--alert); }
+
+.entries th.code { white-space: nowrap; }
+
+.entries td:nth-child(5) { min-width: 12rem; }
+
+.entries td:last-child { min-width: 16rem; }
+
+.condition { margin: 0 0 0.25rem; }
+
+details { margin: 0.5rem 0; }
+
+summary { cursor: pointer; font-weight: 600; color: var(--link); }
+
+.sections { display: grid; grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr)); gap: 0.75rem; margin-top: 0.5rem; }
+
+.section { padding: 0.7rem 0.8rem; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; min-width: 0; }
+
+.probe { margin: 0.6rem 0 0.2rem; font-weight: 600; }
+
+pre { margin: 0; padding: 0.6rem 0.75rem; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; white-space: pre-wrap; word-break: break-all; }
+
+.filter input { font: inherit; padding: 0.25rem 0.5rem; min-width: 14rem; color: var(--ink); background: var(--surface); border: 1px solid var(--muted); border-radius: 4px; }
+
+.notes { margin: 0.25rem 0; padding-left: 1.2rem; }
+
+.notes li { margin: 0.35rem 0; max-width: 62rem; }
+
+.caveats li::marker { color: var(--warn); }
+
+footer { padding-bottom: 2rem; color: var(--muted); font-size: 0.87em; }
+
+@media (max-width: 40rem) {
+  .facts, .facts.wide { grid-template-columns: 1fr; gap: 0 0; }
+  .facts dd { margin-bottom: 0.4rem; }
+  .sections { grid-template-columns: 1fr; }
+}
+
+/* On paper: black on white, every folded part unfolded, and no table row,
+   heading or quoted answer split from what belongs to it. */
+@media print {
+  :root {
+    --page: #ffffff; --surface: #ffffff; --sunken: #ffffff; --ink: #000000; --muted: #333333; --line: #999999;
+    --link: #000000; --head: #ffffff; --head-ink: #000000; --head-muted: #333333;
+    --good: #0b6e4f; --warn: #8a5300; --alert: #a3123a;
+    --critical: #5c1048; --high: #b3360b; --medium: #f2b632; --low: #2b6cb0; --unrated: #66717d;
+  }
+  body { font-size: 10pt; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .masthead { padding: 0 0 0.5rem; border-bottom: 2px solid #000000; }
+  main, footer { max-width: none; padding: 0; }
+  main > section { border: 0; padding: 0; margin: 1rem 0; }
+  .filter { display: none; }
+  .scroll { overflow: visible; }
+  a { text-decoration: none; }
+  h2, h3, h4, h5, summary, .probe, thead { break-after: avoid; }
+  thead { display: table-header-group; }
+  .hosts tr, .entries tr, pre, .figure, .band, .section, .notes li { break-inside: avoid; }
+  .ports tbody.port > tr:first-child { break-after: avoid; }
+  #details { break-before: page; }
+  .host { break-before: page; border-top: 0; padding-top: 0; }
+  .host:first-of-type { break-before: auto; }
+  details::details-content { content-visibility: visible; display: block; }
+}
+</style>
+</head>
+<body>
+<header class="masthead">
+<svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="14"/><circle cx="16" cy="16" r="8"/><path d="M16 16 27 7"/><circle class="dot" cx="16" cy="16" r="2.5"/></svg>
+<div>
+<h1>RaadMap scan report</h1>
+<p class="byline">RaadMap 0.1.0-dev, started <time datetime="2026-12-17T09:37:54Z">2026-12-17 09:37:54 UTC</time></p>
+</div>
+</header>
+
+<main>
+<section id="run" aria-labelledby="run-title">
+<h2 id="run-title">The scan</h2>
+<dl class="facts wide">
+<dt>Command</dt>
+<dd><code>raadmap -n -p 20020-20029 --vuln-limit 4 -oA scan 127.0.0.1</code></dd>
+<dt>Elapsed</dt>
+<dd>4.212s</dd>
+<dt>Targets</dt>
+<dd>1 address (1 up): 127.0.0.1</dd>
+<dt>Ports tried on each address</dt>
+<dd>10 (20020-20029)</dd>
+<dt>Method</dt>
+<dd>A TCP connection to each TCP port</dd>
+<dt>Started</dt>
+<dd><time datetime="2026-12-17T09:37:54Z">2026-12-17 09:37:54 UTC</time></dd>
+<dt>Finished</dt>
+<dd><time datetime="2026-12-17T09:37:59Z">2026-12-17 09:37:59 UTC</time></dd>
+</dl>
+</section>
+
+<section id="summary" aria-labelledby="summary-title">
+<h2 id="summary-title">Summary</h2>
+<ul class="figures">
+<li class="figure tone-good"><span class="value">1</span> <span class="label">host up</span> <span class="detail">of 1 address scanned</span></li>
+<li class="figure tone-neutral"><span class="value">0</span> <span class="label">hosts down</span> <span class="detail">did not answer</span></li>
+<li class="figure tone-neutral"><span class="value">3</span> <span class="label">open ports</span> <span class="detail">7 closed, 0 filtered</span></li>
+<li class="figure tone-neutral"><span class="value">2</span> <span class="label">services identified</span> <span class="detail">2 with a version, 1 not identified</span></li>
+<li class="figure tone-warn"><span class="value">10</span> <span class="label">vulnerabilities matched</span> <span class="detail">7 may apply to the services found; 3 client-side or needing a module; 10 not confirmed by a test</span></li>
+<li class="figure tone-alert"><span class="value">3</span> <span class="label">known to be exploited</span> <span class="detail">among the matches; 2 more ruled out, known to be exploited</span></li>
+</ul>
+<h3>Listed vulnerabilities by severity</h3>
+<ul class="scale">
+<li class="band sev-critical"><span class="value">3</span> <span class="label">critical</span> <span class="detail">2 known to be exploited</span></li>
+<li class="band sev-high"><span class="value">3</span> <span class="label">high</span> <span class="detail">1 known to be exploited</span></li>
+<li class="band sev-medium"><span class="value">2</span> <span class="label">medium</span></li>
+<li class="band sev-low"><span class="value">0</span> <span class="label">low</span></li>
+</ul>
+<p class="remark">2 more matched and are not listed: the limit for one port left them out. None of them is known to be exploited.</p>
+<p class="remark">A match is a lead to check and not a finding, unless its line says a test confirmed it.</p>
+</section>
+
+<section id="hosts" aria-labelledby="hosts-title">
+<h2 id="hosts-title">Hosts</h2>
+<p class="filter" id="filter" hidden><label for="filter-box">Show only the hosts that mention</label> <input id="filter-box" type="search" autocomplete="off" spellcheck="false"> <span id="filter-count" role="status"></span></p>
+<div class="scroll">
+<table class="hosts">
+<thead>
+<tr><th scope="col">Address</th><th scope="col">Names</th><th scope="col">State</th><th scope="col" class="number">Latency</th><th scope="col" class="number">Open</th><th scope="col" class="number">Closed</th><th scope="col" class="number">Filtered</th><th scope="col" class="number">Vulnerabilities</th><th scope="col">Operating system</th></tr>
+</thead>
+<tbody>
+<tr data-host="host-1">
+<th scope="row"><a href="#host-1">127.0.0.1</a></th>
+<td></td>
+<td><span class="state host-up">up</span></td>
+<td class="number">0.134 ms</td>
+<td class="number">3</td>
+<td class="number">7</td>
+<td class="number">0</td>
+<td class="number">10 <span class="kev">3 known exploited</span></td>
+<td>Ubuntu</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="details" aria-labelledby="details-title">
+<h2 id="details-title">Each host in detail</h2>
+<section class="host" id="host-1">
+<h3><span class="state host-up">up</span> 127.0.0.1</h3>
+<p>Host is up: a port accepted a connection (0.134 ms median latency).</p>
+<dl class="facts">
+<dt>IPv4 address</dt>
+<dd><code>127.0.0.1</code></dd>
+<dt>Answer wait</dt>
+<dd>100 ms for a shortened try (smoothed round trip 0.144 ms, variance 0.028 ms, from 14 answers). A TCP try is shortened unless it is a port&#39;s last or part of a retry sample, which wait the whole timeout. No port is taken to give no answer before one of its tries waited the whole timeout.</dd>
+<dt>Operating system</dt>
+<dd>Ubuntu (as the host&#39;s services state it; not measured)</dd>
+<dt>Operating system identifiers</dt>
+<dd><code>cpe:2.3:o:canonical:ubuntu_linux:*:*:*:*:*:*:*:*</code></dd>
+</dl>
+<p class="remark">Not shown: 7 closed tcp ports (refused).</p>
+<div class="scroll">
+<table class="ports">
+<thead>
+<tr><th scope="col" class="number">Port</th><th scope="col">Protocol</th><th scope="col">State</th><th scope="col">Reason</th><th scope="col">Service</th><th scope="col">Product</th><th scope="col">Version</th><th scope="col">TLS</th><th scope="col">Product identifiers</th></tr>
+</thead>
+<tbody class="port" id="host-1-port-1">
+<tr>
+<th scope="row" class="number">20022</th>
+<td>tcp</td>
+<td><span class="state port-open">open</span></td>
+<td class="reason">connected</td>
+<td>ssh</td>
+<td>OpenSSH</td>
+<td>9.6p1 Ubuntu 3ubuntu13.20 (protocol 2.0)</td>
+<td></td>
+<td class="code">cpe:2.3:a:openbsd:openssh:9.6:p1:*:*:*:*:*:*<br>cpe:2.3:o:canonical:ubuntu_linux:*:*:*:*:*:*:*:*</td>
+</tr>
+<tr class="detail">
+<td colspan="9">
+<div class="vulnerabilities">
+<h4>Vulnerabilities <span class="count">6 matched: 4 may apply to this service; 2 client-side or needing a module; 1 ruled out, known to be exploited</span></h4>
+
+<table class="entries">
+<thead>
+<tr><th scope="col">Identifier</th><th scope="col">Severity</th><th scope="col" class="number">Score</th><th scope="col">Exploitation</th><th scope="col">Match</th><th scope="col">About</th></tr>
+</thead>
+<tbody>
+<tr class="exploited">
+<th scope="row" class="code"><a href="https://www.cve.org/CVERecord?id=CVE-2099-0101" rel="noopener noreferrer external">CVE-2099-0101</a></th>
+<td><span class="sev sev-critical">critical</span></td>
+<td class="number">9.8</td>
+<td><span class="kev">Known exploited</span> <span class="likelihood">likelihood 94.2%</span></td>
+<td>version match, not confirmed</td>
+<td><span class="published">Published 2099-01-02.</span> Invented example: sshd runs code for a remote client before it signs in.</td>
+</tr>
+<tr class="exploited">
+<th scope="row" class="code"><a href="https://www.cve.org/CVERecord?id=CVE-2099-0102" rel="noopener noreferrer external">CVE-2099-0102</a></th>
+<td><span class="sev sev-high">high</span></td>
+<td class="number">8.1</td>
+<td><span class="kev">Known exploited</span> <span class="likelihood">likelihood 61.0%</span></td>
+<td>version match, not confirmed</td>
+<td><p class="condition"><strong>Condition:</strong> applies only on Alpine, which this scan did not establish.</p><span class="published">Published 2099-06-07.</span> Invented example: sshd skips a check when it is built against one C library.</td>
+</tr>
+<tr>
+<th scope="row" class="code"><a href="https://www.cve.org/CVERecord?id=CVE-2099-0104" rel="noopener noreferrer external">CVE-2099-0104</a></th>
+<td><span class="sev sev-medium">medium</span></td>
+<td class="number">5.9</td>
+<td> <span class="likelihood">likelihood 1.2%</span></td>
+<td>version match, not confirmed</td>
+<td><span class="published">Published 2099-02-03.</span> Invented example: sshd accepts a weakened handshake.</td>
+</tr>
+</tbody>
+</table>
+<p class="remark">Client-side: the published description of each names only client programs of the product and none of its server, so it concerns the people who run those programs, not this service.</p>
+
+<table class="entries">
+<thead>
+<tr><th scope="col">Identifier</th><th scope="col">Severity</th><th scope="col" class="number">Score</th><th scope="col">Exploitation</th><th scope="col">Match</th><th scope="col">About</th></tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" class="code"><a href="https://www.cve.org/CVERecord?id=CVE-2099-0105" rel="noopener noreferrer external">CVE-2099-0105</a></th>
+<td><span class="sev sev-critical">critical</span></td>
+<td class="number">9.9</td>
+<td> <span class="likelihood">likelihood 0.4%</span></td>
+<td>version match, not confirmed<br>client-side</td>
+<td><span class="published">Published 2099-04-05.</span> Invented example: scp trusts a file name that the other side sends.</td>
+</tr>
+</tbody>
+</table>
+<p class="remark">The scan&#39;s limit left 2 more matches out of this list, 1 of them client-side or needing a module; none of them is known to be exploited. Scan with &#34;--vuln-limit 0&#34; to list every one.</p>
+<p class="remark">Ruled out: each entry below is known to be exploited, and its record is published under a condition that was ruled out. It is not counted among the matches. Its Condition line says what ruled it out, so that the ruling can be checked.</p>
+
+<table class="entries">
+<thead>
+<tr><th scope="col">Identifier</th><th scope="col">Severity</th><th scope="col" class="number">Score</th><th scope="col">Exploitation</th><th scope="col">Match</th><th scope="col">About</th></tr>
+</thead>
+<tbody>
+<tr class="exploited">
+<th scope="row" class="code"><a href="https://www.cve.org/CVERecord?id=CVE-2099-0103" rel="noopener noreferrer external">CVE-2099-0103</a></th>
+<td><span class="sev sev-high">high</span></td>
+<td class="number">7.5</td>
+<td><span class="kev">Known exploited</span> <span class="likelihood">likelihood 87.0%</span></td>
+<td></td>
+<td><p class="condition"><strong>Condition:</strong> applies only on Windows; ruled out because the service on this port states Ubuntu.</p><span class="published">Published 2099-07-08.</span> Invented example: sshd follows a crafted path on one operating system.</td>
+</tr>
+</tbody>
+</table>
+<p class="remark">A version match is a lead to check, not a finding: a distribution may have fixed the fault without changing the version number.</p>
+</div>
+<details class="stated">
+<summary>What the service states: SSH, Identification</summary>
+<div class="sections">
+<div class="section">
+<h5>SSH</h5>
+<dl class="facts">
+<dt>Identification</dt>
+<dd>protocol 2.0, software OpenSSH_9.6p1, comment Ubuntu-3ubuntu13.20</dd>
+<dt>Distribution</dt>
+<dd>Ubuntu, package revision 3ubuntu13.20</dd>
+<dt>Key exchange</dt>
+<dd><code>sntrup761x25519-sha512@openssh.com, curve25519-sha256, curve25519-sha256@libssh.org, ecdh-sha2-nistp256, ecdh-sha2-nistp384, ecdh-sha2-nistp521, diffie-hellman-group-exchange-sha256, diffie-hellman-group16-sha512, diffie-hellman-group18-sha512, diffie-hellman-group14-sha256, ext-info-s, kex-strict-s-v00@openssh.com</code></dd>
+<dt>Post-quantum</dt>
+<dd>sntrup761x25519-sha512@openssh.com</dd>
+<dt>Host keys</dt>
+<dd><code>rsa-sha2-512, rsa-sha2-256, ecdsa-sha2-nistp256, ssh-ed25519</code></dd>
+<dt>Ciphers</dt>
+<dd><code>chacha20-poly1305@openssh.com, aes128-ctr, aes192-ctr, aes256-ctr, aes128-gcm@openssh.com, aes256-gcm@openssh.com</code></dd>
+<dt>MACs</dt>
+<dd><code>umac-64-etm@openssh.com, umac-128-etm@openssh.com, hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com, hmac-sha1-etm@openssh.com, umac-64@openssh.com, umac-128@openssh.com, hmac-sha2-256, hmac-sha2-512, hmac-sha1</code></dd>
+<dt>Compression</dt>
+<dd><code>none, zlib@openssh.com</code></dd>
+</dl>
+</div>
+<div class="section">
+<h5>Identification</h5>
+<dl class="facts">
+<dt>Fingerprint</dt>
+<dd><code>openssh-ubuntu-banner</code></dd>
+</dl>
+</div>
+</div>
+</details>
+<details class="evidence">
+<summary>Evidence: what the service answered (untrusted)</summary>
+<p class="remark">Answers are quoted as received and are untrusted; \r, \n, \t and \xNN stand for bytes, and \\ for a backslash.</p>
+<p class="probe">Probe greeting</p>
+<pre>SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.20\r\n</pre>
+</details>
+</td>
+</tr>
+</tbody>
+<tbody class="port" id="host-1-port-2">
+<tr>
+<th scope="row" class="number">20024</th>
+<td>tcp</td>
+<td><span class="state port-open">open</span></td>
+<td class="reason">connected</td>
+<td>tls/http</td>
+<td>Jenkins</td>
+<td>2.479.3 (sign-in required)</td>
+<td>TLS 1.3, self-signed</td>
+<td class="code">cpe:2.3:a:jenkins:jenkins:2.479.3:*:*:*:*:*:*:*<br>cpe:2.3:a:f5:nginx:1.27.5:*:*:*:*:*:*:*<br>cpe:2.3:a:f5:nginx_open_source:1.27.5:*:*:*:*:*:*:*</td>
+</tr>
+<tr class="detail">
+<td colspan="9">
+<div class="vulnerabilities">
+<h4>Vulnerabilities <span class="count">4 matched: 3 may apply to this service; 1 client-side or needing a module; 1 ruled out, known to be exploited</span></h4>
+
+<table class="entries">
+<thead>
+<tr><th scope="col">Identifier</th><th scope="col">Severity</th><th scope="col" class="number">Score</th><th scope="col">Exploitation</th><th scope="col">Match</th><th scope="col">About</th></tr>
+</thead>
+<tbody>
+<tr class="exploited">
+<th scope="row" class="code"><a href="https://www.cve.org/CVERecord?id=CVE-2099-0302" rel="noopener noreferrer external">CVE-2099-0302</a></th>
+<td><span class="sev sev-critical">critical</span></td>
+<td class="number">9.1</td>
+<td><span class="kev">Known exploited</span> <span class="likelihood">likelihood 45.0%</span></td>
+<td>product match, version not compared<br>for Jenkins</td>
+<td><p class="condition"><strong>Condition:</strong> the record names no release of the product, so the version was not compared.</p><span class="published">Published 2099-08-10.</span> Invented example: the installer leaves a set-up account switched on.</td>
+</tr>
+<tr>
+<th scope="row" class="code"><a href="https://www.cve.org/CVERecord?id=CVE-2099-0203" rel="noopener noreferrer external">CVE-2099-0203</a></th>
+<td><span class="sev sev-high">high</span></td>
+<td class="number">7.5</td>
+<td> <span class="likelihood">likelihood 3.1%</span></td>
+<td>version match, not confirmed<br>for nginx</td>
+<td><span class="published">Published 2099-03-05.</span> Invented example: the server reads a request line that is too long.</td>
+</tr>
+<tr>
+<th scope="row" class="code"><a href="https://www.cve.org/CVERecord?id=CVE-2099-0301" rel="noopener noreferrer external">CVE-2099-0301</a></th>
+<td><span class="sev sev-medium">medium</span></td>
+<td class="number">6.5</td>
+<td> <span class="likelihood">likelihood 31.0%</span></td>
+<td>version match, not confirmed<br>for Jenkins</td>
+<td><span class="published">Published 2099-03-04.</span> Invented example: the sign-in page discloses part of the configuration.</td>
+</tr>
+</tbody>
+</table>
+<p class="remark">Needs a module: the published description of each places the fault in an optional module, named on its line. It applies only where that module is loaded.</p>
+
+<table class="entries">
+<thead>
+<tr><th scope="col">Identifier</th><th scope="col">Severity</th><th scope="col" class="number">Score</th><th scope="col">Exploitation</th><th scope="col">Match</th><th scope="col">About</th></tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" class="code"><a href="https://www.cve.org/CVERecord?id=CVE-2099-0201" rel="noopener noreferrer external">CVE-2099-0201</a></th>
+<td><span class="sev sev-high">high</span></td>
+<td class="number">8.2</td>
+<td> <span class="likelihood">likelihood 2.0%</span></td>
+<td>version match, not confirmed<br>needs ngx_http_mp4_module<br>for nginx</td>
+<td><span class="published">Published 2099-05-06.</span> Invented example: ngx_http_mp4_module reads past the end of a crafted file.</td>
+</tr>
+</tbody>
+</table>
+<p class="remark">Ruled out: each entry below is known to be exploited, and its record is published under a condition that was ruled out. It is not counted among the matches. Its Condition line says what ruled it out, so that the ruling can be checked.</p>
+
+<table class="entries">
+<thead>
+<tr><th scope="col">Identifier</th><th scope="col">Severity</th><th scope="col" class="number">Score</th><th scope="col">Exploitation</th><th scope="col">Match</th><th scope="col">About</th></tr>
+</thead>
+<tbody>
+<tr class="exploited">
+<th scope="row" class="code"><a href="https://www.cve.org/CVERecord?id=CVE-2099-0202" rel="noopener noreferrer external">CVE-2099-0202</a></th>
+<td><span class="sev sev-high">high</span></td>
+<td class="number">8.8</td>
+<td><span class="kev">Known exploited</span> <span class="likelihood">likelihood 72.0%</span></td>
+<td><br>needs ngx_http_dav_module<br>for nginx</td>
+<td><p class="condition"><strong>Condition:</strong> applies only on Windows; ruled out because port 20022 of this address states Ubuntu.</p><span class="published">Published 2099-07-09.</span> Invented example: ngx_http_dav_module follows a crafted path on one operating system.</td>
+</tr>
+</tbody>
+</table>
+<p class="remark">A version match is a lead to check, not a finding: a distribution may have fixed the fault without changing the version number.</p>
+</div>
+<details class="stated">
+<summary>What the service states: Front server, HTTP, TLS, Identification</summary>
+<div class="sections">
+<div class="section">
+<h5>Front server</h5>
+<dl class="facts">
+<dt>Product</dt>
+<dd>nginx 1.27.5, in front of the application named in the row</dd>
+<dt>Fingerprint</dt>
+<dd><code>nginx-server-header</code></dd>
+</dl>
+</div>
+<div class="section">
+<h5>HTTP</h5>
+<dl class="facts">
+<dt>Status</dt>
+<dd>403</dd>
+<dt>Server</dt>
+<dd>nginx/1.27.5</dd>
+<dt>Content type</dt>
+<dd>text/html;charset=utf-8</dd>
+<dt>Methods</dt>
+<dd>GET</dd>
+<dt>Headers</dt>
+<dd><code>Set-Cookie: JSESSIONID.408c3222 (HttpOnly)</code><br><code>X-Content-Type-Options: nosniff</code></dd>
+</dl>
+</div>
+<div class="section">
+<h5>TLS</h5>
+<dl class="facts">
+<dt>Protocol</dt>
+<dd>TLS 1.3</dd>
+<dt>Cipher suite</dt>
+<dd><code>TLS_AES_128_GCM_SHA256</code></dd>
+<dt>Application protocol</dt>
+<dd>http/1.1</dd>
+<dt>Key exchange</dt>
+<dd>X25519MLKEM768 (post-quantum)</dd>
+<dt>JARM</dt>
+<dd><code>40d40d40d00000000043d43d00043dabadbb43f9614a00c843a4ecd074ab81</code></dd>
+<dt>Subject</dt>
+<dd><code>CN=web.lab.test</code></dd>
+<dt>Issuer</dt>
+<dd><code>CN=web.lab.test (self-signed)</code></dd>
+<dt>Names</dt>
+<dd><code>web.lab.test</code></dd>
+<dt>Key</dt>
+<dd>ECDSA, 256 bits</dd>
+<dt>Valid</dt>
+<dd>2026-01-01 to 2099-01-01 (expires in 26312 days)</dd>
+</dl>
+</div>
+<div class="section">
+<h5>Identification</h5>
+<dl class="facts">
+<dt>Fingerprint</dt>
+<dd><code>jenkins-version-header</code></dd>
+</dl>
+</div>
+</div>
+</details>
+<details class="evidence">
+<summary>Evidence: what the service answered (untrusted)</summary>
+<p class="remark">Answers are quoted as received and are untrusted; \r, \n, \t and \xNN stand for bytes, and \\ for a backslash.</p>
+<p class="probe">Probe http-get, inside TLS, first 256 bytes</p>
+<pre>HTTP/1.1 403 Forbidden\r\nServer: nginx/1.27.5\r\nX-Content-Type-Options: nosniff\r\nSet-Cookie: JSESSIONID.408c3222=node0labexamplesession0000000000.node0; Path=/; HttpOnly\r\nExpires: Thu, 01 Jan 1970 00:00:00 GMT\r\nContent-Type: text/html;charset=utf-8\r\nX-Hudson</pre>
+</details>
+</td>
+</tr>
+</tbody>
+<tbody class="port" id="host-1-port-3">
+<tr>
+<th scope="row" class="number">20028</th>
+<td>tcp</td>
+<td><span class="state port-open">open</span></td>
+<td class="reason">connected</td>
+<td>http</td>
+<td>HTTP server</td>
+<td></td>
+<td></td>
+<td class="code"></td>
+</tr>
+<tr class="detail">
+<td colspan="9">
+<p class="remark">No specific fingerprint in RaadMap&#39;s database matched this service.</p>
+<p class="remark">To describe it to RaadMap&#39;s database (docs/DATABASE.md), add an entry to db/&lt;family&gt;.yaml naming the probe, a pattern that matches its answer, the product and where the knowledge came from; or record a copy you run yourself with the collector, tools/observe.</p>
+<details class="stated">
+<summary>What the service states: HTTP, Identification</summary>
+<div class="sections">
+<div class="section">
+<h5>HTTP</h5>
+<dl class="facts">
+<dt>Status</dt>
+<dd>200</dd>
+<dt>Title</dt>
+<dd>Lab shop</dd>
+<dt>Content type</dt>
+<dd>text/html</dd>
+<dt>Methods</dt>
+<dd>GET</dd>
+</dl>
+</div>
+<div class="section">
+<h5>Identification</h5>
+<dl class="facts">
+<dt>Fingerprint</dt>
+<dd><code>http-generic</code></dd>
+</dl>
+</div>
+</div>
+</details>
+<details class="evidence">
+<summary>Evidence: what the service answered (untrusted)</summary>
+<p class="remark">Answers are quoted as received and are untrusted; \r, \n, \t and \xNN stand for bytes, and \\ for a backslash.</p>
+<p class="probe">Probe http-get</p>
+<pre>HTTP/1.1 200 OK\r\nContent-Type: text/html\r\nContent-Length: 172\r\nConnection: close\r\n\r\n&lt;!doctype html&gt;\n&lt;html&gt;\n&lt;head&gt;\n&lt;title&gt;Lab shop&lt;/title&gt;\n&lt;/head&gt;\n&lt;body&gt;\n&lt;p&gt;An item for sale in the lab shop.&lt;/p&gt;\n&lt;p&gt;Another item for sale in the lab shop.&lt;/p&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n</pre>
+<p class="probe">Probes http-get-version, http-get-api-health, http-get-api-version, http-get-api-v1-version, http-get-vault-health, http-get-consul-version, http-get-v2</p>
+<pre>HTTP/1.1 404 Not Found\r\nContent-Type: text/plain\r\nContent-Length: 11\r\nConnection: close\r\n\r\nNot found.\n</pre>
+<p class="probe">Probe http-options</p>
+<pre>HTTP/1.1 405 Method Not Allowed\r\nAllow: GET\r\nContent-Length: 0\r\nConnection: close\r\n\r\n</pre>
+</details>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="notes" aria-labelledby="notes-title">
+<h2 id="notes-title">Caveats and notes</h2>
+<h3>Notes</h3>
+<ul class="notes">
+<li>Listed all the same: 2 match(es) known to be exploited, each published under a condition the scan did not establish; the &#34;Condition&#34; line under each says which.</li>
+<li>The report leaves out 1 record(s): each is published for one edition or build of a product or only together with another product, which the scan did not establish, or names no release. None of them is known to be exploited: one that is would be listed with its condition.</li>
+<li>The scan ruled out 3 record(s): each is published only for an operating system of another family than the address&#39;s own services state; 2 of them known to be exploited, each listed under its port after &#34;Ruled out:&#34; with the condition and what ruled it out, and counted with no match.</li>
+<li>More than 4 vulnerabilities matched on 1 port(s), so 2 match(es) are not listed in the readable report, the JSON lines, the XML or the HTML report, 1 of them client-side or needing a module. Every match known to be exploited is listed, then the highest scores. Scan with --vuln-limit N for a longer list, or --vuln-limit 0 for every match.</li>
+</ul>
+</section>
+<section id="sources" aria-labelledby="sources-title">
+<h2 id="sources-title">Sources of the vulnerability data</h2>
+<ul class="notes">
+<li>This product uses the NVD API but is not endorsed or certified by the NVD.</li>
+<li>Known-exploited status comes from the CISA Known Exploited Vulnerabilities catalogue (CC0 1.0); its use does not imply endorsement by CISA or DHS.</li>
+<li>Exploitation likelihood is the EPSS score (https://www.first.org/epss), maintained by the EPSS Special Interest Group at FIRST with scores generated by Empirical Security.</li>
+</ul>
+</section>
+</main>
+
+<footer>
+<p>Names, banners, certificates and every other text a scanned host sent are quoted as received and are untrusted. Characters that do not print are written as escapes such as \n, \xNN and \u{N}, and a backslash as \\.</p>
+<p>RaadMap is an open-source network scanner released under the Apache License 2.0. It is made by Hassan A., Security Engineer, CortexTrace, and the CortexTrace team. This report was written on <time datetime="2026-12-17T09:37:59Z">2026-12-17 09:37:59 UTC</time> by RaadMap 0.1.0-dev.</p>
+</footer>
+<script>/* The script of RaadMap's HTML report. The page reads in full without it:
+   it only adds a box that narrows the hosts shown, and unfolds every folded
+   part before the page is printed. It reads nothing but the page and sends
+   nothing anywhere. */
+(function () {
+  "use strict";
+
+  var filter = document.getElementById("filter");
+  var box = document.getElementById("filter-box");
+  var count = document.getElementById("filter-count");
+  var rows = document.querySelectorAll("tr[data-host]");
+
+  function narrow() {
+    var wanted = box.value.trim().toLowerCase();
+    var shown = 0;
+    for (var i = 0; i < rows.length; i++) {
+      var section = document.getElementById(rows[i].getAttribute("data-host"));
+      var text = (rows[i].textContent + " " + (section ? section.textContent : "")).toLowerCase();
+      var keep = wanted === "" || text.indexOf(wanted) !== -1;
+      rows[i].hidden = !keep;
+      if (section) {
+        section.hidden = !keep;
+      }
+      if (keep) {
+        shown++;
+      }
+    }
+    count.textContent = wanted === "" ? "" : shown + " of " + rows.length + " shown";
+  }
+
+  if (filter && box && count && rows.length > 1) {
+    filter.hidden = false;
+    box.addEventListener("input", narrow);
+  }
+
+  window.addEventListener("beforeprint", function () {
+    var folded = document.querySelectorAll("details:not([open])");
+    for (var i = 0; i < folded.length; i++) {
+      folded[i].open = true;
+    }
+  });
+})();
+</script>
+</body>
+</html>

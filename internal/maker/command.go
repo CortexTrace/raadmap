@@ -11,6 +11,7 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/cortextrace/raadmap/internal/colour"
 	"github.com/cortextrace/raadmap/internal/output"
 	"github.com/cortextrace/raadmap/internal/terminal"
 )
@@ -72,6 +73,21 @@ type command struct {
 	registries []Registry
 	// sleep replaces an update's waits in tests; nil means real waits.
 	sleep func(ctx context.Context, d time.Duration) error
+	// colours decides when what is printed is coloured, as for the scan;
+	// run sets it from the command line when it is nil.
+	colours *terminal.Colours
+}
+
+// errorLine prints a line that reports an error on stderr, red where
+// stderr is coloured, as the scan prints its errors.
+func (c command) errorLine(format string, args ...any) {
+	terminal.WriteStyled(c.stderr, c.colours.PaletteFor(c.stderr), colour.Error, fmt.Sprintf(format, args...))
+}
+
+// labelled prints a line on stdout that opens with a label, the label in
+// the colour of a label where stdout is coloured.
+func (c command) labelled(label, rest string) {
+	terminal.WriteParts(c.stdout, c.colours.PaletteFor(c.stdout), terminal.Part{Style: colour.Label, Text: label}, terminal.Part{Text: rest})
 }
 
 // Run executes one "vendor" command. args are the words after "vendor":
@@ -93,6 +109,9 @@ func Run(ctx context.Context, args []string, stdout, stderr io.Writer) int {
 
 // run is Run with its surroundings given.
 func (c command) run(ctx context.Context, args []string) int {
+	if c.colours == nil {
+		c.colours = terminal.NewColours(args)
+	}
 	if len(args) == 0 {
 		terminal.WriteText(c.stderr, usage)
 		return ExitUsage
@@ -108,7 +127,7 @@ func (c command) run(ctx context.Context, args []string) int {
 		terminal.WriteText(c.stdout, usage)
 		return ExitOK
 	default:
-		terminal.WriteLinef(c.stderr, "raadmap vendor: unknown command %s", output.EchoQuoted(args[0]))
+		c.errorLine("raadmap vendor: unknown command %s", output.EchoQuoted(args[0]))
 		terminal.WriteLines(c.stderr, "")
 		terminal.WriteText(c.stderr, usage)
 		return ExitUsage
@@ -123,6 +142,7 @@ func (c command) newFlags(name, synopsis, help string) *flag.FlagSet {
 	// command line is printed to the same place (terminal.ParseFlags). Both
 	// leave through the one writer, a line at a time.
 	fs.SetOutput(terminal.NewLineWriter(c.stderr))
+	c.colours.AddFlags(fs)
 	fs.Usage = func() {
 		terminal.WriteLinef(c.stderr, "Usage: raadmap vendor %s %s", name, synopsis)
 		terminal.WriteLines(c.stderr, "")
@@ -136,9 +156,9 @@ func (c command) newFlags(name, synopsis, help string) *flag.FlagSet {
 // parse reads a command's flags. It returns the exit status to stop with,
 // and false when the command should go on. A mistake has been printed by
 // then, with the word at fault repeated as every command repeats one
-// (terminal.ParseFlags).
-func parse(fs *flag.FlagSet, args []string) (int, bool) {
-	switch err := terminal.ParseFlags(fs, args); {
+// (terminal.ParseFlags), red where stderr is coloured.
+func (c command) parse(fs *flag.FlagSet, args []string) (int, bool) {
+	switch err := terminal.ParseFlags(fs, args, func(line string) { c.errorLine("%s", line) }); {
 	case err == nil:
 		return 0, false
 	case errors.Is(err, flag.ErrHelp):
@@ -162,7 +182,7 @@ func (c command) copyDir(flagValue string) (string, error) {
 
 // fail prints an error and returns ExitFailed.
 func (c command) fail(err error) int {
-	terminal.WriteLinef(c.stderr, "raadmap vendor: %v", err)
+	c.errorLine("raadmap vendor: %v", err)
 	return ExitFailed
 }
 

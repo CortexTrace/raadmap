@@ -72,7 +72,7 @@ raadmap --local-network 127.0.0.1
   target on an attached network too, and asks the device nothing for it.
 - **Every format carries it.** The JSON lines and the XML document have the maker as
   `vendor` and the kind of address as `address_kind`; the line form has it in brackets
-  after the hardware address ([OUTPUT.md](OUTPUT.md), section 6).
+  after the hardware address ([OUTPUT.md, section 6](OUTPUT.md#6-devices-on-the-local-network)).
 - **Without a copy** the hardware addresses are reported all the same, with their
   kind, and the report closes with one note that says no maker is named and how to
   download the registry. An address the registry does not list has no maker and no

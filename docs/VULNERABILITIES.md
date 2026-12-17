@@ -105,15 +105,15 @@ A scan matches by itself; there is nothing to switch on.
   needs no index.
 - **With an index, versions are matched.** Each product that stated a
   version is looked up in the local index, and the matches are listed under
-  its port in the readable report, the JSON lines and the XML. The
-  line form carries no vulnerabilities. A front server that
+  its port in the readable report, the JSON lines, the XML and the HTML
+  report. The line form carries no vulnerabilities. A front server that
   stated its version is matched as well, and on such a port every match
   says which product it is for (`product`). The index is the one in the
   directory named by `RAADMAP_VULN_DIR`, or else in your user cache
   directory ([Where the index lives](#where-the-index-lives)).
 - **A match known to be exploited is listed first and never left out.** It
-  leads the list in the readable report, the JSON lines and the XML,
-  whatever its scope, and no limit removes it. When its record is published
+  leads the list in the readable report, the JSON lines, the XML and the
+  HTML report, whatever its scope, and no limit removes it. When its record is published
   under a condition the scan neither established nor ruled out (only on one
   operating system, say), it is listed all the same, with the condition on
   a line of its own
@@ -123,7 +123,7 @@ A scan matches by itself; there is nothing to switch on.
   address whose services state a Linux distribution. It is then not a match
   and no count of matches holds it. When it is known to be exploited it is
   still listed, in a separate list under its port, after the matches, in
-  the readable report, the JSON lines and the XML, with its condition and
+  the readable report, the JSON lines, the XML and the HTML report, with its condition and
   with what ruled it out, down to the port that stated the system. In the
   example report of [OUTPUT.md](OUTPUT.md) that reads `Condition: applies
   only on Windows; ruled out because port 20022 of this address states
@@ -442,8 +442,8 @@ Each matched vulnerability carries:
 | `scope` | `client` or `module:<name>` when the published description places the fault outside the service itself; absent otherwise. See [Scope](#scope) |
 | `condition` | A condition the record is published under that was neither established nor ruled out, in RaadMap's words, for example `applies only on Alpine, which this scan did not establish`. Present only on a match known to be exploited; absent otherwise. See [Records published under a condition](#records-published-under-a-condition) |
 
-The list has one order, in the readable report, the JSON lines, the XML and
-`vuln lookup`:
+The list has one order, in the readable report, the JSON lines, the XML, the
+HTML report and `vuln lookup`:
 
 1. every match **known to be exploited**, whatever its scope;
 2. the matches with no scope: what may apply to the service itself;
@@ -470,7 +470,8 @@ to be exploited can be left out, and nothing hides that:
 |---|---|
 | Every port, in the JSON lines and the XML | `vulnerabilities_matched`: how many matched in all. More than the entries listed means the list was cut. `vulnerabilities_scoped`: how many of them carry a scope |
 | The readable report | The heading counts every match. The line under a shortened list says how many are not shown, how many of those are client-side or need a module, that none of them is known to be exploited, and where to read them |
-| The scan's closing notes | How many matches the limit left out of the readable report, the JSON lines and the XML, how many of those are client-side or need a module, and the option that changes the limit |
+| The HTML report | The heading counts every match. The line under a list the limit cut says how many it left out, how many of those are client-side or need a module, that none of them is known to be exploited, and the option that lists every one |
+| The scan's closing notes | How many matches the limit left out of the readable report, the JSON lines, the XML and the HTML report, how many of those are client-side or need a module, and the option that changes the limit |
 
 `raadmap vuln lookup -limit 0 <product> <version>` lists every match for
 a product.
@@ -719,8 +720,8 @@ What to know about it:
   port that matches more than the limit, the limit keeps the matches known
   to be exploited and then the highest scores, scoped or not. A scope only
   settles which of two matches with the same score is kept: the one
-  without it. The readable report, the JSON lines and the XML each say how
-  many matched in all and how many of them are scoped
+  without it. The readable report, the JSON lines, the XML and the HTML
+  report each say how many matched in all and how many of them are scoped
   ([What is reported](#what-is-reported)).
 - **A module counts as optional only when its project says so.** The same
   rule holds for every product: a module is optional only when the

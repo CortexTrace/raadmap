@@ -29,14 +29,18 @@ type inputKind struct {
 
 // inputKinds are the kinds of input, by the word after the opening fence.
 var inputKinds = map[string]inputKind{
-	"sh":       {holds: "commands a reader types", check: commands(programs)},
-	"synopsis": {holds: "the forms of the command line", check: commands(synopsisPrograms)},
-	"yaml":     {holds: "a YAML file a person writes", check: yamlFile},
-	"go":       {holds: "Go source", check: goSource},
+	"sh": {holds: "commands a reader types", check: commands(programs)},
+	// A block of commands for PowerShell, the shell of Windows. It is
+	// checked like any other block of commands, against the programs a
+	// reader runs there.
+	"powershell": {holds: "commands a reader types in PowerShell", check: commands(powerShellPrograms)},
+	"synopsis":   {holds: "the forms of the command line", check: commands(synopsisPrograms)},
+	"yaml":       {holds: "a YAML file a person writes", check: yamlFile},
+	"go":         {holds: "Go source", check: goSource},
 }
 
-// inputKindNames lists the kinds of input for a refusal: "go, sh, synopsis
-// or yaml".
+// inputKindNames lists the kinds of input for a refusal: "go, powershell,
+// sh, synopsis or yaml".
 func inputKindNames() string {
 	names := slices.Sorted(maps.Keys(inputKinds))
 	last := len(names) - 1
@@ -65,6 +69,52 @@ var programs = map[string]bool{
 	"git":    true,
 	"cd":     true,
 	"shasum": true,
+	// The one below turns an XML report into a page with RaadMap's
+	// stylesheet (docs/OUTPUT.md).
+	"xsltproc": true,
+	// The checksum tool of Linux, which stands where macOS has shasum.
+	"sha256sum": true,
+	// PowerShell, which runs the test of the Windows install script on
+	// any system.
+	"pwsh": true,
+	// The ones below are run by a person who installs a release, checks
+	// it, or reads the manual it installs, and by a maintainer who builds
+	// one. "raad" is the program's own short name.
+	"raad":       true,
+	"sudo":       true,
+	"sh":         true,
+	"brew":       true,
+	"tar":        true,
+	"man":        true,
+	"ssh-keygen": true,
+	"goreleaser": true,
+	"export":     true,
+	// The three below are run by a person who checks a download on a
+	// system too old to check its signature, and who copies the fish
+	// completions to a folder of their own.
+	"echo":  true,
+	"mkdir": true,
+	"cp":    true,
+}
+
+// powerShellPrograms are the programs and commands the pages tell a reader
+// to run in PowerShell on Windows.
+var powerShellPrograms = map[string]bool{
+	"raadmap":        true,
+	"raad":           true,
+	"irm":            true,
+	"scoop":          true,
+	"ssh-keygen":     true,
+	"cmd":            true,
+	"Get-FileHash":   true,
+	"Expand-Archive": true,
+	"Add-Content":    true,
+	"New-Item":       true,
+	// A line that compares a checksum begins with the command in
+	// brackets, so that one property of its answer is taken.
+	"(Get-FileHash": true,
+	// The call operator, which runs a program named by its path.
+	"&": true,
 }
 
 // synopsisPrograms is the one program whose command line a synopsis gives.

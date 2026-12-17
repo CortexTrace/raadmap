@@ -13,12 +13,14 @@ import (
 	"context"
 	"errors"
 	"flag"
+	"fmt"
 	"io"
 	"os"
 	"os/signal"
 	"syscall"
 	"time"
 
+	"github.com/cortextrace/raadmap/internal/colour"
 	"github.com/cortextrace/raadmap/internal/cpe"
 	"github.com/cortextrace/raadmap/internal/output"
 	"github.com/cortextrace/raadmap/internal/terminal"
@@ -72,6 +74,21 @@ type env struct {
 	now func() time.Time
 	// endpoints are the addresses an update downloads from.
 	endpoints vuln.Endpoints
+	// colours decides when what is printed is coloured, as for the scan;
+	// run sets it from the command line when it is nil.
+	colours *terminal.Colours
+}
+
+// errorLine prints a line that reports an error on stderr, red where
+// stderr is coloured, as the scan prints its errors.
+func (e env) errorLine(format string, args ...any) {
+	terminal.WriteStyled(e.stderr, e.colours.PaletteFor(e.stderr), colour.Error, fmt.Sprintf(format, args...))
+}
+
+// labelled prints a line on stdout that opens with a label, the label in
+// the colour of a label where stdout is coloured.
+func (e env) labelled(label, rest string) {
+	terminal.WriteParts(e.stdout, e.colours.PaletteFor(e.stdout), terminal.Part{Style: colour.Label, Text: label}, terminal.Part{Text: rest})
 }
 
 // Run executes one "vuln" command. args are the words after "vuln": the
@@ -95,6 +112,9 @@ func runInterruptible(ctx context.Context, args []string, e env) int {
 
 // run is Run with its surroundings given.
 func run(ctx context.Context, args []string, e env) int {
+	if e.colours == nil {
+		e.colours = terminal.NewColours(args)
+	}
 	if len(args) == 0 {
 		terminal.WriteText(e.stderr, usage)
 		return ExitUsage
@@ -110,7 +130,7 @@ func run(ctx context.Context, args []string, e env) int {
 		terminal.WriteText(e.stdout, usage)
 		return ExitOK
 	default:
-		terminal.WriteLinef(e.stderr, "raadmap vuln: unknown command %s", output.EchoQuoted(args[0]))
+		e.errorLine("raadmap vuln: unknown command %s", output.EchoQuoted(args[0]))
 		terminal.WriteLines(e.stderr, "")
 		terminal.WriteText(e.stderr, usage)
 		return ExitUsage
@@ -129,6 +149,7 @@ func (e env) newFlags(command, synopsis, help string) *flag.FlagSet {
 	// command line is printed to the same place (terminal.ParseFlags). Both
 	// leave through the one writer, a line at a time.
 	fs.SetOutput(terminal.NewLineWriter(e.stderr))
+	e.colours.AddFlags(fs)
 	fs.Usage = func() {
 		terminal.WriteLinef(e.stderr, "Usage: raadmap vuln %s %s", command, synopsis)
 		terminal.WriteLines(e.stderr, "")
@@ -142,9 +163,9 @@ func (e env) newFlags(command, synopsis, help string) *flag.FlagSet {
 // parse reads a command's flags. It returns the exit status to stop with,
 // and false when the command should go on. A mistake has been printed by
 // then, with the word at fault repeated as every command repeats one
-// (terminal.ParseFlags).
-func parse(fs *flag.FlagSet, args []string) (int, bool) {
-	switch err := terminal.ParseFlags(fs, args); {
+// (terminal.ParseFlags), red where stderr is coloured.
+func (e env) parse(fs *flag.FlagSet, args []string) (int, bool) {
+	switch err := terminal.ParseFlags(fs, args, func(line string) { e.errorLine("%s", line) }); {
 	case err == nil:
 		return 0, false
 	case errors.Is(err, flag.ErrHelp):
@@ -178,7 +199,7 @@ func table(dbDir string) (*cpe.Table, error) {
 
 // fail prints an error and returns ExitFailed.
 func (e env) fail(err error) int {
-	terminal.WriteLinef(e.stderr, "raadmap vuln: %v", err)
+	e.errorLine("raadmap vuln: %v", err)
 	return ExitFailed
 }
 

@@ -55,6 +55,13 @@ const (
 		"they are on no network this machine holds an address in, and the neighbour table holds no device beyond those."
 )
 
+// continuedNote is the closing note of a run that continued a scan that was
+// stopped (--resume). It takes the number of addresses taken over from the
+// earlier scan, the file they were read from and the number of addresses
+// scanned now.
+const continuedNote = "this report continues a scan that was stopped: what it says of %d address(es) was taken from %s as the earlier scan left it, " +
+	"and %d address(es) were scanned now."
+
 // noMakersNote is the closing note of a report whose hardware addresses
 // name no maker because the registry could not be consulted; the reason
 // follows in brackets, in the registry's own words.
@@ -101,6 +108,6 @@ const (
 	// more, the number of matches not listed and how many of those are
 	// scoped.
 	truncatedNote = "more than %d vulnerabilities matched on %d port(s), so %d match(es) are not listed in the readable report, " +
-		"the JSON lines or the XML, %d of them client-side or needing a module. Every match known to be exploited is listed, " +
+		"the JSON lines, the XML or the HTML report, %d of them client-side or needing a module. Every match known to be exploited is listed, " +
 		"then the highest scores. Scan with --vuln-limit N for a longer list, or --vuln-limit 0 for every match."
 )

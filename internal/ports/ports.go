@@ -1,5 +1,5 @@
 // Package ports parses port expressions such as "22,80,8000-8100,top100"
-// into a sorted list of unique TCP ports.
+// into sorted lists of unique ports, one for TCP and one for UDP.
 //
 // An expression is a list of items separated by commas. An item is:
 //
@@ -9,12 +9,18 @@
 //   - a named set: top100, top1000, any topN (the N most common ports by
 //     RaadMap's own ranking) or all
 //
-// An item may carry the prefix "T:" to say it is a TCP port, which is what
-// every port is; the prefixes for other transports are refused.
+// An item may carry the prefix "T:" to say it is a TCP port or "U:" to say
+// it is a UDP port. A prefix holds for its own item and for the items after
+// it, until another prefix: "U:53,161,T:22" is UDP ports 53 and 161 and TCP
+// port 22. An item before any prefix is for every transport the run scans.
+// The prefix "S:" (SCTP) is refused: RaadMap does not scan SCTP.
+//
+// Parse reads an expression for an option that takes TCP ports only;
+// ParseSelection reads one that may name both transports (see udp.go for
+// the UDP sets).
 package ports
 
 import (
-	"errors"
 	"fmt"
 	"slices"
 	"strconv"
@@ -23,11 +29,15 @@ import (
 	"github.com/cortextrace/raadmap/internal/output"
 )
 
-// Port limits for TCP.
+// Port limits, the same for TCP and UDP.
 const (
 	MinPort = 1
 	MaxPort = 65535
 )
+
+// FastCount is the size of the fast set: the hundred most common ports of a
+// transport.
+const FastCount = 100
 
 // Names of the predefined sets.
 const (
@@ -84,43 +94,29 @@ func Reason(port int) string {
 	return ""
 }
 
-// Parse expands a comma-separated port expression.
+// Parse expands a comma-separated port expression for an option that takes
+// TCP ports only. An item that names a UDP port is refused.
 func Parse(expr string) ([]int, error) {
-	if strings.TrimSpace(expr) == "" {
-		return nil, errors.New("no ports given")
+	sel, err := ParseSelection(expr)
+	if err != nil {
+		return nil, err
 	}
-	var all []int
-	for _, typed := range strings.Split(expr, ",") {
-		typed = strings.TrimSpace(typed)
-		if typed == "" {
-			continue
-		}
-		got, err := parseItem(typed)
-		if err != nil {
-			return nil, err
-		}
-		all = append(all, got...)
+	if item := sel.firstItem[UDP]; item != "" {
+		return nil, fmt.Errorf("%s names a UDP port, and only TCP ports can be given here", output.EchoQuoted(item))
 	}
-	if len(all) == 0 {
-		return nil, errors.New("no ports given")
+	if item := sel.firstItem[SCTP]; item != "" {
+		return nil, fmt.Errorf("%s names an SCTP port, and only TCP ports can be given here", output.EchoQuoted(item))
 	}
-	return sortedUnique(all), nil
+	return sel.For(TCP), nil
 }
 
-// parseItem handles one named set, range or single port. typed is the item
-// as the user wrote it. Capitals do not matter for what an item means, so
-// it is read in lower case; a message about it repeats it as it was typed,
-// whole, which is why every function below is handed typed beside the part
-// it reads.
-func parseItem(typed string) ([]int, error) {
-	item := strings.ToLower(typed)
-	switch {
-	case strings.HasPrefix(item, prefixUDP), strings.HasPrefix(item, prefixSCTP):
-		return nil, fmt.Errorf("%s names a UDP or SCTP port: RaadMap scans TCP ports only, other transports are not implemented yet", output.EchoQuoted(typed))
-	case strings.HasPrefix(item, prefixTCP):
-		item = strings.TrimSpace(strings.TrimPrefix(item, prefixTCP))
-	}
-	if set, ok, err := namedSet(item, typed); ok {
+// parseItem handles one named set, range or single port of one transport.
+// typed is the item as the user wrote it and item the part to read, in
+// lower case and without its prefix. Capitals do not matter for what an
+// item means; a message about it repeats it as it was typed, whole, which
+// is why every function below is handed typed beside the part it reads.
+func parseItem(item, typed string, transport Transport) ([]int, error) {
+	if set, ok, err := namedSet(item, typed, transport); ok {
 		return set, err
 	}
 	if lo, hi, isRange := strings.Cut(item, rangeSeparator); isRange {
@@ -135,7 +131,7 @@ func parseItem(typed string) ([]int, error) {
 
 // namedSet returns the ports of a named set. ok is false when item is not
 // the name of a set.
-func namedSet(item, typed string) (set []int, ok bool, err error) {
+func namedSet(item, typed string, transport Transport) (set []int, ok bool, err error) {
 	if item == SetAll {
 		return portRange(MinPort, MaxPort), true, nil
 	}
@@ -147,7 +143,7 @@ func namedSet(item, typed string) (set []int, ok bool, err error) {
 	if err != nil || n < MinPort || n > MaxPort {
 		return nil, true, fmt.Errorf("%s is not a port set: after %q comes a number from %d to %d", output.EchoQuoted(typed), setTopPrefix, MinPort, MaxPort)
 	}
-	return Top(n), true, nil
+	return TopOf(transport, n), true, nil
 }
 
 // parseRange expands "lo-hi". A missing end stands for the lowest or the

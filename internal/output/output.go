@@ -1,7 +1,7 @@
 // Package output writes RaadMap's results. When a scan ends, WriteReport
 // renders the whole scan as a readable text report, JSON lines, an XML
-// document or the line form for line tools; docs/OUTPUT.md describes
-// every format and field. While a scan runs, Writer can emit one JSON object
+// document, the line form for line tools or an HTML page for a browser;
+// docs/OUTPUT.md describes every format and field. While a scan runs, Writer can emit one JSON object
 // per reported port on a line of its own, for a caller that wants results as
 // they are found.
 //
@@ -25,19 +25,40 @@ import (
 // Port states, for Record.State. This is the one place they are named: the
 // scanner reports a port with these words and every format prints them.
 const (
-	// StateOpen marks a port that accepted the connection.
+	// StateOpen marks a port that accepted the connection, or answered a
+	// half-open scan's SYN with a SYN-ACK.
 	StateOpen = "open"
-	// StateClosed marks a port that refused the connection.
+	// StateClosed marks a port that refused the connection, or answered a
+	// half-open scan's SYN with a reset.
 	StateClosed = "closed"
 	// StateFiltered marks a port that gave no answer, or that the network
 	// reported unreachable.
 	StateFiltered = "filtered"
+	// StateOpenFiltered marks a UDP port that gave no answer at all. An open
+	// UDP port is free to stay silent when it is sent something it does not
+	// understand, and a filter that drops packets is silent too, so the
+	// scan cannot tell which of the two it met. A TCP port is in this state
+	// only after a FIN-ACK scan (-sM), whose probe an open port of some
+	// systems drops, and an IP protocol after the IP protocol scan (-sO).
+	StateOpenFiltered = "open|filtered"
+	// StateUnfiltered marks a TCP port an ACK scan (-sA) reached: the host
+	// answered its probe with a reset, so no filter stopped it. Whether
+	// the port is open is not known: an open and a closed port answer the
+	// probe alike.
+	StateUnfiltered = "unfiltered"
 )
 
 // Record field values.
 const (
-	// ProtocolTCP is the only transport RaadMap scans.
-	ProtocolTCP = "tcp"
+	// ProtocolTCP, ProtocolUDP and ProtocolSCTP are the transports RaadMap
+	// scans the ports of.
+	ProtocolTCP  = "tcp"
+	ProtocolUDP  = "udp"
+	ProtocolSCTP = "sctp"
+	// ProtocolIP marks a record of the IP protocol scan (-sO): its Port is
+	// an IP protocol number, 0 to 255, and its Service the protocol's
+	// name in the IANA registry.
+	ProtocolIP = "ip"
 	// ServiceUnknown is reported when no fingerprint matched.
 	ServiceUnknown = "unknown"
 	// EvidenceLabel marks evidence as the scanned service's own words, which
@@ -54,9 +75,13 @@ type Record struct {
 	Host string `json:"host"`
 	// IP is the address scanned.
 	IP string `json:"ip"`
-	// Port, Protocol and State locate the result. State is StateOpen,
-	// StateClosed or StateFiltered; records in the last two states exist
-	// only when the scan was asked for them.
+	// Port, Protocol and State locate the result. Protocol is ProtocolTCP,
+	// ProtocolUDP, ProtocolSCTP or ProtocolIP. State is StateOpen,
+	// StateClosed, StateFiltered, StateOpenFiltered or, for a TCP port of
+	// an ACK scan, StateUnfiltered; records of a port that is
+	// not open exist only when the scan was asked for them, but for the
+	// few silent UDP ports of a host that reports its closed ones (see
+	// docs/OUTPUT.md).
 	Port     int    `json:"port"`
 	Protocol string `json:"protocol"`
 	State    string `json:"state"`
@@ -78,6 +103,10 @@ type Record struct {
 	// per-port time budget ran out, so an "unknown" service or a missing
 	// version may be the budget's doing rather than the service's.
 	StoppedOnBudget bool `json:"stopped_on_budget,omitempty"`
+	// KeptToOwnProtocol reports that the port is one industrial controllers
+	// or raw printers use and, left unidentified by its own protocol, was
+	// sent no probe written for another protocol.
+	KeptToOwnProtocol bool `json:"kept_to_own_protocol,omitempty"`
 	// Evidence quotes the answer behind the identification.
 	Evidence *Evidence `json:"evidence,omitempty"`
 	// Reason says why the port is reported in State; see the Reason constants.
@@ -103,7 +132,8 @@ type Record struct {
 	// VulnerabilitiesMatched is how many published vulnerabilities matched
 	// the port's products in all. Vulnerabilities lists fewer when the
 	// limit for one port cut the list, so a reader of the readable report,
-	// the JSON lines or the XML can tell that entries were left out. The
+	// the JSON lines, the XML or the HTML report can tell that entries were
+	// left out. The
 	// cut never removes a match known to be exploited. It is zero on a
 	// port nothing matched.
 	VulnerabilitiesMatched int `json:"vulnerabilities_matched,omitempty"`
@@ -213,11 +243,25 @@ func Quote(data []byte) string {
 type Writer struct {
 	mu sync.Mutex
 	w  io.Writer
+	// run is the line that opens the run, written before the first line
+	// of any other kind; nil for a Writer that writes no such line. opened
+	// is set once it has been written.
+	run    *RunInfo
+	opened bool
 }
 
-// NewWriter returns a Writer on w.
+// NewWriter returns a Writer on w that writes the lines it is given and
+// nothing else.
 func NewWriter(w io.Writer) *Writer {
 	return &Writer{w: w}
+}
+
+// NewRunWriter returns a Writer on w for the JSON lines of one run. The
+// line that opens the run (see RunInfo) is written just before the first
+// line the Writer is given, or by Finish when it was given none, so a run
+// that is refused before it produced anything leaves nothing behind.
+func NewRunWriter(w io.Writer, run RunInfo) *Writer {
+	return &Writer{w: w, run: &run}
 }
 
 // Write emits one record, its vulnerabilities and its entries ruled out in
@@ -242,14 +286,74 @@ type Stats struct {
 	// Hosts and Ports are the sizes of the scan.
 	Hosts int
 	Ports int
-	// Open, Closed and Filtered count connection outcomes.
+	// Open, Closed and Filtered count the outcomes of the TCP ports.
 	Open     int
 	Closed   int
 	Filtered int
+	// Unfiltered counts the TCP ports an ACK scan reached, a state no
+	// other scan gives.
+	Unfiltered int
+	// OpenFiltered counts the TCP ports a FIN-ACK scan drew no answer
+	// from, a state no other TCP scan gives.
+	OpenFiltered int
+	// UDPPorts is how many UDP ports were tried on each address; zero when
+	// the scan tried none. UDP counts their outcomes over every address.
+	UDPPorts int
+	UDP      PortCounts
+	// SCTPPorts is how many SCTP ports were tried on each address; zero
+	// when the scan tried none.
+	SCTPPorts int
+	// SCTP counts the outcomes of the SCTP ports over every address.
+	SCTP PortCounts
+	// Protocols is how many IP protocol numbers were tried on each
+	// address; zero when the scan tried none.
+	Protocols int
+	// ProtocolCounts counts the outcomes of the IP protocols over every
+	// address.
+	ProtocolCounts PortCounts
 	// Elapsed is the wall-clock time of the scan.
 	Elapsed time.Duration
 	// HostDetails holds one entry per address scanned, in scan order.
 	HostDetails []Host
+}
+
+// PortCounts counts the UDP ports of an address, or of a whole scan, by
+// outcome; the same counts serve the SCTP ports and the IP protocols. The
+// four add up to the ports that were tried.
+type PortCounts struct {
+	// Open is how many answered the request they were sent.
+	Open int `json:"open"`
+	// Closed is how many the host reported as having no listener (an ICMP
+	// "port unreachable" message).
+	Closed int `json:"closed"`
+	// Filtered is how many a host or router on the way reported as
+	// unreachable for another reason.
+	Filtered int `json:"filtered"`
+	// OpenFiltered is how many gave no answer of any kind.
+	OpenFiltered int `json:"open_filtered"`
+	// Unfiltered is how many an ACK scan reached; it serves the TCP counts
+	// alone and is zero, and left out, in every other.
+	Unfiltered int `json:"unfiltered,omitempty"`
+}
+
+// Add adds the counts of other to c, as the totals of a scan add up the
+// counts of each address.
+func (c *PortCounts) Add(other PortCounts) {
+	c.Open += other.Open
+	c.Closed += other.Closed
+	c.Filtered += other.Filtered
+	c.OpenFiltered += other.OpenFiltered
+	c.Unfiltered += other.Unfiltered
+}
+
+// total is how many ports the counts cover.
+func (c PortCounts) total() int {
+	return c.Open + c.Closed + c.Filtered + c.OpenFiltered + c.Unfiltered
+}
+
+// Total is how many ports the counts cover: the four states added up.
+func (c PortCounts) Total() int {
+	return c.total()
 }
 
 // Unquote reverses Quote. It is used to replay stored observations.

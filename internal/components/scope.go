@@ -58,8 +58,8 @@ type named struct {
 //
 // The reading is of names only, not of meaning: it can be wrong, which is
 // why a scope never hides a match known to be exploited, and why the
-// readable report, the JSON lines and the XML count the matches a limit
-// left out.
+// readable report, the JSON lines, the XML and the HTML report count the
+// matches a limit left out.
 func (p *Product) Scope(description string) string {
 	if p == nil {
 		return ""

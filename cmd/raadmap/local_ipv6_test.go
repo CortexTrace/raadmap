@@ -12,9 +12,17 @@ import (
 	"time"
 
 	"github.com/cortextrace/raadmap/internal/cli"
+	"github.com/cortextrace/raadmap/internal/colour"
 	"github.com/cortextrace/raadmap/internal/discover"
+	"github.com/cortextrace/raadmap/internal/scan"
 	"github.com/cortextrace/raadmap/internal/targets"
 )
+
+// sendsEcho reports whether a plan's host discovery carries the echo
+// request of RaadMap's own making, the one -PE sends a target elsewhere.
+func sendsEcho(plan *cli.Plan) bool {
+	return slices.ContainsFunc(plan.Scan.Probes, func(p scan.Probe) bool { return p.Kind == scan.ProbeEcho })
+}
 
 // The tests in this file take a command line through everything the command
 // does before the scan starts: the plan, the finder, the checks of what the
@@ -257,32 +265,36 @@ func TestEchoByNameIsRefusedForTheFamilyThatCannotSendIt(t *testing.T) {
 
 // TestANeighbourMethodThatReachesNoTargetSaysSo checks -PR and -PE named
 // beside connections (-PS). Such a run may name a target beyond the
-// attached networks, which its connections reach; the neighbour method
-// sends that target nothing, and an option is never dropped in silence, so
-// a note names the targets it does not apply to. Nothing is refused, and a
-// run whose every target is attached has nothing to be told.
+// attached networks, which its connections reach. The neighbour table
+// (-PR) sends that target nothing, and an option is never dropped in
+// silence, so a note names the targets it does not apply to. The echo
+// request (-PE) reaches such a target with a packet of RaadMap's own
+// making instead, so it has no note, and the run carries that probe.
+// Nothing is refused, and a run whose every target is attached has nothing
+// to be told.
 func TestANeighbourMethodThatReachesNoTargetSaysSo(t *testing.T) {
 	const onlyAttached = "only to targets on a network this machine is directly attached to"
 	for _, c := range []struct {
 		args  []string
 		notes []string
+		// echo reports that a target is sent the echo request of
+		// RaadMap's own making.
+		echo bool
 	}{
-		{[]string{"-sn", "-PS22", "-PE", "192.168.1.5", "192.0.2.1"},
-			[]string{"The option -PE applies " + onlyAttached + ". The address 192.0.2.1 is not on one, and is found by connection alone."}},
+		{[]string{"-sn", "-PS22", "-PE", "192.168.1.5", "192.0.2.1"}, nil, true},
 		{[]string{"-sn", "-PS22", "-PR", "192.168.1.5", "192.0.2.1", "198.51.100.7"},
-			[]string{"The option -PR applies " + onlyAttached + ". The addresses 192.0.2.1, 198.51.100.7 are not on one, and are found by connection alone."}},
+			[]string{"The option -PR applies " + onlyAttached + ". The addresses 192.0.2.1, 198.51.100.7 are not on one, and are found by connection alone."}, false},
 		{[]string{"-sn", "-PS22", "-PR", "-PE", "192.0.2.1-5"},
-			[]string{"The options -PR and -PE apply " + onlyAttached + ". The addresses 192.0.2.1, 192.0.2.2, 192.0.2.3 and 2 more are not on one, and are found by connection alone."}},
+			[]string{"The option -PR applies " + onlyAttached + ". The addresses 192.0.2.1, 192.0.2.2, 192.0.2.3 and 2 more are not on one, and are found by connection alone."}, true},
 		// The loopback addresses are attached only for a run that names the
-		// neighbour methods alone.
-		{[]string{"-sn", "-PS22", "-PE", "127.0.0.1"},
-			[]string{"The option -PE applies " + onlyAttached + ". The address 127.0.0.1 is not on one, and is found by connection alone."}},
+		// neighbour methods alone, so here the echo request is RaadMap's.
+		{[]string{"-sn", "-PS22", "-PE", "127.0.0.1"}, nil, true},
 		{[]string{"-sn", "-PS22", "-PR", "-PE", "192.168.1.2", "192.168.1.5"},
-			[]string{"The address 192.168.1.2 is this machine's own and is found by connection alone: -PR and -PE send it nothing, because a machine is not its own neighbour."}},
-		{[]string{"-sn", "-PS22", "-PE", "192.168.1.5"}, nil},
+			[]string{"The address 192.168.1.2 is this machine's own and is found by connection alone: -PR and -PE send it nothing, because a machine is not its own neighbour."}, false},
+		{[]string{"-sn", "-PS22", "-PE", "192.168.1.5"}, nil, false},
 		// No neighbour method was named, so none can have been dropped.
-		{[]string{"-sn", "-PS22", "192.0.2.1"}, nil},
-		{[]string{"-sn", "192.0.2.1"}, nil},
+		{[]string{"-sn", "-PS22", "192.0.2.1"}, nil, false},
+		{[]string{"-sn", "192.0.2.1"}, nil, false},
 	} {
 		run := prepare(t, siteNetworks(), discover.Script{}, c.args...)
 		if run.err != nil {
@@ -292,22 +304,29 @@ func TestANeighbourMethodThatReachesNoTargetSaysSo(t *testing.T) {
 		if !slices.Equal(run.plan.Notes, c.notes) {
 			t.Errorf("%v: notes = %q, want %q", c.args, run.plan.Notes, c.notes)
 		}
+		if echo := sendsEcho(run.plan); echo != c.echo {
+			t.Errorf("%v: echo request of RaadMap's own = %t, want %t", c.args, echo, c.echo)
+		}
 	}
 }
 
 // TestANeighbourMethodOnAMachineAttachedToNothingSaysSo is the same rule
 // where the method reaches no target at all: the machine has no network but
 // its loopback interface, so no finder is made, and the note says that the
-// option named does nothing here.
+// neighbour table does nothing here. The echo request goes all the same, as
+// a packet of RaadMap's own making.
 func TestANeighbourMethodOnAMachineAttachedToNothingSaysSo(t *testing.T) {
 	loopbackOnly := siteNetworks()[:1]
 	run := prepare(t, loopbackOnly, discover.Script{}, "-sn", "-PS22", "-PR", "-PE", "192.0.2.1")
 	if run.err != nil {
 		t.Fatal(run.err)
 	}
-	want := []string{"The options -PR and -PE apply only to targets on a network this machine is directly attached to, and it is attached to none: every target is found by connection alone."}
+	want := []string{"The option -PR applies only to targets on a network this machine is directly attached to, and it is attached to none: every target is found by connection alone."}
 	if !slices.Equal(run.plan.Notes, want) {
 		t.Errorf("notes = %q, want %q", run.plan.Notes, want)
+	}
+	if !sendsEcho(run.plan) {
+		t.Error("-PE sends no echo request of RaadMap's own making to a target elsewhere")
 	}
 	if run.wire != nil || run.plan.Scan.Local.Finder != nil {
 		t.Error("a finder was made on a machine attached to nothing")
@@ -366,7 +385,7 @@ func TestNothingIsSentBeforeTheOutputsAreOpen(t *testing.T) {
 	plan := sitePlan(t, args...)
 	run := &scriptedRun{}
 	var out, errOut bytes.Buffer
-	err := execute(context.Background(), plan, args, stdio{out: &out, err: &errOut}, makerOf(run, answering()))
+	err := execute(context.Background(), plan, args, stdio{out: &out, err: &errOut}, makerOf(run, answering()), nil, nil)
 	if err == nil || !strings.Contains(err.Error(), "cannot write the jsonl output") {
 		t.Fatalf("err = %v, want the output file refused", err)
 	}
@@ -390,7 +409,7 @@ func TestAPaceThatStopsHoldsTheRequestBack(t *testing.T) {
 	}
 	run := &scriptedRun{}
 	plan := sitePlan(t, "--local-network")
-	finder, err := prepareLocal(context.Background(), plan, newScreen(&bytes.Buffer{}, plan), makerOf(run, answering()))
+	finder, err := prepareLocal(context.Background(), plan, newScreen(&bytes.Buffer{}, colour.Off(), plan), makerOf(run, answering()))
 	if err != nil {
 		t.Fatal(err)
 	}

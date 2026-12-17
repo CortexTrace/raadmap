@@ -137,8 +137,9 @@ func TestTitle(t *testing.T) {
 		"<!-- unterminated <title>Hidden</title>":                 "",
 		"<title>caf\xe9 latin-1</title>":                          "caf\u00e9 latin-1",
 		"<title>caf\xc3\xa9 utf-8</title>":                        "caf\u00e9 utf-8",
-		"<title>\x1b[2J\x1b[31mEscape\x07</title>":                "[2J[31mEscape",
-		"<title>&#27;[31mEntity&#x1b;[0m &#7;</title>":            "[31mEntity[0m",
+		"<title>\x1b[2J\x1b[31mEscape\x07</title>":                "\x1b[2J\x1b[31mEscape\x07",
+		"<title>&#27;[31mEntity&#x1b;[0m &#7;</title>":            "\x1b[31mEntity\x1b[0m \x07",
+		`<title>typed \x1b[31m</title>`:                           `typed \x1b[31m`,
 		"<title>a<b>c</title>":                                    "a<b>c",
 	}
 	for body, want := range cases {
@@ -166,7 +167,7 @@ func TestGenerator(t *testing.T) {
 		`<meta name="generator" content="unterminated`:                                                         "unterminated",
 		`<meta name="generator">`:                                                                              "",
 		`<meta = name="generator" content="stray equals">`:                                                     "stray equals",
-		`<meta name="generator" content="&#27;[31mEsc&amp;ape">`:                                               "[31mEsc&ape",
+		`<meta name="generator" content="&#27;[31mEsc&amp;ape">`:                                               "\x1b[31mEsc&ape",
 		`<meta name="generator" content="first" content="second">`:                                             "first",
 		`<meta`: "",
 	}

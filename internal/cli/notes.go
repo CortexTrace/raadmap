@@ -31,12 +31,28 @@ const (
 	// capabilityQuestionsIdleNote is for a run that switched the
 	// capability questions off and identifies no service anyway.
 	capabilityQuestionsIdleNote = "The option --no-capability-questions has no effect with --identify=false: no service is asked anything."
+	// fragilePortsIdleNote is printed when --probe-fragile-ports is given
+	// with identification off, where no probe is sent to any port.
+	fragilePortsIdleNote = "The option --probe-fragile-ports has no effect with --identify=false: no service is asked anything."
 	// everythingNote is printed when -A is given. People who know the
 	// option from another tool expect it to bring features RaadMap does
 	// not have, so the run says what it brings here rather than leave them
 	// to assume.
 	everythingNote = "The option -A turns on every detail RaadMap has: identification at full depth and the reason for each state. " +
-		"It does not bring operating system detection by network stack, scripts or route tracing, which RaadMap does not have."
+		"It does not bring operating system detection by network stack or scripts, which RaadMap does not have, or route tracing, which --traceroute asks for."
+	// protocolsAllNote is for a run that gave -p beside -sO and another
+	// kind of scan: -p names the ports, and the protocol scan tries every
+	// number.
+	protocolsAllNote = "The option -p names ports when -sO is given beside another kind of scan, so the IP protocol scan tries all 256 protocol numbers."
+	// probesIdleNote takes the methods of host discovery by packet the
+	// operator gave and "has" or "have" to agree with their number.
+	probesIdleNote = "Host discovery is skipped with -Pn, so %s %s no effect."
+	// ipv4OnlyProbesNote takes the IPv4-only methods named and "asks" or
+	// "ask" to agree with their number.
+	ipv4OnlyProbesNote = "The request of %s %s IPv4 hosts alone, since IPv6 has none; an IPv6 target is found by the other methods named or not at all."
+	// udpDiscoveryAddedNote is for a UDP scan that named no method of host
+	// discovery and so has a UDP datagram added to them.
+	udpDiscoveryAddedNote = "Host discovery sends each target a UDP datagram to port 33434 as well, since this run scans UDP ports alone: a host that answers on UDP and filters TCP is then not taken to be down."
 	// noVulnIdleNote is for a run that switched matching off and
 	// identifies no service anyway.
 	noVulnIdleNote = "The option --no-vuln has no effect here: no service is identified, so there is no product to look up."
@@ -51,4 +67,15 @@ const (
 	// machine allows it.
 	concurrencyLimitedNote = "Connection attempts in flight are limited to %d, not %d: this machine allows the scan %d open sockets. " +
 		"Against ports that never answer the scan may run below the rate asked for; raise the limit on open files (ulimit -n) to lift this."
+	// scanDelayCappedNote takes the delay asked for, the pace it stands
+	// for and the rate of the run.
+	scanDelayCappedNote = "The option --max-scan-delay %s asks for a pace of at least %d connections a second, above the rate of %d: " +
+		"the pace is held at the rate and is never slowed."
+	// stylesheetIdleNote takes the option that named a stylesheet.
+	stylesheetIdleNote = "The option %s has no effect here: no XML report is written (-oX)."
+	// appendIdleNote is for a run that asked to add to its results files
+	// and writes none.
+	appendIdleNote = "The option --append-output has no effect here: no results file is written."
+	// versionTraceIdleNote takes the option that made the run scan no port.
+	versionTraceIdleNote = "The option --version-trace has no effect with %s: no service is identified."
 )

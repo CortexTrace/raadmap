@@ -1,0 +1,5069 @@
+# converted-http-server: fingerprints converted from a permissively licensed collection
+# listed in THIRD_PARTY.md, as each entry's source records. tools/convert
+# makes this file; do not edit it by hand. RaadMap's own entries are tried
+# before these, so where both match an answer RaadMap's own wins.
+family: converted-http-server
+fingerprints:
+  - id: converted-http-server-transmissionbt-transmission
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Transmission$
+    product: TransmissionBT Transmission
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Transmission"
+  - id: converted-http-server-mastodon
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Mastodon$
+    product: Mastodon
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Mastodon"
+  - id: converted-http-server-logitech-squeezebox
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Logitech Media Server \(([0-9.]+) - [0-9]+\)$
+    product: Logitech Squeezebox
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Logitech Media server"
+  - id: converted-http-server-perl
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^libwww-perl-daemon/([.0-9]+)$
+    product: perl
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Perl web server"
+  - id: converted-http-server-avleen-vig-bashttpd
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^BASHttpd/([\d.]+)
+    product: Avleen Vig bashttpd
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "BASHttpd"
+  - id: converted-http-server-tildeslash-monit
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^monit ([\d.]+)$
+    product: Tildeslash Monit
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Monit"
+  - id: converted-http-server-envoy
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^envoy$
+    product: Envoy
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Envoy Proxy Envoy"
+  - id: converted-http-server-istio-envoy
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^istio-envoy$
+    product: Istio Envoy
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Istio custom Envoy Proxy"
+  - id: converted-http-server-etherpad
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Etherpad
+    product: etherpad
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Etherpad"
+  - id: converted-http-server-jfrog-artifactory
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Artifactory/([\d.]+)$
+    product: JFrog Artifactory
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "JFrog’s Artifactory repository management"
+  - id: converted-http-server-ninenines-cowboy
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Cowboy$
+    product: ninenines Cowboy
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Cowboy HTTP server"
+  - id: converted-http-server-apple-airtunes
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)(?i)^AirTunes/([\d\.]+)$
+    product: Apple AirTunes
+    version: $1
+    details:
+      - match: (?m)(?i)^AirTunes/([\d\.]+)$
+        text: device Media Server
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Apple AirTunes/AirPlay, more generally RTSP used by a variety of wireless a/v products"
+  - id: converted-http-server-cpanel-service-daemon
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)(?i)^cpsrvd(?:/([\d\.]+))?$
+    product: cPanel Service Daemon
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "cPanel Service Daemon"
+  - id: converted-http-server-parallels-plesk
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^sw-cp-server$
+    product: Parallels Plesk
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Plesk Control Panel Server"
+  - id: converted-http-server-control-web-panel
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)(?i)^cwpsrv$
+    product: Control Web Panel
+    os: Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Control Web Panel (CWP) (formerly CentOS Web Panel) - web hosting control panel web server"
+  - id: converted-http-server-apache-httpd
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Stronghold/(\d\.\d) Apache/([012][\d.]*)\s*(.*)$
+    product: Apache httpd
+    version: $2
+    os: Red Hat Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Red Hat Stronghold Enterprise Apache"
+  - id: converted-http-server-apache-httpd-2
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)(?i)^Apache/\d$
+    product: Apache httpd
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Apache returning only its major version number"
+  - id: converted-http-server-apache-httpd-3
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Apache ([\d.]+)$
+    product: Apache httpd
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Apache returning just version number"
+  - id: converted-http-server-apache-httpd-4
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)(?i)^Apache$
+    product: Apache httpd
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Apache returning no version information"
+  - id: converted-http-server-apache-httpd-5
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)(?i)^Apache(?:-AdvancedExtranetServer)?(?:/([012][\d.]*)\s*(.*))?$
+    product: Apache httpd
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Apache"
+  - id: converted-http-server-apache-couchdb
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)(?i)^CouchDB/([\.\d]+)
+    product: Apache CouchDB
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Apache CouchDB"
+  - id: converted-http-server-array-networks-web-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^support@arraynetworks.net$
+    product: Array Networks web server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Array Networks device"
+  - id: converted-http-server-check-point-firewall-1
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Check Point SVN foundation$
+    product: Check Point Firewall-1
+    os: Check Point GAiA OS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Check Point Firewall NG"
+  - id: converted-http-server-check-point-firewall-1-2
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^CPWS$
+    product: Check Point Firewall-1
+    os: Check Point GAiA OS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Check Point Firewall NG - short version"
+  - id: converted-http-server-microsoft-iis
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Microsoft-IIS/([1234]\.0)$
+    product: Microsoft IIS
+    version: $1
+    os: Microsoft Windows NT 4.0
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Microsoft IIS 1.0 - 4.0 runs on Windows NT 4.0"
+  - id: converted-http-server-microsoft-iis-2
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Microsoft-IIS/5.0$
+    product: Microsoft IIS
+    version: "5.0"
+    os: Microsoft Windows 2000
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Microsoft IIS 5.0 runs on Windows 2000"
+  - id: converted-http-server-microsoft-iis-3
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Microsoft-IIS/5.1$
+    product: Microsoft IIS
+    version: "5.1"
+    os: Microsoft Windows XP
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Microsoft IIS 5.1 runs on Windows XP"
+  - id: converted-http-server-microsoft-iis-4
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Microsoft-IIS/6.0$
+    product: Microsoft IIS
+    version: "6.0"
+    os: Microsoft Windows Server 2003
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Microsoft IIS 6.0 runs on Windows Server 2003 (and Windows XP x64)"
+  - id: converted-http-server-microsoft-iis-5
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Microsoft-IIS/7.0$
+    product: Microsoft IIS
+    version: "7.0"
+    os: Microsoft Windows Server 2008
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Microsoft IIS 7.0 runs on Windows Server 2008 (and Windows Vista)"
+  - id: converted-http-server-microsoft-iis-6
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Microsoft-IIS/7.5$
+    product: Microsoft IIS
+    version: "7.5"
+    os: Microsoft Windows Server 2008 R2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Microsoft IIS 7.5 runs on Windows Server 2008 R2 (and Windows 7)"
+  - id: converted-http-server-microsoft-iis-7
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Microsoft-IIS/8.0$
+    product: Microsoft IIS
+    version: "8.0"
+    os: Microsoft Windows Server 2012
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Microsoft IIS 8.0 runs on Windows Server 2012 (and Windows 8)"
+  - id: converted-http-server-microsoft-iis-8
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Microsoft-IIS/8.5$
+    product: Microsoft IIS
+    version: "8.5"
+    os: Microsoft Windows Server 2012 R2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Microsoft IIS 8.5 runs on Windows Server 2012 R2 (and Windows 8.1)"
+  - id: converted-http-server-microsoft-iis-9
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Microsoft-IIS/10.0$
+    product: Microsoft IIS
+    version: "10.0"
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Microsoft IIS 10.0 runs on Windows Server 2016 and 2019"
+  - id: converted-http-server-microsoft-iis-10
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Microsoft-IIS/([\d\.]+)$
+    product: Microsoft IIS
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Microsoft IIS new, unknown Windows version"
+  - id: converted-http-server-microsoft-iis-11
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Microsoft-IIS$
+    product: Microsoft IIS
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Microsoft IIS, no version information"
+  - id: converted-http-server-microsoft-net-remoting
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^MS .NET Remoting, MS .NET CLR (\d+\.\d+\.\d+\.\d+)$
+    product: Microsoft .NET Remoting
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Microsoft .NET Remoting and Common Language Runtime (CLR)"
+  - id: converted-http-server-microsoft-windows-ce-web-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Microsoft-WinCE/(\d\.\d+)$
+    product: Microsoft Windows CE Web Server
+    version: $1
+    os: Microsoft Windows CE $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Windows CE embedded devices, including HP iPAQ, Palm Treo, Motorola phones, and many more"
+  - id: converted-http-server-microsoft-pws
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Microsoft-PWS/(\d\.\d+)$
+    product: Microsoft PWS
+    version: $1
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Microsoft Personal Web Server runs on Windows 9x, ME, etc."
+  - id: converted-http-server-microsoft-pws-2
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Microsoft-PWS-95/(\d\.\d+)$
+    product: Microsoft PWS
+    version: $1
+    os: Microsoft Windows 95
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Microsoft Personal Web Server for Windows 95"
+  - id: converted-http-server-firefly-media-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)(?i)^mt-daapd(?:/(.+))?$
+    product: Firefly Media Server
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Firefly Media Server"
+  - id: converted-http-server-apache-tomcat
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Apache[ -]Coyote/(\d\.\d)$
+    product: Apache Tomcat
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "HTTP connector for Apache Tomcat to run as a standalone HTTP server - Coyote variant"
+  - id: converted-http-server-apache-tomcat-2
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Apache Tomcat$
+    product: Apache Tomcat
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "HTTP connector for Apache Tomcat with no version"
+  - id: converted-http-server-red-hat-jboss-eap
+    service: http
+    probe: http-get
+    part: header:Server
+    match: '(?m)^Servlet [\d\.]+; JBoss-(\S+) \(build: .*\)/Tomcat-(\S+)$'
+    product: Red Hat JBoss EAP
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "JBoss with embedded Tomcat"
+  - id: converted-http-server-red-hat-jboss-eap-2
+    service: http
+    probe: http-get
+    part: header:Server
+    match: '(?m)^Servlet [\d\.]+; Tomcat-(\S+)/JBoss-(\S+) \(build: .*\)$'
+    product: Red Hat JBoss EAP
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "JBoss with embedded Tomcat - Tomcat build variant"
+  - id: converted-http-server-red-hat-jboss-eap-3
+    service: http
+    probe: http-get
+    part: header:Server
+    match: '(?m)^Servlet [\d\.]+; JBoss-([\S]+)(?: \(build.*)?/JBossWeb-(\S+)$'
+    product: Red Hat JBoss EAP
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "JBoss with JBossweb"
+  - id: converted-http-server-red-hat-jboss-as
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Servlet/[\d\.]+; JBossAS-(.*)$
+    product: Red Hat JBoss AS
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "JBoss AS"
+  - id: converted-http-server-red-hat-jboss-eap-4
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^JBoss-EAP/(\d+)$
+    product: Red Hat JBoss EAP
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "JBoss EAP"
+  - id: converted-http-server-apache-tomcat-3
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Apache Tomcat/(\d\.[\d.]+)(?:-LE-jdk14)? \(HTTP/1.1 Connector\)$
+    product: Apache Tomcat
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "HTTP connector for Apache Tomcat to run as a standalone HTTP server - Apache variant"
+  - id: converted-http-server-apache-tomcat-4
+    service: http
+    probe: http-get
+    part: header:Server
+    match: '(?m)^Tomcat Web Server/(\d\.[\dA-Z.]+)(?: Final)?(?:\s\(([^\)]+)\))?$'
+    product: Apache Tomcat
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "HTTP connector for Apache Tomcat to run as a standalone HTTP server"
+  - id: converted-http-server-apache-tomcat-5
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^(?:Apache )?Tomcat/([\d.]+)$
+    product: Apache Tomcat
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Apache Tomcat with version information"
+  - id: converted-http-server-merit-lilin-pdr-m800-web-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^PDR-M800/1.0$
+    product: Merit LILIN PDR M800 web server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Merit LILIN PDR M800"
+  - id: converted-http-server-oracle-application-server-containers
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Oracle Application Server Containers for J2EE 10g \(([\d.]+)\)$
+    product: Oracle Application Server Containers
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Oracle Application Server Containers for J2EE 10g"
+  - id: converted-http-server-oracle-application-server-containers-2
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Oracle Containers for J2EE$
+    product: Oracle Application Server Containers
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Oracle Application Server Containers for J2EE"
+  - id: converted-http-server-apache-httpd-6
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Oracle Application Server/10g \(([\d.]+)\) Apache/([12][\d.]+)\s*(.*)$
+    product: Apache httpd
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Oracle Application Server 10g with Apache info (powered by Apache)"
+  - id: converted-http-server-oracle-application-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Oracle-Application-Server-\d+[cgi](?:(?:[ /]([\d.]+))?\s*((?:Oracle-HTTP-Server|Oracle-Web-Cache-|OracleAS-Web-Cache-)?.{0,512})?(?:\s*\([TF]?[HSUGMN]?(?:;max-age=\d+(?:\+\d+)?)?(?:;age=\d+)?;ecid=[^)]+\))?)?$
+    product: Oracle Application Server
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Oracle Application Server"
+  - id: converted-http-server-apache-httpd-7
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Oracle9iAS/([\d.]+) Oracle HTTP Server\s*(.*)$
+    product: Apache httpd
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Oracle 9i Application Server"
+  - id: converted-http-server-apache-httpd-8
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Oracle HTTP Server Powered by Apache/([12][\d.]*)\s*(.*)$
+    product: Apache httpd
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Oracle HTTP Server (powered by Apache) - version string variant"
+  - id: converted-http-server-apache-httpd-9
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Oracle HTTP Server Powered by Apache$
+    product: Apache httpd
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Oracle HTTP Server (powered by Apache)"
+  - id: converted-http-server-oracle-http-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Oracle-HTTP-Server(?:(?:-(?:\d{2}[cg]/?)?([\d.]+)?(?:/[\d.]+)?)?(?:.{0,512}\([TF]?[HSUGMN]?(?:;max-age=\d+(?:\+\d+)?)?(?:;age=\d+)?;ecid=[^)]+\))?)?$
+    product: Oracle HTTP Server
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Oracle HTTP Server"
+  - id: converted-http-server-oracle-web-cache
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Oracle-Web-Cache-11g/([\d.]+)(?:\s*\([TF]?[HSUGMN]?(?:;max-age=\d+(?:\+\d+)?)?(?:;age=\d+)?;ecid=[^)]+\))?$
+    product: Oracle Web Cache
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Oracle Web Cache"
+  - id: converted-http-server-oracle-application-server-web-cache
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^OracleAS-Web-Cache-10g/([\d.]+)
+    product: Oracle Application Server Web Cache
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Oracle Application Server Web Cache"
+  - id: converted-http-server-oracle-iplanet-web-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Oracle-iPlanet-Web-Server/([\d.]+)$
+    product: Oracle iPlanet Web Server
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Oracle iPlanet Web Server (formerly known as Sun Java System Web Server, Sun ONE Web Server)"
+  - id: converted-http-server-oracle-ilom
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Oracle-ILOM-Web-Server/([\d.]+)$
+    product: Oracle ILOM
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Oracle(R) Integrated Lights Out Manager Web Server"
+  - id: converted-http-server-apache-httpd-10
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^HP Apache-based Web Server/([012][\d.]*)\s*\(Unix\)\s*(.*)$
+    product: Apache httpd
+    version: $1
+    os: HP-UX
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Apache running on HP-UX"
+  - id: converted-http-server-hp-http
+    service: http
+    probe: http-get
+    part: header:Server
+    match: '(?m)^CompaqHTTPServer/([0-9.]*)(?: HP System Management Homepage(?:/.*)?)?$'
+    product: HP HTTP
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "HP/Compaq HTTP Server"
+  - id: converted-http-server-hp-smh
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^HPSMH$
+    product: HP SMH
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "HP System Management Homepage (SMH)"
+  - id: converted-http-server-hp-http-2
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)(?i)^eHTTP[/ ]v?(\d+\.\d+)
+    product: HP HTTP
+    version: $1
+    os: HP ProCurve
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "HTTP Server present on seemingly only HP ProCurve network devices"
+  - id: converted-http-server-hp-openview
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^(?:BBC \d+\.\d+\.\d+\.?\d*; )?(?:com.hp.openview.)?[c|C]oda (\d+\.\d+\.\d+\.?\d*)$
+    product: HP OpenView
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "HP Openview Coda (Communications Daemon)"
+  - id: converted-http-server-hp-openview-2
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^BBC \d+\.\d+\.\d+\.?\d*; ovbbcrcp (\d+\.\d+\.\d+\.?\d*)$
+    product: HP OpenView
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "OpenView Reverse Channel Proxy (RCP)"
+  - id: converted-http-server-hp-openview-3
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^(?:BBC \d+\.\d+\.\d+\.?\d*; )?com.hp.openview.bbc.LLBServer (\d+\.\d+\.\d+\.?\d*)$
+    product: HP OpenView
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "HP Openview LLBServer (Local Location Broker)"
+  - id: converted-http-server-hp-openview-4
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^BBC \d+\.\d+\.\d+; ovbbccb (\d+\.\d+\.\d+)$
+    product: HP OpenView
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "OpenView Communication Broker (ovbbccb)"
+  - id: converted-http-server-hp-openview-5
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^BBC \d+\.\d+\.\d+; ovbbccb unknown version$
+    product: HP OpenView
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "OpenView Communication Broker (ovbbccb) with no version"
+  - id: converted-http-server-hp-http-3
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^UOS$
+    product: HP HTTP
+    os: HP TippingPoint
+    details:
+      - match: (?m)^UOS$
+        text: device HP IPS
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "HTTP Server that appears unique to Management Console on HP TippingPoint IPS Devices"
+  - id: converted-http-server-xiongmai-technology-uc-httpd
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^uc-httpd[ /]([\d.]+)$
+    product: Xiongmai Technology uc-httpd
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Xiongmai Tech uc-httpd"
+  - id: converted-http-server-acme-micro-httpd
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^micro_httpd$
+    product: ACME micro_httpd
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "ACME micro_httpd"
+  - id: converted-http-server-acme-mini-httpd
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^mini_httpd$
+    product: ACME mini_httpd
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "ACME mini_httpd"
+  - id: converted-http-server-litespeed-web-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: '(?m)^LiteSpeed/?([\d.]+)?(?: \S+)?'
+    product: LiteSpeed Web Server
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "LiteSpeed"
+  - id: converted-http-server-home-pl-idea-web-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^IdeaWebServer/v?([\d.]+)$
+    product: home.pl Idea Web Server
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Idea Web Server"
+  - id: converted-http-server-openresty
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^openresty/?([\d.]+)?$
+    product: OpenResty
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "OpenResty OpenResty"
+  - id: converted-http-server-gunicorn
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^gunicorn/(\d+(?:\.\d+)*)$
+    product: gunicorn
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Gunicorn with version"
+  - id: converted-http-server-gunicorn-2
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^gunicorn$
+    product: gunicorn
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Gunicorn with no version"
+  - id: converted-http-server-solarwinds-serv-u-ftp-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Serv-U/([\d.]+)$
+    product: SolarWinds Serv-U FTP Server
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Serv-U HTTP interface"
+  - id: converted-http-server-wftpserver-wing-ftp-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Wing FTP Server/([\d.]+)\([^)]*\)$
+    product: WFTPServer Wing FTP Server
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Wing FTP HTTP interface - with version"
+  - id: converted-http-server-wftpserver-wing-ftp-server-2
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Wing FTP Server\([^)]*\)$
+    product: WFTPServer Wing FTP Server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Wing FTP HTTP interface - no version"
+  - id: converted-http-server-sonos-bridge-web-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)(?i)^Linux UPnP/1.0 Sonos/([\d\.\-a-z]+) \((BR\d+)\)$
+    product: Sonos Bridge web server
+    os: Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Sonos Bridge/ZoneBridge"
+  - id: converted-http-server-sonos-sub-web-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)(?i)^Linux UPnP/1.0 Sonos/([\d\.\-a-z]+) \(ANVIL\)$
+    product: Sonos Sub web server
+    os: Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Sonos Subwoofer Speaker"
+  - id: converted-http-server-sonos-play-web-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)(?i)^Linux UPnP/1.0 Sonos/([\d\.\-a-z]+) \(ZP(S?\d+)\)$
+    product: Sonos PLAY web server
+    os: Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Sonos PLAY/ZonePlayer wireless speaker"
+  - id: converted-http-server-sonos-wireless-dock-web-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)(?i)^Linux UPnP/1.0 Sonos/([\d\.\-a-z]+) \(WD(\d+)\)$
+    product: Sonos Wireless Dock web server
+    os: Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Sonos Wireless Dock"
+  - id: converted-http-server-varnish-cache
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Varnish(?:[- ]Cache)?$
+    product: Varnish Cache
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Varnish Cache"
+  - id: converted-http-server-taobao-tengine
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Tengine/?([\d.]+)?$
+    product: Taobao Tengine
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Tengine"
+  - id: converted-http-server-mikrotik-httpproxy
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Mikrotik HttpProxy$
+    product: MikroTik HttpProxy
+    os: MikroTik RouterOS
+    details:
+      - match: (?m)^Mikrotik HttpProxy$
+        text: device MikroTik Router
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "MikroTik RouterOS - Proxy service"
+  - id: converted-http-server-realmedia-http
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Helix Server Version ([0-9.]*) \(win32\) \(RealServer compatible\)$
+    product: RealMedia HTTP
+    version: $1
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "RealMedia Helix Server - Windows"
+  - id: converted-http-server-realmedia-http-2
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Helix Server Version ([0-9.]*) \(linux-\S+\) \(RealServer compatible\)$
+    product: RealMedia HTTP
+    version: $1
+    os: Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "RealMedia Helix Server - Linux"
+  - id: converted-http-server-shenzhen-reecam-tech-ltd-reecam-web-serv
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^ReeCam IP Camera$
+    product: Shenzhen Reecam Tech. Ltd. ReeCam web server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Shenzhen ReeCam cameras"
+  - id: converted-http-server-netwave-ip-camera-web-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Netwave IP Camera$
+    product: Netwave IP Camera web server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Netwave cameras"
+  - id: converted-http-server-microsoft-http
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Cougar/([0-9.]*)$
+    product: Microsoft HTTP
+    version: $1
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Windows Media Services (older versions)"
+  - id: converted-http-server-microsoft-http-2
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^WMServer/([0-9.]*)$
+    product: Microsoft HTTP
+    version: $1
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Windows Media Services (newer versions)"
+  - id: converted-http-server-web-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Microsoft-HTTPAPI/(?:[0-9\.]*)$
+    product: Web server
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Generic Microsoft HTTP service"
+  - id: converted-http-server-ip-camera-web-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: '(?m)(?i)^(?:(?:Cube|(?:Mini )?Dome|Day/Night|PAN/?Tilt|POE|IR|HD|H.264|Surveillance|With|Wired|Wireless(?: N)?|Network|Internet|(?:IP(?:[\s_-])?)?Cameras?[\s_]*\d*) ?){1,5}?(?: Login)?$'
+    product: IP Camera web server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Generic IP Cameras"
+  - id: converted-http-server-web-server-2
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^ASP.NET$
+    product: Web server
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Something written in ASP.NET"
+  - id: converted-http-server-xitami-http
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^[Xx]itami$
+    product: Xitami HTTP
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Xitami web server"
+  - id: converted-http-server-bosch-dvr-web-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^VCS-VIDOS-NVR$
+    product: Bosch DVR web server
+    os: Bosch VIDOS-NVR
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Bosch VCS VIDOS-NVR network video recorder"
+  - id: converted-http-server-fuho-dvr-web-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^FUHO-DVR$
+    product: FUHO DVR web server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "FUHO Surveillance/DVR"
+  - id: converted-http-server-heitel-dvr-web-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^HeiTel GmbH Web Server \[\S+\]$
+    product: HeiTel DVR web server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "HeiTel Digital Video Recorder"
+  - id: converted-http-server-http
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^MiniServ/([0-9.]*)$
+    product: HTTP
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "mini_httpd"
+  - id: converted-http-server-ibm-http-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^IBM HTTP Server/(V\d+R\d+M\d+)$
+    product: IBM HTTP Server
+    os: IBM OS/400 $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "IBM HTTP server running on AS/400"
+  - id: converted-http-server-apache-httpd-11
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^(?:IBM_HTTP_Server|IBM_HTTP_SERVER)/([\w.-]+)\s+Apache/([12][\d.]+)\s*(.*)$
+    product: Apache httpd
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "IBM HTTP Server"
+  - id: converted-http-server-apache-httpd-12
+    service: http
+    probe: http-get
+    part: header:Server
+    match: '(?m)(?i)^(?:IBM_HTTP_SERVER|IBM-HTTP-SERVER)/(\S+)(?: \(\S+\))?$'
+    product: Apache httpd
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "IBM HTTP Server with hardly useful version info"
+  - id: converted-http-server-apache-httpd-13
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)(?i)^(?:IBM_HTTP_SERVER|IBM-HTTP-SERVER)$
+    product: Apache httpd
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "IBM HTTP Server with no version info"
+  - id: converted-http-server-sun-java-system-application-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Sun[ -]Java[ -]System[ /]Application[ -]Server(?:\s+(\d\.[\d_]+))?$
+    product: Sun Java System Application Server
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Sun Java System Application Server (formerly iPlanet Application Server, Sun ONE Application Server)"
+  - id: converted-http-server-sun-java-system-application-server-platf
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Sun[ -]Java[ -]System[ /]Application[ -]Server Platform Edition (\d\.[\d_]+)?$
+    product: Sun Java System Application Server Platform Edition
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Sun Java System Application Server Platform Edition(formerly iPlanet Application Server, Sun ONE Application Server)"
+  - id: converted-http-server-oracle-glassfish-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Sun GlassFish Enterprise Server v(\S+)$
+    product: Oracle GlassFish Server
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Glassfish with version information"
+  - id: converted-http-server-oracle-glassfish-server-2
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^GlassFish Server Open Source Edition\s+(\S+)$
+    product: Oracle GlassFish Server
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Glassfish Open Source Edition with version information"
+  - id: converted-http-server-oracle-glassfish-server-3
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Oracle GlassFish Server ([\d.]+)$
+    product: Oracle GlassFish Server
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Oracle GlassFish Server"
+  - id: converted-http-server-sun-glassfish-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^GlassFish$
+    product: Sun GlassFish Server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Glassfish without version information"
+  - id: converted-http-server-sun-java-system-web-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Netscape-Enterprise/(\d+\.[\w\s.]+)$
+    product: Sun Java System Web Server
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Netscape Enterprise Server (subsequently iPlanet Web Server, Sun ONE Web Server, presently Sun Java System Web Server)"
+  - id: converted-http-server-sun-java-system-web-server-2
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^(?:Sun-Java-System-Web-Server|Sun-ONE-Web-Server)/(?:\d\.[\d_]+)$
+    product: Sun Java System Web Server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Sun Java System Web Server (formerly Netscape Enterprise Server, iPlanet Web Server and Sun ONE Web Server)"
+  - id: converted-http-server-sun-java-system-web-proxy-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^iPlanet-Web-Proxy-Server/(.*)$
+    product: Sun Java System Web Proxy Server
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "iPlanet WebProxy Server (subsequently Sun ONE WebProxy Server, presently Sun Java System Web Proxy Server)"
+  - id: converted-http-server-sun-java-system-web-proxy-server-2
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Sun-ONE-Web-Proxy-Server/(.*)$
+    product: Sun Java System Web Proxy Server
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Sun ONE WebProxy Server (formerly iPlanet WebProxy Server, presently Sun Java System Web Proxy Server)"
+  - id: converted-http-server-sun-java-system-web-proxy-server-3
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Sun-Java-System-Web-Proxy-Server/(\d\.[\d.]+)$
+    product: Sun Java System Web Proxy Server
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Sun Java System Web Proxy Server (formerly iPlanet WebProxy Server, Sun ONE WebProxy Server)"
+  - id: converted-http-server-sun-integrated-lights-out-manager
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Sun-ILOM-Web-Server/(?:\d\.[\d._]+)$
+    product: Sun Integrated Lights Out Manager
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Sun Integrated Lights Out Manager (ILOM) usually bundled with Sun Fire servers"
+  - id: converted-http-server-hp-ilo
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^HP-iLO-Server/(?:[\S]+)
+    product: HP iLO
+    details:
+      - match: (?m)^HP-iLO-Server/(?:[\S]+)
+        text: device HP Lights Out Management
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "HP Integrated Lights Out Manager (iLO).  Version in the Server header (found on in iLO4) is the firmware version and is not currently used."
+  - id: converted-http-server-mort-bay-jetty
+    service: http
+    probe: http-get
+    part: header:Server
+    match: '(?m)^Jetty/([1-6]\.[\w.]+)(?: \(([^)]*))?'
+    product: Mort Bay Jetty
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Mort Bay Jetty with info"
+  - id: converted-http-server-mort-bay-jetty-2
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Jetty\(([1-6]\S+)\)$
+    product: Mort Bay Jetty
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Mort Bay Jetty"
+  - id: converted-http-server-eclipse-jetty
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Jetty\((\S+)\)$
+    product: Eclipse Jetty
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Eclipse Jetty"
+  - id: converted-http-server-squid
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)(?i)^squid/(\d+\.[\w.\-\+]+)$
+    product: Squid
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Squid Web Proxy with a version"
+  - id: converted-http-server-squid-2
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)(?i)^squid$
+    product: Squid
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Squid Web Proxy without a version"
+  - id: converted-http-server-acme-thttpd
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^thttpd/(\d\.[\w.]+)-MX\s*
+    product: ACME thttpd
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "ACME thttpd with SSL support"
+  - id: converted-http-server-acme-thttpd-2
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^thttpd(?:/(\d\.[\w.]+)\s*.*)?$
+    product: ACME thttpd
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "ACME thttpd"
+  - id: converted-http-server-lighttpd
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)(?i)^lighttpd(?:/(\d[\d.]+))?
+    product: lighttpd
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Lighttpd"
+  - id: converted-http-server-nginx
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^nginx$
+    product: nginx
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "nginx without version info"
+  - id: converted-http-server-nginx-2
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^nginx/?([\d.]+)?
+    product: nginx
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "nginx with version info and/or mods"
+  - id: converted-http-server-teamspeak
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^TeamSpeak Server ([\d.]+)$
+    product: TeamSpeak
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "TeamSpeak HTTP server"
+  - id: converted-http-server-zaphoyd-studios-websocket
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^WebSocket\+\+/([\d.-]+(?:-dev)?)$
+    product: Zaphoyd Studios WebSocket++
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "WebSocket++ web server - https://github.com/zaphoyd/websocketpp"
+  - id: converted-http-server-ibm-lotus-domino
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Lotus(?:-Domino)?(?:/|/0|/Release)?$
+    product: IBM Lotus Domino
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "IBM Lotus Notes/Domino with no useful version info"
+  - id: converted-http-server-ibm-lotus-domino-2
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Lotus(?:-Domino)?/(?:Release-?)?([4-7][\d.]+)\s*(?:.*)$
+    product: IBM Lotus Domino
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "IBM Lotus Notes/Domino with version info"
+  - id: converted-http-server-bea-weblogic
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^WebLogic (?:WebLogic )?Server (\d+\.\d+(?:\s+SP\d+)?)\s+
+    product: BEA WebLogic
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "BEA WebLogic"
+  - id: converted-http-server-ibm-websphere
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^WebSphere Application Server/(\d+\.\d+)$
+    product: IBM WebSphere
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "IBM WebSphere"
+  - id: converted-http-server-caucho-resin
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Resin/(\S+)$
+    product: Caucho Resin
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Caucho Resin"
+  - id: converted-http-server-ipswitch-imail-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Ipswitch-IMail/(\d\.\d+)$
+    product: Ipswitch IMail Server
+    version: $1
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Ipswitch IMail Server"
+  - id: converted-http-server-aprelium-technologies-abyss-web-server-x
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Abyss/(\d\.[\d.]+)-X1-Win32 AbyssLib/(?:\d\.[\d.]+)$
+    product: Aprelium Technologies Abyss Web Server X1
+    version: $1
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Aprelium Technologies Abyss Web Server X1 (free personal edition) on Windows"
+  - id: converted-http-server-aprelium-technologies-abyss-web-server-x-2
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Abyss/(\d\.[\d.]+)-X1-Linux AbyssLib/(?:\d\.[\d.]+)$
+    product: Aprelium Technologies Abyss Web Server X1
+    version: $1
+    os: Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Aprelium Technologies Abyss Web Server X1 (free personal edition) on Linux"
+  - id: converted-http-server-aprelium-technologies-abyss-web-server-x-3
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Abyss/(\d\.[\d.]+)-X1-[mM]acOS (?:X )?AbyssLib/(?:\d\.[\d.]+)$
+    product: Aprelium Technologies Abyss Web Server X1
+    version: $1
+    os: Apple Mac OS X
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Aprelium Technologies Abyss Web Server X1 (free personal edition) on macOS"
+  - id: converted-http-server-aprelium-technologies-abyss-web-server-x-4
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Abyss/(\d\.[\d.]+)-X2-Win32 AbyssLib/(?:\d\.[\d.]+)$
+    product: Aprelium Technologies Abyss Web Server X2
+    version: $1
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Aprelium Technologies Abyss Web Server X2 (licensed professional edition) on Windows"
+  - id: converted-http-server-aprelium-technologies-abyss-web-server-x-5
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Abyss/(\d\.[\d.]+)-X2-Linux AbyssLib/(?:\d\.[\d.]+)$
+    product: Aprelium Technologies Abyss Web Server X2
+    version: $1
+    os: Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Aprelium Technologies Abyss Web Server X2 (licensed professional edition) on Linux"
+  - id: converted-http-server-aprelium-technologies-abyss-web-server-x-6
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Abyss/(\d\.[\d.]+)-X2-macOS AbyssLib/(?:\d\.[\d.]+)$
+    product: Aprelium Technologies Abyss Web Server X2
+    version: $1
+    os: Apple Mac OS X
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Aprelium Technologies Abyss Web Server X2 (licensed professional edition) on macOS"
+  - id: converted-http-server-microsoft-1
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Microsoft (Commerce Server\s*(?:2002|2007)?, (?:Enterprise|Standard|Evaluation|Developer) Edition)$
+    product: Microsoft $1
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Microsoft Commerce Server"
+  - id: converted-http-server-novell-netware-enterprise-web-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^NetWare-Enterprise-Web-Server/(\d+\.\d+)$
+    product: Novell NetWare Enterprise Web Server
+    version: $1
+    os: Novell NetWare $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "NetWare Enterprise Web Server (runs on NetWare 5.1)"
+  - id: converted-http-server-novell-netware-http-stack
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^NetWare HTTP Stack$
+    product: Novell NetWare HTTP Stack
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "NetWare HTTP stack (runs on 6.0 and 6.5)"
+  - id: converted-http-server-novell-netware-http-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Novell-HTTP-Server/3.1R1$
+    product: Novell NetWare HTTP Server
+    version: 3.1R1
+    os: Novell NetWare 4.11
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "NetWare HTTP Server (runs on NetWare 4.11)"
+  - id: converted-http-server-novell-netware-http-server-2
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Novell-HTTP-Server/2.51R1$
+    product: Novell NetWare HTTP Server
+    version: 2.51R1
+    os: Novell NetWare 4.1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "NetWare HTTP Server (runs on NetWare 4.1)"
+  - id: converted-http-server-netscape-fasttrack-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Netscape-FastTrack/(\d+\.[\w\s.]+)$
+    product: Netscape FastTrack Server
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Netscape FastTrack Server"
+  - id: converted-http-server-netscape-commerce-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Netscape-Commerce/(\d+\.[\w\s.]+)$
+    product: Netscape Commerce Server
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Netscape Commerce Server"
+  - id: converted-http-server-sap-netweaver-application-server-java
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^SAP J2EE Engine/(\d+\.\d+)$
+    product: SAP NetWeaver Application Server Java
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "SAP NetWeaver Application Server Java - short version"
+  - id: converted-http-server-sap-netweaver-application-server-java-2
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^SAP J2EE Engine$
+    product: SAP NetWeaver Application Server Java
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "SAP NetWeaver Application Server Java - without version"
+  - id: converted-http-server-sap-netweaver-application-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^SAP NetWeaver Application Server$
+    product: SAP NetWeaver Application Server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "SAP NetWeaver Application Server without version"
+  - id: converted-http-server-sap-netweaver-application-server-java-3
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^SAP NetWeaver Application Server ([\d.]+) / AS Java ([\d.]+)$
+    product: SAP NetWeaver Application Server Java
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "SAP NetWeaver Application Server Java"
+  - id: converted-http-server-sap-netweaver-internet-communication-man
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^SAP NetWeaver Application Server ([\d.]+) / ICM ([\d.]+)$
+    product: SAP NetWeaver Internet Communication Manager
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "SAP NetWeaver Application Server - Internet Communication Manager"
+  - id: converted-http-server-sap-netweaver-internet-communication-man-2
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^SAP NetWeaver Application Server \(ICM\)$
+    product: SAP NetWeaver Internet Communication Manager
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "SAP NetWeaver Application Server - Internet Communication Manager without version"
+  - id: converted-http-server-sap-netweaver-application-server-abap
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^SAP NetWeaver Application Server / ABAP ([\d.]+)$
+    product: SAP NetWeaver Application Server ABAP
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "SAP NetWeaver Application Server - Advanced Business Application Programming"
+  - id: converted-http-server-sap-internet-graphics-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^SAP Internet Graphics Server$
+    product: SAP Internet Graphics Server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "SAP Internet Graphics Server"
+  - id: converted-http-server-sap-message-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^SAP Message Server, release ([\d.]+) \(LNK\)$
+    product: SAP Message Server
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "SAP Message Server"
+  - id: converted-http-server-sap-sql-anywhere
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^SQLAnywhere/([\d.]+)$
+    product: SAP SQL Anywhere
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "SAP SQLAnywhere"
+  - id: converted-http-server-openvpn-access-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^OpenVPN-AS$
+    product: OpenVPN Access Server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "OpenVPN Access Server"
+  - id: converted-http-server-sonicwall-ssl-vpn
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^SonicWALL SSL-?VPN Web Server$
+    product: SonicWall SSL-VPN
+    os: SonicWall SonicOS
+    details:
+      - match: (?m)^SonicWALL SSL-?VPN Web Server$
+        text: device SonicWall VPN
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "SonicWALL SSL-VPN device"
+  - id: converted-http-server-sonicwall-http
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^SonicWALL$
+    product: SonicWall HTTP
+    os: SonicWall SonicOS
+    details:
+      - match: (?m)^SonicWALL$
+        text: device SonicWall VPN
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "SonicWALL device"
+  - id: converted-http-server-blue-coat-netcache
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^NetCache appliance \(NetApp/+(\d+\.\d+[\w.]+)\)$
+    product: Blue Coat NetCache
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "NetCache appliance (product line formerly owned by Network Appliances, now owned by Blue Coat Systems)."
+  - id: converted-http-server-netapp-data-ontap-web-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^NetApp/+(.*)$
+    product: NetApp Data ONTAP web server
+    os: NetApp Data ONTAP $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "NetApp file servers"
+  - id: converted-http-server-web-server-3
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^BlueCoat-Security-Appliance$
+    product: Web server
+    os: Blue Coat Appliance
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Blue Coat security appliance"
+  - id: converted-http-server-f5-big-ip-ltm
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^(?:BigIP|BIG-IP)$
+    product: F5 BIG-IP LTM
+    os: Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "F5 BIG-IP"
+  - id: converted-http-server-mercury-security-ep-series-web-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^TargetWeb/[\d\.]+ \(TargetOS\)$
+    product: Mercury Security EP-series web server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Mercury Security TargetOS"
+  - id: converted-http-server-foundry-http
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Foundry Networks(?:/(\d+\.\d+))?$
+    product: Foundry HTTP
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Foundry Networks device (though not sure which)"
+  - id: converted-http-server-hp-jetdirect
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^HP-Chai(?:Server|SOE)/(\d+\.\d+)$
+    product: HP JetDirect
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "HP Printer running the Chai embedded web server"
+  - id: converted-http-server-hp-jetdirect-2
+    service: http
+    probe: http-get
+    part: header:Server
+    match: '(?m)^HP HTTP Server; (?:Hewlett-Packard )?HP ((\S+) \S+)[^;]+; Serial Number: ([^;]+);'
+    product: HP JetDirect
+    os: HP $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "HP Printer"
+  - id: converted-http-server-hp-jetdirect-3
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^HTTP/1\.0$
+    product: HP JetDirect
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Old HP printers identify themselves as \"HTTP/1.0\""
+  - id: converted-http-server-allegro-software-rompager
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^(?:Allegro-Software-)?RomPager(?:-Digi)?/\s*(\S+)
+    product: Allegro Software RomPager
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Embedded HTTP server used by many vendors and device\n      types, including APC, 3Com, Andover Controls, Cisco VoIP, D-Link,\n      Extreme Networks, Foundry Networks, Konica Minolta, Kronos\n      Timekeeper, McDATA, Netopia, Nortel Networks, Power Measurement Ltd,\n      and Xerox."
+  - id: converted-http-server-yamaha-rt
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^YAMAHA-RT$
+    product: Yamaha RT
+    details:
+      - match: (?m)^YAMAHA-RT$
+        text: device Yamaha Router
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Yamaha RT series routers"
+  - id: converted-http-server-canon-http
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^(?:Canon Http|CANON HTTP) Server (?:Ver)?(?:\d+\.\d+)$
+    product: Canon HTTP
+    details:
+      - match: (?m)^(?:Canon Http|CANON HTTP) Server (?:Ver)?(?:\d+\.\d+)$
+        text: device Canon Multifunction Device
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Canon Multifunction Printer/Copiers"
+  - id: converted-http-server-linksys-wap-web-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)Linksys
+    product: Linksys WAP web server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Linksys Wireless Access Point"
+  - id: converted-http-server-cisco-ios
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^cisco-IOS$
+    product: Cisco IOS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Cisco IOS"
+  - id: converted-http-server-cisco-ios-2
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^cisco-IOS/([^\s]+) HTTP-server/
+    product: Cisco IOS
+    os: Cisco IOS $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Cisco IOS with version information"
+  - id: converted-http-server-cisco-http
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Cisco AWARE (.*)$
+    product: Cisco HTTP
+    version: $1
+    os: Cisco Adaptive Security Appliance
+    details:
+      - match: (?m)^Cisco AWARE (.*)$
+        text: device Cisco Adaptive Security Appliance
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Cisco ASA"
+  - id: converted-http-server-cisco-expressway
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^CE_E$
+    product: Cisco Expressway
+    details:
+      - match: (?m)^CE_E$
+        text: device Cisco VoIP
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Cisco Expressway-E (Edge)"
+  - id: converted-http-server-cisco-expressway-2
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^CE_C$
+    product: Cisco Expressway
+    details:
+      - match: (?m)^CE_C$
+        text: device Cisco VoIP
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Cisco Expressway-C (Core)"
+  - id: converted-http-server-cradlepoint-http
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^CradlepointHTTPService/([\d\.]+)$
+    product: Cradlepoint HTTP
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Cradlepoint HTTP service"
+  - id: converted-http-server-scriptlogic-desktop-authority
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^DesktopAuthority/(.*)$
+    product: ScriptLogic Desktop Authority
+    version: $1
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "ScriptLogic DesktopAuthority"
+  - id: converted-http-server-mcafee-epolicy-orchestrator
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Agent-ListenServer-HttpSvr/
+    product: McAfee ePolicy Orchestrator
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "McAfee ePolicy Orchestrator"
+  - id: converted-http-server-landesk-management-agent
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^LANDesk Management Agent/
+    product: LANDesk Management Agent
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "LANDesk Management Agent"
+  - id: converted-http-server-xerox-ews
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^EWS-NIC\d/(\S+)$
+    product: Xerox EWS
+    version: $1
+    details:
+      - match: (?m)^EWS-NIC\d/(\S+)$
+        text: device Xerox Printer
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Xerox Embedded Web Server (EWS)"
+  - id: converted-http-server-adaptec-asm
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Adaptec ASM (\S+)$
+    product: Adaptec ASM
+    version: $1
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Adaptec - Adaptec Storage Manager (runs on Windows Only)"
+  - id: converted-http-server-macromedia-jrun
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^JRun Web Server$
+    product: Macromedia JRun
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Macromedia (formerly Allaire) JRun"
+  - id: converted-http-server-web-server-4
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^(?:Raptor )?Simple, Secure Web Server ([\d.]+)$
+    product: Web server
+    os: Symantec Raptor $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Symantec Raptor Firewall"
+  - id: converted-http-server-systech-internet-payment-gateway-web-ser
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^IPG(\d+)$
+    product: Systech Internet Payment Gateway web server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Systech Internet Payment Gateway"
+  - id: converted-http-server-citrix-netscaler
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^NS_(\d\.\d)$
+    product: Citrix NetScaler
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Citrix NetScaler"
+  - id: converted-http-server-citrix-stun-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Citrix-([\d.]+) '[^']*'$
+    product: Citrix STUN Server
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Citrix STUN server"
+  - id: converted-http-server-web-server-5
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Rumpus$
+    product: Web server
+    os: Apple Mac OS X
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Rumpus FTP Server, Web File Manager interface"
+  - id: converted-http-server-web-server-6
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^servermgrd$
+    product: Web server
+    os: Apple Mac OS X
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Mac OS X Server administrative daemon"
+  - id: converted-http-server-dell-1
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^(RMC Webserver|RAC_ONE_HTTP) (\d\.\d)$
+    product: Dell $1
+    version: $2
+    os: Dell Remote Access Controller
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Dell Remote Access Controller"
+  - id: converted-http-server-xerox-document-centre-web-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Xerox_MicroServer/Xerox11$
+    product: Xerox Document Centre web server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Xerox Document Centre"
+  - id: converted-http-server-ibm-tivoli-storage-manager
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^TSM_HTTP/\d\.\d$
+    product: IBM Tivoli Storage Manager
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "IBM Tivoli Storage Manager"
+  - id: converted-http-server-web-server-7
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^D-Link MiniAVServer$
+    product: Web server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "D-Link embedded web server for web cams"
+  - id: converted-http-server-lyris-listmanager
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^ListManagerWeb/(\S+)
+    product: Lyris ListManager
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Lyris ListManager"
+  - id: converted-http-server-tux-web-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^kHTTPd (\S+)
+    product: TUX Web Server
+    version: $1
+    os: Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "TUX web server, an in-kernel Linux HTTP Accelerator"
+  - id: converted-http-server-realvnc
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^VNC Server (Enterprise|Personal) Edition/(?:E|P)([\d.]+) \(r([\d.]+)\)$
+    product: RealVNC
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "RealVNC built-in webserver - Enterprise edition"
+  - id: converted-http-server-realvnc-2
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^RealVNC/E([\d.]+)$
+    product: RealVNC
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "RealVNC built-in webserver - Enterprise edition, short variant"
+  - id: converted-http-server-realvnc-3
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^RealVNC/([\d.]+)$
+    product: RealVNC
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "RealVNC built-in webserver"
+  - id: converted-http-server-tigervnc
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^TigerVNC/([\d.]+)$
+    product: TigerVNC
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "TigerVNC built-in webserver"
+  - id: converted-http-server-axway-securetransport
+    service: http
+    probe: http-get
+    part: header:Server
+    match: '(?m)^SecureTransport (\d+[\d\.]+) \(build: (\d+)\)$'
+    product: Axway SecureTransport
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "AxWay SecureTransport"
+  - id: converted-http-server-1-emweb
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)(Agranat|Conexant|(?:Globespan)?Virata)-EmWeb/(R[\d_]+)$
+    product: $1 EmWeb
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "EmWeb variants"
+  - id: converted-http-server-rapid7-nexpose
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^NSC/\S+ \(JVM\)$
+    product: Rapid7 Nexpose
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Rapid7 NSC"
+  - id: converted-http-server-rapid7-nexpose-2
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Security Console$
+    product: Rapid7 Nexpose
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Rapid7 Nexpose Security Console"
+  - id: converted-http-server-polycom-soundpoint
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Polycom SoundPoint IP Telephone HTTPd$
+    product: Polycom SoundPoint
+    details:
+      - match: (?m)^Polycom SoundPoint IP Telephone HTTPd$
+        text: device Polycom VoIP
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Polycom Soundpoint IP Telephone"
+  - id: converted-http-server-safenet-sentinel-protection-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^SentinelProtectionServer/((?:\d+\.)*\d+)$
+    product: SafeNet Sentinel Protection Server
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Sentinel Protection Server - Embedded httpd in SafeNet's memory key dongles"
+  - id: converted-http-server-safenet-sentinel-keys-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^SentinelKeysServer/((?:\d+\.)*\d+)$
+    product: SafeNet Sentinel Keys Server
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Sentinel Key Server - Embedded httpd in SafeNet's memory key dongles"
+  - id: converted-http-server-cherrypy
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^CherryPy/((?:\d+\.)*\d+)$
+    product: CherryPy
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Web server component of CherryPy web application framework."
+  - id: converted-http-server-tornadoweb-tornado
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)(?i)^TornadoServer/((?:\d+\.)*\d+)$
+    product: TornadoWeb Tornado
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Tornado Python web framework and asynchronous networking library."
+  - id: converted-http-server-python-software-foundation-simplehttp
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)(?i)^SimpleHTTP/((?:\d+\.)*\d+)\s*Python/((?:\d+\.)*\d+)$
+    product: Python Software Foundation SimpleHTTP
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "SimpleHTTPRequestHandler Python class is a simple HTTP request handler."
+  - id: converted-http-server-python-software-foundation-basehttp
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)(?i)^BaseHTTP/((?:\d+\.)*\d+)\s*Python/((?:\d+\.)*\d+)$
+    product: Python Software Foundation BaseHTTP
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "BaseHTTPRequestHandler Python class must be subclassed to handle each request method."
+  - id: converted-http-server-aiohttp
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Python/(\d\.[\d.]+) aiohttp/(\d[\w.]+)$
+    product: AIOHTTP
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "AIOHTTP Project AIOHTTP"
+  - id: converted-http-server-uvicorn
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^uvicorn$
+    product: uvicorn
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Encode uvicorn"
+  - id: converted-http-server-python-software-foundation-wsgiserver
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^WSGIServer/(\d+(?:\.\d+)*)\s*C?Python/(\d+(?:\.\d+)*)$
+    product: Python Software Foundation WSGIServer
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "WSGIServer (wsgiref.simple_server) – a simple WSGI HTTP server for Python"
+  - id: converted-http-server-nightmare-software-medusa
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Medusa/(\d+(?:\.\d+)*)$
+    product: Nightmare Software Medusa
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Medusa - extensible Internet server framework for Python"
+  - id: converted-http-server-grandstream-1-web-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Grandstream (GXP[^\s]+) ([\d\.]+)$
+    product: Grandstream $1 web server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Grandstream IP Phone"
+  - id: converted-http-server-apache-httpd-14
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^HP Web Jetadmin/((?:\d+\.)*\d+)\s*(.*)$
+    product: Apache httpd
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Apache variant for web access to HP printers."
+  - id: converted-http-server-hp-web-jetadmin
+    service: http
+    probe: http-get
+    part: header:Server
+    match: '(?m)^HP Web Jetadmin ([\d\.]+)(?: \([^\)]+\))?$'
+    product: HP Web Jetadmin
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "HP printers, perhaps Apache, but we can't say for sure"
+  - id: converted-http-server-kyocera-km-mfp-http
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^KM-MFP-http/V([\d\.]+)$
+    product: Kyocera KM-MFP-HTTP
+    version: $1
+    details:
+      - match: (?m)^KM-MFP-http/V([\d\.]+)$
+        text: device Kyocera Multifunction Device
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Kyocera Printers"
+  - id: converted-http-server-citrix-web-pn-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Citrix Web PN Server$
+    product: Citrix Web PN Server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Citrix Web PN (Program Neighborhood) Server is an HTTP server used by Citrix products"
+  - id: converted-http-server-connectwise-control
+    service: http
+    probe: http-get
+    part: header:Server
+    match: '(?m)^ScreenConnect/([\d.]+)-(\d+)(?: Microsoft-HTTPAPI/2.0)?$'
+    product: ConnectWise Control
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "ConnectWise Control formerly ScreenConnect"
+  - id: converted-http-server-ibm-lotus-expeditor-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Lotus Expeditor Web Container/((?:\d+\.)*\d+)$
+    product: IBM Lotus Expeditor Server
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Expeditor is a framework used by IBM in many products in the Lotus brand, such as Sametime and Notes."
+  - id: converted-http-server-embedthis-goahead-webserver
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^GoAhead-(?:Webs|http)$
+    product: EmbedThis GoAhead Webserver
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "GoAhead-Webs - no version"
+  - id: converted-http-server-oracle-goahead-webserver
+    service: http
+    probe: http-get
+    part: header:Server
+    match: '(?m)(?i)^GoAhead(?:-Webs|-http)?/([\d.]+)(?: PeerSec-MatrixSSL/[\d.]+-OPEN)?$'
+    product: Oracle GoAhead Webserver
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "GoAhead-Webs - version"
+  - id: converted-http-server-mbedthis-software-appweb
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Mbedthis-App[Ww]eb/([\d.]+)$
+    product: Mbedthis Software Appweb
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Mbedthis Appweb"
+  - id: converted-http-server-embedthis-appweb
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Embedthis-(?:Appweb|http)/?([\d.]+)?$
+    product: Embedthis Appweb
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Embedthis AppWeb"
+  - id: converted-http-server-avaya-aura-communication-manager
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Avaya CMBE/((?:\d+\.)*\d+)$
+    product: Avaya Aura Communication Manager
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Web server for Avaya Aura Communication Manager Branch, a SIP-based communications platform."
+  - id: converted-http-server-wind-river-rapid-logic
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Rapid Logic/((?:\d+\.)*\d+)$
+    product: Wind River Rapid Logic
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Embedded web server by Rapid Logic, which was acquired by Wind River."
+  - id: converted-http-server-wind-river-webserver
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^WindRiver-WebServer/((?:\d+\.)*\d+)$
+    product: Wind River WebServer
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Wind River HTTP server"
+  - id: converted-http-server-sophos-email-appliance
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Sophos Email Appliance$
+    product: Sophos Email Appliance
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Sophos - Embedded web server for a rack-mounted email appliance that blocks spam and malware."
+  - id: converted-http-server-apple-cups
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^CUPS/((?:\d\.)+\d+)(?:\s*IPP/\d+\.\d+)?$
+    product: Apple CUPS
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Server for the CUPS web interface."
+  - id: converted-http-server-twistedmatrix-twisted-web
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^TwistedWeb/([\d.rc]+)$
+    product: TwistedMatrix Twisted Web
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Twisted Matrix Labs - TwistedWeb"
+  - id: converted-http-server-twistedmatrix-twisted-web-2
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Twisted/([\d.]+) TwistedWeb/([\d.]+)$
+    product: TwistedMatrix Twisted Web
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Twisted Matrix Labs - TwistedWeb - verbose variant"
+  - id: converted-http-server-acme-mini-httpd-2
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^mini_httpd/((?:\d+\.)*\d+) \S*$
+    product: ACME mini_httpd
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "ACME mini_httpd with version and date"
+  - id: converted-http-server-thin
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^thin ((?:\d+\.)*\d+) codename .+$
+    product: Thin
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Marc-André Cournoyer's thin webserver"
+  - id: converted-http-server-avocent-dsview
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Avocent DSView \d+/((?:\d+\.)*\d+)$
+    product: Avocent DSView
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Web server interface for controlling data centers."
+  - id: converted-http-server-zed-shaw-mongrel
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Mongrel ((?:\d+\.)*\d+)$
+    product: Zed Shaw Mongrel
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Ruby-based web server and HTTP library."
+  - id: converted-http-server-microplex-emhttpd
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Microplex emHTTPD/((?:\d+\.)*\d+)$
+    product: Microplex emHTTPD
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Embedded web server used by Microplex."
+  - id: converted-http-server-eaton-connectups
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^UPS_Server/((?:\d+\.)*\d+)$
+    product: Eaton ConnectUPS
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "An embedded web server used for UPS management; primarily by Eaton, but also by APC."
+  - id: converted-http-server-jc-httpd
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^JC-HTTPD/((?:\d+\.)*\d+)$
+    product: JC-HTTPD
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "An embedded web server, used notably by Oki and Kyocera in printers."
+  - id: converted-http-server-jc-shttpd
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^JC-SHTTPD/((?:\d+\.)*\d+)$
+    product: JC-SHTTPD
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "An embedded web server."
+  - id: converted-http-server-oracle-xml-db
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Oracle XML DB/Oracle\S+ (?:Enterprise Edition )?Release ((?:\d+\.)*\d+) - Production$
+    product: Oracle XML DB
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Web server providing web services for Oracle's XML DB - with version string"
+  - id: converted-http-server-oracle-xml-db-2
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Oracle XML DB/Oracle Database$
+    product: Oracle XML DB
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Web server providing web services for Oracle's XML DB"
+  - id: converted-http-server-sblim-sfcb
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^sfcHttpd$
+    product: SBLIM sfcb
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Server for HTTP interface to sfcb, a lightweight CIM server"
+  - id: converted-http-server-palo-alto-networks-pa-firewall
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^PanWeb Server/ -
+    product: Palo Alto Networks PA Firewall
+    os: Palo Alto Networks PAN-OS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "HTTP and HTTPS server found on Palo Alto Networks devices"
+  - id: converted-http-server-ibm-network-printer-manager
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Ews/((?:\d+\.)*\d+)$
+    product: IBM Network Printer Manager
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "IBM Network Printer Manager."
+  - id: converted-http-server-treck-tcp-ip
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^\$ProjectRevision:[\s\w:]* ([\d\.]+) \$$
+    product: Treck TCP/IP
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "This banner is used to see if devices have Treck TCP/IP"
+  - id: converted-http-server-ruby-lang-webrick
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^WEBrick/([\d\.]+)
+    product: Ruby-Lang WEBrick
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "WEBrick default setup"
+  - id: converted-http-server-aspen
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Aspen/(\S+)
+    product: Aspen
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Aspen web server"
+  - id: converted-http-server-boa
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Boa/([\d\.]+\S*)
+    product: Boa
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Boa web server"
+  - id: converted-http-server-hydra
+    service: http
+    probe: http-get
+    part: header:Server
+    match: '(?m)^Hydra/([\d.]+)(?: GnuTLS/([\d.]+))?$'
+    product: Hydra
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Hydra - high performance multi threaded HTTP web server"
+  - id: converted-http-server-hisilicon-cross-web-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Cross Web Server$
+    product: HiSilicon Cross Web Server
+    details:
+      - match: (?m)^Cross Web Server$
+        text: device DVR
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Web server found on DVR and webcam servers sourced from HiSilicon"
+  - id: converted-http-server-hikvision-web-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^(?:Hikvision|DNVRS|DVRDVS)-Webs$
+    product: Hikvision Web Server
+    details:
+      - match: (?m)^(?:Hikvision|DNVRS|DVRDVS)-Webs$
+        text: device Hikvision DVR
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Web server found on DVR and webcam servers sourced from Hikvision"
+  - id: converted-http-server-arris-net-dk-web-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^NET-DK[/ ](\d+\.\d+)$
+    product: ARRIS Net-DK Web Server
+    version: $1
+    details:
+      - match: (?m)^NET-DK[/ ](\d+\.\d+)$
+        text: device ARRIS Cable Modem
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Web server found on ARRIS cable modems"
+  - id: converted-http-server-arris-2wire
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^2wire Gateway$
+    product: ARRIS 2wire
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Web server found on some Arris/2wire devices"
+  - id: converted-http-server-akamai-ghost
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^(?:Akamai)?GHost$
+    product: Akamai GHost
+    os: Akamai Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Akamai Global Host"
+  - id: converted-http-server-google-web-services
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^gws$
+    product: Google Web Services
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Google Web Services"
+  - id: converted-http-server-google-front-end
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^GFE/((?:\d+\.)*\d+)$
+    product: Google Front End
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Google Front End for apps running on Google services."
+  - id: converted-http-server-amazon-cloudfront-load-balancer
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^CloudFront$
+    product: Amazon CloudFront Load Balancer
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Amazon CloudFront web load balancer endpoint"
+  - id: converted-http-server-amazon-drive
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Amazon-Cloud-Drive$
+    product: Amazon Drive
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Amazon Cloud Drive / Drive"
+  - id: converted-http-server-amazon-s3
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^AmazonS3$
+    product: Amazon S3
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Amazon S3 (Simple Cloud Storage Service)"
+  - id: converted-http-server-amazon-simpledb
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Amazon SimpleDB$
+    product: Amazon SimpleDB
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Amazon SimpleDB / Simple Database Service"
+  - id: converted-http-server-amazon-snowball
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^AmazonSnowball$
+    product: Amazon Snowball
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Amazon Snowball"
+  - id: converted-http-server-amazon-elastic-load-balancing
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^awselb/([\d.rc]+)$
+    product: Amazon Elastic Load Balancing
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Amazon Elastic Load Balancing"
+  - id: converted-http-server-cloudflare-load-balancer
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^cloudflare(?:-nginx)?$
+    product: CloudFlare Load Balancer
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "CloudFlare web load balancer endpoint"
+  - id: converted-http-server-microsoft-azure-application-gateway
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Microsoft-Azure-Application-Gateway/(v\d+)$
+    product: Microsoft Azure Application Gateway
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Microsoft Azure Application Gateway"
+  - id: converted-http-server-genivia-gsoap
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^gSOAP/([\d\.]+)$
+    product: Genivia gSOAP
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "gSOAP"
+  - id: converted-http-server-alibaba-object-storage-service
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^AliyunOSS$
+    product: Alibaba Object Storage Service
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Alibaba Cloud Object Storage Service (OSS)"
+  - id: converted-http-server-qtss
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^QTSS/([\d\.]+) \(Build/[\d\.]+; Platform/MacOSX; Release/Panther
+    product: QTSS
+    version: $1
+    os: Apple Mac OS X 10.3
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "QTSS on OS X 10.3"
+  - id: converted-http-server-qtss-2
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^QTSS/([\d\.]+) \(Build/[\d\.]+; Platform/MacOSX; Release/Mac OS X
+    product: QTSS
+    version: $1
+    os: Apple Mac OS X
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "QTSS OS X"
+  - id: converted-http-server-symantec-endpoint-protection-manager
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^SEPM$
+    product: Symantec Endpoint Protection Manager
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Symantec Endpoint Protection Manager"
+  - id: converted-http-server-symantec-endpoint-protection-manager-2
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Symantec Endpoint Protection Manager$
+    product: Symantec Endpoint Protection Manager
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Symantec Endpoint Protection Manager - long variant"
+  - id: converted-http-server-intel-r-active-management-technology
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Intel\(R\) Active Management Technology\s(\d+\.\d+\.\d+\.\d+|\d+\.\d+\.\d+|\d+\.\d+)
+    product: Intel(R) Active Management Technology
+    version: $1
+    os: Intel(R) Active Management Technology Firmware $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Intel(R) Active Management Technology (AMT) with a version"
+  - id: converted-http-server-intel-r-active-management-technology-2
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^(?:AMT|Intel\(R\) Active Management Technology)$
+    product: Intel(R) Active Management Technology
+    os: Intel(R) Active Management Technology Firmware
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Intel(R) Active Management Technology (AMT) without a version"
+  - id: converted-http-server-intel-r-standard-manageability
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Intel\(R\) Standard Manageability\s(\d+\.\d+\.\d+\.\d+|\d+\.\d+\.\d+|\d+\.\d+)
+    product: Intel(R) Standard Manageability
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Intel(R) Standard Manageability"
+  - id: converted-http-server-sma-sunny-webbox
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Sunny WebBox$
+    product: SMA Sunny WebBox
+    os: Microsoft Windows CE
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Sunny WebBox"
+  - id: converted-http-server-rtu-web-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^EnergyICT RTU \d+-\w+-\d+$
+    product: RTU web server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "EnergyICT RTU"
+  - id: converted-http-server-avtech-httpd
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^AV-TECH AV787 Video Web Server$
+    product: AVTECH HTTPD
+    details:
+      - match: (?m)^AV-TECH AV787 Video Web Server$
+        text: device AVC787
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "AV-TECH AVC787 Video Web Server"
+  - id: converted-http-server-splunk-web-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Splunkd$
+    product: Splunk web server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Splunk HTTP server used in the web interface, forwarders, indexers and more"
+  - id: converted-http-server-tivo-dvr-web-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^tivo-httpd-\S+$
+    product: Tivo DVR web server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Tivo DVR"
+  - id: converted-http-server-dvr-web-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^OpenTV/([\d\.]+)$
+    product: DVR web server
+    os: NAGRA OpenTV $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "OpenTV"
+  - id: converted-http-server-kong-gateway
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^kong/([\d.]+)$
+    product: Kong Gateway
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Kong Gateway"
+  - id: converted-http-server-kong-gateway-2
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^kong/([\d.-]+)-enterprise-edition$
+    product: Kong Gateway
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Kong Gateway - Enterprise Edition"
+  - id: converted-http-server-tridium-niagara-ax
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Niagara Web Server/([\d.]+)$
+    product: Tridium Niagara AX
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Tridium Niagara AX Framework"
+  - id: converted-http-server-fidelix-web-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Microsoft WinCE Fidelix v([\d.]+)$
+    product: Fidelix Web Server
+    version: $1
+    os: Microsoft Windows CE
+    details:
+      - match: (?m)^Microsoft WinCE Fidelix v([\d.]+)$
+        text: device Fidelix Industrial Control
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Fidelix Industrial Control Web Server"
+  - id: converted-http-server-chainpoint-node
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^chainpoint-node$
+    product: Chainpoint Node
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Chainpoint Node"
+  - id: converted-http-server-web-server-8
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)(?i)^(.{0,256}) UPnP/[\d\.]+\s+AVM FRITZ!(.*) ([\d\.]+)$
+    product: Web server
+    os: AVM $2 $3
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "AVM FRITZ! devices of various types"
+  - id: converted-http-server-ubiquiti-aircube-web-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^airCube$
+    product: Ubiquiti airCube web server
+    os: Ubiquiti Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Ubiquiti airMAX airCube accessory"
+  - id: converted-http-server-miniupnpd
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)(?i)^Linux/(\S+) UPnP/[\d\.]+ miniupnpd/([\d\.]+)$
+    product: MiniUPnPd
+    version: $2
+    os: Linux $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Linux MiniUPnPd UPnP Server"
+  - id: converted-http-server-miniupnpd-2
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Tomato UPnP/\S+ MiniUPnPd/(\S+)$
+    product: MiniUPnPd
+    version: $1
+    os: Tomato
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Tomato UPnP Server"
+  - id: converted-http-server-miniupnpd-3
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^UPnP/Tomato ([\d\.]+)?[\w\s\.-]{1,30} UPnP/[\d\.]+ MiniUPnPd/([\d\.]+)$
+    product: MiniUPnPd
+    version: $2
+    os: TomatoUSB $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "TomatoUSB UPnP Server"
+  - id: converted-http-server-miniupnpd-4
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)(?i)^(RT-\w+) UPnP/\S+ MiniUPnPd/([\d.]+)$
+    product: MiniUPnPd
+    version: $2
+    os: Asus $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Asus WAP UPnP Server"
+  - id: converted-http-server-miniupnpd-5
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)(?i)^(AsusWRT)/(\S+) UPnP/\S+ MiniUPnPd/([\d.]+)$
+    product: MiniUPnPd
+    version: $3
+    os: Asus $1 $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "AsusWRT Firmware"
+  - id: converted-http-server-miniupnpd-6
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)(?i)^DrayTek/Vigor(\S+) UPnP/\S+ miniupnpd/([\d.]+)$
+    product: MiniUPnPd
+    version: $2
+    details:
+      - match: (?m)(?i)^DrayTek/Vigor(\S+) UPnP/\S+ miniupnpd/([\d.]+)$
+        text: device DrayTek Vigor
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "DrayTek Vigor router UPnP Server"
+  - id: converted-http-server-huawei-broadband-router-web-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)(?i)Linux UPnP/\d\.\d Huawei-ATP-IGD$
+    product: Huawei Broadband Router web server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Huawei Echolife / Home Gateway (and possibly other) devices with UPnP"
+  - id: converted-http-server-miniupnpd-7
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)(?i)^OpenWRT/kamikaze UPnP/\S+ MiniUPnPd/([\d.]+)$
+    product: MiniUPnPd
+    version: $1
+    os: Linux Kamikaze
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "OpenWRT Kamikaze WAP UPnP Server"
+  - id: converted-http-server-miniupnpd-8
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)(?i)^Netgear/\S+ UPnP/\S+ miniupnpd/([\d.]+)$
+    product: MiniUPnPd
+    version: $1
+    details:
+      - match: (?m)(?i)^Netgear/\S+ UPnP/\S+ miniupnpd/([\d.]+)$
+        text: device Netgear WAP
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Netgear DG834G or WNDR3300 WAP UPnP Server"
+  - id: converted-http-server-minidlna
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^[^/]+/(\S+) DLNADOC/\S+ UPnP/\S+ MiniDLNA/(\S+)$
+    product: MiniDLNA
+    version: $2
+    os: Linux $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "DLNADOC UPnP Server"
+  - id: converted-http-server-miniupnpd-9
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)(?i)^Debian/(\S+) UPnP/\S+ MiniUPnPd/(\S+)$
+    product: MiniUPnPd
+    version: $2
+    os: Debian Linux $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "miniupnpd on a Debian variant"
+  - id: converted-http-server-miniupnpd-10
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)(?i)^Fedora(?:Core)?/(\S+) UPnP/\S+ MiniUPnPd/(\S+)$
+    product: MiniUPnPd
+    version: $2
+    os: Fedora Core $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "miniupnpd on a Fedora variant"
+  - id: converted-http-server-miniupnpd-11
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)(?i)^Ubuntu/([\d\.]+) UPnP/\S+ MiniUPnPd/(\S+)$
+    product: MiniUPnPd
+    version: $2
+    os: Ubuntu Linux $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "miniupnpd on an Ubuntu variant"
+  - id: converted-http-server-miniupnpd-12
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)(?i)^Ubuntu/bionic UPnP/\S+ MiniUPnPd/(\S+)$
+    product: MiniUPnPd
+    version: $1
+    os: Ubuntu Linux 18.04
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "miniupnpd on an Ubuntu bionic/18.04"
+  - id: converted-http-server-miniupnpd-13
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)(?i)^Ubuntu/yakkety UPnP/\S+ MiniUPnPd/(\S+)$
+    product: MiniUPnPd
+    version: $1
+    os: Ubuntu Linux 16.10
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "miniupnpd on an Ubuntu yakkety/16.10"
+  - id: converted-http-server-miniupnpd-14
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)(?i)^Ubuntu/xenial UPnP/\S+ MiniUPnPd/(\S+)$
+    product: MiniUPnPd
+    version: $1
+    os: Ubuntu Linux 16.04
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "miniupnpd on an Ubuntu xenial/16.04"
+  - id: converted-http-server-miniupnpd-15
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)(?i)^Ubuntu/utopic UPnP/\S+ MiniUPnPd/(\S+)$
+    product: MiniUPnPd
+    version: $1
+    os: Ubuntu Linux 14.10
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "miniupnpd on an Ubuntu utopic/14.10"
+  - id: converted-http-server-miniupnpd-16
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)(?i)^Ubuntu/trusty UPnP/\S+ MiniUPnPd/(\S+)$
+    product: MiniUPnPd
+    version: $1
+    os: Ubuntu Linux 14.04
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "miniupnpd on an Ubuntu trusty/14.04"
+  - id: converted-http-server-miniupnpd-17
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)(?i)^Ubuntu/saucy UPnP/\S+ MiniUPnPd/(\S+)$
+    product: MiniUPnPd
+    version: $1
+    os: Ubuntu Linux 13.10
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "miniupnpd on an Ubuntu saucy/13.10"
+  - id: converted-http-server-miniupnpd-18
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)(?i)^Ubuntu/raring UPnP/\S+ MiniUPnPd/(\S+)$
+    product: MiniUPnPd
+    version: $1
+    os: Ubuntu Linux 13.04
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "miniupnpd on an Ubuntu raring/13.04"
+  - id: converted-http-server-miniupnpd-19
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)(?i)^Ubuntu/quantal UPnP/\S+ MiniUPnPd/(\S+)$
+    product: MiniUPnPd
+    version: $1
+    os: Ubuntu Linux 12.10
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "miniupnpd on an Ubuntu quantal/12.10"
+  - id: converted-http-server-miniupnpd-20
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)(?i)^Ubuntu/precise UPnP/\S+ MiniUPnPd/(\S+)$
+    product: MiniUPnPd
+    version: $1
+    os: Ubuntu Linux 12.04
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "miniupnpd on an Ubuntu precise/12.04"
+  - id: converted-http-server-miniupnpd-21
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)(?i)^Ubuntu/oneiric UPnP/\S+ MiniUPnPd/(\S+)$
+    product: MiniUPnPd
+    version: $1
+    os: Ubuntu Linux 11.10
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "miniupnpd on an Ubuntu oneiric/11.10"
+  - id: converted-http-server-miniupnpd-22
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)(?i)^Ubuntu/natty UPnP/\S+ MiniUPnPd/(\S+)$
+    product: MiniUPnPd
+    version: $1
+    os: Ubuntu Linux 11.04
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "miniupnpd on an Ubuntu natty/11.04"
+  - id: converted-http-server-miniupnpd-23
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)(?i)^Ubuntu/maverick UPnP/\S+ MiniUPnPd/(\S+)$
+    product: MiniUPnPd
+    version: $1
+    os: Ubuntu Linux 10.10
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "miniupnpd on an Ubuntu maverick/10.10"
+  - id: converted-http-server-miniupnpd-24
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)(?i)^Ubuntu/lucid UPnP/\S+ MiniUPnPd/(\S+)$
+    product: MiniUPnPd
+    version: $1
+    os: Ubuntu Linux 10.04
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "miniupnpd on an Ubuntu lucid/10.04"
+  - id: converted-http-server-miniupnpd-25
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)(?i)^Ubuntu/karmic UPnP/\S+ MiniUPnPd/(\S+)$
+    product: MiniUPnPd
+    version: $1
+    os: Ubuntu Linux 9.10
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "miniupnpd on an Ubuntu karmic/9.10"
+  - id: converted-http-server-miniupnpd-26
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)(?i)^Ubuntu/jaunty UPnP/\S+ MiniUPnPd/(\S+)$
+    product: MiniUPnPd
+    version: $1
+    os: Ubuntu Linux 9.04
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "miniupnpd on an Ubuntu jaunty/9.04"
+  - id: converted-http-server-miniupnpd-27
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)(?i)^Ubuntu/hardy UPnP/\S+ MiniUPnPd/(\S+)$
+    product: MiniUPnPd
+    version: $1
+    os: Ubuntu Linux 8.04
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "miniupnpd on an Ubuntu hardy/8.04"
+  - id: converted-http-server-miniupnpd-28
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)(?i)^Linux Mips (\S+) UPnP/\S+ MiniUPnPd/(\S+)$
+    product: MiniUPnPd
+    version: $2
+    os: Linux $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Linux MIPS UPnP Server"
+  - id: converted-http-server-miniupnpd-29
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)(?i)^SmoothWall Express/(\S+) UPnP/\S+ miniupnpd/(\S+)$
+    product: MiniUPnPd
+    version: $2
+    os: SmoothWall $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Smoothwall Express UPnP Server"
+  - id: converted-http-server-tversity-media-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^(\S{1,16}) \d+/Service Pack \d+, UPnP/[\d\.]+, TVersity Media Server$
+    product: TVersity Media Server
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "TVersity Media Server UPnP Server with Service Pack"
+  - id: converted-http-server-tversity-media-server-2
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^(\S{1,16}) 2/, UPnP/\S+, TVersity Media Server$
+    product: TVersity Media Server
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "TVersity Media Server UPnP Server"
+  - id: converted-http-server-linksys-brcm400
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^LINUX/([\d\.]+) UPnP/[\d\.]+ BRCM400/([\d\.]+)$
+    product: Linksys BRCM400
+    version: $2
+    os: Linksys Linux $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Belkin/Linksys BRCM400 Wireless Router UPnP Server"
+  - id: converted-http-server-sony-pms
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Linux-(\S+), UPnP/[\d\.]+, PMS/([\d\.]+)$
+    product: Sony PMS
+    version: $2
+    os: Linux $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "PlayStation3 Media Server UPnP Server - linux"
+  - id: converted-http-server-sony-pms-2
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Windows_XP-(\S+), UPnP/[\d\.]+, PMS/([\d\.]+)$
+    product: Sony PMS
+    version: $2
+    os: Microsoft Windows XP $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "PlayStation3 Media Server UPnP Server - Windows XP"
+  - id: converted-http-server-sony-pms-3
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Windows_7-x86-(\S+), UPnP/[\d\.]+, PMS/([\d\.]+)$
+    product: Sony PMS
+    version: $2
+    os: Microsoft Windows 7 $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "PlayStation3 Media Server UPnP Server - Windows 7 x86"
+  - id: converted-http-server-sony-pms-4
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Windows_7-x86_64-(\S+), UPnP/[\d\.]+, PMS/([\d\.]+)$
+    product: Sony PMS
+    version: $2
+    os: Microsoft Windows 7 $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "PlayStation3 Media Server UPnP Server - Windows 7 x86_64"
+  - id: converted-http-server-web-server-9
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Microsoft-Windows/6.2 UPnP/(?:\S+) UPnP-Device-Host/(?:\S+)$
+    product: Web server
+    os: Microsoft Windows 8
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Windows 8 or Windows Server 2012 with unknown UPnP components"
+  - id: converted-http-server-sony-pms-5
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Mac_OS_X-x86_64-(\S+), UPnP/[\d\.]+, PMS/([\d\.]+)$
+    product: Sony PMS
+    version: $2
+    os: Apple Mac OS X $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "PlayStation3 Media Server UPnP Server - macOS x86_64"
+  - id: converted-http-server-fuppes
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Linux/(\S+), UPnP/\S+, Free UPnP Entertainment Service/ReadyNAS$
+    product: FUPPES
+    os: Linux $1
+    details:
+      - match: (?m)^Linux/(\S+), UPnP/\S+, Free UPnP Entertainment Service/ReadyNAS$
+        text: device Netgear ReadyNAS
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Free UPnP Entertainment Service UPnP Server - Linux on ReadyNAS"
+  - id: converted-http-server-fuppes-2
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Linux/(\S+), UPnP/\S+, Free UPnP Entertainment Service/$
+    product: FUPPES
+    os: Linux $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Free UPnP Entertainment Service UPnP Server - Linux"
+  - id: converted-http-server-fuppes-3
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^FreeBSD/(\S+), UPnP/\S+, Free UPnP Entertainment Service/$
+    product: FUPPES
+    os: FreeBSD $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Free UPnP Entertainment Service UPnP Server - FreeBSD"
+  - id: converted-http-server-d-link-ipupnp
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^ipOS/([\d\.]+) UPnP/[\d\.]+ ipUPnP/([\d\.]+)$
+    product: D-Link ipUPnP
+    version: $2
+    os: D-Link ipOS $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "D-Link WAP Dynamic DNS UPnP Server"
+  - id: converted-http-server-d-link-ipgenadevice
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^ipOS/([\d\.]+) UPnP/[\d\.]+ ipGENADevice/([\d\.]+)$
+    product: D-Link ipGENADevice
+    version: $2
+    os: D-Link ipOS $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "D-Link DGL-4300 Gaming Router UPnP Server"
+  - id: converted-http-server-d-link-1-web-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)Linux, STUNNEL/1.0, (DIR-8\d+\w*) Ver (\S+)$
+    product: D-Link $1 web server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "D-Link DIR-8XX Router"
+  - id: converted-http-server-d-link-1-web-server-2
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)Linux, WEBACCESS/1.0, (DIR-\d+\w*) Ver (\S+)$
+    product: D-Link $1 web server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "D-Link DIR-XXX Router - WEBACCESS variant"
+  - id: converted-http-server-d-link-1-web-server-3
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)Linux, HTTP/1.1, (DIR-\d+\w*) Ver (\S+)$
+    product: D-Link $1 web server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "D-Link DIR-XXX Router - HTTP variant"
+  - id: converted-http-server-d-link-1-web-server-4
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)Linux, WEBACCESS/1.0, (DSL-\d+\w*) Ver (\S+)$
+    product: D-Link $1 web server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "D-Link DSL-XXX Router - WEBACCESS variant"
+  - id: converted-http-server-miniupnpd-30
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^TBS/R2 UPnP/[\d\.]+ MiniUPnPd/([\d\.]+)$
+    product: MiniUPnPd
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "D-Link generic"
+  - id: converted-http-server-d-link-alphapd
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^alphapd/(\d\.[\d.]+)$
+    product: D-Link alphapd
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "D-Link alphapd - likely DCS series cameras"
+  - id: converted-http-server-tp-link-2
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^ipos/([\d\.]+) UPnP/[\d\.]+ (TL-\w+)/(\S+)$
+    product: TP-LINK $2
+    version: $3
+    os: TP-LINK ipOS $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "TP-Link WAP UPnP Server"
+  - id: converted-http-server-tp-link-router-web-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Router Webserver$
+    product: TP-LINK Router web server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "TP-Link Router httpd - seen on Wireless N and portable 3G routers"
+  - id: converted-http-server-tp-link-device-web-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^TP-LINK HTTPD/1.0$
+    product: TP-LINK Device web server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "TP-Link httpd"
+  - id: converted-http-server-libupnp
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Linux/(\S+\_eureka_1), UPnP/[\d\.]+, Portable SDK for UPnP devices/(\S+)$
+    product: libupnp
+    version: $2
+    os: Siqura Linux $1
+    details:
+      - match: (?m)^Linux/(\S+\_eureka_1), UPnP/[\d\.]+, Portable SDK for UPnP devices/(\S+)$
+        text: device Siqura Video Encoder
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Siqura Video Encoder"
+  - id: converted-http-server-libupnp-2
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Linux/(\S+\-Mozart-8G), UPnP/[\d\.]+, Portable SDK for UPnP devices/(\S+)$
+    product: libupnp
+    version: $2
+    os: Steinsvik Linux $1
+    details:
+      - match: (?m)^Linux/(\S+\-Mozart-8G), UPnP/[\d\.]+, Portable SDK for UPnP devices/(\S+)$
+        text: device Steinsvik Orbit IP Camera
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Steinsvik Orbit IP Camera (Truen TCAM Rebrand)"
+  - id: converted-http-server-libupnp-3
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Linux/(\S+\-ami), UPnP/[\d\.]+, Portable SDK for UPnP devices/(\S+)$
+    product: libupnp
+    version: $2
+    os: AMI Linux $1
+    details:
+      - match: (?m)^Linux/(\S+\-ami), UPnP/[\d\.]+, Portable SDK for UPnP devices/(\S+)$
+        text: device AMI MegaRAC
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "AMI MegaRAC LOM UPnP"
+  - id: converted-http-server-libupnp-4
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Linux/(\S+\-axis[^,]+), UPnP/[\d\.]+, Portable SDK for UPnP devices/(\S+)$
+    product: libupnp
+    version: $2
+    os: AXIS Linux $1
+    details:
+      - match: (?m)^Linux/(\S+\-axis[^,]+), UPnP/[\d\.]+, Portable SDK for UPnP devices/(\S+)$
+        text: device AXIS IP Camera
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Axis Network Camera"
+  - id: converted-http-server-libupnp-5
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Linux/(\S+), UPnP/[\d\.]+, Portable SDK for UPnP devices/(\S+)$
+    product: libupnp
+    version: $2
+    os: Linux $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Portable SDK for UPnP Server - Linux"
+  - id: converted-http-server-libupnp-6
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Linux/(\S+) UPnP/[\d\.]+ DLNADOC/[\d\.]+ Portable SDK for UPnP devices/(\S+)$
+    product: libupnp
+    version: $2
+    os: Linux $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "DLNADOC Portable SDK for UPnP Server - Linux DNLADOC variant"
+  - id: converted-http-server-libupnp-7
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Linux/(\S+), UPnP/[\d\.]+, Intel SDK for UPnP devices ?/(\S+)$
+    product: libupnp
+    version: $2
+    os: Linux $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Intel SDK for UPnP Server with verbose banner"
+  - id: converted-http-server-libupnp-8
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Linux, UPnP/[\d\.]+, Intel SDK for UPnP devices ?/(\S+)$
+    product: libupnp
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Intel SDK for UPnP Server"
+  - id: converted-http-server-libupnp-9
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Darwin/(\S+), UPnP/\S+, Portable SDK for UPnP devices/(\S+)$
+    product: libupnp
+    version: $2
+    os: Apple Mac OS X $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Portable SDK for UPnP Server - macOS"
+  - id: converted-http-server-loxone-miniserver-web-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Loxone Miniserver (.*) UPnP/1.0$
+    product: Loxone Miniserver web server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Loxone Miniserver Smart Home"
+  - id: converted-http-server-web-server-10
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^RouterOS/(\S+)UPnP/1.0 MikroTik UPnP/1.0$
+    product: Web server
+    os: MikroTik RouterOS $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "MikroTik RouterOS"
+  - id: converted-http-server-roku-web-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Roku UPnP/\S+ Roku/(\S+)$
+    product: Roku web server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Roku with a version"
+  - id: converted-http-server-roku-web-server-2
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Roku/(\S+) UPnP/\S+ Roku/\S+$
+    product: Roku web server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Roku with double versions"
+  - id: converted-http-server-miniupnpd-31
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Roku UPnP/\S+ MiniUPnPd/([\d\.]+)$
+    product: MiniUPnPd
+    version: $1
+    details:
+      - match: (?m)^Roku UPnP/\S+ MiniUPnPd/([\d\.]+)$
+        text: device Roku
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Roku without a version"
+  - id: converted-http-server-microsoft-xbmc
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^UPnP/\S+, DLNADOC/\S+, Platinum/(\S+)$
+    product: Microsoft XBMC
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Xbox Media Center UPnP Server"
+  - id: converted-http-server-synology-nas-web-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)Synology/DSM/(\d+\.\d+\.\d+\.\d+)$
+    product: Synology NAS web server
+    os: Synology DSM
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Synology DiskStation NAS with IP"
+  - id: converted-http-server-synology-nas-web-server-2
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)Synology/DSM/(\S+)$
+    product: Synology NAS web server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Synology DiskStation NAS with hostname"
+  - id: converted-http-server-netdata
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^NetData Embedded HTTP Server v([a-zA-Z0-9\-\.]+)$
+    product: NetData
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "NetData Embedded HTTP Server"
+  - id: converted-http-server-mersive-solsticepod-web-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Solstice 2\.0+$
+    product: Mersive SolsticePod web server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "SolsticePod"
+  - id: converted-http-server-extron-1-medialink-controller-web-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^MLC ([^/]+)/([\d\.]+)$
+    product: Extron $1 MediaLink Controller web server
+    os: Extron Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Extron MediaLink Controller HTTP Server"
+  - id: converted-http-server-bluecat-network-appliance-web-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Jetty \(Bluecat Networks\)$
+    product: BlueCat Network Appliance web server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "BlueCat Appliance"
+  - id: converted-http-server-crestron-video-conferencing-web-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Crestron Webserver$
+    product: Crestron Video Conferencing web server
+    os: Crestron Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Crestron Video Conferencing"
+  - id: converted-http-server-opnsense
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^OPNsense$
+    product: OPNSense
+    os: FreeBSD
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "OPNsense Firewall"
+  - id: converted-http-server-elan-home-controller-web-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^ELAN Controller$
+    product: ELAN Home Controller web server
+    os: ELAN Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "ELAN Smart Home Controller"
+  - id: converted-http-server-sony-av-receiver-web-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^STR_SettingServer$
+    product: Sony AV Receiver web server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Sony STR AV Receiver"
+  - id: converted-http-server-yamaha-2-web-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^AV_Receiver/([\d\.]+) \(([^\)]+)\)$
+    product: Yamaha $2 web server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Yamaha AV Receiver"
+  - id: converted-http-server-annke-ip-camera-web-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^MWS 0.01$
+    product: ANNKE IP Camera web server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "ANNKE IP Camera"
+  - id: converted-http-server-xiph-icecast
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Icecast (\S+)$
+    product: Xiph Icecast
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Icecast Streaming Media server"
+  - id: converted-http-server-tableau-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Tableau$
+    product: Tableau Server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Tableau Tableau Server web interface"
+  - id: converted-http-server-wowza-streaming-engine
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^WowzaStreamingEngine/(\d\.[\w.]+)$
+    product: Wowza Streaming Engine
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Wowza Streaming Engine"
+  - id: converted-http-server-couchbase-sync-gateway
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Couchbase Sync Gateway/([\d.]+) CE$
+    product: Couchbase Sync Gateway
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Couchbase Sync Gateway Community Edition"
+  - id: converted-http-server-couchbase-sync-gateway-2
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Couchbase Sync Gateway/([\d.]+) EE$
+    product: Couchbase Sync Gateway
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Couchbase Sync Gateway Enterprise Edition"
+  - id: converted-http-server-couchbase-sync-gateway-3
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Couchbase Sync Gateway/([\d.]+)$
+    product: Couchbase Sync Gateway
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Couchbase Sync Gateway"
+  - id: converted-http-server-couchbase-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Couchbase Server$
+    product: Couchbase Server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Couchbase Server without version"
+  - id: converted-http-server-microsoft-kestrel-web-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Kestrel$
+    product: Microsoft Kestrel web server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Kestrel web server implementation in ASP.NET core"
+  - id: converted-http-server-secure-tencent-gateway
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^stgw/([\d.]+)_([\d.]+)$
+    product: Secure Tencent Gateway
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Tencent Secure Tencent Gateway"
+  - id: converted-http-server-axtls
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^axhttpd/([\d.]+)$
+    product: axTLS
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "axTLS Project axTLS web server"
+  - id: converted-http-server-communigate-pro
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^CommuniGatePro/(\d\.[\w.]+)$
+    product: Communigate Pro
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Communigate Communigate Pro"
+  - id: converted-http-server-tinyproxy
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^tinyproxy/([\d.]+)$
+    product: Tinyproxy
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "TinyProxy Project tinyproxy"
+  - id: converted-http-server-mitmproxy
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^mitmproxy ([\d.]+)$
+    product: mitmproxy
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "mitmproxy interactive HTTPS proxy - https://github.com/mitmproxy/mitmproxy"
+  - id: converted-http-server-comcast-xfinity-broadband-router-web-ser
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Xfinity Broadband Router Server$
+    product: Comcast Xfinity Broadband Router web server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Comcast Xfinity Broadband Router Server"
+  - id: converted-http-server-nec-univerge-web-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^IX Series IX21\d\d \(magellan-sec\) Software, Version ([^, ]+), (?:MAINTENANCE )?RELEASE SOFTWARE$
+    product: NEC Univerge web server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "NEC Univerge Router - enterprise class with VPN, UTM, etc"
+  - id: converted-http-server-caddy
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Caddy$
+    product: Caddy
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "CaddyServer Caddy - golang based httpd"
+  - id: converted-http-server-fasthttp
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^fasthttp$
+    product: FastHTTP
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "FastHTTP - Fast HTTP package for Go"
+  - id: converted-http-server-moxa-httpd
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^MoxaHttp/(\d\.\d)$
+    product: Moxa httpd
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Moxa devices - service used on multiple families of devices"
+  - id: converted-http-server-facebook-proxygen
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^proxygen-bolt$
+    product: Facebook Proxygen
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Facebook Proxygen httpd software"
+  - id: converted-http-server-gfi-kerio-connect
+    service: http
+    probe: http-get
+    part: header:Server
+    match: '(?m)^Kerio Connect ([\d.]+)(?: patch (\d))?$'
+    product: GFI Kerio Connect
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "GFI Kerio Connect"
+  - id: converted-http-server-gfi-kerio-control
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Kerio Control Embedded Web Server$
+    product: GFI Kerio Control
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "GFI Kerio Control - embedded web server"
+  - id: converted-http-server-cesanta-mongoose
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Mongoose/([\d.]+)$
+    product: Cesanta Mongoose
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Cesanta Mongoose embedded web server / networking library"
+  - id: converted-http-server-bangteng-kangle
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^kangle/([\d.]+)$
+    product: Bangteng Kangle
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Bangteng Kangle web server"
+  - id: converted-http-server-palletsprojects-werkzeug
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Werkzeug/([\d.]+) Python/([\d.]+)$
+    product: PalletsProjects Werkzeug
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "PalletsProjects Werkzeug web server"
+  - id: converted-http-server-proxmox-virtual-environment
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^pve-api-daemon/[\d.]+
+    product: Proxmox Virtual Environment
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Proxmox api daemon"
+  - id: converted-http-server-cherokee
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Cherokee/([\d.]+) \(Debian\)$
+    product: Cherokee
+    version: $1
+    os: Debian Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Cherokee Web Server - Debian variant"
+  - id: converted-http-server-cherokee-2
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Cherokee/([\d.]+) \(Ubuntu\)$
+    product: Cherokee
+    version: $1
+    os: Ubuntu Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Cherokee Web Server - Ubuntu variant"
+  - id: converted-http-server-cherokee-3
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Cherokee/([\d.]+) \(Gentoo Linux\)$
+    product: Cherokee
+    version: $1
+    os: Gentoo Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Cherokee Web Server - Gentoo variant"
+  - id: converted-http-server-cherokee-4
+    service: http
+    probe: http-get
+    part: header:Server
+    match: '(?m)^Cherokee(?:/([\d.]+))?(?: \(UNIX\))?$'
+    product: Cherokee
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Cherokee Web Server"
+  - id: converted-http-server-serenityos-webserver
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^WebServer \(SerenityOS\)$
+    product: SerenityOS WebServer
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "SerenityOS Web Server - https://github.com/SerenityOS/serenity"
+  - id: converted-http-server-acme-mini-httpd-3
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^[a-f\d]{7,8}-[a-f\d]{3,4}-[a-f\d]{3,4}-[a-f\d]{3,4}-[a-f\d]{10,12}$
+    product: ACME mini_httpd
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "ACME mini_httpd with randomized Server header"
+  - id: converted-http-server-upnp
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Unspecified, UPnP/[\d\.]+, Unspecified$
+    product: UPnP
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "UPNP server"
+  - id: converted-http-server-netgear-miniupnpd
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^WNR2000v([0-9]) UPnP/[\d\.]+ miniupnpd/([\d\.]+)$
+    product: Netgear MiniUPnPd
+    version: $2
+    details:
+      - match: (?m)^WNR2000v([0-9]) UPnP/[\d\.]+ miniupnpd/([\d\.]+)$
+        text: device Netgear WNR2000
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Netgear WNR2000v5 Router UPnP"
+  - id: converted-http-server-pelco-upnp
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^ev-compat$
+    product: Pelco UPnP
+    details:
+      - match: (?m)^ev-compat$
+        text: device Pelco IP Camera
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "PELCO CAMERA DEVICE"
+  - id: converted-http-server-ubiquiti-unms
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)UNMS (\d+\.\d+\.\d+)
+    product: Ubiquiti UNMS
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Ubiquiti UNMS"
+  - id: converted-http-server-fortinet-web-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^xxxxxxxx-xxxxx$
+    product: Fortinet web server
+    os: Fortinet FortiOS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Fortinet - device unknown"
+  - id: converted-http-server-vbrick-1
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^VBrick (\S+) Server$
+    product: VBrick $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "VBrick Encoding Server"
+  - id: converted-http-server-panasonic-kx-ns1000-web-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^kx-ns1000$
+    product: Panasonic KX-NS1000 web server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Panasonic KX-NS1000 IP PBX"
+  - id: converted-http-server-oce-express-webtools
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Oce Express WebTools$
+    product: Oce Express WebTools
+    details:
+      - match: (?m)^Oce Express WebTools$
+        text: device Oce Printer
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Oce Printer"
+  - id: converted-http-server-eltex-1-web-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Eltex (TAU-\d+[A-Z]*(?:\.IP)?)$
+    product: Eltex $1 web server
+    os: Eltex $1 Firmware
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Eltex TAU model VoIP gateway"
+  - id: converted-http-server-eltex-1-web-server-2
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^(SMG-?\d+[A-Z]?)$
+    product: Eltex $1 web server
+    os: Eltex $1 Firmware
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Eltex SMG model VoIP gateway"
+  - id: converted-http-server-wso2-carbon
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^WSO2 Carbon Server$
+    product: WSO2 Carbon
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "WSO2 Carbon - service-oriented platform for WSO2 products"
+  - id: converted-http-server-ballerina
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^ballerina(?:/([\d.]+(?:-[a-zA-Z0-9.-]+)?))?$
+    product: Ballerina
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Ballerina - programming language HTTP module"
+  - id: converted-http-server-talend-restlet
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Restlet-Framework/(\d+(?:\.\d+)*)$
+    product: Talend Restlet
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Restlet Framework - REST API framework for Java"
+  - id: converted-http-server-zte-1
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^((?:Mini|ZTE) web server) ([\d.]+) ZTE corp \d{4}\.$
+    product: ZTE $1
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Assorted ZTE CPE device web server"
+  - id: converted-http-server-manageengine-pam360
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^PAM360$
+    product: ManageEngine PAM360
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "ManageEngine PAM360"
+  - id: converted-http-server-manageengine-password-manager-pro
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^PMP$
+    product: ManageEngine Password Manager Pro
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "ManageEngine Password Manager Pro"
+  - id: converted-http-server-crowcpp-crow
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Crow/((?:\d+(?:\.\d+)*)|\S+)$
+    product: CrowCPP Crow
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Crow - C++ framework for web services"
+  - id: converted-http-server-darkstat
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^darkstat/(\d+(?:\.\d+)*)$
+    product: darkstat
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "darkstat - network statistics gatherer"
+  - id: converted-http-server-darkhttpd
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^darkhttpd/(\d+(?:\.\d+)*)(?:\.from\.git)?$
+    product: darkhttpd
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "darkhttpd - web server"
+  - id: converted-http-server-advanced-web-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^ServerTech-AWS/v(\d+(?:\.\d+)*[a-z](?:-[a-z][0-9])*)$
+    product: Advanced Web Server
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Server Technology Advanced Web Server (AWS)"
+  - id: converted-http-server-frp
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^frp/(\d+(?:\.\d+)*)$
+    product: frp
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "frp - fast reverse proxy, not found response"
+  - id: converted-http-server-ntopng
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^ntopng (\d+(?:\.\d+)*) \[(?:FreeBSD |[\w-]+-freebsd)(\d+(?:\.\d+)*)(?:[a-z0-9-])* \[(\w+)\]\[[^\]]*\]\]$
+    product: ntopng
+    version: $1
+    os: FreeBSD $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "ntopng - web-based network traffic monitoring on FreeBSD"
+  - id: converted-http-server-ntopng-2
+    service: http
+    probe: http-get
+    part: header:Server
+    match: '(?m)^ntopng (\d+(?:\.\d+)*) \[(?:[\w-]+-linux-gnu)? \[(\w+)\]\[CentOS (?:Linux )?release (\d+(?:\.\d+)*)(?: \((?:Core|Final)\)\s*)?\]\]$'
+    product: ntopng
+    version: $1
+    os: CentOS Linux $3
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "ntopng - web-based network traffic monitoring on CentOS"
+  - id: converted-http-server-ntopng-3
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^ntopng (\d+(?:\.\d+)*) \[[\w-]+-linux-gnu \[(\w+)\]\[[^\]]*\]\]$
+    product: ntopng
+    version: $1
+    os: Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "ntopng - web-based network traffic monitoring on Linux"
+  - id: converted-http-server-ntopng-4
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^ntopng (\d+(?:\.\d+)*)\s+\[[\w-]+-linux-gnu \((\w+)\)\]$
+    product: ntopng
+    version: $1
+    os: Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "ntopng - web-based network traffic monitoring on Linux (older ntopng)"
+  - id: converted-http-server-ntopng-5
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^ntopng (\d+(?:\.\d+)*) \[Debian [\w/]+ \[(\w+)\]\[Ubuntu (\d+(?:\.\d+)*) LTS\]\]$
+    product: ntopng
+    version: $1
+    os: Ubuntu Linux $3
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "ntopng - web-based network traffic monitoring on Ubuntu"
+  - id: converted-http-server-ntopng-6
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^ntopng (\d+(?:\.\d+)*) \[Debian (\d+(?:\.\d+)*) \[(\w+)\]\[[^\]]*\]\]$
+    product: ntopng
+    version: $1
+    os: Debian Linux $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "ntopng - web-based network traffic monitoring on Debian"
+  - id: converted-http-server-ntopng-7
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^ntopng (\d+(?:\.\d+)*) \[Debian bookworm/sid \[(\w+)\]\[[^\]]*\]\]$
+    product: ntopng
+    version: $1
+    os: Debian Linux 12.0
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "ntopng - web-based network traffic monitoring on Debian 12.0 (bookworm)"
+  - id: converted-http-server-ntopng-8
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^ntopng (\d+(?:\.\d+)*) \[Debian bullseye/sid \[(\w+)\]\[[^\]]*\]\]$
+    product: ntopng
+    version: $1
+    os: Debian Linux 11.0
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "ntopng - web-based network traffic monitoring on Debian 11.0 (bullseye)"
+  - id: converted-http-server-ntopng-9
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^ntopng (\d+(?:\.\d+)*) \[Debian buster/sid \[(\w+)\]\[[^\]]*\]\]$
+    product: ntopng
+    version: $1
+    os: Debian Linux 10.0
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "ntopng - web-based network traffic monitoring on Debian 10.0 (buster)"
+  - id: converted-http-server-ntopng-10
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^ntopng (\d+(?:\.\d+)*) \[Debian stretch/sid \((\w+)\)\]$
+    product: ntopng
+    version: $1
+    os: Debian Linux 9.0
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "ntopng - web-based network traffic monitoring on Debian 9.0 (stretch)"
+  - id: converted-http-server-ntopng-11
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^ntopng (\d+(?:\.\d+)*) \[Debian wheezy/sid \((\w+)\)\]$
+    product: ntopng
+    version: $1
+    os: Debian Linux 7.0
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "ntopng - web-based network traffic monitoring on Debian 7.0 (wheezy)"
+  - id: converted-http-server-ntopng-12
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^ntopng (\d+(?:\.\d+)*) \[[\w-]+openbsd(\d+(?:\.\d+)*) \[(\w+)\]\[[^\]]*\]\]$
+    product: ntopng
+    version: $1
+    os: OpenBSD $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "ntopng - web-based network traffic monitoring on OpenBSD"
+  - id: converted-http-server-ntopng-13
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^ntopng (\d+(?:\.\d+)*) \[[^\]]* \[(\w+)\]\[Windows\]\]$
+    product: ntopng
+    version: $1
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "ntopng - web-based network traffic monitoring on Windows"
+  - id: converted-http-server-ntopng-14
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^ntopng (\d+(?:\.\d+)*) \((\w+)\)$
+    product: ntopng
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "ntopng - web-based network traffic monitoring on unknown OS"
+  - id: converted-http-server-freebox-device-web-server
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^FbxWSD/1[.]0$
+    product: Freebox Device web server
+    os: Freebox OS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Freebox Device"
+  - id: converted-http-server-knx-device
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m).*KNX-IP.*
+    product: KNX Device
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "KNX-IP Interface"
+  - id: converted-http-server-apache-apisix
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^APISIX/([\d\.]+)
+    product: Apache APISIX
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Apache APISIX"
+  - id: converted-http-server-mirasvit-cache-warmer
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^Mirasvit-Cache-Warmer/(\d+\.\d+\.\d+)$
+    product: Mirasvit Cache Warmer
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Mirasvit Cache Warmer"
+  - id: converted-http-server-ollama
+    service: http
+    probe: http-get
+    part: header:Server
+    match: '(?m)^ollama(?: Python/[\d.]+)?$'
+    product: Ollama
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Ollama LLM inference server (version not disclosed)"
+  - id: converted-http-server-ollama-2
+    service: http
+    probe: http-get
+    part: header:Server
+    match: '(?m)^ollama/([\d.]+)(?: Python/[\d.]+)?$'
+    product: Ollama
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Ollama LLM inference server"
+  - id: converted-http-server-ollama-3
+    service: http
+    probe: http-get
+    part: header:Server
+    match: (?m)^ollama/([\d.]+) \((\S+) on linux\)$
+    product: Ollama
+    version: $1
+    os: Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "Ollama LLM inference server on Linux"
+  - id: converted-http-server-ollama-auth-proxy
+    service: http
+    probe: http-get
+    part: header:Server
+    match: '(?m)^ollama-auth-proxy/([\d.]+)(?: Python/[\d.]+)?$'
+    product: ollama-auth-proxy
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "ollama-auth-proxy - community authenticating reverse proxy for Ollama"
+  - id: converted-http-server-ollamaproxy
+    service: http
+    probe: http-get
+    part: header:Server
+    match: '(?m)^OllamaProxy/([\d.]+)(?: Python/[\d.]+)?$'
+    product: OllamaProxy
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_servers.xml, "OllamaProxy - community reverse proxy for Ollama"
+  - id: converted-http-server-php
+    service: http
+    probe: http-get
+    part: header:X-Powered-By
+    match: (?m)^PHP/([0-9.]+)$
+    product: PHP
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_xpoweredby.xml, "PHP"

@@ -123,14 +123,59 @@ func Default() (*Table, error) {
 	return Load(db.Files)
 }
 
+// ConvertedFileName is the file of the product identifiers of the
+// fingerprints converted from third-party collections. Its rows are read
+// after FileName's; a product FileName lists is never repeated in it.
+const ConvertedFileName = fingerprint.ConvertedIdentifierFile
+
 // Load reads FileName from the root of fsys, for example a directory given
-// in place of the built-in database.
+// in place of the built-in database, and ConvertedFileName beside it when
+// the folder has one.
 func Load(fsys fs.FS) (*Table, error) {
 	raw, err := fs.ReadFile(fsys, FileName)
 	if err != nil {
 		return nil, fmt.Errorf("product identifier table: %w", err)
 	}
-	return ParseTable(raw)
+	t, err := ParseTable(raw)
+	if err != nil {
+		return nil, err
+	}
+	converted, err := fs.ReadFile(fsys, ConvertedFileName)
+	if errors.Is(err, fs.ErrNotExist) {
+		return t, nil
+	}
+	if err != nil {
+		return nil, fmt.Errorf("product identifier table: %w", err)
+	}
+	if err := t.addConverted(converted); err != nil {
+		return nil, err
+	}
+	return t, nil
+}
+
+// addConverted reads the rows of ConvertedFileName into t. The file has
+// product rows only, each for a product t does not already list.
+func (t *Table) addConverted(raw []byte) error {
+	var f file
+	dec := yaml.NewDecoder(strings.NewReader(string(raw)))
+	dec.KnownFields(true)
+	if err := dec.Decode(&f); err != nil {
+		return fmt.Errorf("%s: %w", ConvertedFileName, err)
+	}
+	var errs []error
+	if f.Dictionary.URL == "" || f.Dictionary.Checked == "" {
+		errs = append(errs, errors.New("dictionary needs a url and the date it was checked"))
+	}
+	if len(f.OperatingSystems) > 0 {
+		errs = append(errs, errors.New("operating systems are listed in "+FileName+" only"))
+	}
+	for _, l := range f.Products {
+		errs = append(errs, t.addProduct(l))
+	}
+	if err := errors.Join(errs...); err != nil {
+		return fmt.Errorf("%s: %w", ConvertedFileName, err)
+	}
+	return nil
 }
 
 // ParseTable validates the table's text and returns it. Every problem found

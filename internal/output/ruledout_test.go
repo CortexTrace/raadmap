@@ -173,7 +173,7 @@ func TestJSONLinesCarryRuledOutApartFromTheMatches(t *testing.T) {
 		RuledOut               []map[string]any `json:"ruled_out"`
 		RuledOutKnownExploited int              `json:"ruled_out_known_exploited"`
 	}
-	first, _, _ := strings.Cut(string(render(t, FormatJSONLines, r)), "\n")
+	first, _, _ := strings.Cut(string(renderLines(t, r)), "\n")
 	if err := json.Unmarshal([]byte(first), &port); err != nil {
 		t.Fatal(err)
 	}
@@ -198,7 +198,7 @@ func TestJSONLinesCarryRuledOutApartFromTheMatches(t *testing.T) {
 			t.Errorf("ruled_out[%d] has the keys %v, want %v: it is not a match", i, keys, wantKeys)
 		}
 	}
-	if strings.Contains(first, "CVE-2099-5005") || !strings.Contains(string(render(t, FormatJSONLines, r)), `"ruled_out":[{"id":"CVE-2099-5005"`) {
+	if strings.Contains(first, "CVE-2099-5005") || !strings.Contains(string(renderLines(t, r)), `"ruled_out":[{"id":"CVE-2099-5005"`) {
 		t.Error("the port nothing matched must carry its own record that was ruled out, and only that port")
 	}
 }

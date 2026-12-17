@@ -1,0 +1,1543 @@
+# converted-smtp: fingerprints converted from a permissively licensed collection
+# listed in THIRD_PARTY.md, as each entry's source records. tools/convert
+# makes this file; do not edit it by hand. RaadMap's own entries are tried
+# before these, so where both match an answer RaadMap's own wins.
+family: converted-smtp
+fingerprints:
+  - id: converted-smtp-ipswitch-imail-server
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^X1 NT-ESMTP Server ([^ ]+) \(IMail (\d+\.[^ ]+) EVAL \d+-\d+\)$
+    product: Ipswitch IMail Server
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "IMail - EVAL version"
+  - id: converted-smtp-ipswitch-imail-server-2
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^X1 NT-ESMTP Server ([^ ]+) \(IMail (\d+\.[^ ]+) \d+-\d+\)$
+    product: Ipswitch IMail Server
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "IMail - non-EVAL version"
+  - id: converted-smtp-ipswitch-imail-server-3
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) \(IMail (\d+\.[^ ]+) \d+-\d+\) NT-ESMTP Server X1$
+    product: Ipswitch IMail Server
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "IMail - non-EVAL version, NT-ESMTP at end"
+  - id: converted-smtp-analogx-proxy
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) SMTP AnalogX Proxy ([^ ]+\.[^ ]+) \(Release\) ready *$
+    product: AnalogX Proxy
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "AnalogX proxy  (http://www.analogx.com/contents/download/network/proxy.htm)"
+  - id: converted-smtp-argosoft-mail-server
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^ArGoSoft Mail Server, Version [^ ]+ \(([^ ]+\.[^ ]+\.[^ ]+\.[^ ]+)\) *$
+    product: ArGoSoft Mail Server
+    version: $1
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "ArGoSoft Mail Server"
+  - id: converted-smtp-argosoft-mail-server-2
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^(?:(\S{1,512}) {1,8})?ArGoSoft Mail Server Freeware, Version [^ ]+ \(([^ ]+\.[^ ]+\.[^ ]+\.[^ ]+)\) *$
+    product: ArGoSoft Mail Server
+    version: $2
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "ArGoSoft Mail Server - freeware version"
+  - id: converted-smtp-argosoft-mail-server-3
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^(?:(\S{1,512}) {1,8})?ArGoSoft Mail Server Pro for WinNT/2000(?:/XP)?, Version [^ ]+ \(([^ ]+\.[^ ]+\.[^ ]+\.[^ ]+)\) *$
+    product: ArGoSoft Mail Server
+    version: $2
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "ArGoSoft Mail Server - Pro version"
+  - id: converted-smtp-appleshare-ip-mail-server
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) +AppleShare IP Mail Server ([^ ]+\.[\d.]+) SMTP Server Ready *$
+    product: AppleShare IP Mail Server
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "AppleShare IP Mail Server"
+  - id: converted-smtp-check-point-firewall-1
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^CheckPoint FireWall-1 secure E?SMTP server *$
+    product: Check Point Firewall-1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "CheckPoint FireWall-1"
+  - id: converted-smtp-smtp-server
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^SMTP/cmap ready_+$
+    product: SMTP server
+    os: Cisco PIX 4
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Cisco Pix v4.x"
+  - id: converted-smtp-youngzsoft-ccproxy
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)CCProxy (\S+) SMTP Service Ready(?:\(Unregistered\))?$
+    product: Youngzsoft CCProxy
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Youngzsoft CCProxy SMTP"
+  - id: converted-smtp-smtp-server-2
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^[\*20 ]{1,1000}$
+    product: SMTP server
+    os: Cisco PIX
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Cisco PIX firewall MailGuard banner stripping"
+  - id: converted-smtp-critical-path-messaging-server
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) +ESMTP CPMTA-([^ ]+)_([^ ]+)_([^ ]+)_([^ ]+) - NO UCE *$
+    product: Critical Path Messaging Server
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Critical Path (aka InScribe) Messaging Server on Windows NT4/2k, Solaris 2.6/2.7/2.8 Sparc/Intel, SGI IRIX 6.5.3 or later, or AIX"
+  - id: converted-smtp-csm-internet-mail-scanner
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^CSM Internet Mail Scanner SMTP-Gateway ready?\. *$
+    product: CSM Internet Mail Scanner
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "CSM Internet Mail Scanner SMTP Proxy"
+  - id: converted-smtp-emwac-internet-mail-services
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) +IMS SMTP Receiver Version ([^ ]+\.[^ ]+) Ready *$
+    product: EMWAC Internet Mail Services
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "EMWAC Internet Mail Services (http://emwac.ed.ac.uk/html/internet_toolchest/ims/ims.htm)"
+  - id: converted-smtp-eudora-internet-mail-server
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) running Eudora Internet Mail Server (\d\.[\d.]+) *$
+    product: Eudora Internet Mail Server
+    version: $2
+    os: Apple Mac OS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Eudora Internet Mail Server"
+  - id: converted-smtp-microsoft-exchange-server
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) +ESMTP Server \(Microsoft Exchange Internet Mail Service (\d+\.\d+\.\d+\.\d+)\) ready *$
+    product: Microsoft Exchange Server
+    version: $2
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Microsoft Exchange Server 5.5 and above (for sure, can't be confused with the IIS builtin SMTP service)"
+  - id: converted-smtp-microsoft-exchange-server-2
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) Microsoft Exchange Internet Mail Service (\d+\.\d+\.\d+\.\d+) ready *$
+    product: Microsoft Exchange Server
+    version: $2
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Microsoft Exchange Server 5.0 (for sure, can't be confused with the IIS builtin SMTP service)"
+  - id: converted-smtp-microsoft-exchange-server-3
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) Microsoft ESMTP MAIL Service ready at
+    product: Microsoft Exchange Server
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Microsoft Exchange 2007/2010 (for sure, can't be confused with the IIS builtin SMTP service)"
+  - id: converted-smtp-microsoft-iis
+    service: smtp
+    probe: greeting
+    part: banner
+    match: '(?m)^([^ ]{1,512})? ?Microsoft ESMTP MAIL Service, Version: +(10\.0\.14393\.[\d.]+) +ready +(?:at +)?(.+)$'
+    product: Microsoft IIS
+    version: $2
+    os: Microsoft Windows Server 2016
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Microsoft IIS builtin SMTP service - Windows Server 2016"
+  - id: converted-smtp-microsoft-iis-2
+    service: smtp
+    probe: greeting
+    part: banner
+    match: '(?m)^([^ ]{1,512})? ?Microsoft ESMTP MAIL Service, Version: +(10\.0\.17763\.[\d.]+) +ready +(?:at +)?(.+)$'
+    product: Microsoft IIS
+    version: $2
+    os: Microsoft Windows Server 2019
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Microsoft IIS builtin SMTP service - Windows Server 2019"
+  - id: converted-smtp-microsoft-iis-3
+    service: smtp
+    probe: greeting
+    part: banner
+    match: '(?m)^([^ ]{1,512}) Microsoft SMTP MAIL ready at (.+) Version: +(\d+\.\d+\.\d+\.\d+\.\d+) *$'
+    product: Microsoft IIS
+    version: $3
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Microsoft IIS builtin SMTP service, or Microsoft Exchange Server (they are differentiated from each other in smtp-iis.clp)  - variant 1"
+  - id: converted-smtp-microsoft-iis-4
+    service: smtp
+    probe: greeting
+    part: banner
+    match: '(?m)^([^ ]{1,512})? ?Microsoft ESMTP MAIL Service, Version: +(\d+\.\d+\.\d+\.\d+)(?: +ready)?(?: +(?:at +)?(\w\w\w, \d.+))?$'
+    product: Microsoft IIS
+    version: $2
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Microsoft IIS builtin SMTP service, or Microsoft Exchange Server (they are differentiated from each other in smtp-iis.clp) - variant 2"
+  - id: converted-smtp-exim
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^ESMTP Exim ?((?:\w\w\w, \d+ \w\w\w \d\d\d\d [\d:]+ [-+]\d{3,4})?)$
+    product: exim
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Exim - without version string or hostname - timestamp optional"
+  - id: converted-smtp-exim-2
+    service: smtp
+    probe: greeting
+    part: banner
+    match: '(?m)(?i)^ ?([^, ]{1,512}),? +ESMTP \(?Exim +(\d+\.[\d_.bdRC-]+)\)?(?: +#\d+)? ?.?((?:\w\w\w, \d+ \w\w\w \d\d\d\d [\d:]+ [-+]\d{3,4})?) *(?:We do not authorize the use of this system to transport unsolicited, and/or bulk e-mail.)?$'
+    product: exim
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Exim - with version string and optional timestamp"
+  - id: converted-smtp-exim-3
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)(?i)^([^, ]{1,512}),? ESMTP Exim +(\d+) ((?:\w\w\w, \d+ \w\w\w \d\d\d\d [\d:]+ [-+]\d\d\d\d)?) *$
+    product: exim
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Exim - with digit only version string and optional timestamp"
+  - id: converted-smtp-exim-4
+    service: smtp
+    probe: greeting
+    part: banner
+    match: '(?m)(?i)^([^, ]{1,512}),? ESMTP Exim +(\d+\.[\d_.]+)(?: +#\d)? Ubuntu ((?:\w\w\w, \d+ \w\w\w \d\d\d\d [\d:]+ [-+]\d\d\d\d)?) *$'
+    product: exim
+    version: $2
+    os: Ubuntu Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Exim - with version string and optional timestamp (Ubuntu)"
+  - id: converted-smtp-exim-5
+    service: smtp
+    probe: greeting
+    part: banner
+    match: '(?m)(?i)^([^, ]{1,512}),? ESMTP Exim(?: +#\d)? *((?:\w\w\w, \d+ \w\w\w \d\d\d\d [\d:]+ [-+]\d\d\d\d)?) *$'
+    product: exim
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Exim - without version string and with optional timestamp"
+  - id: converted-smtp-exim-6
+    service: smtp
+    probe: greeting
+    part: banner
+    match: '(?m)(?i)^ ?ESMTP Exim (\d+\.[\d_.]+)(?: +#\d)? ?.?((?:\w\w\w, \d+ \w\w\w \d\d\d\d [\d:]+ [-+]\d\d\d\d)?) *$'
+    product: exim
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Exim - without hostname"
+  - id: converted-smtp-exim-7
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^ ?([^, ]{1,512}) Exim ESMTP Service ready$
+    product: exim
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Exim - with hostname"
+  - id: converted-smtp-barracuda-email-security-gateway
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([\w.-]{1,512}) ESMTP \([a-z0-9]{32}\)$
+    product: Barracuda Email Security Gateway
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Barracuda Email Security Gateway - physical or virtual appliance"
+  - id: converted-smtp-floosietek-ftgate
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) FTGate server ready
+    product: Floosietek FTGate
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "FTGate mail server, runs on Windows 9x/NT/2k (http://www.ftgate.com)"
+  - id: converted-smtp-tis-fwtk
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) +SMTP/smap Ready\.$
+    product: TIS FWTK
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "TIS FWTK and derivatives (other firewalls, like Gauntlet, are derived from TIS)"
+  - id: converted-smtp-novell-groupwise
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) GroupWise Internet Agent ([^ ]+\.[^ ]+\.[^ ]+) Ready \(C\).* Novell, Inc\. *$
+    product: Novell GroupWise
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Novell GroupWise Internet Agent - versions 5 and higher"
+  - id: converted-smtp-novell-groupwise-2
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) GroupWise Internet Agent (\d+\.[\d.]+)  Copyright .*\d{4}-\d{4} Novell, Inc..* All rights reserved. Ready *$
+    product: Novell GroupWise
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Novell GroupWise Internet Agent - versions 5 and higher, second variant"
+  - id: converted-smtp-novell-groupwise-3
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) GroupWise SMTP/MIME Daemon ([^ ]+\.[^ ]+) v([^ ]+) Ready \(C\).* Novell, Inc\. *$
+    product: Novell GroupWise
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Novell GroupWise - versions below 5"
+  - id: converted-smtp-ibm-vm
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) (?:ESMTP )?running IBM VM SMTP (.+)(?:; | on )(.+) *$
+    product: IBM VM
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "IBM SMTP server for VM/ESA on IBM S/390 and IBM eserver z/Series 900."
+  - id: converted-smtp-bt-intrastore
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) \(IntraStore TurboSendmail\) ESMTP Service ready *$
+    product: BT IntraStore
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'smtp_banners.xml, "Syntegra/CDC IntraStore TurboSendmail, part of the IntraStore server which runs on\n         the following platforms ONLY: Linux, HP-UX, Solaris, AIX, and Windows NT/2000\n         see http://www.cdc.com for more information"'
+  - id: converted-smtp-apache-james
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^(\S{1,512}) E?SMTP Server \(JAMES E?SMTP Server ([\d\.]+)\) ready (\w\w\w, \d+ \w\w\w \d\d\d\d [\d:]+ [-+]\d\d\d\d) \(.+\)$
+    product: Apache James
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "JAMES SMTP Server"
+  - id: converted-smtp-mailenable-mail-server
+    service: smtp
+    probe: greeting
+    part: banner
+    match: '(?m)^(?:(\S{1,512}) {1,8})?ESMTP MailEnable Service, Version: ([\d.]+)$'
+    product: MailEnable Mail Server
+    version: $2
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "MailEnable - Simple"
+  - id: converted-smtp-mailenable-mail-server-2
+    service: smtp
+    probe: greeting
+    part: banner
+    match: '(?m)^(?:(\S{1,512}) {1,8})?ESMTP MailEnable Service, Version: (?:([\d.]+))?-[\d.]*-[\d.]* (?:ready|denied access) at (\d{2}/\d{2}/\d{2} \d{2}:\d{2}:\d{2})$'
+    product: MailEnable Mail Server
+    version: $2
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "MailEnable - Complex"
+  - id: converted-smtp-mail-max
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) \(Mail-Max Version (\d+\.[\d\.]+), (.+, .+)\) ESMTP Mail Server Ready. *$
+    product: Mail-Max
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Mail Max"
+  - id: converted-smtp-rockliffe-mailsite
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) {1,8}MailSite E?SMTP Receiver Version (\d+\.[\d.]+) Ready *$
+    product: Rockliffe MailSite
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Rockliffe MailSite - with version (http://www.rockliffe.com)"
+  - id: converted-smtp-rockliffe-mailsite-2
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) {1,8}MailSite E?SMTP Receiver Ready *$
+    product: Rockliffe MailSite
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Rockliffe MailSite - without version (http://www.rockliffe.com)"
+  - id: converted-smtp-rockliffe-mailsite-3
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^ ?MailSite E?SMTP Receiver Version (\d+\.[\d.]+) Ready *$
+    product: Rockliffe MailSite
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Rockliffe MailSite - without hostname (http://www.rockliffe.com)"
+  - id: converted-smtp-clearswift-mailsweeper
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) {1,8}MAILsweeper ESMTP Receiver Version (\d\.[\d.]+) Ready *$
+    product: Clearswift MAILsweeper
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Content Security MAILsweeper for SMTP (http://www.contenttechnologies.com/products/msw4smtp/default.asp)"
+  - id: converted-smtp-alt-n-mdaemon
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) {1,8}ESMTP MDaemon ([^ ]+\.[^ ]+\.[^ ]+) UNREGISTERED; *(.+) *$
+    product: Alt-N MDaemon
+    version: $2
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "MDaemon mail server - with timestamp, unregistered"
+  - id: converted-smtp-alt-n-mdaemon-2
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) {1,8}ESMTP MDaemon ([^ ]+\.[^ ]+\.[^ ]+); *(.+) *$
+    product: Alt-N MDaemon
+    version: $2
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "MDaemon mail server - with timestamp"
+  - id: converted-smtp-alt-n-mdaemon-3
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) {1,8}ESMTP MDaemon ([^ ]+\.[^ ]+\.[^ ]+) ready *$
+    product: Alt-N MDaemon
+    version: $2
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "MDaemon mail server - without timestamp"
+  - id: converted-smtp-alt-n-mdaemon-4
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) {1,8}ESMTP service ready \[[0-9]+\] (?:using )?MDaemon v(\d+\.[\d.]+) ([^ ]+) *$
+    product: Alt-N MDaemon
+    version: $2
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "MDaemon mail server - with version revision"
+  - id: converted-smtp-alt-n-mdaemon-5
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) {1,8}ESMTP service ready \[[0-9]+\] (?:\()?MDaemon v([\d.]+) ([^ ]+) ([^ )]+)(?:\))? *$
+    product: Alt-N MDaemon
+    version: $2
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "MDaemon mail server - with service pack"
+  - id: converted-smtp-alt-n-mdaemon-6
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) {1,8}ESMTP service ready \[[0-9]+\] \(MDaemon v([^ ]+\.[^ ]+) ([^ ]+) ([^ ]+) ([^ ]+)\) *$
+    product: Alt-N MDaemon
+    version: $2
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "MDaemon mail server"
+  - id: converted-smtp-merak-mail-server
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)(?i)^([^ ]{1,512}) +E?SMTP MERAK ([^ ]+\.[^ ]+\.[^ ]+); *(.+) *$
+    product: Merak Mail Server
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Merak mail server - http://www.icewarp.com/merakmail/ (runs on 2000/NT/9x)"
+  - id: converted-smtp-atrium-software-mercur
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^MERCUR SMTP-Server \(v([^ ]+\.[^ ])0\.([^ ]+) ([^ ]+)\) for (.+) ready at (.+) *$
+    product: Atrium Software MERCUR
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Atrium's MERCUR SMTP server (http://www.atrium-software.com/pub/support_e.cfm)"
+  - id: converted-smtp-mercury-mail-transport-system
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) Mercury ([^ ]+\.[^ ]+) ESMTP server ready.$
+    product: Mercury Mail Transport System
+    version: $2
+    os: Novell NetWare
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Mercury NLM for Netware ( http://www.pmail.com/index.cfm )"
+  - id: converted-smtp-mercury-mail-transport-system-2
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^^([^ ]{1,512}) Mercury/32 v([^ ]+\.[^ ]+) (?:SMTP/)?ESMTP server ready.?$
+    product: Mercury Mail Transport System
+    version: $2
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Mercury/32 for Win9x/NT/2000 ( http://www.pmail.com/index.cfm )"
+  - id: converted-smtp-norton-antivirus-for-gateways
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) SMTP NAVIEG ([^ ]+\.[^ ]+\.[^ ]+); (.+)* http
+    product: Norton Antivirus for Gateways
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Norton Antivirus for Internet Email Gateways (becomes NAVGW in 2.1)"
+  - id: converted-smtp-netscape-messaging-server
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) ESMTP service \(Netscape Messaging Server ([^ ]+\.[^ ]+) Patch ([^ ]+)
+    product: Netscape Messaging Server
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Netscape Messaging Server - with patch number"
+  - id: converted-smtp-netscape-messaging-server-2
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) ESMTP server \(Netscape Messaging Server - Version ([\d.]+)\) ready (\w\w\w, \d+ \w\w\w \d\d\d\d [\d:]+ [-+]\d\d\d\d) *$
+    product: Netscape Messaging Server
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Netscape Messaging Server - w/o patch number"
+  - id: converted-smtp-lotus-domino
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) Lotus SMTP MTA Service Ready *$
+    product: Lotus Domino
+    version: "4"
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Lotus Notes 4 SMTP MTA"
+  - id: converted-smtp-ibm-lotus-domino
+    service: smtp
+    probe: greeting
+    part: banner
+    match: '(?m) ?(?:([^ ]{1,512}))? {0,8}ESMTP Service \(Lotus Domino Release (\d+\.[\w.]+(?: FP\d+)?(?: HF\d+)?)(?: \(Intl\))?\) ready at (.+) *$'
+    product: IBM Lotus Domino
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Lotus Domino SMTP MTA"
+  - id: converted-smtp-ibm-domino
+    service: smtp
+    probe: greeting
+    part: banner
+    match: '(?m)^ ?(?:([^ ]{1,512}))? {0,8}ESMTP Service \(IBM Domino Release (\d+\.[\w.]+(?: HF\d+)?)\) ready at (.+) *$'
+    product: IBM Domino
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "IBM Domino SMTP MTA"
+  - id: converted-smtp-lotus-domino-2
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) ESMTP Service \(Lotus Domino Build (V?[\w.]+)\) ready at (.+) *$
+    product: Lotus Domino
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Lotus Domino (some early build)"
+  - id: converted-smtp-lotus-domino-3
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^Lotus Notes ESMTP Server X[^ ]+\.[^ ]+ on (.+) ready at (.+)\. *$
+    product: Lotus Domino
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Lotus Notes 4.x with SMTP MTA add-on"
+  - id: converted-smtp-gordano-ntmail
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) NTMail \(v(\d+\.\d+\.\d+)/([^ ]+)\) ready for ESMTP transfer *$
+    product: Gordano NTMail
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "NTMail (http://www.gordano.com)"
+  - id: converted-smtp-gordano-ntmail-2
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) WindowsNT SMTP Server v([^ ]+\.[^ ]+\.[^ ]+)/([^ ]+)/SP ESMTP ready at (.+) *$
+    product: Gordano NTMail
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "NTMail - versions 3.x and earlier (it was called Internet Shopper's something or other)"
+  - id: converted-smtp-smtp-server-3
+    service: smtp
+    probe: greeting
+    part: banner
+    match: '(?m)^([^ ]{1,512})(?: UCX)? V\S+, OpenVMS V(\S+) (\S+) ready at'
+    product: SMTP server
+    os: HP OpenVMS $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Some unknown mail server on OpenVMS"
+  - id: converted-smtp-a-k-i-software-pmail-server
+    service: smtp
+    probe: greeting
+    part: banner
+    match: '(?m)^([^ ]{1,512}) E?SMTP PMailServer(?: \[Free Edition\])? ([\d\.]+); (\w\w\w, +\d+ \w\w\w \d\d\d\d [\d:]+)$'
+    product: A.K.I Software PMail Server
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "A.K.I PMail"
+  - id: converted-smtp-postfix
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) Postfix \(Postfix-([^ ]+)-([^ ]+)\) \(([^ ]+)\) *$
+    product: Postfix
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Postfix - version + build, followed by os"
+  - id: converted-smtp-postfix-2
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) ESMTP Postfix \(?([\d.]+)\)?$
+    product: Postfix
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Postfix - Std semantic versioning, w/ optional parens"
+  - id: converted-smtp-postfix-3
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) ESMTP Postfix \((?:Postfix-)?([\d.]+)-([^ ]+)\)$
+    product: Postfix
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Postfix - version + build"
+  - id: converted-smtp-postfix-4
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) +E?SMTP Postfix \(Ubuntu\)$
+    product: Postfix
+    os: Ubuntu Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Postfix - Ubuntu"
+  - id: converted-smtp-postfix-5
+    service: smtp
+    probe: greeting
+    part: banner
+    match: '(?m)^([^ ]{1,512})(?: ESMTP)? Hi, I''m a Mail-in-a-Box \(Ubuntu/Postfix; see https://mailinabox.email/\)$'
+    product: Postfix
+    os: Ubuntu Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Postfix - Ubuntu, Mail-in-a-Box package"
+  - id: converted-smtp-postfix-6
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) +E?SMTP Postfix \(Debian/GNU\)$
+    product: Postfix
+    os: Debian Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Postfix - Debian"
+  - id: converted-smtp-postfix-7
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) ESMTP.* Postfix *\(.+\) *$
+    product: Postfix
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Postfix - generic banner with amusing comments in parentheses"
+  - id: converted-smtp-postfix-8
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)(?i)^([^ ]{1,512}) {1,8}E?SMTP.* Postfix *$
+    product: Postfix
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Postfix - generic banner"
+  - id: converted-smtp-postfix-9
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^ {0,512}ESMTP Postfix$
+    product: Postfix
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Postfix - banner without hostname or version"
+  - id: converted-smtp-postfix-10
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)(?i)^([^ ]{1,512}) POSTFIX$
+    product: Postfix
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Postfix - generic w/o ESMTP"
+  - id: converted-smtp-post-office
+    service: smtp
+    probe: greeting
+    part: banner
+    match: '(?m)^([^ ]{1,512}) ESMTP server \([Pp]ost\.[Oo]ffice v([^ ]+\.[^ ]+)(?: release)? (.+) ID# ([^ ]+)\) ready (.+) *$'
+    product: Post.Office
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Post.Office"
+  - id: converted-smtp-raptor
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) Generic SMTP handler *$
+    product: raptor
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Raptor Firewall (low confidence)"
+  - id: converted-smtp-sap-smtp
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^(\S{1,512}) SAP (\S+) E?SMTP service ready$
+    product: SAP SMTP
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "SAP SMTP Server"
+  - id: converted-smtp-sendmail
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^Sendmail ESMTP ready$
+    product: Sendmail
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Sendmail - short banner w/o hostname, version, platform, or date."
+  - id: converted-smtp-sendmail-2
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) +ESMTP +Sendmail +([^ ]+) \(PHNE_([^ ]+)\) */ *(.+); *(.+) \(.+\)$
+    product: Sendmail
+    version: $2
+    os: HP-UX
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Sendmail - HP-UX with a PHNE (HP Networking patch) installed"
+  - id: converted-smtp-sendmail-3
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^(\S{1,512}) ESMTP Sendmail \S+ version ([\d\.]+) - Revision \S+ HP-UX([\d\.]+).*(\w\w\w, \d+ \w\w\w \d\d\d\d [\d:]+ \w\w\w)$
+    product: Sendmail
+    version: $2
+    os: HP-UX $3
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Sendmail - HP-UX"
+  - id: converted-smtp-sendmail-4
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) {1,8}ESMTP +Sendmail +([^ ]+)/UW([^ ]+) ready at *(.+) \(.+\) *$
+    product: Sendmail
+    version: $2
+    os: SCO UnixWare $3
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Sendmail - Unixware"
+  - id: converted-smtp-sendmail-5
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) ESMTP Sendmail AIX([^/]+)/UCB ([^;]+); (.+) \(.+\)$
+    product: Sendmail
+    version: $3
+    os: IBM AIX $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Sendmail - AIX (UCB variant)"
+  - id: converted-smtp-sendmail-6
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) Sendmail AIX([^/]+)/UCB ([^/]+)/([^ ]+) ready at (.+)$
+    product: Sendmail
+    version: $3
+    os: IBM AIX $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Sendmail - AIX (UCB/ready at variant)"
+  - id: converted-smtp-sendmail-7
+    service: smtp
+    probe: greeting
+    part: banner
+    match: '(?m)^([^ ]{1,512}) ESMTP Sendmail AIX([^/]+)/([^/]+)/([^;]+); (.+)(?: \(.+\))?$'
+    product: Sendmail
+    version: $3
+    os: IBM AIX $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Sendmail - AIX"
+  - id: converted-smtp-sendmail-8
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) ESMTP Sendmail ([^/]+)/([^/]+)/SuSE Linux ([^;]+); (.+)$
+    product: Sendmail
+    version: $2
+    os: SuSE Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Sendmail - SuSE Linux"
+  - id: converted-smtp-sendmail-9
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) ESMTP Sendmail ([^ ]+)\+Sun/([^ ]+); (.+)$
+    product: Sendmail
+    version: $2
+    os: Sun Solaris
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Sendmail - Solaris with date (no time offeset variant)"
+  - id: converted-smtp-sendmail-10
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) ESMTP Sendmail ([^ ]+)\+Sun/([^ ]+) ready at (.+) \(.+\)$
+    product: Sendmail
+    version: $2
+    os: Sun Solaris
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Sendmail - Solaris with date (ready variant)"
+  - id: converted-smtp-sendmail-11
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) ESMTP (?:Debian )?Sendmail ([^/]+)/([^/]+)/Debian ([^/]+); (.+) *$
+    product: Sendmail
+    version: $2
+    os: Debian Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Sendmail - Debian"
+  - id: converted-smtp-sendmail-12
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) ESMTP Sendmail ([^/]+)/([^/]+)/Debian-\d\+(?:wheezy|deb7u)\d; (.+);
+    product: Sendmail
+    version: $2
+    os: Debian Linux 7.0
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Sendmail - Debian 7.x (wheezy)"
+  - id: converted-smtp-sendmail-13
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) ESMTP Sendmail ([^/]+)/([^/]+)/Debian-\d\+deb8u\d; (.+);
+    product: Sendmail
+    version: $2
+    os: Debian Linux 8.0
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Sendmail - Debian 8.x (jessie)"
+  - id: converted-smtp-sendmail-14
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) ESMTP Sendmail ([^/]+)/([^/]+)/Debian-\d\+deb9u1; (.+);
+    product: Sendmail
+    version: $2
+    os: Debian Linux 9.1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Sendmail - Debian 9.1 (stretch)"
+  - id: converted-smtp-sendmail-15
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) ESMTP Sendmail ([^/]+)/([^/]+)/Debian-\d\+lenny\d; (.+);
+    product: Sendmail
+    version: $2
+    os: Debian Linux 5.0
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Sendmail - Debian 5.x (lenny)"
+  - id: converted-smtp-sendmail-16
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) ESMTP Sendmail ([^/]+)/([^/]+)/Debian-\d\+etch\d; (.+);
+    product: Sendmail
+    version: $2
+    os: Debian Linux 4.0
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Sendmail - Debian 4.x (etch)"
+  - id: converted-smtp-sendmail-17
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) ESMTP Sendmail ([^/]+)/([^/]+)/Debian-\dsarge\d; (.+);
+    product: Sendmail
+    version: $2
+    os: Debian Linux 3.1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Sendmail - Debian 3.1 (sarge)"
+  - id: converted-smtp-sendmail-18
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) ESMTP Sendmail ([^/]+)/([^/]+)/Debian-\d(?:\.\d)?(?:build\d)?;+ (.+);
+    product: Sendmail
+    version: $2
+    os: Debian Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Sendmail - Debian patch only"
+  - id: converted-smtp-sendmail-19
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) ESMTP Sendmail ([^/]+)/[^/]+/Debian-[\d.]+ubuntu[^ ]*; (.+);
+    product: Sendmail
+    version: $2
+    os: Ubuntu Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Sendmail - Ubuntu"
+  - id: converted-smtp-sendmail-20
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) (?:E?SMTP )?Sendmail SMI-([^/]+)/(SMI-SVR4) ready at (.+)$
+    product: Sendmail
+    version: $2
+    os: Sun Solaris
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Sendmail - Solaris (SMI variant)"
+  - id: converted-smtp-sendmail-21
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) ESMTP Sendmail ([^ ]+)/(linuxconf); (.+)$
+    product: Sendmail
+    version: $2
+    os: Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Sendmail - unknown platform (linuxconf variant)"
+  - id: converted-smtp-metainfo-sendmail
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) ESMTP MetaInfo Sendmail ([^ ]+) Build ([^ ]+) \(Berkeley ([^ ]+)\)/([^;]+); (.+)$
+    product: MetaInfo Sendmail
+    version: $4
+    os: Microsoft Windows NT
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Sendmail - MetaInfo"
+  - id: converted-smtp-sendmail-22
+    service: smtp
+    probe: greeting
+    part: banner
+    match: '(?m)^([^ ]{1,512}) +ESMTP .*Sendmail +([^/ ]+) */ *([^/ ]+); *((?:\w\w\w, \d+ \w\w\w \d\d\d\d [\d:]+ [-+]\d\d\d\d)?)(?: \(.+\))?$'
+    product: Sendmail
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Sendmail - optional timezone and timestamp, w/o OS"
+  - id: converted-smtp-sendmail-23
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) +ESMTP .*Sendmail +([^/ ]+) */ *([^/ ]+); *(\w\w\w, \d+ \w\w\w \d\d\d\d [\d:]+ \w+)\.?$
+    product: Sendmail
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Sendmail - with timezone and timestamp, w/o timezone offset or OS"
+  - id: converted-smtp-sendmail-24
+    service: smtp
+    probe: greeting
+    part: banner
+    match: '(?m)^([^ ]{1,512}) +ESMTP +Sendmail ([^ ]+) ready at *(\w\w\w, \d+ \w\w\w \d\d\d\d [\d:]+ [-+]\d\d\d\d)(?: \(.+\))$'
+    product: Sendmail
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Sendmail - with version and date (optional timezone), w/o config version"
+  - id: converted-smtp-sendmail-25
+    service: smtp
+    probe: greeting
+    part: banner
+    match: '(?m)^([^ ]{1,512}) +ESMTP +Sendmail ([^ /]+) - \([^\)]+\)/[^ ]+;? *(\w\w\w, \d+ \w\w\w \d\d\d\d [\d:]+ [-+]\d\d\d\d)(?: \(.+\)) *$'
+    product: Sendmail
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Sendmail - revision variant 1"
+  - id: converted-smtp-sendmail-26
+    service: smtp
+    probe: greeting
+    part: banner
+    match: '(?m)^([^ ]{1,512}) +ESMTP +Sendmail +(?:[^ ]+) +version +([^ ]+) +- +(?:[^;]+); *(\w\w\w, \d+ \w\w\w \d\d\d\d [\d:]+ [-+]\d\d\d\d)(?: \(.+\)) *$'
+    product: Sendmail
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Sendmail - revision variant 2"
+  - id: converted-smtp-sendmail-27
+    service: smtp
+    probe: greeting
+    part: banner
+    match: '(?m)(?i)^([^ ]{1,512}) {1,8}(?:ESMTP +)?Sendmail *(?: Ready.? ?)?(?:;|at)? ?((?:\w\w\w, \d+ \w\w\w \d\d\d\d [\d:]+ [-+]\d\d\d\d)?)(?: \(.+\))?$'
+    product: Sendmail
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Sendmail - with date, w/o version or platform, optional status string."
+  - id: converted-smtp-sendmail-28
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^\s?ESMTP Sendmail +([^/ ]+) */ *([^/ ]+); (\w\w\w, \d+ \w\w\w \d\d\d\d [\d:]+ [-+]\d\d\d\d)$
+    product: Sendmail
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Sendmail - with version and date, w/o hostname or platform (semicolon variant)"
+  - id: converted-smtp-sendmail-29
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) +ESMTP +Sendmail ([^ /]+) \([^\)]+\) *(.+) \(.+\)$
+    product: Sendmail
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Sendmail - unknown (date in version string variant)"
+  - id: converted-smtp-sendmail-30
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) Sendmail ([^;]+); ([^;\.]+)$
+    product: Sendmail
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Sendmail - unknown platform, variant 1"
+  - id: converted-smtp-sendmail-31
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^Sendmail ([^/]+)/([^/]+) ready on ([^ ]+)$
+    product: Sendmail
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Sendmail - basic with version and date"
+  - id: converted-smtp-sun-internet-mail-server
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) -- Server ESMTP \(Sun Internet Mail Server sims\.(\d\.[\w.]+)\)$
+    product: Sun Internet Mail Server
+    version: $2
+    os: Sun Solaris
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Sun Internet Mail Server"
+  - id: converted-smtp-ecelerity-mail-server
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^(?:2.0.0 )?([^ ]{1,512}) ESMTP ecelerity (\d\.[\d.]+) r\(([^)]+)\) (\w\w\w, \d+ \w\w\w \d\d\d\d [\d:]+ [-+]\d\d\d\d) *$
+    product: Ecelerity Mail Server
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Ecelerity"
+  - id: converted-smtp-seattle-labs-slmail
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)(?i)^([^ ]{1,512}) SMTP Server SLMail v?(\d\.[\d.]+) Ready ESMTP spoken here *$
+    product: Seattle Labs SLMail
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Seattle Labs SLMail server for Windows NT/2k (v2.7 runs on Win9x)"
+  - id: converted-smtp-symantec-mail-security-for-smtp
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) +ESMTP Symantec Mail Security$
+    product: Symantec Mail Security for SMTP
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Symantec Mail Security for SMTP"
+  - id: converted-smtp-symantec-messaging-gateway
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) ESMTP Symantec Messaging Gateway$
+    product: Symantec Messaging Gateway
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Symantec Mail Gateway"
+  - id: converted-smtp-sonicwall-email-security
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)(?i)^([^ ]{1,512}) ESMTP SonicWALL \(([\d.]+)\)$
+    product: SonicWall Email Security
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "SonicWall Email Security"
+  - id: converted-smtp-port25-powermta
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) \(PowerMTA\(TM\) v([\d.r]+)\) ESMTP service ready$
+    product: port25 PowerMTA
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "PowerMTA"
+  - id: converted-smtp-vircom-vopmail
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) +VOPmail ESMTP Receiver Version (\d\.[\d.]+) Ready$
+    product: Vircom VOPMail
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "VOPMail http://www.vircom.com/en/products/vopmail/vopmail.shtml"
+  - id: converted-smtp-paul-smith-computer-services-vpop3
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) VPOP3 E?SMTP Server (?:Ready|access not allowed!)$
+    product: Paul Smith Computer Services VPOP3
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'smtp_banners.xml, "VPOP3 Email server: http://www.pscs.co.uk/products/vpop3/index.html"'
+  - id: converted-smtp-mcafee-webshield
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) WebShield SMTP V([^ ]+\.[^ ]+) ([^ ]+)? ?Network Associates.*Ready at (.+) *$
+    product: McAfee WebShield
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "McAfee WebShield"
+  - id: converted-smtp-mcafee-webshield-2
+    service: smtp
+    probe: greeting
+    part: banner
+    match: '(?m)^([^ ]{1,512}) McAfee WebShield ASaP v([^ ]+\.[^ ]+\.[^ ]+): (.+) *$'
+    product: McAfee WebShield
+    version: $2
+    os: McAfee Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "McAfee Webshield ASaP (bundled hardware / software)"
+  - id: converted-smtp-mcafee-webshield-3
+    service: smtp
+    probe: greeting
+    part: banner
+    match: '(?m)^([^ ]{1,512}) McAfee VirusScreen ASaP v([^ ]+\.[^ ]+): (.+) *$'
+    product: McAfee WebShield
+    version: $2
+    os: McAfee Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "McAfee VirusScreen"
+  - id: converted-smtp-lyris-listmanager
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) ESMTP Lyris ListManager service ready$
+    product: Lyris ListManager
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Lyris ListManager"
+  - id: converted-smtp-winroute
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) ESMTP - WinRoute Pro ([^ ]+\.[^ ]+)$
+    product: WinRoute
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "WinRoute Pro, runs on 9x/NT/2k http://www.tinysoftware.com/winpro.php"
+  - id: converted-smtp-winroute-2
+    service: smtp
+    probe: greeting
+    part: banner
+    match: '(?m)^ESMTP - WinRoute Pro ([^ ]+\.[^ ]+) *(?: #\d)? ?.?((?:\w\w\w, \d+ \w\w\w \d\d\d\d [\d:]+ [-+]\d\d\d\d)?)$'
+    product: WinRoute
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "WinRoute Pro w/o hostname"
+  - id: converted-smtp-zmailer
+    service: smtp
+    probe: greeting
+    part: banner
+    match: '(?m)^([^ ]{1,512}) ZMailer Server (\d\.[\d.]+) #([^ ]+) ESMTP ready at (.+) *$'
+    product: ZMailer
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "ZMailer http://www.zmailer.org/technical.html"
+  - id: converted-smtp-zmailer-2
+    service: smtp
+    probe: greeting
+    part: banner
+    match: '(?m)^([^ ]{1,512}) ZMailer Server (\d\.[\d.]+) #([^ ]+) ESMTP\+IDENT ready at (.+) *$'
+    product: ZMailer
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "ZMailer server that supports IDENT"
+  - id: converted-smtp-kerio-esmtp
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) Kerio Connect (\d\.[\d.]+) (?:patch (\d) )?ESMTP ready$
+    product: Kerio ESMTP
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Kerio Connect ESMTP"
+  - id: converted-smtp-communigate-pro
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) ESMTP CommuniGate Pro (\d\.[\w.]+)(?:. It is you again :-\()?$
+    product: Communigate Pro
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Communigate Pro"
+  - id: converted-smtp-twisted-matrix-labs-esmtp
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^(\S{1,512}) NO UCE NO UBE NO RELAY PROBES ESMTP
+    product: Twisted Matrix Labs ESMTP
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Twisted SMTP server"
+  - id: converted-smtp-cellopoint-e-mail-firewall
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^Cellopoint E-mail Firewall v(\d\.[\d.]+) Build (\d+) ready$
+    product: Cellopoint E-mail Firewall
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Cellopoint E-mail Firewall"
+  - id: converted-smtp-ma-jian-esmtp
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^ESMTP on WinWebMail \[(\d\.[\d.]+)\] ready\.  http://www.winwebmail.com$
+    product: Ma Jian ESMTP
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Ma Jian WinWebMail"
+  - id: converted-smtp-tobit-software-esmtp
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) Service ready by David.fx \((\d+)\) ESMTP Server \(Tobit.Software, Germany\)$
+    product: Tobit Software ESMTP
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Tobit Software David"
+  - id: converted-smtp-perl
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)(?i)^(\S{1,512}) E?SMTP Perl
+    product: perl
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "Some simple PERL SMTP server"
+  - id: converted-smtp-openbsd-opensmtpd
+    service: smtp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) ESMTP OpenSMTPD$
+    product: OpenBSD OpenSMTPD
+    source:
+      kind: third-party
+      entry: Recog
+      detail: smtp_banners.xml, "OpenSMPTD"

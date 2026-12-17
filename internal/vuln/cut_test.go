@@ -116,7 +116,7 @@ func TestAKnownExploitedScopedMatchSurvivesBothLimits(t *testing.T) {
 		fmt.Sprintf("Vulnerabilities (%d matched: %d may apply to this service; %d client-side or needing a module)", crowdTotal, crowdUnscoped+1, crowdScoped+2),
 		"CVE-2099-50001 - 3.0 KNOWN EXPLOITED version match, not confirmed needs mod_rewrite",
 		fmt.Sprintf("and %d more, %d of them client-side or needing a module; none of them is known to be exploited.", crowdTotal-output.DefaultMaxVulnerabilities, crowdScoped),
-		fmt.Sprintf("The JSON lines and XML reports list %d of the %d;", DefaultLimit, crowdTotal),
+		fmt.Sprintf("The JSON lines, XML and HTML reports list %d of the %d;", DefaultLimit, crowdTotal),
 		fmt.Sprintf("Vulnerabilities: %d matched", crowdTotal),
 		fmt.Sprintf("%d known to be exploited", len(crowdExploited)),
 	} {

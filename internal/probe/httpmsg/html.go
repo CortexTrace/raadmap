@@ -36,8 +36,9 @@ const (
 )
 
 // Title returns the text of the page's first title element: character
-// references decoded, white space folded, made safe to print and bounded
-// to MaxTitleRunes. It returns "" when the body has no title. A title the
+// references decoded, white space folded and bounded to MaxTitleRunes,
+// every other character kept as the page holds it (safetext.Field), for
+// the output formats to escape. It returns "" when the body has no title. A title the
 // answer was cut off inside is returned as far as it arrived.
 func (a Answer) Title() string {
 	doc := stripComments(a.Body)
@@ -57,13 +58,13 @@ func (a Answer) Title() string {
 	if len(text) > maxElementBytes {
 		text = text[:maxElementBytes]
 	}
-	return safetext.Clean(html.UnescapeString(decodeText(text)), MaxTitleRunes)
+	return safetext.Field(html.UnescapeString(decodeText(text)), MaxTitleRunes)
 }
 
 // Generator returns the content of the page's generator meta element
 // (<meta name="generator" content="...">), which many content management
 // systems and tools that build sites use to name themselves and often
-// their version. It is cleaned and bounded like Title, and "" when absent.
+// their version. It is read and bounded like Title, and "" when absent.
 func (a Answer) Generator() string {
 	doc := stripComments(a.Body)
 	lower := asciiLower(doc)
@@ -76,7 +77,7 @@ func (a Answer) Generator() string {
 		tagStart := offset + start + len(metaOpen)
 		attrs, length := parseAttributes(doc[tagStart:])
 		if strings.EqualFold(strings.TrimSpace(attrs["name"]), generatorName) {
-			return safetext.Clean(html.UnescapeString(attrs["content"]), MaxGeneratorRunes)
+			return safetext.Field(html.UnescapeString(attrs["content"]), MaxGeneratorRunes)
 		}
 		offset = tagStart + length
 	}
@@ -149,8 +150,8 @@ func asciiLower(b []byte) []byte {
 
 // decodeText returns page text as UTF-8. Text that is not valid UTF-8 is
 // read as ISO 8859-1, the usual encoding of an older page; a wrong guess
-// costs accented letters, never safety, because the caller cleans the
-// result.
+// costs accented letters, never safety, because every output format
+// escapes what does not print.
 func decodeText(b []byte) string {
 	if utf8.Valid(b) {
 		return string(b)

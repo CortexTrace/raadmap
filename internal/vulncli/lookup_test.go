@@ -1,12 +1,15 @@
 package vulncli
 
 import (
+	"bytes"
 	"encoding/json"
 	"slices"
 	"strings"
 	"testing"
 
+	"github.com/cortextrace/raadmap/internal/colour"
 	"github.com/cortextrace/raadmap/internal/output"
+	"github.com/cortextrace/raadmap/internal/terminal"
 )
 
 // TestLookupVariants checks the other ways to ask and the answers that are
@@ -123,5 +126,25 @@ func TestHeadline(t *testing.T) {
 		if got := headline(c.v); got != c.want {
 			t.Errorf("headline = %q, want %q", got, c.want)
 		}
+	}
+}
+
+// TestAMatchIsColouredAsInTheScansReport writes a match's first line with
+// colour asked for: its identifier and severity are in the colour of the
+// severity band and its mark of a match known to be exploited in its own,
+// as the scan's report paints them, and with the colours taken out the
+// line is headline's, word for word.
+func TestAMatchIsColouredAsInTheScansReport(t *testing.T) {
+	var out bytes.Buffer
+	e := env{stdout: &out, colours: &terminal.Colours{Mode: colour.Always}}
+	v := output.Vulnerability{ID: "CVE-2099-0001", Severity: "critical", Score: 9.8, KnownExploited: true}
+	e.writeHeadline(v)
+	for _, want := range []string{"\x1b[1;35mCVE-2099-0001\x1b[0m", "\x1b[1;35mcritical 9.8\x1b[0m", "\x1b[1;7;31mknown exploited\x1b[0m"} {
+		if !strings.Contains(out.String(), want) {
+			t.Errorf("the line %q lacks %q", out.String(), want)
+		}
+	}
+	if got := colour.Strip(out.String()); got != headline(v)+"\n" {
+		t.Errorf("with its colours taken out the line is %q, want %q", got, headline(v))
 	}
 }

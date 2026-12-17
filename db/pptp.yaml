@@ -1,0 +1,47 @@
+# PPTP, the remote access protocol of many routers, firewalls and Windows
+# servers, named from the Start-Control-Connection-Reply to RaadMap's
+# Start-Control-Connection-Request. The entries read the "key=value" lines
+# package internal/probe/fields decodes from the reply (part: decoded).
+family: pptp
+fingerprints:
+  - id: pptp-start-control-reply
+    service: pptp
+    probe: pptp-start-control
+    part: decoded
+    match: '(?m)^pptp=start-control-reply$'
+    product: PPTP server
+    details:
+      - match: '(?m)^pptp_vendor=(.+)$'
+        text: vendor $1
+        on_part: true
+      - match: '(?m)^pptp_hostname=(.+)$'
+        text: host name $1
+        on_part: true
+      - match: '(?m)^pptp_firmware=([1-9][0-9]*)$'
+        text: firmware revision $1
+        on_part: true
+      - match: '(?m)^pptp_protocol_version=([0-9]+\.[0-9]+)$'
+        text: protocol $1
+        on_part: true
+      - match: '(?m)^pptp_result=(general-error|channel-exists|not-authorized|bad-protocol-version|0x[0-9a-f]+)$'
+        text: control connection refused ($1)
+        on_part: true
+    source:
+      kind: rfc
+      rfc: 2637
+      detail: 's2.2: a PAC answers a Start-Control-Connection-Request with a Start-Control-Connection-Reply, which states its protocol version, result, firmware revision, host name and vendor.'
+  - id: pptp-control-message
+    service: pptp
+    probe: pptp-start-control
+    part: decoded
+    match: '(?m)^pptp=control-message$'
+    product: PPTP server
+    generic: true
+    details:
+      - match: '(?m)^pptp_message_type=([0-9]+)$'
+        text: answered with control message type $1
+        on_part: true
+    source:
+      kind: rfc
+      rfc: 2637
+      detail: 's1.4: every PPTP control message carries the magic cookie 0x1A2B3C4D, which no other protocol sends at that place.'

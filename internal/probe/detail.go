@@ -149,7 +149,12 @@ func HTTPRedirect(path string) Probe {
 var httpRedirect = HTTPRedirect(rootPath)
 
 // detailProbes are the probes that run after identification.
-var detailProbes = []Probe{sshKexInit, httpOptions, httpRedirect}
+var detailProbes = []Probe{sshKexInit, httpOptions, httpRedirect, smbNTLM}
+
+// SMBNTLM returns the probe that opens an SMB session as far as the
+// server's NTLM challenge, which names the computer, its domain and the
+// release of Windows.
+func SMBNTLM() Probe { return smbNTLM }
 
 // maxRedirectPathBytes bounds the request target RaadMap is willing to
 // send on a server's say-so.

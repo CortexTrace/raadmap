@@ -1,0 +1,52 @@
+# EtherNet/IP devices, named from their identity object in the reply to
+# ListIdentity. The product name a device states is free text, so it is
+# reported beside the protocol rather than as the product, as the Modbus
+# entries do. The entries read the "key=value" lines package
+# internal/probe/fields decodes from the reply (part: decoded).
+family: enip
+fingerprints:
+  - id: enip-identity
+    service: enip
+    probe: enip-list-identity
+    part: decoded
+    match: '(?m)^enip_revision=([0-9]+\.[0-9]+)$'
+    product: EtherNet/IP device
+    version: $1
+    details:
+      - match: '(?m)^enip_product_name=(.+)$'
+        text: product $1
+        on_part: true
+      - match: '(?m)^enip_vendor_id=([0-9]+)$'
+        text: vendor ID $1
+        on_part: true
+      - match: '(?m)^enip_device_profile=(.+)$'
+        text: $1
+        on_part: true
+      - match: '(?m)^enip_product_code=([0-9]+)$'
+        text: product code $1
+        on_part: true
+      - match: '(?m)^enip_serial=(0x[0-9a-f]+)$'
+        text: serial $1
+        on_part: true
+      - match: '(?m)^enip_address=(.+)$'
+        text: states address $1
+        on_part: true
+    source:
+      kind: vendor-docs
+      url: https://www.odva.org/technology-standards/key-technologies/ethernet-ip/
+      detail: 'CIP Networks Library Volume 2, s2-4.2 and Table 2-4.4: the CIP Identity item of a ListIdentity reply carries the vendor ID, device type, product code, revision (the version reported), status, serial number and product name of the device.'
+  - id: enip-list-identity
+    service: enip
+    probe: enip-list-identity
+    part: decoded
+    match: '(?m)^enip=(list-identity|error)$'
+    product: EtherNet/IP device
+    generic: true
+    details:
+      - match: '(?m)^enip_status=(0x[0-9a-f]+)$'
+        text: refused with status $1
+        on_part: true
+    source:
+      kind: vendor-docs
+      url: https://www.odva.org/technology-standards/key-technologies/ethernet-ip/
+      detail: 'CIP Networks Library Volume 2, s2-3: a reply to ListIdentity (command 0x63) is an encapsulation header with the same command; a non-zero status reports a refusal.'

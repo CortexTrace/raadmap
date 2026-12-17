@@ -1,6 +1,6 @@
 # RaadMap output formats
 
-RaadMap writes a finished scan in four formats. All four are built from the
+RaadMap writes a finished scan in five formats. All five are built from the
 same data, so a fact that appears in one appears in the others unless this
 page says otherwise.
 
@@ -10,10 +10,12 @@ page says otherwise.
 | JSON lines | `jsonl` (`output.FormatJSONLines`) | A program will read the result; this is RaadMap's own, complete format |
 | XML document | `xml` (`output.FormatXML`) | A tool that already reads scan results as XML will read it |
 | Line form | `grep` (`output.FormatGrep`) | You want to search or cut the result with `grep`, `awk` or `cut` |
+| HTML report | `html` (`output.FormatHTML`) | A person will read the result in a browser, print it or hand it to someone else |
 
 The text report goes to standard output with no option. `-oN FILE`,
-`-oJ FILE`, `-oX FILE` and `-oG FILE` write the text report, the JSON
-lines, the XML and the line form to a file, `-oA BASE` writes all four,
+`-oJ FILE`, `-oX FILE`, `-oG FILE` and `-oH FILE` write the text report,
+the JSON lines, the XML, the line form and the HTML report to a file,
+`-oA BASE` writes all five,
 and `-` as the file name sends a format to standard output in place of the
 text report ([REFERENCE.md](REFERENCE.md), "Output"). This page describes
 what each format contains.
@@ -22,8 +24,10 @@ Every example on this page is the output of a run of the command shown in
 its report's heading. Nothing on the page is written by hand. The runs are
 made in the laboratory the test suite sets up (`internal/doclab`).
 
-The example of sections 2 to 5 is one run, which scans ten ports of this
-machine, `127.0.0.1`, and writes all four formats. It finds:
+The example of [sections 2 to 5](#2-the-text-report) is one run, which scans ten ports of this
+machine, `127.0.0.1`, and writes every format. [Sections 2 to 5](#2-the-text-report) show four
+of its files, and the HTML report it wrote is the example of [section 11](#11-the-html-report). It
+finds:
 
 - three **stand-in services** on the loopback address, which say what the
   real ones say: an SSH server that sends an exchange recorded from OpenSSH
@@ -37,8 +41,8 @@ machine, `127.0.0.1`, and writes all four formats. It finds:
   port is set to four (`--vuln-limit 4`) so that the example shows what a
   list looks like when it is cut.
 
-The example of section 6 is a local network discovery, in the same four
-formats. No real network answers the same way twice, so that run is made on
+The example of [section 6](#6-devices-on-the-local-network) is a local network discovery, shown in the same
+four formats. No real network answers the same way twice, so that run is made on
 a **scripted network**: the laboratory hands the command the networks this
 machine is attached to, the operating system's neighbour table and what
 each device answers, and the command does everything else as it does on a
@@ -46,11 +50,17 @@ real network. The addresses are reserved for documentation (RFC 5737), the
 hardware addresses come from the block reserved for it (RFC 7042), and the
 makers and names are invented.
 
+The example of [section 7](#7-udp-ports) is a scan of UDP ports, of the same ten port
+numbers. Two more stand-ins listen there for UDP: one that answers whatever
+it is sent (port 20023) and one that listens and never answers (port
+20027). The other eight UDP ports have nothing behind them.
+
 A test (`TestDocumentedExamplesAreRuns` in `cmd/raadmap`) runs the commands
 again and fails when this page shows anything else. Only the times a run
 measures are left out of that comparison: when it started and finished,
-how long it took, the latency, and the days the certificate has left. Those
-are the figures of the run the page was last written from.
+how long it took, the latency, the figures of the wait for a port worked
+out from it, and the days the certificate has left. Those are the figures
+of the run the page was last written from.
 
 **Scan only systems you own or are authorised in writing to test.**
 
@@ -62,8 +72,12 @@ Contents:
 4. [The XML document](#4-the-xml-document)
 5. [The line form](#5-the-line-form)
 6. [Devices on the local network](#6-devices-on-the-local-network)
-7. [Where each fact appears](#7-where-each-fact-appears)
-8. [For developers](#8-for-developers)
+7. [UDP ports](#7-udp-ports)
+8. [Packet scans: TCP flags, SCTP ports, IP protocols and routes](#8-packet-scans-tcp-flags-sctp-ports-ip-protocols-and-routes)
+9. [Adding to a file, and continuing a scan](#9-adding-to-a-file-and-continuing-a-scan)
+10. [Where each fact appears](#10-where-each-fact-appears)
+11. [The HTML report](#11-the-html-report)
+12. [For developers](#12-for-developers)
 
 ## 1. Text from a service is untrusted
 
@@ -108,6 +122,16 @@ one, whatever follows a backslash. The JSON lines need no such rule, since
 JSON has its own exact encoding (in which a backslash is also written
 twice); read them when you want a value exactly as it was sent.
 
+A field RaadMap reads out of an answer keeps the characters the service
+sent, so that the rule above is applied to them once, by the format: an
+SSH server's software and comment, a page's title and generator, a
+response header such as `Server`, a device's names, and a product and
+version filled from any of these. Only white space is changed before a
+format sees it: it is trimmed from both ends, and each run of space, tab,
+line feed, vertical tab, form feed or carriage return becomes one space, as
+HTML and HTTP read it. Such a field is also cut to a fixed length and then
+ends in `...`.
+
 Two fields are quoted earlier, by the scanner, from the raw bytes of an
 answer: `evidence` and `answers`. They keep printable ASCII, write a
 backslash as `\\`, CR, LF and tab as `\r`, `\n`, `\t`, and every other
@@ -128,11 +152,11 @@ more than 256 characters is cut and ends in `[...]`.
 <!-- run: raadmap -n -p 20020-20029 --vuln-limit 4 -oA scan 127.0.0.1 -->
 ```text
 RaadMap 0.1.0-dev scan report
-Started: 2026-12-16 23:39:56 AEDT
+Started: 2026-12-17 09:28:17 UTC
 Command: raadmap -n -p 20020-20029 --vuln-limit 4 -oA scan 127.0.0.1
 
 Scan report for 127.0.0.1
-Host is up (0.108 ms median latency).
+Host is up (0.147 ms median latency).
 Not shown: 7 closed tcp ports (refused)
 
 PORT       STATE  SERVICE   VERSION
@@ -140,49 +164,66 @@ PORT       STATE  SERVICE   VERSION
     Identifiers:        cpe:2.3:a:openbsd:openssh:9.6:p1:*:*:*:*:*:*,
                         cpe:2.3:o:canonical:ubuntu_linux:*:*:*:*:*:*:*:*
     SSH
-      Identification:   protocol 2.0, software OpenSSH_9.6p1, comment Ubuntu-3ubuntu13.20
+      Identification:   protocol 2.0, software OpenSSH_9.6p1, comment
+                        Ubuntu-3ubuntu13.20
       Distribution:     Ubuntu, package revision 3ubuntu13.20
       Key exchange:     sntrup761x25519-sha512@openssh.com, curve25519-sha256,
-                        curve25519-sha256@libssh.org, ecdh-sha2-nistp256, ecdh-sha2-nistp384,
-                        ecdh-sha2-nistp521, diffie-hellman-group-exchange-sha256,
-                        diffie-hellman-group16-sha512, diffie-hellman-group18-sha512,
-                        diffie-hellman-group14-sha256, ext-info-s, kex-strict-s-v00@openssh.com
+                        curve25519-sha256@libssh.org, ecdh-sha2-nistp256,
+                        ecdh-sha2-nistp384, ecdh-sha2-nistp521,
+                        diffie-hellman-group-exchange-sha256,
+                        diffie-hellman-group16-sha512,
+                        diffie-hellman-group18-sha512,
+                        diffie-hellman-group14-sha256, ext-info-s,
+                        kex-strict-s-v00@openssh.com
       Post-quantum:     sntrup761x25519-sha512@openssh.com
-      Host keys:        rsa-sha2-512, rsa-sha2-256, ecdsa-sha2-nistp256, ssh-ed25519
-      Ciphers:          chacha20-poly1305@openssh.com, aes128-ctr, aes192-ctr, aes256-ctr,
-                        aes128-gcm@openssh.com, aes256-gcm@openssh.com
+      Host keys:        rsa-sha2-512, rsa-sha2-256, ecdsa-sha2-nistp256,
+                        ssh-ed25519
+      Ciphers:          chacha20-poly1305@openssh.com, aes128-ctr, aes192-ctr,
+                        aes256-ctr, aes128-gcm@openssh.com,
+                        aes256-gcm@openssh.com
       MACs:             umac-64-etm@openssh.com, umac-128-etm@openssh.com,
-                        hmac-sha2-256-etm@openssh.com, hmac-sha2-512-etm@openssh.com,
-                        hmac-sha1-etm@openssh.com, umac-64@openssh.com, umac-128@openssh.com,
-                        hmac-sha2-256, hmac-sha2-512, hmac-sha1
+                        hmac-sha2-256-etm@openssh.com,
+                        hmac-sha2-512-etm@openssh.com,
+                        hmac-sha1-etm@openssh.com, umac-64@openssh.com,
+                        umac-128@openssh.com, hmac-sha2-256, hmac-sha2-512,
+                        hmac-sha1
       Compression:      none, zlib@openssh.com
-    Vulnerabilities (6 matched: 4 may apply to this service; 2 client-side or needing a module; 1
-    ruled out, known to be exploited)
-      CVE-2099-0101  critical  9.8  KNOWN EXPLOITED  likelihood 94.2%  version match, not confirmed
-          Published 2099-01-02. Invented example: sshd runs code for a remote client before it signs
-          in.
-      CVE-2099-0102  high      8.1  KNOWN EXPLOITED  likelihood 61.0%  version match, not confirmed
+    Vulnerabilities (6 matched: 4 may apply to this service; 2 client-side or
+    needing a module; 1 ruled out, known to be exploited)
+      CVE-2099-0101  critical  9.8  KNOWN EXPLOITED  likelihood 94.2%
+          version match, not confirmed
+          Published 2099-01-02. Invented example: sshd runs code for a remote
+          client before it signs in.
+      CVE-2099-0102  high      8.1  KNOWN EXPLOITED  likelihood 61.0%
+          version match, not confirmed
           Condition: applies only on Alpine, which this scan did not establish.
-          Published 2099-06-07. Invented example: sshd skips a check when it is built against one C
-          library.
-      CVE-2099-0104  medium    5.9  likelihood 1.2%  version match, not confirmed
-          Published 2099-02-03. Invented example: sshd accepts a weakened handshake.
-      Client-side: the published description of each names only client programs of the product and
-      none of its server, so it concerns the people who run those programs, not this service.
-      CVE-2099-0105  critical  9.9  likelihood 0.4%  version match, not confirmed  client-side
-          Published 2099-04-05. Invented example: scp trusts a file name that the other side sends.
-      and 2 more, 1 of them client-side or needing a module; none of them is known to be exploited.
-      The JSON lines and XML reports list 4 of the 6; scan with "--vuln-limit 0" for every one.
-      Ruled out: each entry below is known to be exploited, and its record is published under a
-      condition that was ruled out. It is not counted among the matches. Its Condition line says
-      what ruled it out, so that the ruling can be checked.
+          Published 2099-06-07. Invented example: sshd skips a check when it is
+          built against one C library.
+      CVE-2099-0104  medium    5.9  likelihood 1.2%
+          version match, not confirmed
+          Published 2099-02-03. Invented example: sshd accepts a weakened
+          handshake.
+      Client-side: the published description of each names only client programs
+      of the product and none of its server, so it concerns the people who run
+      those programs, not this service.
+      CVE-2099-0105  critical  9.9  likelihood 0.4%
+          version match, not confirmed  client-side
+          Published 2099-04-05. Invented example: scp trusts a file name that
+          the other side sends.
+      and 2 more, 1 of them client-side or needing a module; none of them is
+      known to be exploited. The JSON lines, XML and HTML reports list 4 of the
+      6; scan with "--vuln-limit 0" for every one.
+      Ruled out: each entry below is known to be exploited, and its record is
+      published under a condition that was ruled out. It is not counted among
+      the matches. Its Condition line says what ruled it out, so that the ruling
+      can be checked.
       CVE-2099-0103  high  7.5  KNOWN EXPLOITED  likelihood 87.0%
-          Condition: applies only on Windows; ruled out because the service on this port states
-          Ubuntu.
-          Published 2099-07-08. Invented example: sshd follows a crafted path on one operating
-          system.
-      A version match is a lead to check, not a finding: a distribution may have fixed the fault
-      without changing the version number.
+          Condition: applies only on Windows; ruled out because the service on
+          this port states Ubuntu.
+          Published 2099-07-08. Invented example: sshd follows a crafted path on
+          one operating system.
+      A version match is a lead to check, not a finding: a distribution may have
+      fixed the fault without changing the version number.
 20024/tcp  open   tls/http  Jenkins 2.479.3 (sign-in required)
     Front server:       nginx 1.27.5, in front of the application named above
     Identifiers:        cpe:2.3:a:jenkins:jenkins:2.479.3:*:*:*:*:*:*:*,
@@ -196,41 +237,50 @@ PORT       STATE  SERVICE   VERSION
       Headers:          Set-Cookie: JSESSIONID.408c3222 (HttpOnly)
                         X-Content-Type-Options: nosniff
     TLS
-      Protocol:         TLS 1.3, cipher suite TLS_AES_128_GCM_SHA256, application protocol http/1.1
+      Protocol:         TLS 1.3, cipher suite TLS_AES_128_GCM_SHA256,
+                        application protocol http/1.1
       Key exchange:     X25519MLKEM768 (post-quantum)
+      JARM:             40d40d40d00000000043d43d00043dabadbb43f9 [...]
       Subject:          CN=web.lab.test
       Issuer:           CN=web.lab.test (self-signed)
       Names:            web.lab.test
       Key:              ECDSA, 256 bits
-      Valid:            2026-01-01 to 2099-01-01 (expires in 26313 days)
-    Vulnerabilities (4 matched: 3 may apply to this service; 1 client-side or needing a module; 1
-    ruled out, known to be exploited)
+      Valid:            2026-01-01 to 2099-01-01 (expires in 26312 days)
+    Vulnerabilities (4 matched: 3 may apply to this service; 1 client-side or
+    needing a module; 1 ruled out, known to be exploited)
       CVE-2099-0302  critical  9.1  KNOWN EXPLOITED  likelihood 45.0%
           product match, version not compared  for Jenkins
-          Condition: the record names no release of the product, so the version was not compared.
-          Published 2099-08-10. Invented example: the installer leaves a set-up account switched on.
-      CVE-2099-0203  high      7.5  likelihood 3.1%  version match, not confirmed  for nginx
-          Published 2099-03-05. Invented example: the server reads a request line that is too long.
-      CVE-2099-0301  medium    6.5  likelihood 31.0%  version match, not confirmed  for Jenkins
-          Published 2099-03-04. Invented example: the sign-in page discloses part of the
-          configuration.
-      Needs a module: the published description of each places the fault in an optional module,
-      named on its line. It applies only where that module is loaded.
-      CVE-2099-0201  high      8.2  likelihood 2.0%  version match, not confirmed
-          needs ngx_http_mp4_module  for nginx
-          Published 2099-05-06. Invented example: ngx_http_mp4_module reads past the end of a
-          crafted file.
-      Ruled out: each entry below is known to be exploited, and its record is published under a
-      condition that was ruled out. It is not counted among the matches. Its Condition line says
-      what ruled it out, so that the ruling can be checked.
-      CVE-2099-0202  high  8.8  KNOWN EXPLOITED  likelihood 72.0%  needs ngx_http_dav_module
-          for nginx
-          Condition: applies only on Windows; ruled out because port 20022 of this address states
-          Ubuntu.
-          Published 2099-07-09. Invented example: ngx_http_dav_module follows a crafted path on one
-          operating system.
-      A version match is a lead to check, not a finding: a distribution may have fixed the fault
-      without changing the version number.
+          Condition: the record names no release of the product, so the version
+          was not compared.
+          Published 2099-08-10. Invented example: the installer leaves a set-up
+          account switched on.
+      CVE-2099-0203  high      7.5  likelihood 3.1%
+          version match, not confirmed  for nginx
+          Published 2099-03-05. Invented example: the server reads a request
+          line that is too long.
+      CVE-2099-0301  medium    6.5  likelihood 31.0%
+          version match, not confirmed  for Jenkins
+          Published 2099-03-04. Invented example: the sign-in page discloses
+          part of the configuration.
+      Needs a module: the published description of each places the fault in an
+      optional module, named on its line. It applies only where that module is
+      loaded.
+      CVE-2099-0201  high      8.2  likelihood 2.0%
+          version match, not confirmed  needs ngx_http_mp4_module  for nginx
+          Published 2099-05-06. Invented example: ngx_http_mp4_module reads past
+          the end of a crafted file.
+      Ruled out: each entry below is known to be exploited, and its record is
+      published under a condition that was ruled out. It is not counted among
+      the matches. Its Condition line says what ruled it out, so that the ruling
+      can be checked.
+      CVE-2099-0202  high  8.8  KNOWN EXPLOITED  likelihood 72.0%
+          needs ngx_http_dav_module  for nginx
+          Condition: applies only on Windows; ruled out because port 20022 of
+          this address states Ubuntu.
+          Published 2099-07-09. Invented example: ngx_http_dav_module follows a
+          crafted path on one operating system.
+      A version match is a lead to check, not a finding: a distribution may have
+      fixed the fault without changing the version number.
 20028/tcp  open   http      HTTP server
     HTTP
       Status:           200
@@ -239,8 +289,8 @@ PORT       STATE  SERVICE   VERSION
       Methods:          GET
     Not identified
       No specific fingerprint in RaadMap's database matched this service.
-      Answers are quoted as received and are untrusted; \r, \n, \t and \xNN stand for bytes, and \\
-      for a backslash.
+      Answers are quoted as received and are untrusted; \r, \n, \t and \xNN
+      stand for bytes, and \\ for a backslash.
         probe http-get:
           HTTP/1.1 200 OK\r\n
           Content-Type: text/html\r\n
@@ -257,8 +307,9 @@ PORT       STATE  SERVICE   VERSION
           <p>Another item for sale in the lab shop.</p>\n
           </body>\n
           </html>\n
-        probes http-get-version, http-get-api-health, http-get-api-version, http-get-api-v1-version,
-               http-get-vault-health, http-get-consul-version, http-get-v2:
+        probes http-get-version, http-get-api-health, http-get-api-version,
+               http-get-api-v1-version, http-get-vault-health,
+               http-get-consul-version, http-get-v2:
           HTTP/1.1 404 Not Found\r\n
           Content-Type: text/plain\r\n
           Content-Length: 11\r\n
@@ -271,37 +322,47 @@ PORT       STATE  SERVICE   VERSION
           Content-Length: 0\r\n
           Connection: close\r\n
           \r\n
-      To describe it to RaadMap's database (docs/DATABASE.md), add an entry to db/<family>.yaml
-      naming the probe, a pattern that matches its answer, the product and where the knowledge came
-      from; or record a copy you run yourself with the collector, tools/observe.
+      To describe it to RaadMap's database (docs/DATABASE.md), add an entry to
+      db/<family>.yaml naming the probe, a pattern that matches its answer, the
+      product and where the knowledge came from; or record a copy you run
+      yourself with the collector, tools/observe.
 
 Operating system: Ubuntu (as the host's services state it; not measured)
     Identifiers:        cpe:2.3:o:canonical:ubuntu_linux:*:*:*:*:*:*:*:*
 
-RaadMap done: 1 address scanned (1 up), 10 ports each: 3 open, 7 closed, 0 filtered.
-Services: 3 open ports listed; 2 identified, 2 of them with a version; 1 not identified.
-Vulnerabilities: 10 matched (7 may apply to the services found; 3 client-side or needing a module),
-3 known to be exploited; 10 not confirmed by a test; 2 ruled out, known to be exploited.
-Note: Listed all the same: 2 match(es) known to be exploited, each published under a condition the
-       scan did not establish; the "Condition" line under each says which.
-Note: The report leaves out 1 record(s): each is published for one edition or build of a product or
-       only together with another product, which the scan did not establish, or names no release.
-       None of them is known to be exploited: one that is would be listed with its condition.
-Note: The scan ruled out 3 record(s): each is published only for an operating system of another
-       family than the address's own services state; 2 of them known to be exploited, each listed
-       under its port after "Ruled out:" with the condition and what ruled it out, and counted with
-       no match.
-Note: More than 4 vulnerabilities matched on 1 port(s), so 2 match(es) are not listed in the
-       readable report, the JSON lines or the XML, 1 of them client-side or needing a module. Every
-       match known to be exploited is listed, then the highest scores. Scan with --vuln-limit N for
-       a longer list, or --vuln-limit 0 for every match.
-Note: This product uses the NVD API but is not endorsed or certified by the NVD.
-Note: Known-exploited status comes from the CISA Known Exploited Vulnerabilities catalogue (CC0
-       1.0); its use does not imply endorsement by CISA or DHS.
-Note: Exploitation likelihood is the EPSS score (https://www.first.org/epss), maintained by the
-       EPSS Special Interest Group at FIRST with scores generated by Empirical Security.
-Finished: 2026-12-16 23:40:00 AEDT
-Elapsed: 4.107s
+RaadMap done: 1 address scanned (1 up), 10 ports each: 3 open, 7 closed, 0
+              filtered.
+Services: 3 open ports listed; 2 identified, 2 of them with a version; 1 not
+          identified.
+Vulnerabilities: 10 matched (7 may apply to the services found; 3 client-side or
+                 needing a module), 3 known to be exploited; 10 not confirmed by
+                 a test; 2 ruled out, known to be exploited.
+Note: Listed all the same: 2 match(es) known to be exploited, each published
+       under a condition the scan did not establish; the "Condition" line under
+       each says which.
+Note: The report leaves out 1 record(s): each is published for one edition or
+       build of a product or only together with another product, which the scan
+       did not establish, or names no release. None of them is known to be
+       exploited: one that is would be listed with its condition.
+Note: The scan ruled out 3 record(s): each is published only for an operating
+       system of another family than the address's own services state; 2 of them
+       known to be exploited, each listed under its port after "Ruled out:" with
+       the condition and what ruled it out, and counted with no match.
+Note: More than 4 vulnerabilities matched on 1 port(s), so 2 match(es) are not
+       listed in the readable report, the JSON lines, the XML or the HTML
+       report, 1 of them client-side or needing a module. Every match known to
+       be exploited is listed, then the highest scores. Scan with --vuln-limit N
+       for a longer list, or --vuln-limit 0 for every match.
+Note: This product uses the NVD API but is not endorsed or certified by the
+       NVD.
+Note: Known-exploited status comes from the CISA Known Exploited
+       Vulnerabilities catalogue (CC0 1.0); its use does not imply endorsement
+       by CISA or DHS.
+Note: Exploitation likelihood is the EPSS score (https://www.first.org/epss),
+       maintained by the EPSS Special Interest Group at FIRST with scores
+       generated by Empirical Security.
+Finished: 2026-12-17 09:28:21 UTC
+Elapsed: 4.207s
 ```
 <!-- /run -->
 
@@ -315,13 +376,15 @@ gave and the address in brackets, or the address alone. Then:
 
 | Line | Meaning |
 |---|---|
-| `Host is up (0.143 ms median latency).` | The address answered: a connection attempt, whether a port accepted it or refused it, or local network discovery (section 6). The latency is the median time an answer took, and is left out when nothing that can be timed answered |
-| `Host did not answer: ...` | No port accepted or refused a connection, and the address answered no other way. The address may be down, or something may be dropping the connections. A second sentence says so when this system still held the device's hardware address from before the scan |
+| `Host is up (0.143 ms median latency).` | The address answered: a connection attempt, whether a port accepted it or refused it, or local network discovery ([section 6](#6-devices-on-the-local-network)). The latency is the median time an answer took, and is left out when nothing that can be timed answered |
+| `Host did not answer: ...` | No port of the scan drew an answer from the address (by connection, a port accepted or refused nothing; after a half-open scan, no port answered a SYN; after another scan of packets, no port answered its probe), and the address answered no other way. The address may be down, or something may be dropping what was sent. A second sentence says so when this system still held the device's hardware address from before the scan. A run with `-Pn` never prints this line |
+| `Host is up because -Pn said so: ...` | Host discovery was skipped (`-Pn`), so every address was scanned as up, and this one answered nothing: the line says how many ports were tried without an answer. The address is counted up, as the operator said, never as down |
 | `Reverse names:` | The names the address resolves back to. The examples were run with `-n`, which skips that lookup, so they have no such line |
-| `Hardware address:`, `Found by:`, `Device names:`, `Device:`, `Services announced:`, `Workgroup:` | What local network discovery learned of the device at the address; section 6 explains each line |
+| `Hardware address:`, `Found by:`, `Device names:`, `Device:`, `Services announced:`, `Workgroup:` | What local network discovery learned of the device at the address; [section 6](#6-devices-on-the-local-network) explains each line |
 | `Not shown: 7 closed tcp ports (refused)` | How many ports the table leaves out, by state, with the reason they are in that state. When every scanned port is in one state the line reads `All 100 scanned tcp ports are closed (refused).` |
 | `Not tested: 40 tcp ports (...)` | Ports of the scan that were never tried on this address, because the scan skipped the address or stopped before it reached them. They are not closed and not filtered: nothing is known about them. The line is absent when every port was tried |
 | `Operating system:` | The operating systems the address's services state, most often stated first. It is what the services say, not a measurement. The `Identifiers` line under it gives the product identifiers (CPE 2.3) for them |
+| `Likely honeypot:` | Present only when the address shows enough signs of being a honeypot, a decoy that imitates services to watch who probes it: the confidence (`low`, `medium` or `high`), the score, the honeypot programs whose defaults it showed, and then one line for each sign, strongest first. It is an assessment from the signs listed, never a finding of fact; [docs/HONEYPOTS.md](HONEYPOTS.md) says how the signs are weighed and why a real host is not reported |
 
 **The table** has one row per listed port, lowest first:
 
@@ -364,15 +427,15 @@ kinds:
 
 - A **caveat** says what can have left the results incomplete, and comes
   first. Today there are three, all about the operating system's neighbour
-  table, which local network discovery reads (section 6): rows of it could
+  table, which local network discovery reads ([section 6](#6-devices-on-the-local-network)): rows of it could
   not be read and were passed over, a sweep could not read it at all, or
   the search for IPv6 devices could not. Each way a device may have been
-  missed, and the note says so. The example of section 6 closes with one.
+  missed, and the note says so. The example of [section 6](#6-devices-on-the-local-network) closes with one.
 
   A caveat is part of the result, so the JSON lines and the XML document
-  carry it too, as an entry of the run (sections 3 and 4): someone who is
+  carry it too, as an entry of the run ([sections 3 and 4](#3-json-lines)): someone who is
   handed only a file still learns of it. The line form does not carry it
-  (section 5).
+  ([section 5](#5-the-line-form)).
 - The other notes explain the results, and are in the text report alone.
   The other formats do not carry them, but every count such a note gives is
   in them: the example's `Note: The report leaves out 1 record(s)` and
@@ -380,7 +443,7 @@ kinds:
   `services state; 2 of them known to be exploited`, are `conditional`,
   `ruled_out_total` and `ruled_out_known_exploited` on each port in the
   JSON lines and the XML, and the XML gives their sums over the scan as
-  well ([section 7](#7-where-each-fact-appears)). The command line uses
+  well ([section 10](#10-where-each-fact-appears)). The command line uses
   these notes for vulnerability matching. With no index there is one, which
   says that vulnerabilities were not matched and how to build an index.
   With an index, a note is written for each of these that applies
@@ -433,6 +496,7 @@ fact. Values line up in one column and long values wrap under themselves.
 | `TLS` | The TLS session and the server's certificate |
 | `Protocol` | The negotiated protocol version, cipher suite and application protocol |
 | `Key exchange` (under `TLS`) | The negotiated group and whether it is post-quantum |
+| `JARM` | The server's JARM fingerprint: 62 characters that sum up how it answered ten different TLS client hellos. Servers built from the same TLS software and settings give the same value, so it groups them and can name the software. Absent when the server answered none of the ten |
 | `Subject`, `Issuer`, `Names` | The certificate's subject, its issuer (marked `self-signed` when it signed itself) and its alternative names |
 | `Key` | The certificate key's type and size |
 | `Valid` | The validity period, with the days left at the time of the scan, or `EXPIRED` |
@@ -444,8 +508,9 @@ fact. Values line up in one column and long values wrap under themselves.
 | `and N more ...` | Under `Vulnerabilities`: the list does not show every match. The line says how many are not shown, how many of those are client-side or need a module, that none of them is known to be exploited, and where the rest can be read |
 | `Other scope` | Under `Vulnerabilities`: the entries below this line carry a scope this version of RaadMap does not explain; each line names it after `scope` |
 | `Not identified` | The block for a service nothing specific matched; see below |
-| `Note:` | Under a port, a note that says identification stopped: the time allowed for one port ran out, so a missing service or version may be the limit's doing and not the service's. The example has no such note |
-| `Reason` | Why the port is in its state: `connected`, `refused`, `no-answer` or `unreachable`. The standard report prints it only where it says more than the state does, which is a filtered port the network reported `unreachable`; the full report prints it for every port. When the table has a `REASON` column (see the options below) the line is left out |
+| `Registered for:` | In that block, the service the port number is registered for, in quotation marks and marked as a guess from the number |
+| `Note:` | Under a port, a note that says identification was held back: the time allowed for one port ran out, so a missing service or version may be the limit's doing and not the service's; or the port is one industrial controllers or raw printers use and only its own protocol was asked (`--probe-fragile-ports`). The example has neither |
+| `Reason` | Why the port is in its state: `connected`, `refused`, `no-answer` or `unreachable`, and after a half-open scan (`-sS`) `syn-ack` or `reset` in place of the first two. The standard report prints it only where it says more than the state does, which is a filtered port the network reported `unreachable`; the full report prints it for every port. When the table has a `REASON` column (see the options below) the line is left out |
 | `Fingerprint` | The database entry that matched (full detail only) |
 | `Evidence` | The answer the identification came from, quoted (full detail only) |
 
@@ -454,7 +519,8 @@ the list below it shows it or not. When every match may apply to the
 service itself, the brackets hold that one number, followed by the words
 may apply; otherwise they hold the number matched and how it divides, as
 both headings of the example do. The list is in one order, the same in the
-readable report, the JSON lines, the XML and `raadmap vuln lookup`:
+readable report, the JSON lines, the XML, the HTML report and `raadmap vuln
+lookup`:
 
 1. every match **known to be exploited**, whatever else is true of it;
 2. the matches that may apply to the service itself;
@@ -568,11 +634,12 @@ says so each time:
 - the line under a shortened list says how many are not shown, how many of
   those are client-side or need a module, that none of them is known to be
   exploited, and where to read them: `and 2 more, 1 of them client-side or
-  needing a module; none of them is known to be exploited. The JSON lines
-  and XML reports list 4 of the 6; scan with "--vuln-limit 0" for every
+  needing a module; none of them is known to be exploited. The JSON lines,
+  XML and HTML reports list 4 of the 6; scan with "--vuln-limit 0" for every
   one.`;
 - a closing `Note:` gives the total the limit for one port left out of the
-  readable report, the JSON lines and the XML, and names the option.
+  readable report, the JSON lines, the XML and the HTML report, and names
+  the option.
 
 The JSON lines and the XML carry `vulnerabilities_matched` on the port for
 the same purpose: more matched than there are entries means the list was
@@ -588,7 +655,68 @@ describe it to the fingerprint database: [DATABASE.md](DATABASE.md) explains
 the entry (the probe named in the block, a pattern that matches the quoted
 answer, the product, and where the knowledge came from) and the collector
 that records a service you run yourself. When the port number is registered
-for a service the block says so and marks it as a guess.
+for a service the block names it on a `Registered for:` line and marks it as
+a guess.
+
+### Colour on a terminal
+
+On a terminal the report is coloured, each area in a colour of its own. In a
+pipe and in a file it is plain, and a file named with `-oN` or `-oA` is
+never coloured. `--color auto|always|never` (also spelt `--colour`), the
+`NO_COLOR` environment variable and `TERM=dumb` decide otherwise;
+[REFERENCE.md](REFERENCE.md#output) gives the rule for each.
+
+| Area | Colour |
+|---|---|
+| The line that opens the report, and `Scan report for` | Bold |
+| The name or address after `Scan report for`, and the address of each row of the table of devices | Bold cyan |
+| A state: `open` | Green |
+| A state: `closed` | Red |
+| A state: `filtered` and `open\|filtered` | Yellow |
+| The name of a service, in the `SERVICE` column. A service that was not identified, shown as `unknown` or as a guess that ends in `?`, is plain | Bold |
+| A version, a reason, a value and every sentence | The terminal's own colour |
+| A label (`Identifiers:`, `Key exchange:`, `Not shown:`, `Command:`), the name of a section (`SSH`, `HTTP`, `TLS`, `Vulnerabilities`, `Not identified`) and the headings of a table | Blue |
+| A vulnerability's identifier and severity: `critical` | Bold magenta |
+| `high` | Red |
+| `medium` | Yellow |
+| `low` | Blue |
+| The mark `KNOWN EXPLOITED` | Bold red, in reverse video |
+| The label of a note or of a caveat: `Note:`, `Unfinished:` | Yellow |
+| The closing summary: the lines that begin `RaadMap done:`, `Services:` and `Vulnerabilities:` | Bold |
+
+On standard error the label `Note:` is yellow and an error, the line that
+begins `raadmap:`, is red. The `vuln` and `vendor` commands and `--iflist`
+colour their errors red and their labels blue by the same rules.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/vulnerabilities-dark.png">
+  <img src="images/vulnerabilities-light.png" width="706" alt="The vulnerabilities section of a report in a terminal. Under a blue heading that counts the matches, each entry gives an identifier and a severity in the colour of the severity: critical in bold magenta, high in red, medium in yellow and low in blue. Three entries carry the mark KNOWN EXPLOITED in white on red, and blue labels open the lines that state a condition.">
+</picture>
+
+The picture is a real run in the documentation's laboratory, as is each of
+those on the [front page](../README.md#the-report); `tools/screenshots/make.sh`
+makes them again, each in a dark and a light theme ([images](images)).
+
+Three rules hold whatever the colours:
+
+- **Colour changes no word.** The report with its colours taken out is the
+  plain report, character for character: every state, severity and mark is
+  a word, so the report reads the same on a terminal with no colour, in a
+  file, through a screen reader and to a reader who does not tell red from
+  green. A test compares the two.
+- **Only RaadMap's own writer adds a colour.** A value is sanitised and the
+  line is checked, as [section 1](#1-text-from-a-service-is-untrusted)
+  describes, and the writer paints after that. An escape sequence a
+  service sent, the very ones RaadMap uses among them, is therefore shown
+  written out (`\x1b[31m`) and colours nothing. A test feeds such answers
+  to the report and finds no escape sequence in it but RaadMap's own.
+- **The colours are your terminal's.** RaadMap uses eight of the sixteen
+  colours a terminal's theme defines, with bold and reverse video, so a
+  light theme and a dark one each show the shades made for it. A pale
+  shade can be hard to read as running text, yellow on a light background
+  most of all, so no sentence is coloured: a colour goes on a label, a
+  state, a name or a mark, and the sentence after it stays in the
+  terminal's own colour.
 
 ### Levels of detail
 
@@ -608,27 +736,30 @@ Three further options are independent of the level:
 
 | Option | In code | Effect |
 |---|---|---|
-| Reasons | `TextOptions.Reasons` | Adds a `REASON` column after `STATE`, saying why each port is in its state, and says what shows that an address is up: `Host is up: a port accepted a connection` or `a port refused a connection` or, when no port of the scan answered and local network discovery found the device, `it answered address resolution`, `it answered an echo request`, `it answered a datagram` or `it answered a multicast query` |
+| Reasons | `TextOptions.Reasons` | Adds a `REASON` column after `STATE`, saying why each port is in its state, and says what shows that an address is up: `Host is up: a port accepted a connection` or `a port refused a connection` (after a half-open scan, `a port answered a SYN with a SYN-ACK` or `a port answered a SYN with a reset`) or, when no port of the scan answered, what the address answered host discovery with (`a port answered an ACK with a reset`, `it answered a timestamp request`, and so on for each `found_by`) or, when local network discovery found the device, `it answered address resolution`, `it answered an echo request`, `it answered a datagram` or `it answered a multicast query` |
 | Addresses that did not answer | `TextOptions.MaxSilentHosts` | How many such addresses are still listed one by one: ten by default, every one in the full report or with a negative number |
-| Width | `TextOptions.Width` | The column long values wrap at, 100 by default |
+| Width | `TextOptions.Width` | The column long values wrap at, 80 by default: the width of a standard terminal, so the report fits a terminal window left at its usual size and a page that shows it |
 
 With `--reason` the table of the example begins:
 
 <!-- run from "PORT ", to "20022/tcp": raadmap -n -p 20020-20029 --vuln-limit 4 --reason 127.0.0.1 -->
 ```text
 PORT       STATE  REASON     SERVICE   VERSION
-20022/tcp  open   connected  ssh       OpenSSH 9.6p1 Ubuntu 3ubuntu13.20 (protocol 2.0)
+20022/tcp  open   connected  ssh       OpenSSH 9.6p1 Ubuntu 3ubuntu13.20
 ```
 <!-- /run -->
 
-A table row is never broken.
+The columns of a row are never broken but the last. A version wider than
+the report continues on further lines, each starting under the `VERSION`
+column, so the columns before it still line up from row to row.
 
 ## 3. JSON lines
 
-One JSON object per line: first every port, then every host, then every
-caveat of the run. A port's line has no `record` key; a host's line begins
-with `"record":"host"` and a caveat's with `"record":"caveat"`. Most runs
-have no caveat, and their last line is a host's. The file is UTF-8, and
+One JSON object per line: first the line that opens the run, then every
+port, then every host, then every caveat of the run. The opening line
+begins with `"record":"run"`; a port's line has no `record` key; a host's
+line begins with `"record":"host"` and a caveat's with `"record":"caveat"`.
+Most runs have no caveat, and their last line is a host's. The file is UTF-8, and
 each line stands alone, so the result can be read as it is written and cut
 with line tools. A reader should pass over a line whose `record` it does
 not know: a later version may add a kind of line. There is no line for the
@@ -638,12 +769,35 @@ that figure over the port lines.
 
 <!-- run file scan.jsonl: raadmap -n -p 20020-20029 --vuln-limit 4 -oA scan 127.0.0.1 -->
 ```json
+{"record":"run","scanner":"raadmap","layout":1,"version":"0.1.0-dev","args":["raadmap","-n","-p","20020-20029","--vuln-limit","4","-oA","scan","127.0.0.1"],"started":"2026-12-17T09:28:17Z","plan":"24c0b8aa6822c24ba5a996c1cc9fdda1"}
 {"host":"127.0.0.1","ip":"127.0.0.1","port":20022,"protocol":"tcp","state":"open","service":"ssh","product":"OpenSSH","version":"9.6p1","os":"Ubuntu","fingerprint_id":"openssh-ubuntu-banner","evidence":{"label":"service response (untrusted, quoted as received)","probe":"greeting","data":"SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.20\\r\\n","truncated":false},"reason":"connected","info":"Ubuntu-3ubuntu13.20; protocol 2.0","ssh":{"protocol":"2.0","software":"OpenSSH_9.6p1","comment":"Ubuntu-3ubuntu13.20","distribution":"Ubuntu","package_revision":"3ubuntu13.20","key_exchange":["sntrup761x25519-sha512@openssh.com","curve25519-sha256","curve25519-sha256@libssh.org","ecdh-sha2-nistp256","ecdh-sha2-nistp384","ecdh-sha2-nistp521","diffie-hellman-group-exchange-sha256","diffie-hellman-group16-sha512","diffie-hellman-group18-sha512","diffie-hellman-group14-sha256","ext-info-s","kex-strict-s-v00@openssh.com"],"host_keys":["rsa-sha2-512","rsa-sha2-256","ecdsa-sha2-nistp256","ssh-ed25519"],"ciphers":["chacha20-poly1305@openssh.com","aes128-ctr","aes192-ctr","aes256-ctr","aes128-gcm@openssh.com","aes256-gcm@openssh.com"],"macs":["umac-64-etm@openssh.com","umac-128-etm@openssh.com","hmac-sha2-256-etm@openssh.com","hmac-sha2-512-etm@openssh.com","hmac-sha1-etm@openssh.com","umac-64@openssh.com","umac-128@openssh.com","hmac-sha2-256","hmac-sha2-512","hmac-sha1"],"compression":["none","zlib@openssh.com"]},"cpe":["cpe:2.3:a:openbsd:openssh:9.6:p1:*:*:*:*:*:*","cpe:2.3:o:canonical:ubuntu_linux:*:*:*:*:*:*:*:*"],"vulnerabilities":[{"id":"CVE-2099-0101","severity":"critical","score":9.8,"known_exploited":true,"likelihood":0.942,"match":"version","confirmed":false,"published":"2099-01-02","summary":"Invented example: sshd runs code for a remote client before it signs in."},{"id":"CVE-2099-0102","severity":"high","score":8.1,"known_exploited":true,"likelihood":0.61,"match":"version","confirmed":false,"published":"2099-06-07","summary":"Invented example: sshd skips a check when it is built against one C library.","condition":"applies only on Alpine, which this scan did not establish"},{"id":"CVE-2099-0104","severity":"medium","score":5.9,"likelihood":0.0123,"match":"version","confirmed":false,"published":"2099-02-03","summary":"Invented example: sshd accepts a weakened handshake."},{"id":"CVE-2099-0105","severity":"critical","score":9.9,"likelihood":0.004,"match":"version","confirmed":false,"published":"2099-04-05","summary":"Invented example: scp trusts a file name that the other side sends.","scope":"client"}],"vulnerabilities_matched":6,"vulnerabilities_scoped":2,"ruled_out":[{"id":"CVE-2099-0103","severity":"high","score":7.5,"known_exploited":true,"likelihood":0.87,"published":"2099-07-08","summary":"Invented example: sshd follows a crafted path on one operating system.","condition":"applies only on Windows","ruled_out_by":"the service on this port states Ubuntu"}],"ruled_out_total":2,"ruled_out_known_exploited":1}
-{"host":"127.0.0.1","ip":"127.0.0.1","port":20024,"protocol":"tcp","state":"open","service":"http","product":"Jenkins","version":"2.479.3","tls":{"version":"TLS 1.3","cipher_suite":"TLS_AES_128_GCM_SHA256","key_exchange":"X25519MLKEM768","alpn":"http/1.1","certificate":{"subject":"CN=web.lab.test","issuer":"CN=web.lab.test","dns_names":["web.lab.test"],"key_type":"ECDSA","key_bits":256,"not_before":"2026-01-01T00:00:00Z","not_after":"2099-01-01T00:00:00Z","expired":false,"self_signed":true}},"fingerprint_id":"jenkins-version-header","via":{"product":"nginx","version":"1.27.5","fingerprint_id":"nginx-server-header"},"evidence":{"label":"service response (untrusted, quoted as received)","probe":"http-get","over_tls":true,"data":"HTTP/1.1 403 Forbidden\\r\\nServer: nginx/1.27.5\\r\\nX-Content-Type-Options: nosniff\\r\\nSet-Cookie: JSESSIONID.408c3222=node0labexamplesession0000000000.node0; Path=/; HttpOnly\\r\\nExpires: Thu, 01 Jan 1970 00:00:00 GMT\\r\\nContent-Type: text/html;charset=utf-8\\r\\nX-Hudson","truncated":true},"reason":"connected","info":"sign-in required","http":{"status":403,"server":"nginx/1.27.5","content_type":"text/html;charset=utf-8","methods":["GET"],"headers":{"Set-Cookie":"JSESSIONID.408c3222 (HttpOnly)","X-Content-Type-Options":"nosniff"}},"cpe":["cpe:2.3:a:jenkins:jenkins:2.479.3:*:*:*:*:*:*:*","cpe:2.3:a:f5:nginx:1.27.5:*:*:*:*:*:*:*","cpe:2.3:a:f5:nginx_open_source:1.27.5:*:*:*:*:*:*:*"],"vulnerabilities":[{"id":"CVE-2099-0302","severity":"critical","score":9.1,"known_exploited":true,"likelihood":0.45,"match":"product","confirmed":false,"published":"2099-08-10","summary":"Invented example: the installer leaves a set-up account switched on.","product":"Jenkins","condition":"the record names no release of the product, so the version was not compared"},{"id":"CVE-2099-0203","severity":"high","score":7.5,"likelihood":0.031,"match":"version","confirmed":false,"published":"2099-03-05","summary":"Invented example: the server reads a request line that is too long.","product":"nginx"},{"id":"CVE-2099-0301","severity":"medium","score":6.5,"likelihood":0.31,"match":"version","confirmed":false,"published":"2099-03-04","summary":"Invented example: the sign-in page discloses part of the configuration.","product":"Jenkins"},{"id":"CVE-2099-0201","severity":"high","score":8.2,"likelihood":0.02,"match":"version","confirmed":false,"published":"2099-05-06","summary":"Invented example: ngx_http_mp4_module reads past the end of a crafted file.","product":"nginx","scope":"module:ngx_http_mp4_module"}],"vulnerabilities_matched":4,"vulnerabilities_scoped":1,"conditional":1,"ruled_out":[{"id":"CVE-2099-0202","severity":"high","score":8.8,"known_exploited":true,"likelihood":0.72,"published":"2099-07-09","summary":"Invented example: ngx_http_dav_module follows a crafted path on one operating system.","product":"nginx","scope":"module:ngx_http_dav_module","condition":"applies only on Windows","ruled_out_by":"port 20022 of this address states Ubuntu"}],"ruled_out_total":1,"ruled_out_known_exploited":1}
+{"host":"127.0.0.1","ip":"127.0.0.1","port":20024,"protocol":"tcp","state":"open","service":"http","product":"Jenkins","version":"2.479.3","tls":{"version":"TLS 1.3","cipher_suite":"TLS_AES_128_GCM_SHA256","key_exchange":"X25519MLKEM768","alpn":"http/1.1","jarm":"40d40d40d00000000043d43d00043dabadbb43f9614a00c843a4ecd074ab81","certificate":{"subject":"CN=web.lab.test","issuer":"CN=web.lab.test","dns_names":["web.lab.test"],"key_type":"ECDSA","key_bits":256,"not_before":"2026-01-01T00:00:00Z","not_after":"2099-01-01T00:00:00Z","expired":false,"self_signed":true}},"fingerprint_id":"jenkins-version-header","via":{"product":"nginx","version":"1.27.5","fingerprint_id":"nginx-server-header"},"evidence":{"label":"service response (untrusted, quoted as received)","probe":"http-get","over_tls":true,"data":"HTTP/1.1 403 Forbidden\\r\\nServer: nginx/1.27.5\\r\\nX-Content-Type-Options: nosniff\\r\\nSet-Cookie: JSESSIONID.408c3222=node0labexamplesession0000000000.node0; Path=/; HttpOnly\\r\\nExpires: Thu, 01 Jan 1970 00:00:00 GMT\\r\\nContent-Type: text/html;charset=utf-8\\r\\nX-Hudson","truncated":true},"reason":"connected","info":"sign-in required","http":{"status":403,"server":"nginx/1.27.5","content_type":"text/html;charset=utf-8","methods":["GET"],"headers":{"Set-Cookie":"JSESSIONID.408c3222 (HttpOnly)","X-Content-Type-Options":"nosniff"}},"cpe":["cpe:2.3:a:jenkins:jenkins:2.479.3:*:*:*:*:*:*:*","cpe:2.3:a:f5:nginx:1.27.5:*:*:*:*:*:*:*","cpe:2.3:a:f5:nginx_open_source:1.27.5:*:*:*:*:*:*:*"],"vulnerabilities":[{"id":"CVE-2099-0302","severity":"critical","score":9.1,"known_exploited":true,"likelihood":0.45,"match":"product","confirmed":false,"published":"2099-08-10","summary":"Invented example: the installer leaves a set-up account switched on.","product":"Jenkins","condition":"the record names no release of the product, so the version was not compared"},{"id":"CVE-2099-0203","severity":"high","score":7.5,"likelihood":0.031,"match":"version","confirmed":false,"published":"2099-03-05","summary":"Invented example: the server reads a request line that is too long.","product":"nginx"},{"id":"CVE-2099-0301","severity":"medium","score":6.5,"likelihood":0.31,"match":"version","confirmed":false,"published":"2099-03-04","summary":"Invented example: the sign-in page discloses part of the configuration.","product":"Jenkins"},{"id":"CVE-2099-0201","severity":"high","score":8.2,"likelihood":0.02,"match":"version","confirmed":false,"published":"2099-05-06","summary":"Invented example: ngx_http_mp4_module reads past the end of a crafted file.","product":"nginx","scope":"module:ngx_http_mp4_module"}],"vulnerabilities_matched":4,"vulnerabilities_scoped":1,"conditional":1,"ruled_out":[{"id":"CVE-2099-0202","severity":"high","score":8.8,"known_exploited":true,"likelihood":0.72,"published":"2099-07-09","summary":"Invented example: ngx_http_dav_module follows a crafted path on one operating system.","product":"nginx","scope":"module:ngx_http_dav_module","condition":"applies only on Windows","ruled_out_by":"port 20022 of this address states Ubuntu"}],"ruled_out_total":1,"ruled_out_known_exploited":1}
 {"host":"127.0.0.1","ip":"127.0.0.1","port":20028,"protocol":"tcp","state":"open","service":"http","product":"HTTP server","fingerprint_id":"http-generic","evidence":{"label":"service response (untrusted, quoted as received)","probe":"http-get","data":"HTTP/1.1 200 OK\\r\\nContent-Type: text/html\\r\\nContent-Length: 172\\r\\nConnection: close\\r\\n\\r\\n<!doctype html>\\n<html>\\n<head>\\n<title>Lab shop</title>\\n</head>\\n<body>\\n<p>An item for sale in the lab shop.</p>\\n<p>Another item for sale in the lab shop.</p>\\n</body>\\n</html>\\n","truncated":false},"reason":"connected","http":{"status":200,"title":"Lab shop","content_type":"text/html","methods":["GET"]},"answers":[{"label":"service response (untrusted, quoted as received)","probe":"http-get","data":"HTTP/1.1 200 OK\\r\\nContent-Type: text/html\\r\\nContent-Length: 172\\r\\nConnection: close\\r\\n\\r\\n<!doctype html>\\n<html>\\n<head>\\n<title>Lab shop</title>\\n</head>\\n<body>\\n<p>An item for sale in the lab shop.</p>\\n<p>Another item for sale in the lab shop.</p>\\n</body>\\n</html>\\n","truncated":false},{"label":"service response (untrusted, quoted as received)","probe":"http-get-version","data":"HTTP/1.1 404 Not Found\\r\\nContent-Type: text/plain\\r\\nContent-Length: 11\\r\\nConnection: close\\r\\n\\r\\nNot found.\\n","truncated":false},{"label":"service response (untrusted, quoted as received)","probe":"http-get-api-health","data":"HTTP/1.1 404 Not Found\\r\\nContent-Type: text/plain\\r\\nContent-Length: 11\\r\\nConnection: close\\r\\n\\r\\nNot found.\\n","truncated":false},{"label":"service response (untrusted, quoted as received)","probe":"http-get-api-version","data":"HTTP/1.1 404 Not Found\\r\\nContent-Type: text/plain\\r\\nContent-Length: 11\\r\\nConnection: close\\r\\n\\r\\nNot found.\\n","truncated":false},{"label":"service response (untrusted, quoted as received)","probe":"http-get-api-v1-version","data":"HTTP/1.1 404 Not Found\\r\\nContent-Type: text/plain\\r\\nContent-Length: 11\\r\\nConnection: close\\r\\n\\r\\nNot found.\\n","truncated":false},{"label":"service response (untrusted, quoted as received)","probe":"http-get-vault-health","data":"HTTP/1.1 404 Not Found\\r\\nContent-Type: text/plain\\r\\nContent-Length: 11\\r\\nConnection: close\\r\\n\\r\\nNot found.\\n","truncated":false},{"label":"service response (untrusted, quoted as received)","probe":"http-get-consul-version","data":"HTTP/1.1 404 Not Found\\r\\nContent-Type: text/plain\\r\\nContent-Length: 11\\r\\nConnection: close\\r\\n\\r\\nNot found.\\n","truncated":false},{"label":"service response (untrusted, quoted as received)","probe":"http-get-v2","data":"HTTP/1.1 404 Not Found\\r\\nContent-Type: text/plain\\r\\nContent-Length: 11\\r\\nConnection: close\\r\\n\\r\\nNot found.\\n","truncated":false},{"label":"service response (untrusted, quoted as received)","probe":"http-options","data":"HTTP/1.1 405 Method Not Allowed\\r\\nAllow: GET\\r\\nContent-Length: 0\\r\\nConnection: close\\r\\n\\r\\n","truncated":false}]}
-{"record":"host","ip":"127.0.0.1","up":true,"latency_ms":0.108,"open":3,"closed":7,"filtered":0,"os":["Ubuntu"],"os_cpe":["cpe:2.3:o:canonical:ubuntu_linux:*:*:*:*:*:*:*:*"]}
+{"record":"host","ip":"127.0.0.1","up":true,"latency_ms":0.147,"found_by":"connection","found_reason":"refused","open":3,"closed":7,"filtered":0,"os":["Ubuntu"],"os_cpe":["cpe:2.3:o:canonical:ubuntu_linux:*:*:*:*:*:*:*:*"],"answer_wait":{"smoothed_ms":0.154,"variance_ms":0.032,"timeout_ms":100,"samples":14}}
 ```
 <!-- /run -->
+
+### The line that opens a run
+
+The first line says which program wrote the lines and what the scan was
+asked to do. It is what lets RaadMap continue a scan that was stopped
+(`--resume`, below): from it a later run knows that the file is RaadMap's,
+which command line the scan was started with, and whether the scan it is
+asked to continue is the same scan.
+
+| Key | Meaning |
+|---|---|
+| `record` | Always `run` |
+| `scanner` | Always `raadmap` |
+| `layout` | The version of the layout of these lines, `1`. It changes only when a reader of the earlier layout could no longer read them |
+| `version` | RaadMap's version |
+| `args` | The command line of the scan, the program's name first. A run that continued an earlier scan carries the command line of that scan, without `--resume` |
+| `started` | When the run started, in UTC (RFC 3339) |
+| `plan` | A short code that stands for the scan's targets, its ports and every option that shapes a result. Two scans with the same code scan the same addresses and ports in the same way. The pace, the verbosity and the output files are not part of it |
+
+A file that several runs were added to with `--append-output` holds one
+such line for each run, at the start of that run's lines. Everything from
+one opening line to the next belongs to one run.
 
 ### A port's line
 
@@ -653,7 +807,7 @@ that figure over the port lines.
 | `ip` | The address scanned |
 | `port`, `protocol` | The port number and `tcp` |
 | `state` | `open`, `closed` or `filtered` |
-| `reason` | Why the port is in its state: `connected` (accepted), `refused`, `no-answer` (nothing before the timeout) or `unreachable` (the network reported it so) |
+| `reason` | Why the port is in its state: `connected` (accepted), `refused`, `no-answer` (nothing before the timeout) or `unreachable` (the network reported it so). After a half-open scan (`-sS`) the reason names the reply that decided the state: `syn-ack` for an open port and `reset` for a closed one. A port a scan of packets found filtered by an ICMP reject names the reject by its code ([section 8](#8-packet-scans-tcp-flags-sctp-ports-ip-protocols-and-routes), "Rejects") |
 | `service` | The protocol identified, `tls` when only the TLS handshake succeeded, or `unknown` |
 | `service_guess` | The service registered for the port number, given only when `service` is `unknown`. A guess, never an identification |
 | `product`, `version` | From the matching fingerprint, when known |
@@ -662,6 +816,7 @@ that figure over the port lines.
 | `fingerprint_id` | The database entry that matched |
 | `via` | The front server: its `product`, its `version` when it stated one, and the `fingerprint_id` that identified it. Present when a front server answered first and RaadMap then identified the application behind it, which the port's own `product` and `version` name |
 | `stopped_on_budget` | `true` when identification stopped because the time allowed for one port ran out; absent otherwise |
+| `kept_to_own_protocol` | `true` when the port is one industrial controllers or raw printers use, was not identified by its own protocol, and was sent no probe written for another protocol (see `--probe-fragile-ports`); absent otherwise |
 | `tls` | The TLS session; see below |
 | `ssh` | What an SSH server states; see below |
 | `http` | What a web server's answers state; see below |
@@ -684,6 +839,7 @@ that figure over the port lines.
 | `cipher_suite` | The IANA name of the negotiated suite |
 | `key_exchange` | The negotiated group, for example `X25519MLKEM768`; absent when the handshake used RSA key transport |
 | `alpn` | The application protocol the server selected |
+| `jarm` | The server's JARM fingerprint, as the text report's `JARM` line gives it |
 | `certificate` | The server's leaf certificate: `subject` and `issuer` (distinguished names), `dns_names` (alternative names), `key_type` and `key_bits`, `not_before` and `not_after` (the validity period, UTC), `expired` and `self_signed` |
 
 `ssh` (RFC 4253):
@@ -742,7 +898,7 @@ scan ruled out, so it has no `match` and no `confirmed`:
 | `label` | Always `service response (untrusted, quoted as received)` |
 | `probe` | The probe that drew the answer; [DATABASE.md](DATABASE.md) lists the probes |
 | `over_tls` | `true` when the answer came inside a TLS session |
-| `data` | Up to 256 bytes of the answer, quoted as section 1 describes |
+| `data` | Up to 256 bytes of the answer, quoted as [section 1](#1-text-from-a-service-is-untrusted) describes |
 | `truncated` | `true` when the answer was longer |
 
 ### A host's line
@@ -753,12 +909,29 @@ scan ruled out, so it has no `match` and no `confirmed`:
 | `ip` | The address scanned |
 | `name` | The name you gave for the address, when it was a name |
 | `reverse_names` | The names the address resolves back to |
-| `up` | `true` when the address answered: a connection attempt, accepted or refused, or one of the `methods` of local network discovery other than `neighbour-cache` |
+| `up` | `true` when the address answered: a connection attempt, accepted or refused (after a half-open scan, a SYN answered with a SYN-ACK or a reset), a probe of host discovery (`found_by`), or one of the `methods` of local network discovery other than `neighbour-cache`. With `-Pn` every address scanned is `true`, whether it answered or not (`found_by` is then `assumed` for one that answered nothing) |
 | `latency_ms` | The median time an answer took, in milliseconds |
-| `open`, `closed`, `filtered` | This address's ports by outcome. When they add up to fewer than the ports of the scan, the rest were never tried on this address |
+| `found_by` | The method of host discovery whose answer first showed the address up: `connection` or `syn` (`-PS`), `ack` (`-PA`), `udp` (`-PU`), `sctp-init` (`-PY`), `echo` (`-PE` to a target not on an attached network), `timestamp` (`-PP`) or `address-mask` (`-PM`), or `assumed` for an address that host discovery skipped (`-Pn`) had scanned as up and that answered nothing, with `found_reason` `skip-discovery`. Otherwise absent when host discovery was skipped or left out, or when local network discovery found the device (`neighbour`) |
+| `rejected` | The filtered ports the network answered for with a report rather than silence, by transport (`tcp`, `udp`, `sctp`, `ip`) and then by reason, listed or not: `{"tcp": {"admin-prohibited": 2}}`. Absent when no port was rejected ([section 8](#8-packet-scans-tcp-flags-sctp-ports-ip-protocols-and-routes), "Rejects") |
+| `found_reason` | What that method drew, in the words of a port's reason: `connected`, `refused`, `syn-ack`, `reset`, `udp-response`, `port-unreachable`, `init-ack`, `abort`, `echo-reply`, `timestamp-reply`, `address-mask-reply`, or `skip-discovery` with `assumed`. Present with `found_by` |
+| `open`, `closed`, `filtered` | This address's TCP ports by outcome. When they add up to fewer than the TCP ports of the scan, the rest were never tried on this address |
+| `udp` | This address's UDP ports by outcome, in four counts: `open`, `closed`, `filtered` and `open_filtered`. Present only when the scan tried UDP ports; [section 7](#7-udp-ports) explains the four states |
 | `os` | The operating systems its services state, most often stated first; what the services say, not a measurement |
 | `os_cpe` | Product identifiers (CPE 2.3) for `os` |
-| `neighbour` | What local network discovery learned of the device at the address; present only for an address on a network this machine is directly attached to. Section 6 lists its keys |
+| `neighbour` | What local network discovery learned of the device at the address; present only for an address on a network this machine is directly attached to. [Section 6](#6-devices-on-the-local-network) lists its keys |
+| `answer_wait` | What the adaptive wait learned of the address; present when the address answered and the scan has ports whose wait adapts. It is absent when the wait was fixed (`--min-rtt-timeout` set to `--timeout`), and from a scan of UDP ports alone given neither `--initial-rtt-timeout` nor `--min-rtt-timeout`, since a UDP port is then waited for the whole `--timeout`. Its keys are below |
+| `unfinished` | `true` when the scan was stopped before it was done with the address: some of its ports may not have been tried, or the identification of an open one was cut short. Absent otherwise. `--resume` scans such an address again |
+| `honeypot` | Present only when the address shows enough signs of being a honeypot to be reported as a likely one; [docs/HONEYPOTS.md](HONEYPOTS.md) says how the signs are weighed. Its keys are `confidence` (`low`, `medium` or `high`), `score` (the signs' combined weight, 0 to 1), `programs` (the honeypot programs whose defaults the address showed, when its signs name any) and `reasons` (one sentence for each sign, strongest first). It is an assessment, never a finding of fact |
+
+`answer_wait` holds the figures TCP's own timer keeps (RFC 6298, section 2),
+which RaadMap uses to decide how long a port of the address may stay silent:
+
+| Key | Meaning |
+|---|---|
+| `smoothed_ms` | The smoothed round-trip time of the address's answers, in milliseconds |
+| `variance_ms` | The variance of that time, in milliseconds |
+| `timeout_ms` | How long a shortened try of a port of the address was waited for when the scan ended: `smoothed_ms` plus four times `variance_ms`, never less than `--min-rtt-timeout` and never more than `--timeout`. No port is settled on a shortened wait: the last try of each request a port is sent waits `--timeout`, and so does every try of a UDP port unless `--initial-rtt-timeout` or `--min-rtt-timeout` was given |
+| `samples` | How many answers the figures were learnt from |
 
 ### A caveat's line
 
@@ -766,7 +939,7 @@ A caveat says what can have left the results of the run incomplete. It is
 about the run as a whole and names no host. A run in which nothing went
 wrong has no such line, so a reader that finds none knows that RaadMap
 knew of nothing that could have hidden a host. This is the caveat's line
-in the example of section 6, whose neighbour table holds two rows RaadMap
+in the example of [section 6](#6-devices-on-the-local-network), whose neighbour table holds two rows RaadMap
 could not read:
 
 <!-- run on the scripted network, file devices.jsonl, from "neighbour-table-partial": raadmap -n --discovery-passes 1 --local-network -oA devices 192.0.2.1-5 -->
@@ -801,7 +974,9 @@ A key whose value is empty is left out. These are always written:
 | In | Always written |
 |---|---|
 | A port's line | `host`, `ip`, `port`, `protocol`, `state` and `service` |
+| The line that opens a run | Everything but `plan` |
 | A host's line | `record`, `ip`, `up`, `open`, `closed` and `filtered` |
+| `answer_wait` | Everything |
 | A caveat's line | `record`, `kind` and `text` |
 | `tls` | `version` and `cipher_suite` |
 | `certificate` | Everything but `dns_names` and `key_bits` |
@@ -821,7 +996,7 @@ keeps the name those tools look for, `nmaprun`, and its `scanner` attribute
 says `raadmap`.
 
 What RaadMap knows beyond that layout is carried in elements of its own
-namespace, `https://github.com/cortextrace/raadmap/xmlns/1`, under the
+namespace, `https://github.com/CortexTrace/raadmap/xmlns/1`, under the
 prefix `raad`. A reader of the common layout meets no name it knows there and
 skips them. Every value in them is an attribute and none carries text, so a
 stylesheet that prints the text of elements it does not know prints nothing
@@ -831,12 +1006,12 @@ extra. Together the two parts carry everything the JSON lines do.
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE nmaprun>
-<!-- RaadMap 0.1.0-dev scan report, started Wed Dec 16 23:39:56 2026 -->
-<nmaprun scanner="raadmap" args="raadmap -n -p 20020-20029 --vuln-limit 4 -oA scan 127.0.0.1" start="1797424796" startstr="Wed Dec 16 23:39:56 2026" version="0.1.0-dev" xmloutputversion="1.05" xmlns:raad="https://github.com/cortextrace/raadmap/xmlns/1">
+<!-- RaadMap 0.1.0-dev scan report, started Thu Dec 17 09:28:17 2026 -->
+<nmaprun scanner="raadmap" args="raadmap -n -p 20020-20029 --vuln-limit 4 -oA scan 127.0.0.1" start="1797499697" startstr="Thu Dec 17 09:28:17 2026" version="0.1.0-dev" xmloutputversion="1.05" xmlns:raad="https://github.com/CortexTrace/raadmap/xmlns/1">
   <scaninfo type="connect" protocol="tcp" numservices="10" services="20020-20029"></scaninfo>
   <verbose level="0"></verbose>
   <debugging level="0"></debugging>
-  <host starttime="1797424796" endtime="1797424800">
+  <host starttime="1797499697" endtime="1797499701">
     <status state="up" reason="syn-ack" reason_ttl="0"></status>
     <address addr="127.0.0.1" addrtype="ipv4"></address>
     <hostnames></hostnames>
@@ -911,7 +1086,7 @@ extra. Together the two parts carry everything the JSON lines do.
             <raad:header name="Set-Cookie" value="JSESSIONID.408c3222 (HttpOnly)"></raad:header>
             <raad:header name="X-Content-Type-Options" value="nosniff"></raad:header>
           </raad:http>
-          <raad:tls version="TLS 1.3" cipher_suite="TLS_AES_128_GCM_SHA256" key_exchange="X25519MLKEM768" post_quantum="true" alpn="http/1.1">
+          <raad:tls version="TLS 1.3" cipher_suite="TLS_AES_128_GCM_SHA256" key_exchange="X25519MLKEM768" post_quantum="true" alpn="http/1.1" jarm="40d40d40d00000000043d43d00043dabadbb43f9614a00c843a4ecd074ab81">
             <raad:certificate subject="CN=web.lab.test" issuer="CN=web.lab.test" key_type="ECDSA" key_bits="256" not_before="2026-01-01T00:00:00Z" not_after="2099-01-01T00:00:00Z" expired="false" self_signed="true">
               <raad:dns_name name="web.lab.test"></raad:dns_name>
             </raad:certificate>
@@ -947,14 +1122,15 @@ extra. Together the two parts carry everything the JSON lines do.
         </raad:portdetail>
       </port>
     </ports>
-    <times srtt="108" rttvar="0" to="0"></times>
-    <raad:hostdetail up="true" latency_ms="0.108" open="3" closed="7" filtered="0">
+    <times srtt="154" rttvar="32" to="100000"></times>
+    <raad:hostdetail up="true" latency_ms="0.147" open="3" closed="7" filtered="0" found_by="connection" found_reason="refused">
       <raad:stated_os name="Ubuntu"></raad:stated_os>
       <raad:os_cpe name="cpe:2.3:o:canonical:ubuntu_linux:*:*:*:*:*:*:*:*"></raad:os_cpe>
+      <raad:answer_wait smoothed_ms="0.154" variance_ms="0.032" timeout_ms="100" samples="14"></raad:answer_wait>
     </raad:hostdetail>
   </host>
   <runstats>
-    <finished time="1797424800" timestr="Wed Dec 16 23:40:00 2026" summary="RaadMap done at Wed Dec 16 23:40:00 2026; 1 address (1 up) scanned in 4.11 seconds" elapsed="4.11" exit="success"></finished>
+    <finished time="1797499701" timestr="Thu Dec 17 09:28:21 2026" summary="RaadMap done at Thu Dec 17 09:28:21 2026; 1 address (1 up) scanned in 4.21 seconds" elapsed="4.21" exit="success"></finished>
     <hosts up="1" down="0" total="1"></hosts>
     <raad:totals hosts="1" ports="10" open="3" closed="7" filtered="0" conditional="1" ruled_out_total="3" ruled_out_known_exploited="2"></raad:totals>
   </runstats>
@@ -967,19 +1143,19 @@ extra. Together the two parts carry everything the JSON lines do.
 | Element | Attributes | Meaning |
 |---|---|---|
 | `nmaprun` | `scanner`, `args`, `start`, `startstr`, `version`, `xmloutputversion`, `xmlns:raad` | The scan. `scanner` is `raadmap`, `args` the command line, `start` the start in seconds since 1970 and `startstr` the same moment in words, `version` RaadMap's version, `xmloutputversion` the version of the layout followed (`1.05`), and `xmlns:raad` declares the namespace of RaadMap's own elements |
-| `scaninfo` | `type`, `protocol`, `numservices`, `services` | How the ports were scanned: always `connect` over `tcp`; how many ports were tried on each address, and which, as ranges (`services` is empty when the list is not recorded) |
+| `scaninfo` | `type`, `protocol`, `numservices`, `services` | How the ports were scanned: `connect`, or `syn` for a half-open scan (`-sS`), over `tcp`; how many ports were tried on each address, and which, as ranges (`services` is empty when the list is not recorded) |
 | `verbose`, `debugging` | `level` | Always `0`; present because readers expect them |
 | `host` | `starttime`, `endtime` | One address. The times are those of the whole scan |
-| `status` | `state`, `reason`, `reason_ttl` | `up` or `down`. The reason is `syn-ack` when a port accepted a connection, `conn-refused` when ports only refused, and `no-response` for an address that did not answer. When no port of the scan answered and local network discovery found the device, the reason is RaadMap's own word for how: `neighbour-table`, `echo`, `datagram` or `multicast` (section 6). `reason_ttl` is always `0` |
+| `status` | `state`, `reason`, `reason_ttl` | `up` or `down`. The reason is `syn-ack` when a port accepted a connection, `conn-refused` when ports only refused (`reset` after a half-open scan), and `no-response` for an address that did not answer. An address that `-Pn` had scanned as up and that answered nothing is `up` with the reason `user-set`. When no port of the scan answered and host discovery found the address, the reason is what it answered (`found_reason`, with `connected` and `syn-ack` written `syn-ack` and `refused` written `conn-refused`, as for a port). When local network discovery found the device instead, the reason is RaadMap's own word for how: `neighbour-table`, `echo`, `datagram` or `multicast` ([section 6](#6-devices-on-the-local-network)). `reason_ttl` is always `0` |
 | `address` | `addr`, `addrtype` | The address and `ipv4` or `ipv6` |
 | `hostnames`, `hostname` | `name`, `type` | The address's names: type `user` for the name you gave and `PTR` for a name it resolves back to |
 | `ports` | | The address's ports |
-| `extraports`, `extrareasons` | `state`, `count`; `reason`, `count`, `proto`, `ports` | How many ports in a state are not listed and why. `ports` names them as ranges when the list of ports scanned is recorded and a single state accounts for all of them |
+| `extraports`, `extrareasons` | `state`, `count`; `reason`, `count`, `proto`, `ports` | How many ports in a state are not listed and why. `ports` names them as ranges when the list of ports scanned is recorded and a single state and reason account for all of them. Filtered ports that were not all silent have one `extrareasons` for each reason, each with its own `count` ([section 8](#8-packet-scans-tcp-flags-sctp-ports-ip-protocols-and-routes), "Rejects") |
 | `port` | `protocol`, `portid` | One listed port |
 | `state` | `state`, `reason`, `reason_ttl` | The port's state and why; see the table of reasons below |
 | `service` | `name`, `product`, `version`, `extrainfo`, `ostype`, `tunnel`, `method`, `conf` | What runs on the port. `extrainfo` holds the distribution build and the short extra detail, as the text report's `VERSION` column puts them; `ostype` the operating system the service states; `tunnel` is `ssl` when the service runs inside TLS. `method` is `probed` with `conf` 10 when the service was identified from its own answers, and `table` with `conf` 3 when `name` is only a guess from the port number. The element is absent when the service is unknown and the number suggests nothing |
 | `cpe` | | Under `service`: a product identifier in its URI form, for example `cpe:/a:openbsd:openssh:9.6:p1`. This is the one element that carries text |
-| `times` | `srtt`, `rttvar`, `to` | `srtt` is the median latency in microseconds. `rttvar` and `to` are always `0`: RaadMap measures no variance and adapts no timeout |
+| `times` | `srtt`, `rttvar`, `to` | The smoothed round-trip time of the address's answers, its variance and the wait worked out from them, in microseconds: the figures of `raad:answer_wait`. With a fixed wait for each port (`--min-rtt-timeout` set to `--timeout`, or a scan of UDP ports alone given neither `--initial-rtt-timeout` nor `--min-rtt-timeout`), `srtt` is the median latency in microseconds and `rttvar` and `to` are `0` |
 | `runstats`, `finished`, `hosts` | `time`, `timestr`, `summary`, `elapsed`, `exit`; `up`, `down`, `total` | When the scan finished, a closing sentence, its duration in seconds, `success`, and the addresses by whether they answered |
 
 The reason a port is in its state, in the words readers of the layout know:
@@ -990,17 +1166,26 @@ The reason a port is in its state, in the words readers of the layout know:
 | `refused` | `conn-refused` |
 | `no-answer` | `no-response` |
 | `unreachable` | `unreachable` |
+| `syn-ack` (half-open scan) | `syn-ack` |
+| `reset` (half-open scan) | `reset` |
+| `net-unreachable` | `net-unreach` |
+| `host-unreachable` | `host-unreach` |
+| any other reject ([section 8](#8-packet-scans-tcp-flags-sctp-ports-ip-protocols-and-routes), "Rejects") | the same word |
+
+Both kinds of scan find a port open by the same reply, a SYN-ACK, so the layout has
+one word for it. A scan by connection learns of it from the operating system, which
+is why RaadMap's own word there is `connected`.
 
 RaadMap's own word is kept on `raad:portdetail`.
 
 ### RaadMap's own elements
 
-Their attribute names are the JSON keys of section 3, with the same
+Their attribute names are the JSON keys of [section 3](#3-json-lines), with the same
 meanings. A JSON list becomes one element per item.
 
 | Element | Under | Attributes |
 |---|---|---|
-| `raad:portdetail` | `port` | `service`, `service_guess`, `info`, `reason`, `fingerprint_id`, `stopped_on_budget` (written only when true), and `vulnerabilities_matched`, `vulnerabilities_scoped`, `conditional`, `ruled_out_total` and `ruled_out_known_exploited`, each written only when above zero |
+| `raad:portdetail` | `port` | `service`, `service_guess`, `info`, `reason`, `fingerprint_id`, `stopped_on_budget` and `kept_to_own_protocol` (each written only when true), and `vulnerabilities_matched`, `vulnerabilities_scoped`, `conditional`, `ruled_out_total` and `ruled_out_known_exploited`, each written only when above zero |
 | `raad:via` | `raad:portdetail` | `product`, `version`, `fingerprint_id` |
 | `raad:ssh` | `raad:portdetail` | `protocol`, `software`, `comment`, `distribution`, `package_revision` |
 | `raad:key_exchange` | `raad:ssh` | `name`, and `post_quantum`: whether the method uses a post-quantum algorithm |
@@ -1008,21 +1193,23 @@ meanings. A JSON list becomes one element per item.
 | `raad:http` | `raad:portdetail` | `status`, `title`, `server`, `powered_by`, `content_type`, `generator`, `location` |
 | `raad:method` | `raad:http` | `name` |
 | `raad:header` | `raad:http` | `name`, `value`; in name order |
-| `raad:tls` | `raad:portdetail` | `version`, `cipher_suite`, `key_exchange`, `post_quantum`, `alpn` |
+| `raad:tls` | `raad:portdetail` | `version`, `cipher_suite`, `key_exchange`, `post_quantum`, `alpn`, `jarm` |
 | `raad:certificate` | `raad:tls` | `subject`, `issuer`, `key_type`, `key_bits`, `not_before`, `not_after`, `expired`, `self_signed` |
 | `raad:dns_name` | `raad:certificate` | `name` |
 | `raad:cpe23` | `raad:portdetail` | `name`: a product identifier in CPE 2.3 form, as the JSON key `cpe` holds it |
 | `raad:vulnerability` | `raad:portdetail` | `id`, `severity`, `score`, `known_exploited`, `likelihood`, `match`, `confirmed`, `published`, `summary`, and `product`, `scope` and `condition`, each written only when set. The elements are in reporting order |
 | `raad:ruled_out` | `raad:portdetail`, after the `raad:vulnerability` elements | `id`, `severity`, `score`, `known_exploited` (always `true`), `likelihood`, `published`, `summary`, `product` and `scope` (each written only when set), `condition` and `ruled_out_by`. One element for each record known to be exploited whose condition the scan ruled out, the highest score first |
 | `raad:evidence`, `raad:answer` | `raad:portdetail` | `label`, `probe`, `over_tls`, `data`, `truncated` |
-| `raad:hostdetail` | `host` | `up`, `latency_ms`, `open`, `closed`, `filtered`, and `untested`: how many of the scan's ports were never tried on the address, written only when there are any |
+| `raad:hostdetail` | `host` | `up`, `latency_ms`, `open`, `closed`, `filtered`, and `untested`: how many of the scan's ports were never tried on the address, written only when there are any. `found_by` and `found_reason` say how host discovery found the address, as the JSON keys of those names do, and are written only when set |
 | `raad:reverse_name`, `raad:stated_os`, `raad:os_cpe` | `raad:hostdetail` | `name`: the entries of the JSON keys `reverse_names`, `os` and `os_cpe` |
-| `raad:neighbour` | `raad:hostdetail` | `hardware_address`, `address_kind`, `vendor`, `interface`, `maker`, `model`, `workgroup`: the JSON keys of `neighbour` (section 6) |
+| `raad:neighbour` | `raad:hostdetail` | `hardware_address`, `address_kind`, `vendor`, `interface`, `maker`, `model`, `workgroup`: the JSON keys of `neighbour` ([section 6](#6-devices-on-the-local-network)) |
 | `raad:found_by` | `raad:neighbour` | `name`: one entry of the JSON key `methods` |
+| `raad:honeypot` | `raad:hostdetail` | `confidence`, `score`: the JSON key `honeypot`, present only for an address reported as a likely honeypot |
+| `raad:program`, `raad:reason` | `raad:honeypot` | `name`: one entry of the keys `programs` and `reasons` of the JSON key `honeypot` |
 | `raad:device_name` | `raad:neighbour` | `name`, `source`: one entry of the JSON key `names` |
 | `raad:announced_service` | `raad:neighbour` | `name`: one entry of the JSON key `services` |
 | `raad:totals` | `runstats` | `hosts`, `ports`, `open`, `closed`, `filtered`: the scan's totals. Then `conditional`, `ruled_out_total` and `ruled_out_known_exploited`, each written only when above zero: the sums, over every port, of the `raad:portdetail` attributes of those names, which are the numbers the text report gives in its closing notes |
-| `raad:caveat` | `runstats` | `kind`, `unread_rows`, `reason`, `text`: one caveat of the run, the keys of a caveat's JSON line (section 3). One element for each caveat, after `raad:totals`; none when the run has no caveat |
+| `raad:caveat` | `runstats` | `kind`, `unread_rows`, `reason`, `text`: one caveat of the run, the keys of a caveat's JSON line ([section 3](#3-json-lines)). One element for each caveat, after `raad:totals`; none when the run has no caveat |
 
 Notes for anyone writing a reader:
 
@@ -1037,7 +1224,7 @@ Notes for anyone writing a reader:
   for example that a device may have been missed because the neighbour
   table could not be read whole. The common layout has no place for it, so
   a reader that knows only that layout does not see it. The example of
-  section 6 carries one.
+  [section 6](#6-devices-on-the-local-network) carries one.
 - A `scope` on `raad:vulnerability` says the published description places the
   fault in the product's client programs (`client`) or in an optional module
   (`module:` and its name), not in the service on the port. Such an entry
@@ -1069,9 +1256,48 @@ Notes for anyone writing a reader:
   both, and of `ruled_out_known_exploited`, over the scan.
 - `product` names the product an entry is for when the port names two; the
   `cpe` and `raad:cpe23` elements of such a port list both products.
+- `raad:answer_wait` under `raad:hostdetail` carries the `answer_wait` of
+  the host's line (`smoothed_ms`, `variance_ms`, `timeout_ms`, `samples`),
+  and `unfinished="true"` on `raad:hostdetail` marks an address the scan
+  was not done with.
 - The document opens with an XML declaration, a document type line naming
-  the root element, and a comment. It references no stylesheet and no
-  document type definition.
+  the root element, and a comment. It references no document type
+  definition, and no stylesheet unless you ask for one (below).
+
+### A stylesheet, to read the report as a page
+
+An XML document can name a stylesheet: rules by which a browser, or a
+program such as `xsltproc`, turns the document into an HTML page. RaadMap
+names none by default. `--stylesheet ADDRESS` writes one line after the XML
+declaration that names the stylesheet at ADDRESS, a path or a URL. With
+`--stylesheet raadmap.xsl` the line is
+`<?xml-stylesheet href="raadmap.xsl" type="text/xsl"?>`. Nothing else in the
+document changes, and a tool that reads the XML takes no notice of the
+line.
+
+RaadMap's own stylesheet is [`raadmap.xsl`](raadmap.xsl), in this folder. It
+shows the command that was run, each address with what the scan learnt of
+it and a table of its ports with the detail under each, then the totals and
+the caveats. Everything a service said reaches the page as text and never
+as markup, and the page loads nothing from anywhere else. There are three
+ways to use it:
+
+```sh
+# Name a copy that lies beside the report, and open scan.xml in a browser
+raadmap -oX scan.xml --stylesheet raadmap.xsl 127.0.0.1
+
+# Name the copy in RaadMap's repository on the web
+raadmap -oX scan.xml --webxml 127.0.0.1
+
+# Make the page yourself, from any XML report RaadMap wrote
+xsltproc raadmap.xsl scan.xml > scan.html
+```
+
+`--webxml` names
+`https://raw.githubusercontent.com/CortexTrace/raadmap/main/docs/raadmap.xsl`.
+A browser decides for itself whether it will load a stylesheet from another
+site or for a file opened from disc, and several refuse; the third way
+works everywhere. `--no-stylesheet` states the default.
 
 ## 5. The line form
 
@@ -1087,10 +1313,10 @@ has one or two lines, the fields of each separated by tabs:
 
 <!-- run file scan.grep: raadmap -n -p 20020-20029 --vuln-limit 4 -oA scan 127.0.0.1 -->
 ```text
-# RaadMap 0.1.0-dev scan started Wed Dec 16 23:39:56 2026 as: raadmap -n -p 20020-20029 --vuln-limit 4 -oA scan 127.0.0.1
+# RaadMap 0.1.0-dev scan started Thu Dec 17 09:28:17 2026 as: raadmap -n -p 20020-20029 --vuln-limit 4 -oA scan 127.0.0.1
 Host: 127.0.0.1 ()	Status: Up
 Host: 127.0.0.1 ()	Ports: 20022/open/tcp//ssh//OpenSSH 9.6p1 Ubuntu 3ubuntu13.20 (protocol 2.0)/, 20024/open/tcp//ssl|http//Jenkins 2.479.3 (sign-in required)/, 20028/open/tcp//http//HTTP server/	Ignored State: closed (7)	OS: Ubuntu
-# RaadMap done at Wed Dec 16 23:40:00 2026 -- 1 address (1 up) scanned in 4.11 seconds
+# RaadMap done at Thu Dec 17 09:28:21 2026 -- 1 address (1 up) scanned in 4.21 seconds
 ```
 <!-- /run -->
 
@@ -1102,7 +1328,8 @@ Host: 127.0.0.1 ()	Ports: 20022/open/tcp//ssh//OpenSSH 9.6p1 Ubuntu 3ubuntu13.20
 | `Ignored State: closed (7)` | Second | How many ports in a state are not listed; one such field per state |
 | `OS: Ubuntu` | Second | The operating systems the address's services state, separated by `; ` when there are several |
 | `Hardware Address:` | Second | The hardware address of a device local network discovery found, then in brackets the organisation its block is assigned to (empty brackets when none is known). Absent when no hardware address is known |
-| `Found By:` | Second | The ways local network discovery found the device, separated by `; ` (section 6). Absent when it found none |
+| `Found By:` | Second | The ways local network discovery found the device, separated by `; ` ([section 6](#6-devices-on-the-local-network)). Absent when it found none |
+| `Honeypot:` | Second | `likely`, then in brackets the confidence and the score, as in `Honeypot: likely (high, 0.86)`. Present only for an address reported as a likely honeypot; the reasons are in the other formats |
 
 An address of which nothing but its status is known, as after `-sn` on a
 network this machine is not attached to, has its status line alone.
@@ -1187,7 +1414,7 @@ for one.
 <!-- run on the scripted network: raadmap -n --discovery-passes 1 --local-network -oA devices 192.0.2.1-5 -->
 ```text
 RaadMap 0.1.0-dev scan report
-Started: 2026-12-16 19:47:35 AEDT
+Started: 2026-12-17 09:28:16 UTC
 Command: raadmap -n --discovery-passes 1 --local-network -oA devices 192.0.2.1-5
 
 Scan report for 192.0.2.1
@@ -1198,7 +1425,8 @@ Device names: gateway.local (mdns)
 
 Scan report for 192.0.2.2
 Host is up.
-Hardware address: 02:00:5e:00:53:2a (set locally or randomised, so it names no maker)
+Hardware address: 02:00:5e:00:53:2a (set locally or randomised, so it names no
+                  maker)
 Found by: neighbour-table (interface en0)
 
 Scan report for 192.0.2.3
@@ -1211,8 +1439,8 @@ Services announced: _ipp._tcp, _http._tcp
 Workgroup: LAB
 
 Scan report for 192.0.2.4
-Host did not answer. Its hardware address was in this system's neighbour table from before the scan,
-so the device was on the network recently.
+Host did not answer. Its hardware address was in this system's neighbour table
+from before the scan, so the device was on the network recently.
 Hardware address: 00:00:5e:00:53:04 (Example Networks)
 Found by: neighbour-cache (interface en0)
 
@@ -1225,14 +1453,15 @@ ADDRESS    HARDWARE ADDRESS   VENDOR            INTERFACE  LATENCY  FOUND BY    
 192.0.2.2  02:00:5e:00:53:2a  (set locally)     en0                 neighbour-table
 192.0.2.3  00:00:5e:00:53:03  Example Networks  en0        1 ms     echo, neighbour-table  lab-printer.local, LABPRINTER
 192.0.2.4  00:00:5e:00:53:04  Example Networks  en0                 neighbour-cache
-4 devices listed; 3 answered during the scan, 1 did not and is known only from this system's
-neighbour table.
+4 devices listed; 3 answered during the scan, 1 did not and is known only from
+this system's neighbour table.
 
 RaadMap done: 5 addresses scanned (3 up), no port scanned.
-Note: At least 2 row(s) of the neighbour table are in a form RaadMap could not read and were passed
-       over: a device in one of them can be missed. The rest of the table was read.
-Finished: 2026-12-16 19:47:35 AEDT
-Elapsed: 72ms
+Note: At least 2 row(s) of the neighbour table are in a form RaadMap could not
+       read and were passed over: a device in one of them can be missed. The
+       rest of the table was read.
+Finished: 2026-12-17 09:28:16 UTC
+Elapsed: 71ms
 ```
 <!-- /run -->
 
@@ -1270,6 +1499,7 @@ element `raad:found_by` and the line form's `Found By:` name them:
 
 <!-- run on the scripted network, file devices.jsonl: raadmap -n --discovery-passes 1 --local-network -oA devices 192.0.2.1-5 -->
 ```json
+{"record":"run","scanner":"raadmap","layout":1,"version":"0.1.0-dev","args":["raadmap","-n","--discovery-passes","1","--local-network","-oA","devices","192.0.2.1-5"],"started":"2026-12-17T09:28:16Z","plan":"59d2304e52fcf782e8416706a23b0418"}
 {"record":"host","ip":"192.0.2.1","up":true,"latency_ms":1,"open":0,"closed":0,"filtered":0,"neighbour":{"hardware_address":"00:00:5e:00:53:01","address_kind":"universal","vendor":"Example Networks","interface":"en0","methods":["echo","neighbour-table"],"names":[{"name":"gateway.local","source":"mdns"}]}}
 {"record":"host","ip":"192.0.2.2","up":true,"open":0,"closed":0,"filtered":0,"neighbour":{"hardware_address":"02:00:5e:00:53:2a","address_kind":"local","interface":"en0","methods":["neighbour-table"]}}
 {"record":"host","ip":"192.0.2.3","up":true,"latency_ms":1,"open":0,"closed":0,"filtered":0,"neighbour":{"hardware_address":"00:00:5e:00:53:03","address_kind":"universal","vendor":"Example Networks","interface":"en0","methods":["echo","neighbour-table"],"names":[{"name":"lab-printer.local","source":"mdns"},{"name":"LABPRINTER","source":"netbios"}],"maker":"Example Networks","model":"Lab Printer 9","services":["_ipp._tcp","_http._tcp"],"workgroup":"LAB"}}
@@ -1297,12 +1527,12 @@ element `raad:found_by` and the line form's `Found By:` name them:
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE nmaprun>
-<!-- RaadMap 0.1.0-dev scan report, started Wed Dec 16 19:47:35 2026 -->
-<nmaprun scanner="raadmap" args="raadmap -n --discovery-passes 1 --local-network -oA devices 192.0.2.1-5" start="1797410855" startstr="Wed Dec 16 19:47:35 2026" version="0.1.0-dev" xmloutputversion="1.05" xmlns:raad="https://github.com/cortextrace/raadmap/xmlns/1">
+<!-- RaadMap 0.1.0-dev scan report, started Thu Dec 17 09:28:16 2026 -->
+<nmaprun scanner="raadmap" args="raadmap -n --discovery-passes 1 --local-network -oA devices 192.0.2.1-5" start="1797499696" startstr="Thu Dec 17 09:28:16 2026" version="0.1.0-dev" xmloutputversion="1.05" xmlns:raad="https://github.com/CortexTrace/raadmap/xmlns/1">
   <scaninfo type="connect" protocol="tcp" numservices="0" services=""></scaninfo>
   <verbose level="0"></verbose>
   <debugging level="0"></debugging>
-  <host starttime="1797410855" endtime="1797410855">
+  <host starttime="1797499696" endtime="1797499696">
     <status state="up" reason="echo" reason_ttl="0"></status>
     <address addr="192.0.2.1" addrtype="ipv4"></address>
     <hostnames></hostnames>
@@ -1315,7 +1545,7 @@ element `raad:found_by` and the line form's `Found By:` name them:
       </raad:neighbour>
     </raad:hostdetail>
   </host>
-  <host starttime="1797410855" endtime="1797410855">
+  <host starttime="1797499696" endtime="1797499696">
     <status state="up" reason="neighbour-table" reason_ttl="0"></status>
     <address addr="192.0.2.2" addrtype="ipv4"></address>
     <hostnames></hostnames>
@@ -1325,7 +1555,7 @@ element `raad:found_by` and the line form's `Found By:` name them:
       </raad:neighbour>
     </raad:hostdetail>
   </host>
-  <host starttime="1797410855" endtime="1797410855">
+  <host starttime="1797499696" endtime="1797499696">
     <status state="up" reason="echo" reason_ttl="0"></status>
     <address addr="192.0.2.3" addrtype="ipv4"></address>
     <hostnames></hostnames>
@@ -1341,7 +1571,7 @@ element `raad:found_by` and the line form's `Found By:` name them:
       </raad:neighbour>
     </raad:hostdetail>
   </host>
-  <host starttime="1797410855" endtime="1797410855">
+  <host starttime="1797499696" endtime="1797499696">
     <status state="down" reason="no-response" reason_ttl="0"></status>
     <address addr="192.0.2.4" addrtype="ipv4"></address>
     <hostnames></hostnames>
@@ -1351,14 +1581,14 @@ element `raad:found_by` and the line form's `Found By:` name them:
       </raad:neighbour>
     </raad:hostdetail>
   </host>
-  <host starttime="1797410855" endtime="1797410855">
+  <host starttime="1797499696" endtime="1797499696">
     <status state="down" reason="no-response" reason_ttl="0"></status>
     <address addr="192.0.2.5" addrtype="ipv4"></address>
     <hostnames></hostnames>
     <raad:hostdetail up="false" open="0" closed="0" filtered="0"></raad:hostdetail>
   </host>
   <runstats>
-    <finished time="1797410855" timestr="Wed Dec 16 19:47:35 2026" summary="RaadMap done at Wed Dec 16 19:47:35 2026; 5 addresses (3 up) scanned in 0.07 seconds" elapsed="0.07" exit="success"></finished>
+    <finished time="1797499696" timestr="Thu Dec 17 09:28:16 2026" summary="RaadMap done at Thu Dec 17 09:28:16 2026; 5 addresses (3 up) scanned in 0.07 seconds" elapsed="0.07" exit="success"></finished>
     <hosts up="3" down="2" total="5"></hosts>
     <raad:totals hosts="5" ports="0" open="0" closed="0" filtered="0"></raad:totals>
     <raad:caveat kind="neighbour-table-partial" unread_rows="2" text="At least 2 row(s) of the neighbour table are in a form RaadMap could not read and were passed over: a device in one of them can be missed. The rest of the table was read."></raad:caveat>
@@ -1369,7 +1599,7 @@ element `raad:found_by` and the line form's `Found By:` name them:
 
 <!-- run on the scripted network, file devices.grep: raadmap -n --discovery-passes 1 --local-network -oA devices 192.0.2.1-5 -->
 ```text
-# RaadMap 0.1.0-dev scan started Wed Dec 16 19:47:35 2026 as: raadmap -n --discovery-passes 1 --local-network -oA devices 192.0.2.1-5
+# RaadMap 0.1.0-dev scan started Thu Dec 17 09:28:16 2026 as: raadmap -n --discovery-passes 1 --local-network -oA devices 192.0.2.1-5
 Host: 192.0.2.1 ()	Status: Up
 Host: 192.0.2.1 ()	Hardware Address: 00:00:5e:00:53:01 (Example Networks)	Found By: echo; neighbour-table
 Host: 192.0.2.2 ()	Status: Up
@@ -1379,7 +1609,7 @@ Host: 192.0.2.3 ()	Hardware Address: 00:00:5e:00:53:03 (Example Networks)	Found 
 Host: 192.0.2.4 ()	Status: Down
 Host: 192.0.2.4 ()	Hardware Address: 00:00:5e:00:53:04 (Example Networks)	Found By: neighbour-cache
 Host: 192.0.2.5 ()	Status: Down
-# RaadMap done at Wed Dec 16 19:47:35 2026 -- 5 addresses (3 up) scanned in 0.07 seconds
+# RaadMap done at Thu Dec 17 09:28:16 2026 -- 5 addresses (3 up) scanned in 0.07 seconds
 ```
 <!-- /run -->
 
@@ -1388,23 +1618,395 @@ from the table, so a table read in part, or not at all, can cost the report
 a device, and nothing about the hosts it does list would show it. The
 report therefore says so itself, as a caveat of the run: a closing note of
 the text report, a line with `"record":"caveat"` in the JSON lines and a
-`raad:caveat` element in the XML document (sections 2, 3 and 4, where the
+`raad:caveat` element in the XML document ([sections 2, 3 and 4](#2-the-text-report), where the
 kinds are listed). The line form, which carries no notes, says nothing of
-it (section 5). A report without a caveat was written from a table that was
+it ([section 5](#5-the-line-form)). A report without a caveat was written from a table that was
 read whole, or by a run that had no use for the table.
 
-## 7. Where each fact appears
+## 7. UDP ports
+
+`-sU` scans UDP ports, alone or in the same run as TCP ports
+([REFERENCE.md](REFERENCE.md), "UDP scanning"). Every format carries a UDP
+port as it carries a TCP port, with `udp` where the other says `tcp`. Two
+things are new: a fourth state, and counts kept apart for each transport.
+
+<!-- run: raadmap -n -sU -p 20020-20029 -oA udp 127.0.0.1 -->
+```text
+RaadMap 0.1.0-dev scan report
+Started: 2026-12-17 10:29:05 UTC
+Command: raadmap -n -sU -p 20020-20029 -oA udp 127.0.0.1
+
+Scan report for 127.0.0.1
+Host is up (0.165 ms median latency).
+Not shown: 8 closed udp ports (port-unreachable)
+
+PORT       STATE          SERVICE  VERSION
+20023/udp  open           unknown
+    Not identified
+      No specific fingerprint in RaadMap's database matched this service.
+      Answers are quoted as received and are untrusted; \r, \n, \t and \xNN
+      stand for bytes, and \\ for a backslash.
+        probes udp-empty, udp-snmp-v3-discovery, udp-dns-version-bind,
+               udp-stun-binding:
+          a stand-in of the documentation's laboratory\n
+      To describe it to RaadMap's database (docs/DATABASE.md), add an entry to
+      db/<family>.yaml naming the probe, a pattern that matches its answer, the
+      product and where the knowledge came from; or record a copy you run
+      yourself with the collector, tools/observe.
+20027/udp  open|filtered  unknown
+
+RaadMap done: 1 address scanned (1 up), 10 UDP ports each: 1 open, 8 closed, 0
+              filtered, 1 open|filtered.
+Services: 1 open port listed; 0 identified, 0 of them with a version; 1 not
+          identified.
+Finished: 2026-12-17 10:29:15 UTC
+Elapsed: 10.163s
+```
+<!-- /run -->
+
+### The four states of a UDP port
+
+A TCP port answers a connection attempt or it does not. A UDP port has no
+connection to accept, so RaadMap sends it one request and reads what comes
+back:
+
+| State | Reason | What it means |
+|---|---|---|
+| `open` | `udp-response` | The port answered. A service is listening there |
+| `closed` | `port-unreachable` | The host itself reported that nothing listens on the port. This is as certain as a refused TCP connection |
+| `filtered` | `unreachable` | A host or a router on the way reported that the port cannot be reached: something is refusing the traffic and saying so |
+| `open\|filtered` | `no-answer` | Nothing came back, on any try. Either a service is listening and had nothing to say to the request it was sent, or a filter dropped the request without a word. The two cannot be told apart from outside, so RaadMap names both and does not guess |
+
+Read `open|filtered` as "worth a second look", not as "open". In the example
+port 20027 is a stand-in that listens and never answers, which is exactly
+what such a port looks like.
+
+`--reason` adds the reason for each state to the table:
+
+<!-- run from "PORT ", to "20027/udp": raadmap -n -sU --reason -p 20020-20029 127.0.0.1 -->
+```text
+PORT       STATE          REASON        SERVICE  VERSION
+20023/udp  open           udp-response  unknown
+    Not identified
+      No specific fingerprint in RaadMap's database matched this service.
+      Answers are quoted as received and are untrusted; \r, \n, \t and \xNN
+      stand for bytes, and \\ for a backslash.
+        probes udp-empty, udp-snmp-v3-discovery, udp-dns-version-bind,
+               udp-stun-binding:
+          a stand-in of the documentation's laboratory\n
+      To describe it to RaadMap's database (docs/DATABASE.md), add an entry to
+      db/<family>.yaml naming the probe, a pattern that matches its answer, the
+      product and where the knowledge came from; or record a copy you run
+      yourself with the collector, tools/observe.
+20027/udp  open|filtered  no-answer     unknown
+```
+<!-- /run -->
+
+Which silent ports get a row of their own depends on the host. A host that
+reports its closed ports, as the one in the example does, has told you that
+its other ports are not simply closed: when at most 25 of them stayed
+silent, each is listed. A host that is silent on every port is being
+filtered, or is not there, and its ports are counted in the `Not shown:`
+line instead. `--show-filtered` lists every `open|filtered` port whatever
+their number, and `--open` lists none.
+
+A host is up when a UDP port answered or when the host reported one closed:
+either way the host itself spoke. With `--reason` the `Host is up` line
+says which of the two it was.
+
+### Counts for each transport
+
+The ports a report does not list are counted by transport and state, each
+with its reason, as in `Not shown: 8 closed udp ports (port-unreachable)`
+above; a run that scanned both transports counts the TCP ports first, on
+the same line. The last lines of the report give the totals of each
+transport when UDP ports were scanned: the TCP ports first, when the run
+scanned any, then the UDP ports with their four counts.
+
+The JSON lines carry the UDP counts on each host's line, under `udp`, and
+leave `open`, `closed` and `filtered` beside it to the TCP ports:
+
+<!-- run file udp.jsonl, from "latency_ms": raadmap -n -sU -p 20020-20029 -oA udp 127.0.0.1 -->
+```json
+{"record":"host","ip":"127.0.0.1","up":true,"latency_ms":0.165,"found_by":"connection","found_reason":"refused","open":0,"closed":0,"filtered":0,"udp":{"open":1,"closed":8,"filtered":0,"open_filtered":1}}
+```
+<!-- /run -->
+
+| Key under `udp` | Meaning |
+|---|---|
+| `open` | UDP ports that answered |
+| `closed` | UDP ports the host reported closed |
+| `filtered` | UDP ports reported unreachable by the network |
+| `open_filtered` | UDP ports that gave no answer |
+
+A port's own line has `"protocol":"udp"`, one of the four states in `state`
+and its reason in `reason`.
+
+The XML document has one `scaninfo` element for each transport scanned
+(`type="udp" protocol="udp"` for the UDP ports), `protocol="udp"` on each
+UDP `port`, and an `extraports` element for each transport and state not
+listed, whose `extrareasons` says which transport in `proto`. The reasons
+are written in the words readers of the layout know: `udp-response`,
+`port-unreach` and `no-response`. RaadMap's own counts are in a `raad:udp`
+element, under `raad:hostdetail` for one address and under `raad:totals`
+for the whole scan:
+
+<!-- run file udp.xml, from "hostdetail up", to "hostdetail>": raadmap -n -sU -p 20020-20029 -oA udp 127.0.0.1 -->
+```xml
+    <raad:hostdetail up="true" latency_ms="0.165" open="0" closed="0" filtered="0" found_by="connection" found_reason="refused">
+      <raad:udp ports="10" open="1" closed="8" filtered="0" open_filtered="1"></raad:udp>
+    </raad:hostdetail>
+```
+<!-- /run -->
+
+| Attribute of `raad:udp` | Meaning |
+|---|---|
+| `ports` | How many UDP ports were tried on each address |
+| `open`, `closed`, `filtered`, `open_filtered` | The four counts, as in the JSON lines |
+| `untested` | UDP ports never tried; written only when there are any |
+
+The line form writes a UDP port as it writes a TCP port, with `udp` as the
+third value of its entry, and counts the UDP ports it does not list in a
+field of their own, `Ignored UDP State:`, beside the `Ignored State:` field
+that counts TCP ports:
+
+<!-- run file udp.grep: raadmap -n -sU -p 20020-20029 -oA udp 127.0.0.1 -->
+```text
+# RaadMap 0.1.0-dev scan started Thu Dec 17 10:29:05 2026 as: raadmap -n -sU -p 20020-20029 -oA udp 127.0.0.1
+Host: 127.0.0.1 ()	Status: Up
+Host: 127.0.0.1 ()	Ports: 20023/open/udp//unknown///, 20027/open|filtered/udp//unknown///	Ignored UDP State: closed (8)
+# RaadMap done at Thu Dec 17 10:29:15 2026 -- 1 address (1 up) scanned in 10.16 seconds
+```
+<!-- /run -->
+
+The state `open|filtered` holds the character that separates commands in a
+shell. Put it in quotes when you search for it: `grep 'open|filtered'
+udp.grep`.
+
+## 8. Packet scans: TCP flags, SCTP ports, IP protocols and routes
+
+The scans of this section send packets RaadMap builds itself, and need the
+right to do so ([REFERENCE.md](REFERENCE.md), "The scans of packets"). Every
+format carries what they find in the places it carries the TCP and UDP
+ports, with these additions.
+
+### The two states only these scans give a TCP port
+
+| State | Scan | Reason | What it says |
+|---|---|---|---|
+| `unfiltered` | ACK scan (`-sA`) | `reset` | The port answered an ACK with a reset, so no filter stopped the probe. Whether it is open is not known: an open and a closed port answer alike |
+| `open\|filtered` | FIN-ACK scan (`-sM`) | `no-answer` | Nothing answered. Some systems derived from BSD drop the probe at a listening port, and a filter drops it too |
+
+A window scan (`-sW`) reports `open` with the reason `reset-window` (the
+reset offered a receive window) and `closed` with `reset`. The text report
+counts these states in its `Not shown:` line like the others, as in `1
+unfiltered tcp port (reset)`, and its last lines add `N unfiltered` and `N
+open|filtered` to the TCP totals when any port is in them. The JSON lines
+put the counts on each host's line as `unfiltered` and `open_filtered`, left
+out when zero; the XML document puts them as attributes of those names on
+`raad:hostdetail` and `raad:totals`, and its `scaninfo` names the scan as
+`type="ack"`, `type="window"` or `type="maimon"`.
+
+### SCTP ports
+
+An SCTP port is written as a TCP or UDP port is, with `sctp` as its
+transport: `3868/sctp` in the text report's table, `"protocol":"sctp"` on
+its JSON line, `protocol="sctp"` on its XML `port` and `sctp` as the third
+value of its entry in the line form. Its state is `open` (reason
+`init-ack`), `closed` (reason `abort`) or `filtered` (`no-answer` or
+`unreachable`). Its service is the one the IANA registry assigns the port
+for SCTP, marked as a guess: RaadMap does not identify a service over SCTP.
+For the same reason the `Services:` line of the text report and the
+figures of the HTML report count TCP and UDP ports alone.
+
+The counts are the four of the UDP ports ([section 7](#7-udp-ports)):
+`sctp` on each host's JSON line, `raad:sctp` under `raad:hostdetail` and
+`raad:totals` in the XML, a `scaninfo` with `type="sctpinit"
+protocol="sctp"`, and `Ignored SCTP State:` in the line form.
+
+### IP protocols
+
+The IP protocol scan (`-sO`) gives one record for each protocol number it
+lists, with `ip` as its transport and the protocol number as its port:
+`6/ip` in the text report, `"protocol":"ip","port":6` on its JSON line. The
+service is the protocol's keyword in the IANA registry of protocol
+numbers, in lower case: `icmp`, `tcp`, `udp`, `gre`, `ipv6-icmp`.
+
+| State | Reason | What happened |
+|---|---|---|
+| `open` | `protocol-response` | The host answered in the protocol |
+| `open` | `port-unreachable` | The protocol is UDP, and the host's UDP reported the port closed: only a host that speaks UDP says that |
+| `closed` | `protocol-unreachable` | The host reported the protocol unreachable |
+| `filtered` | `unreachable` | Another unreachable report, from the host or a router |
+| `open\|filtered` | `no-answer` | Nothing came back, as for most protocols a host speaks and is sent an empty packet of |
+
+The XML document writes these reasons on a port's `state` in the words
+readers of that layout know: `proto-response`, `port-unreach`,
+`proto-unreach` and `no-response`; `raad:portdetail` keeps RaadMap's own.
+
+The text report counts what it does not list as `ip protocols`, as in `249
+closed ip protocols (protocol-unreachable)`, and its last lines give `N IP
+protocols each:` with the counts. The JSON lines carry the counts under
+`ip_protocols` on each host's line, the XML document in `raad:ip_protocols`
+under `raad:hostdetail` and `raad:totals` with a `scaninfo` of
+`type="ipproto" protocol="ip"`, and the line form lists the protocols in a
+field of their own, `Protocols:`, each entry the number, the state and the
+name, followed by slashes (`6/open/tcp/`), with `Ignored Protocol State:`
+for those it does not list.
+
+### Routes
+
+With `--traceroute`, each address that answered carries the route to it.
+
+| Format | Where |
+|---|---|
+| Text | A `Route:` line that says how many hops there are and how the route was traced, then a table: `HOP`, `RTT` and `ADDRESS`, the hop's first name before its address in brackets, and `no answer` for a hop that gave none |
+| JSON lines | `route` on the host's line: `protocol` (`tcp`, `sctp`, `udp` or `icmp`), `probe` (`syn`, `ack` or `fin-ack` for TCP, `init` for SCTP, `datagram` for UDP, `echo`, `timestamp` or `address-mask` for ICMP), `port`, `reached` and `hops`, each hop with `ttl`, `ip`, `rtt_ms` and `names`; a hop that did not answer has its `ttl` alone |
+| XML | A `trace` element in the host, after `ports`, with `port`, `proto` and `raad:probe`, the probe as the JSON key `probe` names it, and a `hop` element for each hop that answered, with `ttl`, `ipaddr`, `rtt` in milliseconds and `host`, its first name. A hop that did not answer has no element: its distance is the gap in `ttl` |
+| Line form | A `Route:` field on the host's second line: how it was traced, then each hop as its distance, address and round trip, separated by commas |
+| HTML | `Route` and `Hops` among the facts of the address |
+
+`reached` is false when the address itself never answered a probe of the
+trace; the hops then end with the last that answered. A hop's round trip is
+given to hundredths of a millisecond in every format (`0.40 ms`, and `0.4`
+as the JSON number `rtt_ms`).
+
+### Rejects
+
+A filter that rejects a packet, rather than dropping it, answers with an ICMP
+"destination unreachable" report, and the report's code says which rule
+spoke. A scan that reads the report itself (`-sS`, `-sA`, `-sW`, `-sM`, `-sY`,
+`-sO`) names a filtered port's reason by that code, in every format: the
+port's `reason`, the readable report's `REASON` column and `Not shown:`
+line, and the XML `reason`. The reasons are these.
+
+| Code | Reason | XML `reason` |
+|---|---|---|
+| IPv4 0 | `net-unreachable` | `net-unreach` |
+| IPv4 1 | `host-unreachable` | `host-unreach` |
+| IPv4 2 | `protocol-unreachable` | `proto-unreach` |
+| IPv4 3, IPv6 4 | `port-unreachable` | `port-unreach` |
+| IPv4 4 | `fragmentation-needed` | the same |
+| IPv4 5 | `source-route-failed` | the same |
+| IPv4 6, 7 | `net-unknown`, `host-unknown` | the same |
+| IPv4 8 | `host-isolated` | the same |
+| IPv4 9, 10 | `net-prohibited`, `host-prohibited` | the same |
+| IPv4 11, 12 | `net-unreachable-tos`, `host-unreachable-tos` | the same |
+| IPv4 13, IPv6 1 | `admin-prohibited` | the same |
+| IPv4 14, 15 | `precedence-violation`, `precedence-cutoff` | the same |
+| IPv6 0 | `no-route` | the same |
+| IPv6 2 | `beyond-scope` | the same |
+| IPv6 3 | `address-unreachable` | the same |
+| IPv6 5 | `source-policy-failed` | the same |
+| IPv6 6 | `reject-route` | the same |
+| Any other code or ICMP error | `unreachable` | the same |
+
+The IPv4 codes are those of RFC 792, RFC 1122 (section 3.2.2.1) and RFC 1812
+(section 5.2.7.1), the IPv6 codes those of RFC 4443 (section 3.1). A scan by
+ordinary socket (`-sT`, `-sU`) learns only the error number the operating
+system passes on, which several codes share, so its rejected ports say
+`unreachable`.
+
+Ports that are not listed are counted by reason after `Not shown:`: the
+filtered ports carry, in brackets, each reason with how many ports it
+accounts for, the most common first, and the XML has one `extrareasons`
+element for each reason. The JSON lines count
+them on the host's line as `rejected`, listed or not.
+
+## 9. Adding to a file, and continuing a scan
+
+### Adding to results files
+
+By default each run replaces the files it is told to write. With
+`--append-output` it adds to them instead:
+
+| Format | What `--append-output` does |
+|---|---|
+| Readable text (`-oN`) | The report of this run is written after what the file holds, with a blank line between the two |
+| Line form (`-oG`) | The lines of this run follow the lines already there. Each run has its own first and last line, which begin with `#` |
+| JSON lines (`-oJ`) | The lines of this run follow the lines already there. Each run begins with its own `"record":"run"` line, so the runs can be told apart, and every line is still one JSON object |
+| XML (`-oX`) | A file that does not exist yet, or is empty, is written as usual. A file that already holds a document is **refused** before the scan starts |
+
+An XML file holds exactly one document, with one root element. A second
+document written after the first would leave a file that no reader of XML
+accepts, and merging two scans into one root would describe a scan that
+never ran. So RaadMap does neither: it stops with a message that names the
+file, sends nothing, and leaves every file as it was. Give the XML report a
+new name for each run, or leave it out of the runs that add.
+
+### Continuing a scan that was stopped
+
+A scan stopped with Ctrl-C writes what it has found before it ends, in
+every format asked for. In the JSON lines each address the scan was not
+done with carries `"unfinished":true`. `--resume FILE` takes those lines and
+finishes the scan:
+
+```sh
+# A long scan, stopped part of the way through with Ctrl-C
+raadmap -p- -oJ scan.jsonl -oN scan.txt 127.0.0.0/30
+
+# Later: carry on where it stopped. The command line is read from the file
+raadmap --resume scan.jsonl
+
+# The same, at a brisker pace and with more said on the screen
+raadmap --resume scan.jsonl --rate 500 -v
+```
+
+- **What is kept and what is scanned.** Every address the earlier scan was
+  done with is taken from the file as it stands, ports and all, and is sent
+  nothing more. Every other address is scanned from the start: one the scan
+  was stopped on, and one it never reached.
+- **Where the results go.** Given without targets, `--resume` repeats the
+  command line recorded in the file, so the results go to the files named
+  then. Those now hold the complete scan in place of the partial one, the
+  JSON lines file itself included. Run it from the folder the scan was
+  started in, since the file names are read as they were typed. Options
+  given beside `--resume` are added to the recorded command line.
+- **With a command line of your own.** When targets are given beside
+  `--resume`, the run uses that command line and writes where it says, and
+  the file is only read. The command line must describe the same scan: the
+  same targets, the same ports and the same options that shape a result.
+  The pace, the verbosity and the output files may differ.
+- **What is refused.** A file that is not RaadMap's JSON lines; one written
+  by a version that did not yet write the opening line; one written for
+  other targets, ports or options; and one whose scan ran to its end, in
+  which there is nothing to continue. Each is refused with its reason,
+  before anything is sent and before any file is touched.
+- **One report.** The results of the two sittings are written together, in
+  every format, with the same counts in each. The readable report says in a
+  closing note how many addresses were taken over and how many were scanned
+  now. `Elapsed` is the time of the last sitting.
+- **Vulnerabilities are matched afresh.** When the run matches
+  vulnerabilities, the ports taken from the file are matched against the
+  local index as it is today, like the ports scanned now.
+- **A scan that was killed outright**, with no chance to finish its files,
+  can be continued when its JSON lines were written as it ran (`--no-vuln`).
+  Such a file has port lines and no host line, so every address is scanned
+  again.
+- **A file several runs were added to** is continued from its last run.
+
+## 10. Where each fact appears
 
 | Fact | Text | JSON lines | XML | Line form |
 |---|---|---|---|---|
 | Address and given name | `Scan report for` | `ip`, `host`, `name` | `address`, `hostname` type `user` | `Host:` |
 | Reverse names | `Reverse names:` | `reverse_names` | `hostname` type `PTR`, `raad:reverse_name` | `Host:`, the first, when you gave no name |
 | Answered, latency | `Host is up` | `up`, `latency_ms` | `status`, `times`, `raad:hostdetail` | `Status:`, on the status line |
+| What an address answered host discovery with | `Host is up:`, with `--reason` | `found_by`, `found_reason` on the host | `found_by`, `found_reason` on `raad:hostdetail`; `status` `reason` | |
 | Hardware address and its maker | `Hardware address:`, the table of devices | `hardware_address`, `address_kind`, `vendor` in `neighbour` | `raad:neighbour` | `Hardware Address:` |
 | How a device was found, and on which interface | `Found by:`, the table of devices | `methods`, `interface` in `neighbour` | `raad:found_by`, `raad:neighbour`; `status` `reason` | `Found By:` |
 | What a device says of itself | `Device names:`, `Device:`, `Services announced:`, `Workgroup:` | `names`, `maker`, `model`, `services`, `workgroup` in `neighbour` | `raad:device_name`, `raad:announced_service`, `raad:neighbour` | |
 | Ports not listed | `Not shown:` | `open`, `closed`, `filtered` on the host | `extraports`, `raad:hostdetail` | `Ignored State:` |
+| The reasons of filtered ports a reject named | `Not shown:`, each reason with its count; a listed port's reason | `rejected` on the host; a port's `reason` | one `extrareasons` for each reason; a port's `reason` | none |
+| UDP ports by outcome | `Not shown:` with `udp ports`; `N UDP ports each:` in the last lines | `udp` on the host | `extraports` with `proto="udp"`; `raad:udp` under `raad:hostdetail` and `raad:totals` | `Ignored UDP State:` |
+| SCTP ports and IP protocols by outcome | `Not shown:` with `sctp ports` or `ip protocols`; `N SCTP ports each:`, `N IP protocols each:` | `sctp`, `ip_protocols` on the host | `extraports` with `proto="sctp"` or `proto="ip"`; `raad:sctp`, `raad:ip_protocols` | `Ignored SCTP State:`, `Ignored Protocol State:`, `Protocols:` |
+| TCP ports unfiltered or open\|filtered | `Not shown:`; the TCP totals | `unfiltered`, `open_filtered` on the host | `unfiltered`, `open_filtered` on `raad:hostdetail` and `raad:totals` | `Ignored State:` |
+| The route to an address | `Route:` and its table of hops | `route` on the host | `trace`, `hop` | `Route:` |
 | Ports never tried | `Not tested:` | The host's counts add up to fewer than the scan's ports | `untested` on `raad:hostdetail` | |
+| An address the scan was stopped on | `Unfinished:` | `unfinished` on the host | `unfinished` on `raad:hostdetail` | |
+| The adaptive wait for a port | `Answer wait:`, with `--reason` or in full detail | `answer_wait` on the host | `times`, `raad:answer_wait` | |
+| A likely honeypot, with its reasons | `Likely honeypot:`, after the operating system | `honeypot` on the host | `raad:honeypot` | `Honeypot:` |
+| Which run the results belong to | The heading: version, start and command | The line with `"record":"run"` | The attributes of `nmaprun` | First line |
 | Port, state, reason | Table; `Reason` | `port`, `protocol`, `state`, `reason` | `port`, `state`, `raad:portdetail` | Values 1 to 3 |
 | Service, guess | `SERVICE` column | `service`, `service_guess` | `service` (`name`, `method`, `conf`), `raad:portdetail` | Value 5 |
 | Product, version, detail | `VERSION` column | `product`, `version`, `info`, `os` | `service` (`product`, `version`, `extrainfo`, `ostype`) | Value 7 |
@@ -1425,25 +2027,119 @@ read whole, or by a run that had no use for the table.
 | Unidentified service's answers | `Not identified` | `answers` | `raad:answer` | |
 | Evidence, fingerprint | `Evidence`, `Fingerprint` (full detail) | `evidence`, `fingerprint_id` | `raad:evidence`, `raad:portdetail` | |
 | Port budget ran out | A `Note:` under the port, which says identification stopped | `stopped_on_budget` | `raad:portdetail` | |
+| Fragile port kept to its own protocol | A `Note:` under the port, which says only its own protocol was asked | `kept_to_own_protocol` | `raad:portdetail` | |
 | Operating system | `Operating system:` | `os`, `os_cpe` on the host | `raad:stated_os`, `raad:os_cpe` | `OS:` |
 | Totals, elapsed | Last lines | (count the lines) | `runstats`, `raad:totals` | Last line |
 | Caveats: what can have left the results incomplete | `Note:` lines among the last, before the other notes | A line with `"record":"caveat"` for each, after the hosts | `raad:caveat` under `runstats` | |
 | Other closing notes | `Note:` lines among the last | | | |
 
-## 8. For developers
+## 11. The HTML report
+
+`-oH FILE` writes the scan as one page for a browser, and `-oA BASE` writes
+it as `BASE.html`. It is the report to open, read, print or send to
+someone who has no terminal. It holds every detail the text report prints
+at its fullest, says why each port is in its state, and lists every
+vulnerability the JSON lines carry, so nothing is cut to fit a screen.
+
+[examples/scan.html](examples/scan.html) is the page the example scan of
+[sections 2 to 5](#2-the-text-report) wrote, as it was written. A test runs that scan and fails
+when the file is anything else. This is how it looks in a browser:
+
+![The HTML report of the example scan: the scan's command line and times, the totals, the table of hosts, and one host with its ports and vulnerabilities](examples/scan.png)
+
+### What the page holds
+
+From top to bottom:
+
+| Part | What it shows |
+|---|---|
+| Heading | RaadMap's name and version, and when the scan started |
+| The scan | The command line as it was given, how long the scan took, how many addresses were scanned and the first of them by name, the ports tried on each address (TCP and UDP apart, when the scan tried UDP ports), how they were tried (by connection or half-open for TCP, by datagram for UDP, as the scan was asked), and the start and the finish |
+| Summary | The totals as large figures: hosts up, hosts down, open ports with the closed and filtered beside them (a figure for TCP and one for UDP, with its `open\|filtered` count, when the scan tried UDP ports), services identified, vulnerabilities matched with the same split as the text report's closing line (how many may apply to the services found, how many are client-side or need a module, how many no test confirmed), and how many are known to be exploited. Under them, the listed vulnerabilities counted by severity. Each figure is the one the text report closes with and the XML carries under `runstats` |
+| Hosts | A table with a row for each address: its names, whether it answered, the latency, its ports by state (of both transports, with a column for `open\|filtered` when the scan tried UDP ports), its vulnerabilities and the operating system its services state. The address links to the host's own part of the page |
+| Each host in detail | For each address: what shows it to be up, its address by family, whether the scan was stopped before it was done with it, what the adaptive wait learned of it, the name you gave, the names it resolves back to, and what local network discovery learned (hardware address, maker, how it was found, the device's own names, what it announces); the operating system its services state, with its identifiers; its TCP and UDP ports by state, when the scan tried UDP ports; the ports its table leaves out, by transport and state; then the table of its ports |
+| Caveats and notes | What can have left the results incomplete, then the other closing notes of the text report |
+| Sources of the vulnerability data | The notices the sources of the index ask a report that shows their data to carry ([VULNERABILITIES.md](VULNERABILITIES.md), "Sources and notices"). The text report prints the same notices among its notes |
+| Foot | A reminder that quoted text is untrusted, and the credits |
+
+The table of ports has a column for the port, the protocol, the state, the
+reason for the state, the service, the product, the version, a few words
+about TLS and the product identifiers. The reason is always there, with or
+without `--reason`: a report handed to someone else should say why each port
+is in its state. Beneath a port's row come:
+
+- its **vulnerabilities**, in the order every format lists them: those
+  known to be exploited first, then the highest scores. Each has its
+  identifier, its severity, its score, a `Known exploited` mark, the
+  likelihood of exploitation, how the match was made, and its condition,
+  date and summary. When the scan's limit (`--vuln-limit`) left matches
+  out of the list, a sentence under it says how many, how many of those are
+  client-side or need a module, that none is known to be exploited, and how
+  to list every one. The records a scan ruled out follow under their own
+  line, as in the text report;
+- **what the service states**, folded until you open it: the front server,
+  the SSH algorithms, the web page and its headers, the TLS session and the
+  certificate, and the entry of the database that matched;
+- the **evidence**, folded until you open it: the answer the identification
+  came from, or every answer of a service nothing matched, quoted as
+  [section 1](#1-text-from-a-service-is-untrusted) describes.
+
+Addresses that did not answer are left out one by one when a scan has more
+than ten of them, as in the text report, and the page says how many; the
+JSON lines and the XML list every one.
+
+### One file, and nothing to fetch
+
+The page is a single file. Its style sheet and its script are inside it,
+and it names no font, image or address for a browser to load. It opens
+with no network, and opening it tells nobody.
+
+- **It reads in full with scripts off.** The folded parts are ordinary
+  `details` elements, which a browser opens and closes by itself. The
+  script adds two conveniences: a box above the table of hosts that narrows
+  the page to the hosts that mention a word, and it unfolds every folded
+  part before the page is printed.
+- **Light and dark.** The page follows the setting of your system.
+- **Severity is never colour alone.** Each band has a colour of its own,
+  chosen to stay apart for the common forms of colour blindness, and is
+  always named in words beside it.
+- **On paper** the page prints black on white, begins each host on a new
+  page and keeps a row together.
+
+### Text from a service on the page
+
+[Section 1](#1-text-from-a-service-is-untrusted) applies here as everywhere: every value a scanned host supplied
+is passed through the same rule, so a character that does not print, or
+that would hide or reorder text, is shown as an escape. The page adds three
+things of its own:
+
+- every value is escaped for HTML where it is written, so markup in a
+  banner, a certificate or a host name is shown as the characters it is
+  made of and is never read as markup;
+- a policy in the head of the page (a `Content-Security-Policy`) allows the
+  one style sheet and the one script RaadMap wrote, each by its hash, and
+  forbids the browser to load or run anything else. Markup that slipped
+  through would still not run;
+- the only links that leave the page are those of vulnerability
+  identifiers, to the record at `www.cve.org`. A link is made only from an
+  identifier of the published form, `CVE-` followed by a year and a number;
+  any other identifier is shown as text. Following a link does not tell the
+  site which page you came from.
+
+## 12. For developers
 
 The formats live in `internal/output`.
 
 | Call | Use |
 |---|---|
 | `output.WriteReport(w, format, report)` | Write a finished scan in one format. `output.Formats()` lists the names; an unknown name is refused with an error that lists them |
-| `output.WriteReportWith(w, format, report, output.TextOptions{...})` | The same with the text report's options chosen; the other formats ignore them. The command line writes every format through this call |
-| `output.WriteText(w, report, output.TextOptions{...})` | The text report with a chosen level of detail (`Detail`), reasons (`Reasons`), wrapping column (`Width`, 100 by default), limit on the vulnerabilities listed per port (`MaxVulnerabilities`; a negative number lists all) and limit on the addresses that did not answer listed one by one (`MaxSilentHosts`; a negative number lists all). The zero value is what `WriteReport` uses |
+| `output.WriteReportWith(w, format, report, output.TextOptions{...})` | The same with the text report's options chosen. The HTML report takes `Reasons` and `MaxSilentHosts` from them; the other formats ignore them. The command line writes every format through this call |
+| `output.WriteText(w, report, output.TextOptions{...})` | The text report with a chosen level of detail (`Detail`), reasons (`Reasons`), wrapping column (`Width`, 80 by default), limit on the vulnerabilities listed per port (`MaxVulnerabilities`; a negative number lists all) and limit on the addresses that did not answer listed one by one (`MaxSilentHosts`; a negative number lists all). The zero value is what `WriteReport` uses |
 | `output.NewWriter(w)`, then `Write(record)`, `WriteHost(host)` and `WriteCaveat(caveat)` | JSON lines as the scan runs: a line per port as it is found, then a line per host and a line per caveat at the end. Safe to call from several goroutines. The command line streams this way only with `--no-vuln`; otherwise it adds identifiers and vulnerabilities after the scan and writes the lines from the finished report |
 | `output.Sorted(list)`, `output.Shorten(list, limit)` | A list of vulnerabilities in reporting order, whole or cut to a limit. The JSON lines and XML writers call `Sorted` on every record they write, and the text report calls `Shorten`, so a record's list need not be in order when it is handed over |
-| `output.Sanitise(s)` | The rule of section 1 for one value, exactly as it arrived. Apply it once: applied to its own result, it would double each backslash again |
-| `output.Echo(word)`, `output.EchoQuoted(word)` | A word of the command line as a message repeats it, bare or between double quotes: sanitised as section 1 describes and cut to `output.EchoLimit` characters. Every command repeats a typed word through one of the two |
-| `output.Printable(s)` | The last check on a whole line, or on text that is sanitised already: what does not print is written out as in section 1 and a backslash is left as it is, so it can be applied any number of times. Every line a command prints on a terminal goes through it |
+| `output.Sanitise(s)` | The rule of [section 1](#1-text-from-a-service-is-untrusted) for one value, exactly as it arrived. Apply it once: applied to its own result, it would double each backslash again |
+| `output.Echo(word)`, `output.EchoQuoted(word)` | A word of the command line as a message repeats it, bare or between double quotes: sanitised as [section 1](#1-text-from-a-service-is-untrusted) describes and cut to `output.EchoLimit` characters. Every command repeats a typed word through one of the two |
+| `output.Printable(s)` | The last check on a whole line, or on text that is sanitised already: what does not print is written out as in [section 1](#1-text-from-a-service-is-untrusted) and a backslash is left as it is, so it can be applied any number of times. Every line a command prints on a terminal goes through it |
 | `output.XMLNamespace` | The namespace of RaadMap's own XML elements |
 
 A `Report` needs `Records` and `Stats`; the rest is optional and each format
@@ -1455,6 +2151,9 @@ leaves out what it was not given.
 - `Notes` are the other closing notes of the text report, and
   `Report.ClosingNotes()` returns the closing notes in the order the text
   report prints them: the caveats, then `Notes`.
+- `SourceNotices` are those of `Notes` that a source of the data shown asks
+  for. The HTML report gives them a part of their own; every other format
+  prints them with the notes.
 - The state of a record is one of `output.StateOpen`, `output.StateClosed`
   and `output.StateFiltered`, the one place the states are named.
 - Without `Stats.HostDetails` the reports group the records by address and

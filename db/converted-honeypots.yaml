@@ -1,0 +1,51 @@
+# converted-honeypots: fingerprints converted from a permissively licensed collection
+# listed in THIRD_PARTY.md, as each entry's source records. tools/convert
+# makes this file; do not edit it by hand. RaadMap's own entries are tried
+# before these, so where both match an answer RaadMap's own wins.
+family: converted-honeypots
+fingerprints:
+  - id: converted-honeypots-dionaea-greeting
+    service: honeypot
+    probe: greeting
+    match: (?s)(?:(?:5\.7\.16).*(?:aaaaaaaa)|(?:aaaaaaaa).*(?:5\.7\.16))
+    product: Dionaea
+    honeypot: Dionaea
+    weight: 0.75
+    source:
+      kind: third-party
+      entry: nuclei-templates
+      detail: 'network/honeypot/dionaea-mysql-honeypot-detect.yaml, "dionaea-mysql-honeypot-detect": the version and the fixed scramble it matches are in the server''s greeting, which arrives before any request; a real server draws a new scramble for every connection'
+  - id: converted-honeypots-dionaea-smb1-negotiate
+    service: honeypot
+    probe: smb1-negotiate
+    match: (?:e8T~lB)
+    product: Dionaea
+    honeypot: Dionaea
+    weight: 0.6
+    source:
+      kind: third-party
+      entry: nuclei-templates
+      detail: 'network/honeypot/dionaea-smb-honeypot-detect.yaml, "dionaea-smb-honeypot-detect": the server identifier it matches is in the answer to any SMB1 NEGOTIATE; a real server''s is its own'
+  - id: converted-honeypots-cowrie-ssh-kexinit
+    service: honeypot
+    probe: ssh-kexinit
+    part: hassh-server
+    match: ^6fa2f18e2061da02d6c8a9009674fa4e$
+    product: Cowrie
+    honeypot: Cowrie
+    weight: 0.75
+    source:
+      kind: third-party
+      entry: MIRAGE
+      detail: 'mirage/probe/signatures.json, hassh_server 6fa2f18e2061da02d6c8a9009674fa4e: Cowrie (Twisted Conch) with stock cowrie.cfg.dist algorithm lists, measured 2026-12'
+  - id: converted-honeypots-a-honeypot-program-greeting
+    service: honeypot
+    probe: greeting
+    match: (?m)(?i)\b(cowrie|dionaea|conpot|kippo|honeypot|t-?pot)\b
+    product: a honeypot program
+    honeypot: a honeypot program
+    weight: 0.45
+    source:
+      kind: third-party
+      entry: MIRAGE
+      detail: 'mirage/probe/signatures.json, service_banners "(?i)\\b(cowrie|dionaea|conpot|kippo|honeypot|t-?pot)\\b": service names a honeypot in its own banner'

@@ -1,0 +1,330 @@
+# Observation by RaadMap's collector. Answers are quoted from the service
+# itself (untrusted). A contributor checks each draft before it moves into
+# db/honeypots.yaml with source {kind: observed, image: honeynet/conpot:latest@sha256:cd93e88d9e44b020db691fc4c75cb29e76b5e90ddbc408aca26e6c78c5646976}.
+image: honeynet/conpot:latest@sha256:cd93e88d9e44b020db691fc4c75cb29e76b5e90ddbc408aca26e6c78c5646976
+date: "2026-12-17"
+collector: tools/observe 0.1.0-dev
+family: honeypots
+setup:
+  port: 8800
+  platform: linux/amd64
+detail:
+  http:
+    content_type: text/html
+    location: /index.html
+    methods:
+      - GET
+      - HEAD
+      - POST
+      - OPTIONS
+      - TRACE
+    status: 302
+    title: Overview - Siemens, SIMATIC, S7-200
+answers:
+  - probe: http-get
+    bytes: 126
+    data: 'HTTP/1.1 302 Found\r\nDate: Thu, 17 Dec 2026 08:00:59 GMT\r\nContent-Type: text/html\r\nLocation: /index.html\r\nContent-Length: 0\r\n\r\n'
+  - probe: http-get-redirect
+    bytes: 743
+    data: 'HTTP/1.1 200 OK\r\nDate: Thu, 17 Dec 2026 08:00:59 GMT\r\nLast-Modified: Tue, 19 May 1993 09:00:00 GMT\r\nContent-Type: text/html\r\nSet-cookie: path=/\r\nContent-Length: 575\r\n\r\n<HTML>\n\n    <HEAD>\n        <TITLE>Overview - Siemens, SIMATIC, S7-200</TITLE>\n    </HEAD>\n\n    <BODY>\n\n        <h2>Technodrome</h2>\n        <hr>\n        &nbsp;<br>\n\n        <b>Status:</b><br>\n        &nbsp;<br>\n        <table border="0">\n\n            <tr>\n\n                <td style="width:150px;"><b>Current time:</b></td>\n                <td>08:01:59</td>\n\n            </tr>\n\n            <tr>\n\n                <td style="width:150px;"><b>System uptime:</b></td>\n                <td>60 timeticks (deciseconds)</td>\n\n            </tr>\n\n        </table>\n\n    </BODY>\n\n</HTML>\n'
+  - probe: http-get-version
+    bytes: 316
+    data: 'HTTP/1.1 404 Not Found\r\nDate: Thu, 17 Dec 2026 08:00:59 GMT\r\nContent-Length: 232\r\n\r\n<HTML>\n\n    <HEAD>\n        <TITLE>Not found - Siemens, SIMATIC, S7-200</TITLE>\n    </HEAD>\n\n    <BODY>\n        <h2>CP 443-1 EX40</h2>\n        <hr>\n        &nbsp;<br>\n        This resource could not be found.<br>\n    </BODY>\n\n</HTML>'
+  - probe: http-get-api-health
+    bytes: 316
+    data: 'HTTP/1.1 404 Not Found\r\nDate: Thu, 17 Dec 2026 08:00:59 GMT\r\nContent-Length: 232\r\n\r\n<HTML>\n\n    <HEAD>\n        <TITLE>Not found - Siemens, SIMATIC, S7-200</TITLE>\n    </HEAD>\n\n    <BODY>\n        <h2>CP 443-1 EX40</h2>\n        <hr>\n        &nbsp;<br>\n        This resource could not be found.<br>\n    </BODY>\n\n</HTML>'
+  - probe: http-get-api-version
+    bytes: 316
+    data: 'HTTP/1.1 404 Not Found\r\nDate: Thu, 17 Dec 2026 08:00:59 GMT\r\nContent-Length: 232\r\n\r\n<HTML>\n\n    <HEAD>\n        <TITLE>Not found - Siemens, SIMATIC, S7-200</TITLE>\n    </HEAD>\n\n    <BODY>\n        <h2>CP 443-1 EX40</h2>\n        <hr>\n        &nbsp;<br>\n        This resource could not be found.<br>\n    </BODY>\n\n</HTML>'
+  - probe: http-get-api-v1-version
+    bytes: 316
+    data: 'HTTP/1.1 404 Not Found\r\nDate: Thu, 17 Dec 2026 08:00:59 GMT\r\nContent-Length: 232\r\n\r\n<HTML>\n\n    <HEAD>\n        <TITLE>Not found - Siemens, SIMATIC, S7-200</TITLE>\n    </HEAD>\n\n    <BODY>\n        <h2>CP 443-1 EX40</h2>\n        <hr>\n        &nbsp;<br>\n        This resource could not be found.<br>\n    </BODY>\n\n</HTML>'
+  - probe: http-get-vault-health
+    bytes: 316
+    data: 'HTTP/1.1 404 Not Found\r\nDate: Thu, 17 Dec 2026 08:00:59 GMT\r\nContent-Length: 232\r\n\r\n<HTML>\n\n    <HEAD>\n        <TITLE>Not found - Siemens, SIMATIC, S7-200</TITLE>\n    </HEAD>\n\n    <BODY>\n        <h2>CP 443-1 EX40</h2>\n        <hr>\n        &nbsp;<br>\n        This resource could not be found.<br>\n    </BODY>\n\n</HTML>'
+  - probe: http-get-consul-version
+    bytes: 316
+    data: 'HTTP/1.1 404 Not Found\r\nDate: Thu, 17 Dec 2026 08:00:59 GMT\r\nContent-Length: 232\r\n\r\n<HTML>\n\n    <HEAD>\n        <TITLE>Not found - Siemens, SIMATIC, S7-200</TITLE>\n    </HEAD>\n\n    <BODY>\n        <h2>CP 443-1 EX40</h2>\n        <hr>\n        &nbsp;<br>\n        This resource could not be found.<br>\n    </BODY>\n\n</HTML>'
+  - probe: http-get-v2
+    bytes: 316
+    data: 'HTTP/1.1 404 Not Found\r\nDate: Thu, 17 Dec 2026 08:00:59 GMT\r\nContent-Length: 232\r\n\r\n<HTML>\n\n    <HEAD>\n        <TITLE>Not found - Siemens, SIMATIC, S7-200</TITLE>\n    </HEAD>\n\n    <BODY>\n        <h2>CP 443-1 EX40</h2>\n        <hr>\n        &nbsp;<br>\n        This resource could not be found.<br>\n    </BODY>\n\n</HTML>'
+  - probe: http-get-juice-shop-version
+    bytes: 316
+    data: 'HTTP/1.1 404 Not Found\r\nDate: Thu, 17 Dec 2026 08:00:59 GMT\r\nContent-Length: 232\r\n\r\n<HTML>\n\n    <HEAD>\n        <TITLE>Not found - Siemens, SIMATIC, S7-200</TITLE>\n    </HEAD>\n\n    <BODY>\n        <h2>CP 443-1 EX40</h2>\n        <hr>\n        &nbsp;<br>\n        This resource could not be found.<br>\n    </BODY>\n\n</HTML>'
+  - probe: http-get-prometheus-buildinfo
+    bytes: 316
+    data: 'HTTP/1.1 404 Not Found\r\nDate: Thu, 17 Dec 2026 08:00:59 GMT\r\nContent-Length: 232\r\n\r\n<HTML>\n\n    <HEAD>\n        <TITLE>Not found - Siemens, SIMATIC, S7-200</TITLE>\n    </HEAD>\n\n    <BODY>\n        <h2>CP 443-1 EX40</h2>\n        <hr>\n        &nbsp;<br>\n        This resource could not be found.<br>\n    </BODY>\n\n</HTML>'
+  - probe: http-get-portainer-status
+    bytes: 316
+    data: 'HTTP/1.1 404 Not Found\r\nDate: Thu, 17 Dec 2026 08:00:59 GMT\r\nContent-Length: 232\r\n\r\n<HTML>\n\n    <HEAD>\n        <TITLE>Not found - Siemens, SIMATIC, S7-200</TITLE>\n    </HEAD>\n\n    <BODY>\n        <h2>CP 443-1 EX40</h2>\n        <hr>\n        &nbsp;<br>\n        This resource could not be found.<br>\n    </BODY>\n\n</HTML>'
+  - probe: http-options
+    bytes: 155
+    data: 'HTTP/1.1 200 OK\r\nDate: Thu, 17 Dec 2026 08:00:59 GMT\r\nAllow: GET,HEAD,POST,OPTIONS,TRACE\r\nContent-Length: 0\r\nConnection: close\r\nContent-Type: text/html\r\n\r\n'
+matches:
+  - probe: http-get
+    fingerprint_id: http-generic
+    product: HTTP server
+    generic: true
+drafts:
+  - id: honeypots-draft-1
+    service: http
+    probe: http-get
+    match: ^HTTP/1\.1 302
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: honeynet/conpot:latest@sha256:cd93e88d9e44b020db691fc4c75cb29e76b5e90ddbc408aca26e6c78c5646976
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-2
+    service: http
+    probe: http-get-redirect
+    match: ^HTTP/1\.1 200
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: honeynet/conpot:latest@sha256:cd93e88d9e44b020db691fc4c75cb29e76b5e90ddbc408aca26e6c78c5646976
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-2-title
+    service: http
+    probe: http-get-redirect
+    match: ^Overview - Siemens, SIMATIC, S7-200$
+    product: REVIEW
+    version: ""
+    part: title
+    layer: application
+    source:
+      kind: observed
+      image: honeynet/conpot:latest@sha256:cd93e88d9e44b020db691fc4c75cb29e76b5e90ddbc408aca26e6c78c5646976
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-3
+    service: http
+    probe: http-get-version
+    match: ^HTTP/1\.1 404
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: honeynet/conpot:latest@sha256:cd93e88d9e44b020db691fc4c75cb29e76b5e90ddbc408aca26e6c78c5646976
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-3-title
+    service: http
+    probe: http-get-version
+    match: ^Not found - Siemens, SIMATIC, S7-200$
+    product: REVIEW
+    version: ""
+    part: title
+    layer: application
+    source:
+      kind: observed
+      image: honeynet/conpot:latest@sha256:cd93e88d9e44b020db691fc4c75cb29e76b5e90ddbc408aca26e6c78c5646976
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-4
+    service: http
+    probe: http-get-api-health
+    match: ^HTTP/1\.1 404
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: honeynet/conpot:latest@sha256:cd93e88d9e44b020db691fc4c75cb29e76b5e90ddbc408aca26e6c78c5646976
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-4-title
+    service: http
+    probe: http-get-api-health
+    match: ^Not found - Siemens, SIMATIC, S7-200$
+    product: REVIEW
+    version: ""
+    part: title
+    layer: application
+    source:
+      kind: observed
+      image: honeynet/conpot:latest@sha256:cd93e88d9e44b020db691fc4c75cb29e76b5e90ddbc408aca26e6c78c5646976
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-5
+    service: http
+    probe: http-get-api-version
+    match: ^HTTP/1\.1 404
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: honeynet/conpot:latest@sha256:cd93e88d9e44b020db691fc4c75cb29e76b5e90ddbc408aca26e6c78c5646976
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-5-title
+    service: http
+    probe: http-get-api-version
+    match: ^Not found - Siemens, SIMATIC, S7-200$
+    product: REVIEW
+    version: ""
+    part: title
+    layer: application
+    source:
+      kind: observed
+      image: honeynet/conpot:latest@sha256:cd93e88d9e44b020db691fc4c75cb29e76b5e90ddbc408aca26e6c78c5646976
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-6
+    service: http
+    probe: http-get-api-v1-version
+    match: ^HTTP/1\.1 404
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: honeynet/conpot:latest@sha256:cd93e88d9e44b020db691fc4c75cb29e76b5e90ddbc408aca26e6c78c5646976
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-6-title
+    service: http
+    probe: http-get-api-v1-version
+    match: ^Not found - Siemens, SIMATIC, S7-200$
+    product: REVIEW
+    version: ""
+    part: title
+    layer: application
+    source:
+      kind: observed
+      image: honeynet/conpot:latest@sha256:cd93e88d9e44b020db691fc4c75cb29e76b5e90ddbc408aca26e6c78c5646976
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-7
+    service: http
+    probe: http-get-vault-health
+    match: ^HTTP/1\.1 404
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: honeynet/conpot:latest@sha256:cd93e88d9e44b020db691fc4c75cb29e76b5e90ddbc408aca26e6c78c5646976
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-7-title
+    service: http
+    probe: http-get-vault-health
+    match: ^Not found - Siemens, SIMATIC, S7-200$
+    product: REVIEW
+    version: ""
+    part: title
+    layer: application
+    source:
+      kind: observed
+      image: honeynet/conpot:latest@sha256:cd93e88d9e44b020db691fc4c75cb29e76b5e90ddbc408aca26e6c78c5646976
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-8
+    service: http
+    probe: http-get-consul-version
+    match: ^HTTP/1\.1 404
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: honeynet/conpot:latest@sha256:cd93e88d9e44b020db691fc4c75cb29e76b5e90ddbc408aca26e6c78c5646976
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-8-title
+    service: http
+    probe: http-get-consul-version
+    match: ^Not found - Siemens, SIMATIC, S7-200$
+    product: REVIEW
+    version: ""
+    part: title
+    layer: application
+    source:
+      kind: observed
+      image: honeynet/conpot:latest@sha256:cd93e88d9e44b020db691fc4c75cb29e76b5e90ddbc408aca26e6c78c5646976
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-9
+    service: http
+    probe: http-get-v2
+    match: ^HTTP/1\.1 404
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: honeynet/conpot:latest@sha256:cd93e88d9e44b020db691fc4c75cb29e76b5e90ddbc408aca26e6c78c5646976
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-9-title
+    service: http
+    probe: http-get-v2
+    match: ^Not found - Siemens, SIMATIC, S7-200$
+    product: REVIEW
+    version: ""
+    part: title
+    layer: application
+    source:
+      kind: observed
+      image: honeynet/conpot:latest@sha256:cd93e88d9e44b020db691fc4c75cb29e76b5e90ddbc408aca26e6c78c5646976
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-10
+    service: http
+    probe: http-get-juice-shop-version
+    match: ^HTTP/1\.1 404
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: honeynet/conpot:latest@sha256:cd93e88d9e44b020db691fc4c75cb29e76b5e90ddbc408aca26e6c78c5646976
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-10-title
+    service: http
+    probe: http-get-juice-shop-version
+    match: ^Not found - Siemens, SIMATIC, S7-200$
+    product: REVIEW
+    version: ""
+    part: title
+    layer: application
+    source:
+      kind: observed
+      image: honeynet/conpot:latest@sha256:cd93e88d9e44b020db691fc4c75cb29e76b5e90ddbc408aca26e6c78c5646976
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-11
+    service: http
+    probe: http-get-prometheus-buildinfo
+    match: ^HTTP/1\.1 404
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: honeynet/conpot:latest@sha256:cd93e88d9e44b020db691fc4c75cb29e76b5e90ddbc408aca26e6c78c5646976
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-11-title
+    service: http
+    probe: http-get-prometheus-buildinfo
+    match: ^Not found - Siemens, SIMATIC, S7-200$
+    product: REVIEW
+    version: ""
+    part: title
+    layer: application
+    source:
+      kind: observed
+      image: honeynet/conpot:latest@sha256:cd93e88d9e44b020db691fc4c75cb29e76b5e90ddbc408aca26e6c78c5646976
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-12
+    service: http
+    probe: http-get-portainer-status
+    match: ^HTTP/1\.1 404
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: honeynet/conpot:latest@sha256:cd93e88d9e44b020db691fc4c75cb29e76b5e90ddbc408aca26e6c78c5646976
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-12-title
+    service: http
+    probe: http-get-portainer-status
+    match: ^Not found - Siemens, SIMATIC, S7-200$
+    product: REVIEW
+    version: ""
+    part: title
+    layer: application
+    source:
+      kind: observed
+      image: honeynet/conpot:latest@sha256:cd93e88d9e44b020db691fc4c75cb29e76b5e90ddbc408aca26e6c78c5646976
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-33
+    service: http
+    probe: http-options
+    match: ^HTTP/1\.1 200
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: honeynet/conpot:latest@sha256:cd93e88d9e44b020db691fc4c75cb29e76b5e90ddbc408aca26e6c78c5646976
+      detail: draft from tools/observe; review before merging

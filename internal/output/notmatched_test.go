@@ -57,7 +57,7 @@ var (
 // under the names "vuln lookup -json" uses, and the number ruled out is
 // never smaller than the entries listed.
 func TestJSONLinesCountTheRecordsNotMatched(t *testing.T) {
-	lines := strings.Split(string(render(t, FormatJSONLines, notMatchedReport())), "\n")
+	lines := strings.Split(string(renderLines(t, notMatchedReport())), "\n")
 	for i, want := range []portCounts{wantWebCounts, wantStoreCounts} {
 		var got portCounts
 		if err := json.Unmarshal([]byte(lines[i]), &got); err != nil {

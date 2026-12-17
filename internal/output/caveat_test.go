@@ -113,14 +113,14 @@ func TestCaveatsAreClosingNotesOfTheTextReport(t *testing.T) {
 	}
 	want := []string{
 		NeighbourTablePartial(2).Text, NeighbourTableUnread(fixtureTableFailure).Text,
-		IPv6SearchTableUnread(fixtureTableFailure).Text, "V" + report.Notes[0][1:],
+		IPv6SearchTableUnread(fixtureTableFailure).Text, "V" + report.Notes[0][1:], fixtureNotice,
 	}
 	if got := report.ClosingNotes(); !slices.Equal(got, want) {
 		t.Errorf("ClosingNotes() = %q, want %q", got, want)
 	}
 
 	report.Caveats = nil
-	if text := textOf(t, report, TextOptions{}); strings.Count(text, "Note: ") != strings.Count(text, explains)+strings.Count(text, "Note: Identification stopped") {
+	if text := textOf(t, report, TextOptions{}); strings.Count(text, "Note: ") != strings.Count(text, explains)+strings.Count(text, fixtureNotice)+strings.Count(text, "Note: Identification stopped")+strings.Count(text, "Note: Only this port's own protocol") {
 		t.Errorf("a run with no caveat prints a closing note beyond its own:\n%s", text)
 	}
 }

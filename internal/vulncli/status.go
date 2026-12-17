@@ -52,11 +52,11 @@ func (e env) status(args []string) int {
 	fs := e.newFlags(commandStatus, "[flags]", statusHelp)
 	dir := fs.String("dir", "", dirFlagHelp)
 	asJSON := fs.Bool("json", false, "print the status as JSON")
-	if status, stop := parse(fs, args); stop {
+	if status, stop := e.parse(fs, args); stop {
 		return status
 	}
 	if fs.NArg() > 0 {
-		terminal.WriteLinef(e.stderr, "raadmap vuln status: unexpected argument %s", output.EchoQuoted(fs.Arg(0)))
+		e.errorLine("raadmap vuln status: unexpected argument %s", output.EchoQuoted(fs.Arg(0)))
 		return ExitUsage
 	}
 	indexDir, err := e.indexDir(*dir)
@@ -89,7 +89,7 @@ func (e env) status(args []string) int {
 
 // printStatus writes the readable form of a status report.
 func (e env) printStatus(report statusReport) {
-	terminal.WriteLinef(e.stdout, "Vulnerability index: %s", output.Echo(report.Dir))
+	e.labelled("Vulnerability index:", " "+output.Echo(report.Dir))
 	if report.Present {
 		terminal.WriteText(e.stdout, statusTable(*report.Manifest, e.now()))
 		if report.Stale {

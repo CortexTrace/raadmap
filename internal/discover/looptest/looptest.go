@@ -18,10 +18,8 @@
 package looptest
 
 import (
-	"errors"
 	"net"
 	"net/netip"
-	"syscall"
 	"time"
 )
 
@@ -48,7 +46,7 @@ func ClosedPortReported(port uint16, wait time.Duration) bool {
 	}
 	var reply [1]byte
 	_, err = conn.Read(reply[:])
-	return errors.Is(err, syscall.ECONNREFUSED)
+	return refused(err)
 }
 
 // UnusedPort returns a UDP port of the loopback address that nothing

@@ -1,0 +1,1908 @@
+# converted-ssh: fingerprints converted from a permissively licensed collection
+# listed in THIRD_PARTY.md, as each entry's source records. tools/convert
+# makes this file; do not edit it by hand. RaadMap's own entries are tried
+# before these, so where both match an answer RaadMap's own wins.
+family: converted-ssh
+fingerprints:
+  - id: converted-ssh-array-networks-ssh-server
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^ArrayOS$
+    product: Array Networks SSH server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "Array Networks device"
+  - id: converted-ssh-allegro-software-romsshell
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^RomSShell_([\d\.]+)$
+    product: Allegro Software RomSShell
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "Allegro RomSShell SSH"
+  - id: converted-ssh-draytek-ssh-server
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)(?i)^DraySSH_\S+$
+    product: DrayTek SSH server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "DrayTek generic"
+  - id: converted-ssh-hp-ilo
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^mpSSH_([\d\.]+)$
+    product: HP iLO
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "HP Integrated Lights Out (iLO) usually bundled with HP servers"
+  - id: converted-ssh-rhino-software-serv-u
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^Serv-U_([\d\.]+)$
+    product: Rhino Software Serv-U
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "Serv-U SSH"
+  - id: converted-ssh-ipswitch-ws-ftp
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)WS_FTP-SSH_([\d\.]+)$
+    product: Ipswitch WS_FTP
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "WS_FTP Server with SSH"
+  - id: converted-ssh-ssh-server
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)IPSSH[-_]([\d\.p]+)
+    product: SSH server
+    os: Wind River VxWorks $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "VxWorks with version information"
+  - id: converted-ssh-openssh
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(2\.3\.0) (green@FreeBSD.org 20010321)$
+    product: OpenSSH
+    version: $1
+    os: FreeBSD 4.3
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on FreeBSD 4.3"
+  - id: converted-ssh-openssh-2
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(2\.3\.0) (FreeBSD localisations 20010713)$
+    product: OpenSSH
+    version: $1
+    os: FreeBSD 4.4
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on FreeBSD 4.4"
+  - id: converted-ssh-openssh-3
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(2\.9) (FreeBSD localisations 20011202)$
+    product: OpenSSH
+    version: $1
+    os: FreeBSD 4.5
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on FreeBSD 4.5"
+  - id: converted-ssh-openssh-4
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(3\.4p1) (FreeBSD 20020702)$
+    product: OpenSSH
+    version: $1
+    os: FreeBSD 4.6.2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on FreeBSD 4.6.2"
+  - id: converted-ssh-openssh-5
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(2\.9) (FreeBSD localisations 20020307)$
+    product: OpenSSH
+    version: $1
+    os: FreeBSD 4.6
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on FreeBSD 4.6"
+  - id: converted-ssh-openssh-6
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(3\.4p1) (FreeBSD-20020702)$
+    product: OpenSSH
+    version: $1
+    os: FreeBSD 4.7
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on FreeBSD 4.7"
+  - id: converted-ssh-openssh-7
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(3\.5p1) (FreeBSD-20030201)$
+    product: OpenSSH
+    version: $1
+    os: FreeBSD 4.8
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on FreeBSD 4.8"
+  - id: converted-ssh-openssh-8
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(3\.5p1) (FreeBSD-20030924)$
+    product: OpenSSH
+    version: $1
+    os: FreeBSD 4.9
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on FreeBSD 4.9/4.10 (sometimes 4.11)"
+  - id: converted-ssh-openssh-9
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(3\.5p1) (FreeBSD-20060930)$
+    product: OpenSSH
+    version: $1
+    os: FreeBSD 4.11
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on FreeBSD 4.11"
+  - id: converted-ssh-openssh-10
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(3\.5p1) (FreeBSD-20021029)$
+    product: OpenSSH
+    version: $1
+    os: FreeBSD 5.0
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on FreeBSD 5.0"
+  - id: converted-ssh-openssh-11
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(3\.6\.1p1) (FreeBSD-20030423)$
+    product: OpenSSH
+    version: $1
+    os: FreeBSD 5.1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on FreeBSD 5.1"
+  - id: converted-ssh-openssh-12
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(3\.6\.1p1) (FreeBSD-20030924)$
+    product: OpenSSH
+    version: $1
+    os: FreeBSD 5.2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on FreeBSD 5.2"
+  - id: converted-ssh-openssh-13
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(3\.8\.1p1) (FreeBSD-20040419)$
+    product: OpenSSH
+    version: $1
+    os: FreeBSD 5.3
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on FreeBSD 5.3/5.4"
+  - id: converted-ssh-openssh-14
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(3\.8\.1p1) (FreeBSD-20060123)$
+    product: OpenSSH
+    version: $1
+    os: FreeBSD 5.5
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on FreeBSD 5.5"
+  - id: converted-ssh-openssh-15
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(4\.2p1) (FreeBSD-20050903)$
+    product: OpenSSH
+    version: $1
+    os: FreeBSD 6.0
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on FreeBSD 6.0/6.1"
+  - id: converted-ssh-openssh-16
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(4\.5p1) (FreeBSD-20061110)$
+    product: OpenSSH
+    version: $1
+    os: FreeBSD
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on FreeBSD 6.2/6.3/6.4/7.0"
+  - id: converted-ssh-openssh-17
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(5\.1p1) (FreeBSD-20080901)$
+    product: OpenSSH
+    version: $1
+    os: FreeBSD 7.1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on FreeBSD 7.1/7.2/7.3/7.4"
+  - id: converted-ssh-openssh-18
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(5\.2p1) (FreeBSD-20090522)$
+    product: OpenSSH
+    version: $1
+    os: FreeBSD 8.0
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on FreeBSD 8.0"
+  - id: converted-ssh-openssh-19
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(5\.4p1) (FreeBSD-20100308)$
+    product: OpenSSH
+    version: $1
+    os: FreeBSD 8.1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on FreeBSD 8.1/8.2"
+  - id: converted-ssh-openssh-20
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(5\.4p1_hpn13v11) (FreeBSD-20100308)$
+    product: OpenSSH
+    version: $1
+    os: FreeBSD 8.3
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on FreeBSD 8.3"
+  - id: converted-ssh-openssh-21
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(6\.1_hpn13v11) (FreeBSD-20120901)$
+    product: OpenSSH
+    version: $1
+    os: FreeBSD 8.4
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on FreeBSD 8.4"
+  - id: converted-ssh-openssh-22
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(5\.8p2_hpn13v11) (FreeBSD-20110503)$
+    product: OpenSSH
+    version: $1
+    os: FreeBSD 9.0
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on FreeBSD 9.0/9.1"
+  - id: converted-ssh-openssh-23
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(6\.2_hpn13v11) (FreeBSD-20130515)$
+    product: OpenSSH
+    version: $1
+    os: FreeBSD 9.2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on FreeBSD 9.2"
+  - id: converted-ssh-openssh-24
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(6\.6\.1_hpn13v11) (FreeBSD-20140420)$
+    product: OpenSSH
+    version: $1
+    os: FreeBSD
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on FreeBSD 9.3/10.1/10.2"
+  - id: converted-ssh-openssh-25
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(6\.4_hpn13v11) (FreeBSD-20131111)$
+    product: OpenSSH
+    version: $1
+    os: FreeBSD 10.0
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on FreeBSD 10.0"
+  - id: converted-ssh-openssh-26
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(7\.2) (FreeBSD-20160310)$
+    product: OpenSSH
+    version: $1
+    os: FreeBSD
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on FreeBSD 10.3/11.0"
+  - id: converted-ssh-openssh-27
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(7\.3) (FreeBSD-20170902)$
+    product: OpenSSH
+    version: $1
+    os: FreeBSD 10.4
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on FreeBSD 10.4"
+  - id: converted-ssh-openssh-28
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(7\.2) (FreeBSD-20161230)$
+    product: OpenSSH
+    version: $1
+    os: FreeBSD 11.1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on FreeBSD 11.1"
+  - id: converted-ssh-openssh-29
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(7\.5) (FreeBSD-20170903)$
+    product: OpenSSH
+    version: $1
+    os: FreeBSD 11.2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on FreeBSD 11.2/11.3"
+  - id: converted-ssh-openssh-30
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(7\.8) (FreeBSD-20180909)$
+    product: OpenSSH
+    version: $1
+    os: FreeBSD 12.0
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on FreeBSD 12.0/12.1"
+  - id: converted-ssh-openssh-31
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_([^\s]+)\s+(FreeBSD[ -].*)$
+    product: OpenSSH
+    version: $1
+    os: FreeBSD
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on FreeBSD"
+  - id: converted-ssh-openssh-32
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_([^\s]+)\s+(NetBSD(?:_Secure_Shell)?[ -].*)$
+    product: OpenSSH
+    version: $1
+    os: NetBSD
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on NetBSD"
+  - id: converted-ssh-openssh-33
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(3\.8\.1p1) (Debian-11ubuntu\d+(?:\.\d+)?)$
+    product: OpenSSH
+    version: $1
+    os: Ubuntu Linux 4.10
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on Ubuntu 4.10"
+  - id: converted-ssh-openssh-34
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(3\.9p1) (Debian-1ubuntu\d+(?:\.\d+)?)$
+    product: OpenSSH
+    version: $1
+    os: Ubuntu Linux 5.04
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on Ubuntu 5.04"
+  - id: converted-ssh-openssh-35
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(4\.1p1) (Debian-7ubuntu\d+(?:\.\d+)?)$
+    product: OpenSSH
+    version: $1
+    os: Ubuntu Linux 5.10
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on Ubuntu 5.10"
+  - id: converted-ssh-openssh-36
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(4\.2p1) (Debian-7ubuntu\d+(?:\.\d+)?)$
+    product: OpenSSH
+    version: $1
+    os: Ubuntu Linux 6.04
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on Ubuntu 6.04"
+  - id: converted-ssh-openssh-37
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(4\.3p2) (Debian-8ubuntu\d+(?:\.\d+)?)$
+    product: OpenSSH
+    version: $1
+    os: Ubuntu Linux 7.04
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on Ubuntu 7.04"
+  - id: converted-ssh-openssh-38
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(4\.6p1) (Debian-5ubuntu\d+(?:\.\d+)?)$
+    product: OpenSSH
+    version: $1
+    os: Ubuntu Linux 7.10
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on Ubuntu 7.10"
+  - id: converted-ssh-openssh-39
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(4\.7p1) (Debian-8ubuntu\d+(?:\.\d+)?)$
+    product: OpenSSH
+    version: $1
+    os: Ubuntu Linux 8.04
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on Ubuntu 8.04"
+  - id: converted-ssh-openssh-40
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(5\.1p1) (Debian-3ubuntu\d+(?:\.\d+)?)$
+    product: OpenSSH
+    version: $1
+    os: Ubuntu Linux 8.10
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on Ubuntu 8.10"
+  - id: converted-ssh-openssh-41
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(5\.1p1) (Debian-5ubuntu\d+(?:\.\d+)?)$
+    product: OpenSSH
+    version: $1
+    os: Ubuntu Linux 9.04
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on Ubuntu 9.04"
+  - id: converted-ssh-openssh-42
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(5\.1p1) (Debian-6ubuntu\d+(?:\.\d+)?)$
+    product: OpenSSH
+    version: $1
+    os: Ubuntu Linux 9.10
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on Ubuntu 9.10"
+  - id: converted-ssh-openssh-43
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(5\.3p1) (Debian-3ubuntu\d+(?:\.\d+)?)$
+    product: OpenSSH
+    version: $1
+    os: Ubuntu Linux 10.04
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on Ubuntu 10.04 (lucid)"
+  - id: converted-ssh-openssh-44
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(5\.5p1) (Debian-4ubuntu\d+(?:\.\d+)?)$
+    product: OpenSSH
+    version: $1
+    os: Ubuntu Linux 10.10
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on Ubuntu 10.10"
+  - id: converted-ssh-openssh-45
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(5\.8p1) (Debian-1ubuntu\d(?:\.\d)?)$
+    product: OpenSSH
+    version: $1
+    os: Ubuntu Linux 11.04
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on Ubuntu 11.04"
+  - id: converted-ssh-openssh-46
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(5\.8p1) (Debian-7ubuntu\d(?:\.\d)?)$
+    product: OpenSSH
+    version: $1
+    os: Ubuntu Linux 11.10
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on Ubuntu 11.10"
+  - id: converted-ssh-openssh-47
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(5\.9p1) (Debian-5ubuntu\d(?:\.\d)?)$
+    product: OpenSSH
+    version: $1
+    os: Ubuntu Linux 12.04
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on Ubuntu 12.04"
+  - id: converted-ssh-openssh-48
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(6\.0p1) (Debian-3ubuntu\d(?:\.\d)?)$
+    product: OpenSSH
+    version: $1
+    os: Ubuntu Linux 12.10
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on Ubuntu 12.10"
+  - id: converted-ssh-openssh-49
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(6\.1p1) (Debian-4)$
+    product: OpenSSH
+    version: $1
+    os: Ubuntu Linux 13.04
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on Ubuntu 13.04"
+  - id: converted-ssh-openssh-50
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(6\.2p2) (Ubuntu-6\S*)$
+    product: OpenSSH
+    version: $1
+    os: Ubuntu Linux 13.10
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on Ubuntu 13.10"
+  - id: converted-ssh-openssh-51
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(\d+\.\d+(?:\.\d+)?(?:p\d+)?)[_|-](hpn\d+v\d+)$
+    product: OpenSSH
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH with HPN patches"
+  - id: converted-ssh-openssh-52
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(6\.6(?:\.1)?p1) (Ubuntu-2\S*)$
+    product: OpenSSH
+    version: $1
+    os: Ubuntu Linux 14.04
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on Ubuntu 14.04"
+  - id: converted-ssh-openssh-53
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(6\.6\.1p1) (Ubuntu-8)$
+    product: OpenSSH
+    version: $1
+    os: Ubuntu Linux 14.10
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on Ubuntu 14.10"
+  - id: converted-ssh-openssh-54
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(6\.7p1) (Ubuntu-5\S*)$
+    product: OpenSSH
+    version: $1
+    os: Ubuntu Linux 15.04
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on Ubuntu 15.04 (vivid)"
+  - id: converted-ssh-openssh-55
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(6\.9p1) (Ubuntu-2\S*)$
+    product: OpenSSH
+    version: $1
+    os: Ubuntu Linux 15.10
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on Ubuntu 15.10"
+  - id: converted-ssh-openssh-56
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(7\.2p2) (Ubuntu-4\S*)$
+    product: OpenSSH
+    version: $1
+    os: Ubuntu Linux 16.04
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on Ubuntu 16.04 (vivid)"
+  - id: converted-ssh-openssh-57
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(7\.3p1) (Ubuntu-1)$
+    product: OpenSSH
+    version: $1
+    os: Ubuntu Linux 16.10
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on Ubuntu 16.10"
+  - id: converted-ssh-openssh-58
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(7\.4p1) (Ubuntu-10)$
+    product: OpenSSH
+    version: $1
+    os: Ubuntu Linux 17.04
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on Ubuntu 17.04"
+  - id: converted-ssh-openssh-59
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(7\.5p1) (Ubuntu-10\S*)$
+    product: OpenSSH
+    version: $1
+    os: Ubuntu Linux 17.10
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on Ubuntu 17.10"
+  - id: converted-ssh-openssh-60
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(7\.6p1) (Ubuntu-4\S*)$
+    product: OpenSSH
+    version: $1
+    os: Ubuntu Linux 18.04
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on Ubuntu 18.04"
+  - id: converted-ssh-openssh-61
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(7\.7p1) (Ubuntu-4\S*)$
+    product: OpenSSH
+    version: $1
+    os: Ubuntu Linux 18.10
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on Ubuntu 18.10"
+  - id: converted-ssh-openssh-62
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(7\.9p1) (Ubuntu-10)$
+    product: OpenSSH
+    version: $1
+    os: Ubuntu Linux 19.04
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on Ubuntu 19.04"
+  - id: converted-ssh-openssh-63
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(8\.0p1) (Ubuntu-6build1)$
+    product: OpenSSH
+    version: $1
+    os: Ubuntu Linux 19.10
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on Ubuntu 19.10"
+  - id: converted-ssh-openssh-64
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(8\.2p1) (Ubuntu-4\S*)$
+    product: OpenSSH
+    version: $1
+    os: Ubuntu Linux 20.04
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on Ubuntu 20.04"
+  - id: converted-ssh-openssh-65
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(8\.3p1) (Ubuntu-1\S*)$
+    product: OpenSSH
+    version: $1
+    os: Ubuntu Linux 20.10
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on Ubuntu 20.10"
+  - id: converted-ssh-openssh-66
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_([^\s]+)\s+(Ubuntu-\d\d?)$
+    product: OpenSSH
+    version: $1
+    os: Ubuntu Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on Ubuntu (unknown release)"
+  - id: converted-ssh-openssh-67
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_([^\s]+)\s+((?:Debian|Ubuntu).+ubuntu.*)$
+    product: OpenSSH
+    version: $1
+    os: Ubuntu Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on Ubuntu"
+  - id: converted-ssh-openssh-68
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_([^\s]+)\s+(Debian.+woody.*)$
+    product: OpenSSH
+    version: $1
+    os: Debian Linux 3.0
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on Debian 3.0 (woody)"
+  - id: converted-ssh-openssh-69
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_([^\s]+)\s+(Debian.+sarge.*)$
+    product: OpenSSH
+    version: $1
+    os: Debian Linux 3.1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on Debian 3.1 (sarge)"
+  - id: converted-ssh-openssh-70
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(4\.3p2) (Debian-9.*)$
+    product: OpenSSH
+    version: $1
+    os: Debian Linux 4.0
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on Debian 4.0 (etch)"
+  - id: converted-ssh-openssh-71
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(5\.1p1) (Debian-5)$
+    product: OpenSSH
+    version: $1
+    os: Debian Linux 5.0
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on Debian 5.0 (also 5.10)"
+  - id: converted-ssh-openssh-72
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_([^\s]+)\s+(Debian-\d+[+~]squeeze.*)$
+    product: OpenSSH
+    version: $1
+    os: Debian Linux 6.0
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on Debian 6.0 (squeeze)"
+  - id: converted-ssh-openssh-73
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(5\.5p1) (Debian-6)$
+    product: OpenSSH
+    version: $1
+    os: Debian Linux 6.0
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on Debian 6.0 (w/o squeeze in banner)"
+  - id: converted-ssh-openssh-74
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_([^\s]+)\s+(Debian-4\+deb7u2)$
+    product: OpenSSH
+    version: $1
+    os: Debian Linux 7.8
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on Debian 7.8 (wheezy)"
+  - id: converted-ssh-openssh-75
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_([^\s]+)\s+(Debian-4(?:\+deb7u\d+)?)$
+    product: OpenSSH
+    version: $1
+    os: Debian Linux 7.0
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on Debian 7.x (wheezy)"
+  - id: converted-ssh-openssh-76
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_([^\s]+)\s+(Debian-\d~bpo7\d?\+\d+)$
+    product: OpenSSH
+    version: $1
+    os: Debian Linux 7.0
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH backport running on Debian 7.x (wheezy)"
+  - id: converted-ssh-openssh-77
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_([^\s]+)\s+(Debian-5\+deb8u\d+.*)$
+    product: OpenSSH
+    version: $1
+    os: Debian Linux 8.0
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on Debian 8.x (jessie)"
+  - id: converted-ssh-openssh-78
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_([^\s]+)\s+(Debian-\d\d?\+deb9u\d+)$
+    product: OpenSSH
+    version: $1
+    os: Debian Linux 9.0
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on Debian 9.x (stretch)"
+  - id: converted-ssh-openssh-79
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(7\.9p1) (Debian-10)$
+    product: OpenSSH
+    version: $1
+    os: Debian Linux 10.0
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on Debian 10.0 (buster)"
+  - id: converted-ssh-openssh-80
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(7\.9p1) (Debian-10\+deb10u1)$
+    product: OpenSSH
+    version: $1
+    os: Debian Linux 10.1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on Debian 10.1 (buster)"
+  - id: converted-ssh-openssh-81
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(7\.9p1) (Debian-10\+deb10u2)$
+    product: OpenSSH
+    version: $1
+    os: Debian Linux 10.2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on Debian 10.2 (buster)"
+  - id: converted-ssh-openssh-82
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(7\.9p1) (Debian-10\S+)$
+    product: OpenSSH
+    version: $1
+    os: Debian Linux 10.0
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on Debian 10.x (buster catchall)"
+  - id: converted-ssh-openssh-83
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(8\.1p1) (Debian-1|Debian-\d\d?\+deb11u\d+)$
+    product: OpenSSH
+    version: $1
+    os: Debian Linux 11.0
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on Debian 11.x (bullseye)"
+  - id: converted-ssh-openssh-84
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(9\.2p1) (Debian-\d\d?\+deb12u\d+)$
+    product: OpenSSH
+    version: $1
+    os: Debian Linux 12.0
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on Debian 12.x (bookworm)"
+  - id: converted-ssh-openssh-85
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_([^\s]+)\s+(Debian-\d+(?:[~]?bpo[.]?\d+)?)$
+    product: OpenSSH
+    version: $1
+    os: Debian Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on Debian (unknown release)"
+  - id: converted-ssh-openssh-86
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_([^\s]+)\s+(Raspbian-5\+deb8u\d+)$
+    product: OpenSSH
+    version: $1
+    os: Raspbian Linux 8.0
+    details:
+      - match: (?m)^OpenSSH_([^\s]+)\s+(Raspbian-5\+deb8u\d+)$
+        text: device Raspberry Pi
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on Raspbian (Debian 8 \"Jessie\" based)"
+  - id: converted-ssh-openssh-87
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_([^\s]+)\s+(Raspbian-\d\d?\+deb9u\d+)$
+    product: OpenSSH
+    version: $1
+    os: Raspbian Linux 9.0
+    details:
+      - match: (?m)^OpenSSH_([^\s]+)\s+(Raspbian-\d\d?\+deb9u\d+)$
+        text: device Raspberry Pi
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on Raspbian (Debian 9 \"Stretch\" based)"
+  - id: converted-ssh-openssh-88
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(7\.9p1)\s+(Raspbian-(?:10|\d\d?\+deb10u\d+)(?:\+rpt\d)?)$
+    product: OpenSSH
+    version: $1
+    os: Raspbian Linux 10.0
+    details:
+      - match: (?m)^OpenSSH_(7\.9p1)\s+(Raspbian-(?:10|\d\d?\+deb10u\d+)(?:\+rpt\d)?)$
+        text: device Raspberry Pi
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on Raspbian (Debian 10 \"Buster\" based)"
+  - id: converted-ssh-openssh-89
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(8\.1p1)\s+(Raspbian-(?:1|\d\d?\+deb11u\d+))$
+    product: OpenSSH
+    version: $1
+    os: Raspbian Linux 11.0
+    details:
+      - match: (?m)^OpenSSH_(8\.1p1)\s+(Raspbian-(?:1|\d\d?\+deb11u\d+))$
+        text: device Raspberry Pi
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on Raspbian (Debian 11 \"Bullseye\" based)"
+  - id: converted-ssh-openssh-90
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_([^\s]+)\s+(Raspbian-\d\d?)$
+    product: OpenSSH
+    version: $1
+    os: Raspbian Linux
+    details:
+      - match: (?m)^OpenSSH_([^\s]+)\s+(Raspbian-\d\d?)$
+        text: device Raspberry Pi
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on Raspbian (Debian, unknown release)"
+  - id: converted-ssh-openssh-91
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(.*)\+(CAN-[0-9]{4}-[0-9]{4})$
+    product: OpenSSH
+    version: $1
+    os: Apple Mac OS X
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH with CVE patch, as seen in Mac OS X"
+  - id: converted-ssh-openssh-92
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(.*)_Mikrotik_v(.*)$
+    product: OpenSSH
+    version: $1
+    os: MikroTik RouterOS $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH on MikroTik"
+  - id: converted-ssh-openssh-93
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(.*)-HipServ$
+    product: OpenSSH
+    version: $1
+    os: HipServ
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH on HipServ"
+  - id: converted-ssh-openssh-94
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_for_Windows_([\d.]+)$
+    product: OpenSSH
+    version: $1
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH running on Windows"
+  - id: converted-ssh-openssh-95
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(.*) in DesktopAuthority (?:.*)$
+    product: OpenSSH
+    version: $1
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "DesktopAuthority SSH"
+  - id: converted-ssh-openssh-96
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(\d+\.\d+(?:\.\d+)?(?:p\d+)?) ((?:PKIX\s+)?FIPS)$
+    product: OpenSSH
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH with a version and FIPS mode enabled"
+  - id: converted-ssh-openssh-97
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH_(\d+\.\d+(?:\.\d+)?(?:p\d+)?) *$
+    product: OpenSSH
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH with just a version, no comment by vendor"
+  - id: converted-ssh-openssh-98
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH$
+    product: OpenSSH
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "OpenSSH w/o version or comment"
+  - id: converted-ssh-cisco-ssh
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^Cisco-(.*)$
+    product: Cisco SSH
+    version: $1
+    os: Cisco IOS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "Cisco SSH banner (could be IOS or PIX), The version always seems to be 1.25"
+  - id: converted-ssh-cisco-ssh-2
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^CISCO_WLC$
+    product: Cisco SSH
+    os: Cisco Wireless LAN Controller
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "SSH banner from a Cisco WLC (WLC)"
+  - id: converted-ssh-cleo-1
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)(?i)^Cleo (\S+)/(\S+) SSH FTP server$
+    product: Cleo $1
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "Cleo networks Harmony, VLProxy, VLTrader, others"
+  - id: converted-ssh-sun-ssh
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^Sun_SSH_(.*)$
+    product: Sun SSH
+    version: $1
+    os: Sun Solaris
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "Sun SSH banner"
+  - id: converted-ssh-juniper-netscreen
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^SSH Protocol Compatible Server SCS (.*)$
+    product: Juniper NetScreen
+    version: $1
+    os: Juniper ScreenOS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "Netscreen with version"
+  - id: converted-ssh-juniper-netscreen-2
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^NetScreen$
+    product: Juniper NetScreen
+    os: Juniper ScreenOS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "Netscreen generic"
+  - id: converted-ssh-huawei-ssh-server
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^HUAWEI-(?:[\d\.]+)$
+    product: Huawei SSH server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "Huawei generic"
+  - id: converted-ssh-huawei-universal-media-gateway-ssh-serve
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^HUAWEI-UMG(\d+)
+    product: Huawei Universal Media Gateway SSH server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "Huawei Universal Media Gateway"
+  - id: converted-ssh-huawei-vrp
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^HUAWEI.VRP.([\d\.]+)$
+    product: Huawei VRP
+    version: $1
+    os: Huawei VRP $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "Huawei Versatile Routing Platform (VRP)"
+  - id: converted-ssh-globalscape-secure-ftp-server
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)(?i)^([\d.]{1,8})[ _]sshlib:? GlobalScape$
+    product: GlobalScape Secure FTP Server
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "GlobalScape SSH (which uses Bitvise sshlib)"
+  - id: converted-ssh-bitvise-winsshd
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: '(?m)^([\d.]{1,8}) sshlib: WinSSHD ([\w.-]*)$'
+    product: Bitvise WinSSHD
+    version: $2
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "Bitvise WinSSHD (which uses Bitvise sshlib)"
+  - id: converted-ssh-bitvise-winsshd-2
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: '(?m)^([\d.]{1,8}) FlowSsh: (?:Bitvise SSH Server \(WinSSHD\)|WinSSHD) ([\d\.]+):?'
+    product: Bitvise WinSSHD
+    version: $2
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "Bitvise WinSSHD (which uses Bitvise flowssh) with version"
+  - id: converted-ssh-bitvise-winsshd-3
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: '(?m)^([\d.]{1,8}) FlowSsh: (?:Bitvise SSH Server \(WinSSHD\)|WinSSHD)(?: :.*)?$'
+    product: Bitvise WinSSHD
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "Bitvise WinSSHD (which uses Bitvise flowssh) without version"
+  - id: converted-ssh-standard-networks-moveit-dmz
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: '(?m)^([\d.]{1,8}) sshlib: MOVEit DMZ SSH (.*)$'
+    product: Standard Networks MOVEit DMZ
+    version: $2
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "MOVEit DMZ (which uses Bitvise sshlib)"
+  - id: converted-ssh-progress-moveit-transfer
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^MOVEit Transfer SFTP$
+    product: Progress MOVEit Transfer
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "Progress MOVEit Transfer (formerly MOVEit DMZ, MOVEit File Transfer)"
+  - id: converted-ssh-paramiko
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^paramiko_([\d\.]+)
+    product: Paramiko
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "Paramiko"
+  - id: converted-ssh-pragma-systems-fortressssh-server
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^Pragma SecureShell\s*(.*)$
+    product: Pragma Systems FortressSSH Server
+    version: $1
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "Pragma SecureShell"
+  - id: converted-ssh-pragma-systems-fortressssh-server-2
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^Pragma FortressSSH\s+([\d.]+)(?:\s+\[([\d.:]+)\])?$
+    product: Pragma Systems FortressSSH Server
+    version: $1
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "Pragma FortressSSH"
+  - id: converted-ssh-ruijie-ssh
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^RebexSSH_([\d\.]+)$
+    product: Ruijie SSH
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "Rbex SSH"
+  - id: converted-ssh-ruijie-ssh-server
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^RGOS_\S+$
+    product: Ruijie SSH server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "Ruijie Networks SSH"
+  - id: converted-ssh-vandyke-software-vshell
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^VShell_(?:Special_Edition_)?(\d+)_(\d+)_(\d+)_(\d+) VShell$
+    product: VanDyke Software VShell
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "VanDyke VShell - detailed variant"
+  - id: converted-ssh-vandyke-software-vshell-2
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^([\d.]{0,8})\s{1,8}VShell$
+    product: VanDyke Software VShell
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "VanDyke VShell"
+  - id: converted-ssh-attachmate-reflection-for-secure-it
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^WRQReflection[Ff]orSecureIT_(.*)$
+    product: Attachmate Reflection for Secure IT
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "Attachmate Reflection (formerly WRQ Reflection for Secure IT)"
+  - id: converted-ssh-attachmate-reflection
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: '(?m)^(\S{0,256})\s{0,256}F-Secure SSH '
+    product: Attachmate Reflection
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "Attachmate Reflection (formerly F-Secure SSH)"
+  - id: converted-ssh-ssh-tectia-server
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^(\S{0,256})\s{0,256}SSH Tectia Server$
+    product: SSH Tectia Server
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "SSH Communications Security Tectia Server - branded"
+  - id: converted-ssh-ssh-tectia-server-2
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: '(?m)^([0-9\.]{1,8}) SSH Secure Shell(?: \(non-commercial\))?$'
+    product: SSH Tectia Server
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "SSH Communications Security Tectia Server"
+  - id: converted-ssh-ssh-tectia-server-3
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^([0-9\.]{1,8}) SSH Secure Shell Windows NT Server$
+    product: SSH Tectia Server
+    version: $1
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "Unknown Windows SSH server"
+  - id: converted-ssh-arris
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^ARRIS_(.*)$
+    product: ARRIS
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "ARRIS device (though not clear which) - www.arrisi.com"
+  - id: converted-ssh-mocana-embedded-ssh-server
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^Mocana SSH\s?(?:([\d.]+))?$
+    product: Mocana Embedded SSH Server
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "Mocana Embedded SSH"
+  - id: converted-ssh-fressh
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^FreSSH\.(.*)$
+    product: FreSSH
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "FreSSH"
+  - id: converted-ssh-adtran-netvanta
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^RomCliSecure_(.*)$
+    product: Adtran NetVanta
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "RomCliSecure appears to be the Adtran NetVanta products"
+  - id: converted-ssh-process-software-multinet
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)MultiNet
+    product: Process Software MultiNet
+    os: HP OpenVMS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "Process Software MultiNet is a suite of network apps for OpenVMS"
+  - id: converted-ssh-dropbear-ssh
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^dropbear$
+    product: Dropbear SSH
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "Dropbear w/o version - http://matt.ucc.asn.au/dropbear/dropbear.html"
+  - id: converted-ssh-dropbear-ssh-2
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^dropbear_(.*)$
+    product: Dropbear SSH
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "Dropbear - http://matt.ucc.asn.au/dropbear/dropbear.html"
+  - id: converted-ssh-lancom-systems-ssh
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^lancom$
+    product: LANCOM Systems SSH
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "LANCOM Systems - http://www.lancom-systems.de/"
+  - id: converted-ssh-standard-networks-moveit-dmz-2
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^0$
+    product: Standard Networks MOVEit DMZ
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "MOVEit DMZ"
+  - id: converted-ssh-h3c-ssh
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^Comware-(\d+\.?\d*\.?\d*)$
+    product: H3C SSH
+    os: H3C Comware $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "SSH on H3C Comware"
+  - id: converted-ssh-netapp-data-ontap-ssh-server
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^Data ONTAP SSH [\d\.]+$
+    product: NetApp Data ONTAP SSH server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "SSH NetApp appliances"
+  - id: converted-ssh-hp-ssh-server
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^(\d\.\d+\.\d+) SSH Secure Shell OpenVMS V\d+\.\d+$
+    product: HP SSH Server
+    os: HP OpenVMS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "SSH for OpenVMS"
+  - id: converted-ssh-hp-vms-sftp-server
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^(\d\.\d+\.\d+) SSH (?:Secure Shell )?OpenVMS V\d\.\d VMS_sftp_version (\d)$
+    product: HP VMS SFTP Server
+    version: $2
+    os: HP OpenVMS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "SSH for OpenVMS sftp"
+  - id: converted-ssh-ssh-server-2
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^\S{1,16} SSH Secure Shell Tru64 UNIX$
+    product: SSH server
+    os: HP Tru64 Unix
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "Digital/Compaq/HP Tru64 Unix"
+  - id: converted-ssh-ssh-server-3
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^ROSSSH$
+    product: SSH server
+    os: MikroTik RouterOS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "MikroTik RouterOS sshd"
+  - id: converted-ssh-xlight-ftp-server
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^xlightftpd_release_([\d.]+)$
+    product: Xlight FTP Server
+    version: $1
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "Xlight FTP Server"
+  - id: converted-ssh-libssh
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^libssh[-_]([\d.]+)$
+    product: libssh
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "SSH server utilising libssh"
+  - id: converted-ssh-weonlydo-ssh-server
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^WeOnlyDo ([\d.]+)$
+    product: WeOnlyDo SSH Server
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "WeOnlyDo with version"
+  - id: converted-ssh-weonlydo-ssh-server-2
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^WeOnlyDo ([\d.]+) \(FIPS\)$
+    product: WeOnlyDo SSH Server
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "WeOnlyDo with version with FIPS mode enabled"
+  - id: converted-ssh-zyxel-zywall
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^Zyxel SSH server$
+    product: Zyxel Zywall
+    os: Zyxel ZyNOS firmware
+    details:
+      - match: (?m)^Zyxel SSH server$
+        text: device Zyxel Firewall
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ssh_banners.xml, "Zyxel Firewall SSH service"
+  - id: converted-ssh-dropbear-ssh-3
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^dropbear_([\d\.]+\d+)(.*)
+    product: Dropbear SSH
+    version: $1
+    source:
+      kind: third-party
+      entry: ssh-audit
+      detail: src/ssh_audit/software.py, the software parser's pattern "^dropbear_([\\d\\.]+\\d+)(.*)"
+  - id: converted-ssh-openssh-99
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^OpenSSH[_\.-]+([\d\.]+\d+)(.*)
+    product: OpenSSH
+    version: $1
+    source:
+      kind: third-party
+      entry: ssh-audit
+      detail: src/ssh_audit/software.py, the software parser's pattern "^OpenSSH[_\\.-]+([\\d\\.]+\\d+)(.*)"
+  - id: converted-ssh-libssh-2
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^libssh-([\d\.]+\d+)(.*)
+    product: libssh
+    version: $1
+    source:
+      kind: third-party
+      entry: ssh-audit
+      detail: src/ssh_audit/software.py, the software parser's pattern "^libssh-([\\d\\.]+\\d+)(.*)"
+  - id: converted-ssh-libssh-3
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^libssh_([\d\.]+\d+)(.*)
+    product: libssh
+    version: $1
+    source:
+      kind: third-party
+      entry: ssh-audit
+      detail: src/ssh_audit/software.py, the software parser's pattern "^libssh_([\\d\\.]+\\d+)(.*)"
+  - id: converted-ssh-allegro-software-romsshell-2
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^RomSShell_([\d\.]+\d+)(.*)
+    product: Allegro Software RomSShell
+    version: $1
+    source:
+      kind: third-party
+      entry: ssh-audit
+      detail: src/ssh_audit/software.py, the software parser's pattern "^RomSShell_([\\d\\.]+\\d+)(.*)"
+  - id: converted-ssh-hp-ilo-integrated-lights-out-sshd
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^mpSSH_([\d\.]+\d+)
+    product: HP iLO (Integrated Lights-Out) sshd
+    version: $1
+    source:
+      kind: third-party
+      entry: ssh-audit
+      detail: src/ssh_audit/software.py, the software parser's pattern "^mpSSH_([\\d\\.]+\\d+)"
+  - id: converted-ssh-cisco-ios-pix-sshd
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^Cisco-([\d\.]+\d+)
+    product: Cisco IOS/PIX sshd
+    version: $1
+    source:
+      kind: third-party
+      entry: ssh-audit
+      detail: src/ssh_audit/software.py, the software parser's pattern "^Cisco-([\\d\\.]+\\d+)"
+  - id: converted-ssh-tinyssh
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^tinyssh_(.*)
+    product: TinySSH
+    version: $1
+    source:
+      kind: third-party
+      entry: ssh-audit
+      detail: src/ssh_audit/software.py, the software parser's pattern "^tinyssh_(.*)"
+  - id: converted-ssh-putty
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^PuTTY_Release_(.*)
+    product: PuTTY
+    version: $1
+    source:
+      kind: third-party
+      entry: ssh-audit
+      detail: src/ssh_audit/software.py, the software parser's pattern "^PuTTY_Release_(.*)"
+  - id: converted-ssh-lancom-lcos-sshd
+    service: ssh
+    probe: greeting
+    part: ssh-software
+    match: (?m)^lancom(.*)
+    product: LANcom LCOS sshd
+    version: $1
+    source:
+      kind: third-party
+      entry: ssh-audit
+      detail: src/ssh_audit/software.py, the software parser's pattern "^lancom(.*)"

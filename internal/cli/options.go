@@ -1,8 +1,10 @@
 package cli
 
 import (
+	"net/netip"
 	"time"
 
+	"github.com/cortextrace/raadmap/internal/colour"
 	"github.com/cortextrace/raadmap/internal/scan"
 )
 
@@ -105,6 +107,40 @@ type Options struct {
 	// Reverse says which addresses get a reverse name lookup.
 	Reverse        setting[scan.ReverseMode]
 	ReverseTimeout setting[time.Duration]
+	// DNSServers are the DNS servers names are resolved through in place
+	// of the operating system's resolver; SystemDNS states the default,
+	// the operating system's resolver, out loud.
+	DNSServers []netip.Addr
+	SystemDNS  bool
+
+	// Connect and SYN name the kind of TCP scan: by ordinary connection,
+	// which is also what neither means, or half-open. UDP asks for UDP
+	// ports to be scanned; alone it scans no TCP port, and beside -sT or
+	// -sS the run scans both. Unprivileged states that the run must need
+	// no special privileges.
+	Connect      bool
+	SYN          bool
+	UDP          bool
+	Unprivileged bool
+	// ACK, Window and Maimon name the other TCP scans of packets of
+	// RaadMap's own making (-sA, -sW, -sM).
+	ACK, Window, Maimon bool
+	// SCTP names the SCTP INIT scan (-sY).
+	SCTP bool
+	// Protocols names the IP protocol scan (-sO).
+	Protocols bool
+	// Traceroute asks for the route to each host that is up (--traceroute).
+	Traceroute bool
+	// ACKDiscovery, UDPDiscovery and SCTPDiscovery name the methods of host
+	// discovery by packet that are sent to ports (-PA, -PU, -PY), each with
+	// its port list, empty for the default.
+	ACKDiscovery, UDPDiscovery, SCTPDiscovery setting[string]
+	// TimestampDiscovery names host discovery by ICMP timestamp request
+	// (-PP).
+	TimestampDiscovery bool
+	// MaskDiscovery names host discovery by ICMP address mask request
+	// (-PM).
+	MaskDiscovery bool
 
 	// Identify turns service identification on or off; Depth says how far
 	// it goes. Everything asks for every kind of detail RaadMap has.
@@ -114,6 +150,12 @@ type Options struct {
 	// NoCapabilityQuestions stops identification from asking a mail or file
 	// transfer server what it supports after its greeting.
 	NoCapabilityQuestions bool
+	// ProbeFragilePorts sends every probe to the fragile ports too (see
+	// probe.Fragile), which by default hear only their own protocol.
+	ProbeFragilePorts bool
+	// VersionTrace shows every request identification sends and the first
+	// bytes of every answer.
+	VersionTrace bool
 	// UserAgent is sent with HTTP probes; DBDir replaces the built-in
 	// fingerprint database.
 	UserAgent setting[string]
@@ -137,6 +179,15 @@ type Options struct {
 	GreetingWait   setting[time.Duration]
 	PortBudget     setting[time.Duration]
 	HostTimeout    setting[time.Duration]
+	// InitialRTTTimeout and MinRTTTimeout bound the wait for a port, which
+	// adapts to each host: the wait before a host has answered, and the
+	// least wait whatever it has shown. ConnectTimeout is the ceiling.
+	// Giving either makes the wait for a UDP port adapt as well.
+	InitialRTTTimeout setting[time.Duration]
+	MinRTTTimeout     setting[time.Duration]
+	// MaxScanDelay is the longest gap the pace may be slowed to between
+	// the starts of two connections.
+	MaxScanDelay setting[time.Duration]
 	// MaxRetries is how often a silent port is tried again; RetrySample
 	// limits each retry round to a sample of a host's silent ports.
 	MaxRetries  setting[int]
@@ -148,6 +199,20 @@ type Options struct {
 
 	// Outputs are the results files asked for.
 	Outputs []Output
+	// AppendOutput adds to the results files instead of replacing them.
+	AppendOutput bool
+	// Resume names the JSON lines of a scan that was stopped, which this
+	// run continues. Rest is the command line without that option and its
+	// file. When it names no targets, the run takes the command line
+	// recorded in the file and adds Rest to it.
+	Resume string
+	Rest   []string
+	// Stylesheet is the address of a stylesheet the XML report names;
+	// WebStylesheet asks for RaadMap's own on the web, and NoStylesheet
+	// states the default, none, out loud.
+	Stylesheet    setting[string]
+	WebStylesheet bool
+	NoStylesheet  bool
 	// ShowClosed and ShowFiltered list closed and filtered ports beside the
 	// open ones; OpenOnly states the default out loud.
 	ShowClosed   bool
@@ -155,21 +220,28 @@ type Options struct {
 	OpenOnly     bool
 	// Reason prints why each port is reported in its state.
 	Reason bool
+	// PacketTrace prints a line for every packet sent and received, or for
+	// every connection attempt.
+	PacketTrace bool
 	// NoVuln leaves product identifiers and vulnerabilities out of the
 	// results.
 	NoVuln bool
 	// VulnLimit is the most vulnerabilities listed for one port; zero
 	// lists every match.
 	VulnLimit setting[int]
+	// Colour says when the screen is coloured; the zero value is
+	// colour.Auto.
+	Colour colour.Mode
 	// Verbosity is 0 to 3; Quiet silences the summary.
 	Verbosity int
 	Quiet     bool
 	// StatsEvery prints a progress line this often; zero never.
 	StatsEvery time.Duration
 
-	// Help and Version print and exit.
-	Help    bool
-	Version bool
+	// Help, Version and InterfaceList print and exit.
+	Help          bool
+	Version       bool
+	InterfaceList bool
 }
 
 // newOptions returns Options with nothing given.

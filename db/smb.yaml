@@ -71,15 +71,72 @@ fingerprints:
       kind: vendor-docs
       url: https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-smb2/
       detail: '[MS-SMB2] 2.2.4 NEGOTIATE response, DialectRevision 0x0202; layout as observed for 3.1.1 on alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc.'
-  # Any other SMB2 answer, for example an error status.
+  # Any other SMB2 answer, for example an error status. The first byte of
+  # the header's Flags (offset 20 of the answer) must have
+  # SMB2_FLAGS_SERVER_TO_REDIR set, so a request sent back by an echo
+  # service, which lacks it, is not taken for a server.
   - id: smb2-response
     service: smb
     probe: smb-negotiate
-    match: '(?s)^\x00.{3}\xfeSMB\x40\x00'
+    match: '(?s)^\x00.{3}\xfeSMB\x40\x00.{10}[\x01\x03\x05\x07\x09\x0b\x0d\x0f\x11\x13\x15\x17\x19\x1b\x1d\x1f\x21\x23\x25\x27\x29\x2b\x2d\x2f\x31\x33\x35\x37\x39\x3b\x3d\x3f\x41\x43\x45\x47\x49\x4b\x4d\x4f\x51\x53\x55\x57\x59\x5b\x5d\x5f\x61\x63\x65\x67\x69\x6b\x6d\x6f\x71\x73\x75\x77\x79\x7b\x7d\x7f]'
     product: SMB2 server
     generic: true
     details: *smb-signing
     source:
       kind: vendor-docs
       url: https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-smb2/
-      detail: '[MS-SMB2] 2.2.1.2 SMB2 packet header (SYNC): ProtocolId 0xFE "SMB", StructureSize 64.'
+      detail: '[MS-SMB2] 2.2.1.2 SMB2 packet header (SYNC): ProtocolId 0xFE "SMB", StructureSize 64, and Flags with SMB2_FLAGS_SERVER_TO_REDIR (0x00000001), which marks a response.'
+  # A server that speaks SMB1 alone, answering the SMB1 NEGOTIATE that
+  # offers "NT LM 0.12" (probe smb1-negotiate, sent only when the SMB2
+  # NEGOTIATE drew nothing that matched), read through the decoder of
+  # internal/probe/fields: the SMB1 header ("\xFF" "SMB"), then whether
+  # it insists on signing and, without extended security, the domain and
+  # computer name it states.
+  - id: smb1-negotiate-response
+    service: smb
+    probe: smb1-negotiate
+    part: decoded
+    match: '(?m)^smb1=negotiate$'
+    product: SMB server (SMB1)
+    details:
+      - match: '(?m)^smb1_signing=required$'
+        text: message signing required
+        otherwise: message signing not required
+        on_part: true
+      - match: '(?m)^smb1_domain=(.+)$'
+        text: domain $1
+        on_part: true
+      - match: '(?m)^smb1_server=(.+)$'
+        text: computer $1
+        on_part: true
+    source:
+      kind: vendor-docs
+      url: https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-cifs/
+      detail: '[MS-CIFS] 2.2.3.1 SMB header and 2.2.4.52.2 NEGOTIATE response: SecurityMode, Capabilities, then the challenge, the domain name and the server name.'
+  # File sharing over NetBIOS on port 139 (probe netbios-session): the
+  # positive session response (RFC 1002 s4.3.3, type 0x82, length 0), then
+  # the SMB2 NEGOTIATE response in the session. The same answer goes on
+  # with the server's NTLM challenge, which the detail stage reads with the
+  # entries for port 445 (smb-negotiate here, smb-ntlm in
+  # windows-domain.yaml), so port 139 is named as port 445 is.
+  - id: smb-over-netbios
+    service: netbios-ssn
+    probe: netbios-session
+    match: '(?s)^\x82\x00\x00\x00\x00.{3}\xfeSMB\x40\x00'
+    product: SMB server
+    source:
+      kind: rfc
+      rfc: 1002
+      detail: 'Section 4.3.3, POSITIVE SESSION RESPONSE PACKET (type 0x82); the session then carries the SMB2 header of [MS-SMB2] 2.2.1.2.'
+  # A NetBIOS session service that refuses the session (RFC 1002 s4.3.4,
+  # type 0x83, with an error code).
+  - id: netbios-session-refused
+    service: netbios-ssn
+    probe: netbios-session
+    match: '^\x83\x00\x00\x01'
+    product: NetBIOS session service
+    generic: true
+    source:
+      kind: rfc
+      rfc: 1002
+      detail: 'Section 4.3.4, NEGATIVE SESSION RESPONSE PACKET: type 0x83, length 1, an error code.'

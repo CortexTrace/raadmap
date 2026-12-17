@@ -1,0 +1,37 @@
+# Observation by RaadMap's collector. Answers are quoted from the service
+# itself (untrusted). A contributor checks each draft before it moves into
+# db/netbios.yaml with source {kind: observed, image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc}.
+image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+version: Version 4.19.9
+date: "2026-12-16"
+collector: tools/observe 0.1.0-dev
+family: netbios
+setup:
+  port: 137
+  udp: true
+  command:
+    - sh
+    - -c
+    - apk add --no-cache -q samba-server && exec nmbd --foreground --no-process-group --debug-stdout -s /recipe/smb.conf
+  mounts:
+    - /recipe
+answers:
+  - probe: udp-nbns-node-status
+    bytes: 193
+    data: TM\x84\x00\x00\x00\x00\x01\x00\x00\x00\x00 CKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\x00\x00!\x00\x01\x00\x00\x00\x00\x00\x89\x05RAADMAPOBS     \x00\x04\x00RAADMAPOBS     \x03\x04\x00RAADMAPOBS      \x04\x00OBSERVATION    \x00\x84\x00OBSERVATION    \x1e\x84\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00
+matches:
+  - probe: udp-nbns-node-status
+    fingerprint_id: nbns-node-status-udp
+    product: NetBIOS name service
+    generic: true
+drafts:
+  - id: netbios-draft-0
+    service: netbios-ns
+    probe: udp-nbns-node-status
+    match: ^TM\x84\x00\x00\x00\x00\x01\x00\x00\x00\x00
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+      detail: draft from tools/observe; review before merging

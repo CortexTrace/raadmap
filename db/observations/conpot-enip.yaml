@@ -1,0 +1,22 @@
+# Observation by RaadMap's collector. Answers are quoted from the service
+# itself (untrusted). A contributor checks each draft before it moves into
+# db/enip.yaml with source {kind: observed, image: honeynet/conpot:latest@sha256:cd93e88d9e44b020db691fc4c75cb29e76b5e90ddbc408aca26e6c78c5646976}.
+image: honeynet/conpot:latest@sha256:cd93e88d9e44b020db691fc4c75cb29e76b5e90ddbc408aca26e6c78c5646976
+date: "2026-12-17"
+collector: tools/observe 0.1.0-dev
+family: enip
+setup:
+  port: 44818
+  platform: linux/amd64
+detail:
+  info: product 1756-L61/B LOGIX5561; vendor ID 1; programmable logic controller; product code 54; serial 0x006c061a
+answers:
+  - probe: enip-list-identity
+    bytes: 84
+    data: c\x00<\x00\x00\x00\x00\x00\x00\x00\x00\x00RaadMap\x00\x00\x00\x00\x00\x01\x00\x0c\x006\x00\x01\x00\x00\x02\xaf\x12\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x0e\x006\x00\x14\x0b`1\x1a\x06l\x00\x141756-L61/B LOGIX5561\xff
+matches:
+  - probe: enip-list-identity
+    fingerprint_id: enip-identity
+    product: EtherNet/IP device
+    version: "20.11"
+drafts: []

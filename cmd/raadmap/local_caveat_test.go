@@ -101,7 +101,7 @@ func TestASearchThatCouldNotReadTheTableHasACaveatOfItsOwn(t *testing.T) {
 	wantNotesToBeTheCaveats(t, "a search that could not read the table", got.stderr, caveats)
 
 	text, xml := readFile(t, files.text), readFile(t, files.xml)
-	if notes := strings.Count(text, "Note: The neighbour table could not be read, so the IPv6 devices this system already knew of"); notes != 1 {
+	if notes := strings.Count(flat(text), "Note: The neighbour table could not be read, so the IPv6 devices this system already knew of"); notes != 1 {
 		t.Errorf("the readable report holds the search's closing note %d time(s), want once:\n%s", notes, text)
 	}
 	if elements := strings.Count(xml, `<raad:caveat kind="ipv6-search-table-unread" reason="no table on this scripted machine" `); elements != 1 || strings.Count(xml, "<raad:caveat ") != 1 {

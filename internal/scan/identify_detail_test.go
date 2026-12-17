@@ -215,7 +215,7 @@ func TestHTTPDetail(t *testing.T) {
 	if h == nil {
 		t.Fatal("no HTTP detail")
 	}
-	if h.Status != 200 || h.Title != "Demo & Co [31m" || h.Generator != "DemoCMS 3.1" {
+	if h.Status != 200 || h.Title != "Demo & Co \x1b[31m" || h.Generator != "DemoCMS 3.1" {
 		t.Errorf("status %d, title %q, generator %q", h.Status, h.Title, h.Generator)
 	}
 	if h.Server != "demo-httpd" || h.PoweredBy != "DemoFramework" || h.ContentType != "text/html; charset=utf-8" || h.Location != "" {
@@ -248,8 +248,15 @@ func TestHTTPDetail(t *testing.T) {
 	if strings.Contains(string(line), "VERYSECRETTOKEN") {
 		t.Error("a cookie value reached the record")
 	}
-	if strings.ContainsRune(rec.HTTP.Title, 0x1b) {
-		t.Error("an escape character reached the title")
+	// The title keeps the escape character the page holds, for each
+	// output format to escape: the record's JSON carries it written out,
+	// and reads back to the title as the page held it.
+	if strings.ContainsRune(string(line), 0x1b) {
+		t.Error("an escape character reached the JSON of the record raw")
+	}
+	var back output.Record
+	if err := json.Unmarshal(line, &back); err != nil || back.HTTP == nil || back.HTTP.Title != rec.HTTP.Title {
+		t.Errorf("the record's JSON reads back to %+v (%v), want the title %q", back.HTTP, err, rec.HTTP.Title)
 	}
 }
 

@@ -1,0 +1,22 @@
+# Observation by RaadMap's collector. Answers are quoted from the service
+# itself (untrusted). A contributor checks each draft before it moves into
+# db/dns.yaml with source {kind: observed, image: internetsystemsconsortium/bind9:9.20@sha256:1b79cac9c1f83c459a0171dd62130f2b195807afa192e9b4287cb67f07b84aed}.
+image: internetsystemsconsortium/bind9:9.20@sha256:1b79cac9c1f83c459a0171dd62130f2b195807afa192e9b4287cb67f07b84aed
+version: BIND 9.20.32 (Stable Release) <id:1d7ea6e>
+date: "2026-12-16"
+collector: tools/observe 0.1.0-dev
+family: dns
+setup:
+  port: 53
+  udp: true
+  platform: linux/amd64
+answers:
+  - probe: udp-dns-version-bind
+    bytes: 64
+    data: TM\x84\x00\x00\x01\x00\x01\x00\x01\x00\x00\x07version\x04bind\x00\x00\x10\x00\x03\xc0\x0c\x00\x10\x00\x03\x00\x00\x00\x00\x00\x08\x079.20.32\xc0\x0c\x00\x02\x00\x03\x00\x00\x00\x00\x00\x02\xc0\x0c
+matches:
+  - probe: udp-dns-version-bind
+    fingerprint_id: bind-version-bind-udp
+    product: ISC BIND
+    version: 9.20.32
+drafts: []

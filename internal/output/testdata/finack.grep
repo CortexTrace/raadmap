@@ -1,0 +1,4 @@
+# RaadMap 0.1.0-dev scan started Tue Dec 15 07:20:00 2026 as: raadmap -sM -p 22,80,443 127.0.0.1
+Host: 127.0.0.1 ()	Status: Up
+Host: 127.0.0.1 ()	Ports: 80/open|filtered/tcp//http?///	Ignored State: closed (2)
+# RaadMap done at Tue Dec 15 07:20:12 2026 -- 1 address (1 up) scanned in 12.34 seconds

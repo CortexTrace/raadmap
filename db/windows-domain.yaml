@@ -1,0 +1,327 @@
+# The services of a Windows domain: Kerberos, its password change service,
+# the RPC endpoint mapper, the directory's root DSE, SMB's NTLM challenge,
+# Remote Desktop and WinRM. Each entry reads the "key=value" lines package
+# internal/probe/fields decodes from the binary answer (part: decoded).
+# Kerberos, the password change service and the directory answer over UDP
+# as well; the entries whose ID ends in -udp read those answers, among them
+# the LDAP ping of [MS-ADTS] 6.3.3, which only a domain controller answers.
+#
+# Observed on Samba 4 as Debian 13 packages it, provisioned as an Active
+# Directory domain controller in the base image at observation time
+# ("samba-tool domain provision --server-role=dc"). Samba states its name
+# in the root DSE (vendorName); a Windows domain controller states none,
+# and is named from the Active Directory capability alone. Samba's NTLM
+# challenge carries version 6.1.0, which names no Windows release, so no
+# operating system is read from it, and its build of 0, which no Windows
+# release states, names Samba; a Windows server's carries its build.
+family: windows-domain
+observed:
+  - image: debian:13-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+    version: Samba 4.22 (Debian 13 packages samba and samba-ad-dc), provisioned as the domain controller of LAB.RAADMAP.TEST
+    date: "2026-12-17"
+    notes: Root DSE vendorName "Samba Team (https://www.samba.org)"; NTLM version 6.1.0; KDC error 6 to an AS-REQ for a user of another realm; kpasswd error reply naming the realm; over UDP the same answers, and an LDAP ping answered with flags 0x000013fd and site Default-First-Site-Name.
+fingerprints:
+  - id: samba-ad-rootdse
+    service: ldap
+    probe: ldap-rootdse
+    part: decoded
+    match: '(?m)^ldap_vendorname=Samba Team'
+    product: Samba
+    details:
+      - match: '(?m)^ad_domain=(.+)$'
+        text: domain $1
+        on_part: true
+      - match: '(?m)^ldap_dnshostname=(.+)$'
+        text: host $1
+        on_part: true
+      - match: '(?m)^ad_domain_level=(.+)$'
+        text: domain functional level $1
+        on_part: true
+      - match: '(?m)^ldap_isglobalcatalogready=TRUE$'
+        text: global catalogue
+        on_part: true
+    source:
+      kind: observed
+      image: debian:13-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+      detail: 'Root DSE of a Samba AD domain controller: vendorName "Samba Team (https://www.samba.org)", defaultNamingContext DC=lab,DC=raadmap,DC=test, domainFunctionality 4.'
+  - id: active-directory-rootdse
+    service: ldap
+    probe: ldap-rootdse
+    part: decoded
+    match: '(?m)^active_directory=yes$'
+    product: Microsoft Active Directory
+    details:
+      - match: '(?m)^ad_domain=(.+)$'
+        text: domain $1
+        on_part: true
+      - match: '(?m)^ldap_dnshostname=(.+)$'
+        text: host $1
+        on_part: true
+      - match: '(?m)^ad_domain_level=(.+)$'
+        text: domain functional level $1
+        on_part: true
+      - match: '(?m)^ad_domaincontroller_level=(.+)$'
+        text: domain controller level $1
+        on_part: true
+      - match: '(?m)^ldap_isglobalcatalogready=TRUE$'
+        text: global catalogue
+        on_part: true
+    source:
+      kind: vendor-docs
+      url: https://learn.microsoft.com/openspecs/windows_protocols/ms-adts/3ed61e6c-cfdc-487a-9f3d-45b9d6b6b5b3
+      detail: '[MS-ADTS] 3.1.1.3.4.3.1: a domain controller lists LDAP_CAP_ACTIVE_DIRECTORY_OID (1.2.840.113556.1.4.800) in supportedCapabilities; 3.1.1.3.2 for the root DSE attributes.'
+  - id: kerberos-kdc-error
+    service: kerberos
+    probe: kerberos-as-req
+    part: decoded
+    match: '(?m)^kerberos=krb-error$'
+    product: Kerberos KDC
+    details:
+      - match: '(?m)^kerberos_server_time=(\d{4})(\d\d)(\d\d)(\d\d)(\d\d)(\d\d)Z$'
+        text: server clock $1-$2-$3 $4:$5:$6 UTC
+        on_part: true
+      - match: '(?m)^kerberos_error_name=(.+)$'
+        text: answers $1
+        on_part: true
+      - match: '(?m)^kerberos_text=(.+)$'
+        text: says "$1"
+        on_part: true
+    source:
+      kind: rfc
+      rfc: 4120
+      detail: 's5.9.1: a KDC answers an AS-REQ it cannot serve with KRB-ERROR, carrying its own time (stime) and the error code; observed on debian:13-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 (Samba KDC, error 6).'
+  - id: kpasswd-error-reply
+    service: kpasswd
+    probe: kpasswd
+    part: decoded
+    match: '(?m)^kerberos=krb-error$'
+    product: Kerberos password change service
+    details:
+      - match: '(?m)^kerberos_realm=(.+)$'
+        text: realm $1
+        on_part: true
+    source:
+      kind: rfc
+      rfc: 3244
+      detail: 's3: a request the server cannot use is answered with an error reply carrying a KRB-ERROR; observed on debian:13-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 (Samba, realm LAB.RAADMAP.TEST).'
+  - id: kerberos-kdc-error-udp
+    service: kerberos
+    probe: udp-kerberos-as-req
+    part: decoded
+    match: '(?m)^kerberos=krb-error$'
+    product: Kerberos KDC
+    details:
+      - match: '(?m)^kerberos_server_time=(\d{4})(\d\d)(\d\d)(\d\d)(\d\d)(\d\d)Z$'
+        text: server clock $1-$2-$3 $4:$5:$6 UTC
+        on_part: true
+      - match: '(?m)^kerberos_error_name=(.+)$'
+        text: answers $1
+        on_part: true
+      - match: '(?m)^kerberos_text=(.+)$'
+        text: says "$1"
+        on_part: true
+    source:
+      kind: rfc
+      rfc: 4120
+      detail: 's7.2.1 and s5.9.1: over UDP a KDC answers an AS-REQ it cannot serve with KRB-ERROR in one datagram, with no length prefix; observed on debian:13-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 (Samba KDC, error 6).'
+  - id: kpasswd-error-reply-udp
+    service: kpasswd
+    probe: udp-kpasswd
+    part: decoded
+    match: '(?m)^kerberos=krb-error$'
+    product: Kerberos password change service
+    details:
+      - match: '(?m)^kerberos_realm=(.+)$'
+        text: realm $1
+        on_part: true
+    source:
+      kind: rfc
+      rfc: 3244
+      detail: 's2 and s3: over UDP the request and the error reply are one datagram each, the reply carrying a KRB-ERROR; observed on debian:13-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 (Samba, realm LAB.RAADMAP.TEST).'
+  - id: samba-ad-rootdse-udp
+    service: ldap
+    probe: udp-ldap-rootdse
+    part: decoded
+    match: '(?m)^ldap_vendorname=Samba Team'
+    product: Samba
+    details: &rootdseudpdetails
+      - match: '(?m)^ad_domain=(.+)$'
+        text: domain $1
+        on_part: true
+      - match: '(?m)^ldap_dnshostname=(.+)$'
+        text: host $1
+        on_part: true
+      - match: '(?m)^ad_domain_level=(.+)$'
+        text: domain functional level $1
+        on_part: true
+      - match: '(?m)^ldap_isglobalcatalogready=TRUE$'
+        text: global catalogue
+        on_part: true
+    source:
+      kind: observed
+      image: debian:13-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+      detail: 'Root DSE read over UDP from a Samba AD domain controller: vendorName "Samba Team (https://www.samba.org)", defaultNamingContext DC=lab,DC=raadmap,DC=test.'
+  - id: active-directory-rootdse-udp
+    service: ldap
+    probe: udp-ldap-rootdse
+    part: decoded
+    match: '(?m)^active_directory=yes$'
+    product: Microsoft Active Directory
+    details: *rootdseudpdetails
+    source:
+      kind: vendor-docs
+      url: https://learn.microsoft.com/openspecs/windows_protocols/ms-adts/3ed61e6c-cfdc-487a-9f3d-45b9d6b6b5b3
+      detail: '[MS-ADTS] 3.1.1.3.4.3.1: a domain controller lists LDAP_CAP_ACTIVE_DIRECTORY_OID (1.2.840.113556.1.4.800) in supportedCapabilities, read here over UDP.'
+  - id: ad-ldap-ping-udp
+    service: ldap
+    probe: udp-ldap-ping
+    part: decoded
+    match: '(?m)^netlogon_opcode=LOGON_SAM_(?:LOGON|PAUSE)_RESPONSE_EX$'
+    product: Active Directory domain controller
+    generic: true
+    details:
+      - match: '(?m)^ad_domain=(.+)$'
+        text: domain $1
+        on_part: true
+      - match: '(?m)^ad_forest=(.+)$'
+        text: forest $1
+        on_part: true
+      - match: '(?m)^ad_dc_name=(.+)$'
+        text: host $1
+        on_part: true
+      - match: '(?m)^ad_netbios_domain=(.+)$'
+        text: NetBIOS domain $1
+        on_part: true
+      - match: '(?m)^ad_dc_site=(.+)$'
+        text: site $1
+        on_part: true
+      - match: '(?m)^ad_dc_roles=(?:.*,)?PDC(?:,.*)?$'
+        text: primary domain controller
+        on_part: true
+      - match: '(?m)^ad_dc_roles=(?:.*,)?GC(?:,.*)?$'
+        text: global catalogue
+        on_part: true
+    source:
+      kind: vendor-docs
+      url: https://learn.microsoft.com/openspecs/windows_protocols/ms-adts/895a7744-aff3-4f64-bcfa-f8c05915d2e9
+      detail: '[MS-ADTS] 6.3.3 and 6.3.3.2: a domain controller answers an LDAP ping over UDP with the Netlogon attribute, in the NETLOGON_SAM_LOGON_RESPONSE_EX form (6.3.1.9) when NtVer asks for it; observed on debian:13-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 (Samba, forest and domain lab.raadmap.test, flags 0x000013fd).'
+  - id: msrpc-epm-bind-ack
+    service: msrpc
+    probe: msrpc-epm
+    part: decoded
+    match: '(?m)^msrpc=bind_ack$'
+    product: MSRPC endpoint mapper
+    details:
+      - match: '(?m)^msrpc_max_xmit=(\d+)$'
+        text: fragments up to $1 bytes
+        on_part: true
+    source:
+      kind: vendor-docs
+      url: https://learn.microsoft.com/openspecs/windows_protocols/ms-rpce/290c38b1-92fe-4229-91e6-4fc376610c15
+      detail: '[MS-RPCE] and C706 s12.6.4.4: the endpoint mapper acknowledges a bind to its interface (e1af8308-5d1f-11c9-91a4-08002b14a0fa v3.0); observed on debian:13-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 (Samba, secondary address 135).'
+  - id: smb-ntlm-windows
+    service: smb
+    probe: smb-ntlm
+    part: decoded
+    match: '(?m)^windows=(.+)$'
+    product: SMB server
+    os: $1
+    details: &ntlmdetails
+      - match: '(?m)^ntlm_netbios_computer=(.+)$'
+        text: computer $1
+        on_part: true
+      - match: '(?m)^ntlm_netbios_domain=(.+)$'
+        text: domain $1
+        on_part: true
+      - match: '(?m)^ntlm_dns_domain=(.+)$'
+        text: DNS domain $1
+        on_part: true
+      - match: '(?m)^ntlm_os_version=(.+)$'
+        text: NTLM version $1
+        on_part: true
+    source:
+      kind: vendor-docs
+      url: https://learn.microsoft.com/openspecs/windows_protocols/ms-nlmp/801a4681-8809-4be9-ab0d-61dcfe762786
+      detail: '[MS-NLMP] 2.2.1.2 and 2.2.2.10: the CHALLENGE_MESSAGE carries the target information and the server version; the release is named from Microsoft''s list of builds (internal/probe/fields/ntlm.go).'
+  - id: samba-smb-ntlm
+    service: smb
+    probe: smb-ntlm
+    part: decoded
+    match: '(?m)^ntlm_os_version=6\.1\.0$'
+    product: Samba
+    details: *ntlmdetails
+    source:
+      kind: observed
+      image: debian:13-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+      detail: 'Samba''s NTLM challenge states version 6.1 with build 0. A Windows server states the build of its release, which is never 0 ([MS-NLMP] 2.2.2.10), so build 0 names Samba.'
+  - id: smb-ntlm-challenge
+    service: smb
+    probe: smb-ntlm
+    part: decoded
+    match: '(?m)^ntlm=challenge$'
+    product: SMB server
+    details: *ntlmdetails
+    source:
+      kind: observed
+      image: debian:13-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+      detail: 'Samba answers SESSION_SETUP with an NTLM challenge naming computer DC01, domain LAB and DNS domain lab.raadmap.test, version 6.1.0.'
+  - id: rdp-ntlm-windows
+    service: ms-wbt-server
+    probe: rdp-negotiate
+    part: decoded
+    match: '(?m)^windows=(.+)$'
+    product: Microsoft Remote Desktop Services
+    os: $1
+    details:
+      - match: '(?m)^rdp_protocol=(.+)$'
+        text: security $1
+        on_part: true
+      - match: '(?m)^ntlm_netbios_computer=(.+)$'
+        text: computer $1
+        on_part: true
+      - match: '(?m)^ntlm_dns_domain=(.+)$'
+        text: DNS domain $1
+        on_part: true
+    source:
+      kind: third-party
+      entry: fingerprintx
+      detail: 'The X.224 connection request and the NTLM negotiation inside CredSSP of the ported detector (pkg/plugins/services/rdp); the release named from Microsoft''s list of builds.'
+  - id: rdp-x224-confirm
+    service: ms-wbt-server
+    probe: rdp-negotiate
+    part: decoded
+    match: '(?m)^rdp=x224-confirm$'
+    product: RDP server
+    generic: true
+    details:
+      - match: '(?m)^rdp_protocol=(.+)$'
+        text: security $1
+        on_part: true
+      - match: '(?m)^rdp_failure=(.+)$'
+        text: refuses with $1
+        on_part: true
+    source:
+      kind: vendor-docs
+      url: https://learn.microsoft.com/openspecs/windows_protocols/ms-rdpbcgr/13757f8f-66db-4273-9d2c-385c33b1e483
+      detail: '[MS-RDPBCGR] 2.2.1.2: a server answers the X.224 connection request with a connection confirm carrying the selected protocol or a failure code.'
+  - id: winrm-ntlm
+    service: http
+    probe: http-wsman-ntlm
+    part: decoded
+    match: '(?m)^http_server=Microsoft-HTTPAPI/([0-9.]+)$'
+    product: Microsoft WinRM
+    os: Windows
+    details:
+      - match: '(?m)^windows=(.+)$'
+        text: $1
+        on_part: true
+      - match: '(?m)^ntlm_netbios_computer=(.+)$'
+        text: computer $1
+        on_part: true
+      - match: '(?m)^ntlm_dns_domain=(.+)$'
+        text: DNS domain $1
+        on_part: true
+    source:
+      kind: vendor-docs
+      url: https://learn.microsoft.com/openspecs/windows_protocols/ms-wsmv/055dc36b-db5d-4ae7-bdcb-dd2a5cd6f5ea
+      detail: '[MS-WSMV] 2.2.9.1: WinRM listens over HTTP.sys (Server: Microsoft-HTTPAPI/2.0) and answers an unauthenticated request 401 with Negotiate.'

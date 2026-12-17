@@ -9,7 +9,7 @@ package output
 
 // XMLNamespace is the namespace of RaadMap's own elements in the XML report.
 // The number at its end changes if those elements ever change incompatibly.
-const XMLNamespace = "https://github.com/cortextrace/raadmap/xmlns/1"
+const XMLNamespace = "https://github.com/CortexTrace/raadmap/xmlns/1"
 
 // xmlTotals holds the scan's totals, under runstats: its ports by outcome,
 // and the published vulnerability records that matched no port.
@@ -31,6 +31,35 @@ type xmlTotals struct {
 	Conditional            int `xml:"conditional,attr,omitempty"`
 	RuledOutTotal          int `xml:"ruled_out_total,attr,omitempty"`
 	RuledOutKnownExploited int `xml:"ruled_out_known_exploited,attr,omitempty"`
+	// Unfiltered and OpenFiltered count the TCP ports in the states only an
+	// ACK scan and a FIN-ACK scan give; each is written only when it is not
+	// zero.
+	Unfiltered   int `xml:"unfiltered,attr,omitempty"`
+	OpenFiltered int `xml:"open_filtered,attr,omitempty"`
+	// UDP counts the UDP ports of the whole scan by outcome; absent when
+	// the scan tried none. Ports, Open, Closed and Filtered above count
+	// the TCP ports alone. SCTP and Protocols count the SCTP ports and the
+	// IP protocols the same way.
+	UDP       *xmlUDPCounts `xml:"raad:udp"`
+	SCTP      *xmlUDPCounts `xml:"raad:sctp"`
+	Protocols *xmlUDPCounts `xml:"raad:ip_protocols"`
+}
+
+// xmlUDPCounts counts the ports of a transport other than TCP by outcome
+// (UDP, SCTP, or the IP protocols), for the whole scan under raad:totals
+// and for one address under raad:hostdetail.
+type xmlUDPCounts struct {
+	// Ports is how many ports were tried on each address.
+	Ports int `xml:"ports,attr"`
+	// Open, Closed, Filtered and OpenFiltered are the PortCounts fields of
+	// those names.
+	Open         int `xml:"open,attr"`
+	Closed       int `xml:"closed,attr"`
+	Filtered     int `xml:"filtered,attr"`
+	OpenFiltered int `xml:"open_filtered,attr"`
+	// Untested is how many ports were never tried; written only when there
+	// are any.
+	Untested int `xml:"untested,attr,omitempty"`
 }
 
 // xmlCaveat is a Caveat: one thing that can have left the results of the
@@ -53,15 +82,45 @@ type xmlHostDetail struct {
 	Open      int     `xml:"open,attr"`
 	Closed    int     `xml:"closed,attr"`
 	Filtered  int     `xml:"filtered,attr"`
+	// Unfiltered and OpenFiltered are the Host fields of those names,
+	// written only when not zero.
+	Unfiltered   int `xml:"unfiltered,attr,omitempty"`
+	OpenFiltered int `xml:"open_filtered,attr,omitempty"`
+	// FoundBy and FoundReason are the Host fields of those names, written
+	// only when set.
+	FoundBy     safeText `xml:"found_by,attr,omitempty"`
+	FoundReason safeText `xml:"found_reason,attr,omitempty"`
 	// Untested is how many of the scan's ports were never tried on the
 	// address; written only when there are any.
 	Untested int `xml:"untested,attr,omitempty"`
+	// Unfinished is Host.Unfinished; written only when true.
+	Unfinished bool `xml:"unfinished,attr,omitempty"`
+	// UDP counts the address's UDP ports by outcome; absent when the scan
+	// tried none. The attributes above count its TCP ports alone.
+	UDP *xmlUDPCounts `xml:"raad:udp"`
+	// SCTP and Protocols count its SCTP ports and IP protocols the same
+	// way.
+	SCTP      *xmlUDPCounts `xml:"raad:sctp"`
+	Protocols *xmlUDPCounts `xml:"raad:ip_protocols"`
 	// ReverseNames, OS and OSCPE are the Host lists of those names.
 	ReverseNames []xmlNamed `xml:"raad:reverse_name"`
 	OS           []xmlNamed `xml:"raad:stated_os"`
 	OSCPE        []xmlNamed `xml:"raad:os_cpe"`
 	// Neighbour is what local network discovery learned of the address.
 	Neighbour *xmlNeighbour `xml:"raad:neighbour"`
+	// Wait is what the adaptive wait learned of the address.
+	Wait *xmlAnswerWait `xml:"raad:answer_wait"`
+	// Honeypot is the assessment that the address is likely a honeypot.
+	Honeypot *xmlHoneypot `xml:"raad:honeypot"`
+}
+
+// xmlAnswerWait is an AnswerWait, under raad:hostdetail.
+type xmlAnswerWait struct {
+	// The attributes are the AnswerWait fields of those names.
+	SmoothedMS float64 `xml:"smoothed_ms,attr"`
+	VarianceMS float64 `xml:"variance_ms,attr"`
+	TimeoutMS  float64 `xml:"timeout_ms,attr"`
+	Samples    int     `xml:"samples,attr"`
 }
 
 // xmlNeighbour is a Neighbour: a device on a network this machine is
@@ -114,6 +173,8 @@ type xmlPortDetail struct {
 	FingerprintID safeText `xml:"fingerprint_id,attr,omitempty"`
 	// StoppedOnBudget is written only when true.
 	StoppedOnBudget bool `xml:"stopped_on_budget,attr,omitempty"`
+	// KeptToOwnProtocol is written only when true.
+	KeptToOwnProtocol bool `xml:"kept_to_own_protocol,attr,omitempty"`
 	// Via is the front server, when there is one.
 	Via *xmlVia `xml:"raad:via"`
 	// SSH, HTTP and TLS are what the service states.
@@ -205,6 +266,7 @@ type xmlTLS struct {
 	// PostQuantum says whether the key exchange uses a post-quantum algorithm.
 	PostQuantum bool            `xml:"post_quantum,attr"`
 	ALPN        safeText        `xml:"alpn,attr,omitempty"`
+	JARM        safeText        `xml:"jarm,attr,omitempty"`
 	Certificate *xmlCertificate `xml:"raad:certificate"`
 }
 

@@ -12,6 +12,7 @@ import (
 	"time"
 
 	"github.com/cortextrace/raadmap/internal/cli"
+	"github.com/cortextrace/raadmap/internal/colour"
 	"github.com/cortextrace/raadmap/internal/discover"
 	"github.com/cortextrace/raadmap/internal/discover/looptest"
 	"github.com/cortextrace/raadmap/internal/output"
@@ -157,21 +158,19 @@ func TestAnOrdinaryScanOfThisMachineReportsNoNeighbour(t *testing.T) {
 
 // TestNeighbourMethodsRefuseATargetElsewhere checks the refusal that comes
 // before anything is sent: an address behind a router cannot be in the
-// neighbour table. The address is reserved for documentation. Where the
-// system forbids echo requests, -PE is refused for that reason first, which
-// is as good: nothing is sent either way.
+// neighbour table. The address is reserved for documentation. The echo
+// request (-PE) is not refused there, since it reaches such a target with a
+// packet of RaadMap's own making; beside --unprivileged, which forbids that
+// packet, it is.
 func TestNeighbourMethodsRefuseATargetElsewhere(t *testing.T) {
 	elsewhere := "the address 192.0.2.1 is not on a network this machine is directly attached to"
-	engine := discover.New(discover.Config{})
-	echoAllowed := engine.EchoError(discover.IPv4) == nil
-	_ = engine.Close()
 	for _, c := range []struct {
 		args []string
 		want string
 	}{
 		{[]string{"--local-network", "192.0.2.1"}, elsewhere},
 		{[]string{"-sn", "-PR", "192.0.2.1"}, elsewhere},
-		{[]string{"-sn", "-PE", "192.0.2.1"}, map[bool]string{true: elsewhere, false: "-PE is refused"}[echoAllowed]},
+		{[]string{"-sn", "-PE", "--unprivileged", "192.0.2.1"}, "-PE cannot be combined with --unprivileged for a target not on an attached network"},
 	} {
 		got := raadmap("", c.args...)
 		if got.code != exitUsage || !strings.Contains(got.stderr, c.want) {
@@ -239,7 +238,7 @@ func TestKeepAttachedDropsThisMachineAndRefusesOtherNetworks(t *testing.T) {
 }
 
 func TestPrepareLocalWithNothingAttached(t *testing.T) {
-	scr := newScreen(&bytes.Buffer{}, &cli.Plan{})
+	scr := newScreen(&bytes.Buffer{}, colour.Off(), &cli.Plan{})
 	ordinary := &cli.Plan{Scan: scan.Config{Discover: true, Local: scan.LocalDiscovery{Echo: true, Passes: 1}},
 		Local: cli.LocalPlan{Networks: labNetworks()[:1]}}
 	engine, err := prepareLocal(context.Background(), ordinary, scr, systemFinder)
@@ -260,7 +259,7 @@ func TestPrepareLocalWithNothingAttached(t *testing.T) {
 func TestPrepareLocalSetsTheFinder(t *testing.T) {
 	plan := &cli.Plan{Targets: targetsOf("127.0.0.1"), Scan: scan.Config{Discover: true, Local: scan.LocalDiscovery{Echo: true, Passes: 1}},
 		Local: cli.LocalPlan{Networks: labNetworks()}}
-	engine, err := prepareLocal(context.Background(), plan, newScreen(&bytes.Buffer{}, plan), systemFinder)
+	engine, err := prepareLocal(context.Background(), plan, newScreen(&bytes.Buffer{}, colour.Off(), plan), systemFinder)
 	if err != nil || engine == nil {
 		t.Fatalf("engine %v, err %v", engine, err)
 	}
@@ -426,7 +425,7 @@ func TestStartSaysWhatLocalDiscoveryTries(t *testing.T) {
 	plan := discoveringPlan(1000)
 	plan.Verbosity = 1
 	plan.Scan.Local = scan.LocalDiscovery{Finder: stubFinder{}, Echo: true}
-	newScreen(&buf, plan).start(plan)
+	newScreen(&buf, colour.Off(), plan).start(plan)
 	if want := "Host discovery tries a connection to port(s) 22, 80; the neighbour table and an echo request, on attached networks"; !strings.Contains(buf.String(), want) {
 		t.Errorf("start lacks %q:\n%s", want, buf.String())
 	}
@@ -475,7 +474,7 @@ func TestTheNotesArePrintedWhenLocalDiscoveryCannotStart(t *testing.T) {
 		Local: cli.LocalPlan{AttachedOnly: true},
 	}
 	var out, errOut bytes.Buffer
-	err := execute(context.Background(), plan, nil, stdio{out: &out, err: &errOut}, systemFinder)
+	err := execute(context.Background(), plan, nil, stdio{out: &out, err: &errOut}, systemFinder, nil, nil)
 	var usage *cli.UsageError
 	if !errors.As(err, &usage) {
 		t.Fatalf("err = %v, want the refusal of a machine attached to nothing", err)

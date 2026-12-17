@@ -1,0 +1,208 @@
+# Databases, Java services, the RPC port mapper, industrial devices, IPMI
+# and OpenVPN, named from the answers of the detectors ported into
+# RaadMap's probe engine (THIRD_PARTY.md) or written from the protocols'
+# specifications. Each entry reads the "key=value" lines package
+# internal/probe/fields decodes from the binary answer (part: decoded).
+family: ported
+fingerprints:
+  - id: mssql-prelogin
+    service: ms-sql-s
+    probe: mssql-prelogin
+    part: decoded
+    match: '(?m)^mssql_version=([0-9.]+)$'
+    product: Microsoft SQL Server
+    version: $1
+    details:
+      - match: '(?m)^mssql_release=(.+)$'
+        text: $1
+        on_part: true
+      - match: '(?m)^mssql_encryption=(.+)$'
+        text: encryption $1
+        on_part: true
+    source:
+      kind: third-party
+      entry: fingerprintx
+      detail: 'pkg/plugins/services/mssql: PRELOGIN and its VERSION option ([MS-TDS] 2.2.6.5); the release named from Microsoft''s list of major versions.'
+  - id: oracle-tns-version
+    service: oracle-tns
+    probe: oracle-tns
+    part: decoded
+    match: '(?m)^tns_version=([0-9.]+)$'
+    product: Oracle Database
+    version: $1
+    details:
+      - match: '(?m)^tns_error=(\d+)$'
+        text: listener error $1
+        on_part: true
+    source:
+      kind: third-party
+      entry: fingerprintx
+      detail: 'pkg/plugins/services/oracledb: a Connect for a service that does not exist draws a Refuse whose text carries VSNNUM, the listener''s version.'
+  - id: oracle-tns
+    service: oracle-tns
+    probe: oracle-tns
+    part: decoded
+    match: '(?m)^tns=(?:refuse|accept|redirect)$'
+    product: Oracle Database
+    source:
+      kind: third-party
+      entry: fingerprintx
+      detail: pkg/plugins/services/oracledb, the TNS packet types of the listener's answer.
+  - id: jdwp-version
+    service: jdwp
+    probe: jdwp-handshake
+    part: decoded
+    match: '(?m)^jvm_version=(.+)$'
+    product: Java Debug Wire Protocol agent
+    version: $1
+    details:
+      - match: '(?m)^jvm_name=(.+)$'
+        text: $1
+        on_part: true
+      - match: '(?m)^jdwp_version=(.+)$'
+        text: JDWP $1
+        on_part: true
+    source:
+      kind: third-party
+      entry: fingerprintx
+      detail: 'pkg/plugins/services/jdwp: the handshake and VirtualMachine.Version (command set 1, command 1).'
+  - id: jdwp-handshake
+    service: jdwp
+    probe: jdwp-handshake
+    part: decoded
+    match: '(?m)^jdwp=handshake$'
+    product: Java Debug Wire Protocol agent
+    generic: true
+    source:
+      kind: vendor-docs
+      url: https://docs.oracle.com/en/java/javase/21/docs/specs/jdwp/jdwp-spec.html
+      detail: '"Handshake": the debuggee answers the fourteen ASCII bytes "JDWP-Handshake" with the same bytes.'
+  - id: java-rmi
+    service: java-rmi
+    probe: java-rmi
+    part: decoded
+    match: '(?m)^rmi=protocol-ack$'
+    product: Java RMI
+    details:
+      - match: '(?m)^rmi_client_seen_as=(.+)$'
+        text: saw the client as $1
+        on_part: true
+    source:
+      kind: vendor-docs
+      url: https://docs.oracle.com/en/java/javase/21/docs/specs/rmi/protocol.html
+      detail: 'Java RMI specification 10.2: a server accepts the stream protocol with ProtocolAck (0x4e) and the client''s host and port as it saw them.'
+  - id: rpcbind-dump
+    service: rpcbind
+    probe: rpcbind-dump
+    part: decoded
+    match: '(?m)^rpc=portmap$'
+    product: rpcbind
+    details:
+      - match: '(?m)^rpc_program=(nfs [^\n]*)$'
+        text: $1
+        on_part: true
+      - match: '(?m)^rpc_program=(mountd [^\n]*)$'
+        text: $1
+        on_part: true
+      - match: '(?m)^rpc_program=(nlockmgr [^\n]*)$'
+        text: $1
+        on_part: true
+      - match: '(?m)^rpc_program=(ypserv [^\n]*)$'
+        text: $1
+        on_part: true
+    source:
+      kind: rfc
+      rfc: 1833
+      detail: 's3: PMAPPROC_DUMP lists every program registered with the port mapper, with its version, transport and port.'
+  - id: modbus-device-id
+    service: modbus
+    probe: modbus-device-id
+    part: decoded
+    match: '(?m)^modbus=device-id$'
+    product: Modbus device
+    details:
+      - match: '(?m)^modbus_vendor=(.+)$'
+        text: vendor $1
+        on_part: true
+      - match: '(?m)^modbus_product_code=(.+)$'
+        text: product $1
+        on_part: true
+      - match: '(?m)^modbus_revision=(.+)$'
+        text: revision $1
+        on_part: true
+    source:
+      kind: vendor-docs
+      url: https://www.modbus.org/file/secure/modbusprotocolspecification.pdf
+      detail: 'Modbus Application Protocol v1.1b3 s6.21: Read Device Identification returns the vendor name, product code and revision.'
+  - id: modbus-exception
+    service: modbus
+    probe: modbus-device-id
+    part: decoded
+    match: '(?m)^modbus=exception$'
+    product: Modbus device
+    details:
+      - match: '(?m)^modbus_exception=(\d+)$'
+        text: does not identify itself (exception $1)
+        on_part: true
+    source:
+      kind: vendor-docs
+      url: https://www.modbus.org/file/secure/modbusprotocolspecification.pdf
+      detail: 'Modbus Application Protocol v1.1b3 s7: a server that does not implement a function answers with the function code plus 0x80 and an exception code.'
+  - id: cassandra-supported
+    service: cassandra
+    probe: cassandra-options
+    part: decoded
+    match: '(?m)^cql=supported$'
+    product: Apache Cassandra
+    details:
+      - match: '(?m)^cql_cql_version=(.+)$'
+        text: CQL $1
+        on_part: true
+      - match: '(?m)^cql_protocol_versions=(.+)$'
+        text: protocol versions $1
+        on_part: true
+    source:
+      kind: third-party
+      entry: fingerprintx
+      detail: 'pkg/plugins/services/cassandra: OPTIONS draws SUPPORTED with CQL_VERSION and PROTOCOL_VERSIONS (CQL native protocol v4 s4.2.4).'
+  - id: drda-reply
+    service: drda
+    probe: db2-excsat
+    part: decoded
+    match: '(?m)^drda=reply$'
+    product: DRDA database server
+    generic: true
+    source:
+      kind: third-party
+      entry: fingerprintx
+      detail: 'pkg/plugins/services/db2: a DRDA server answers EXCSAT with a DDM reply (magic byte 0xD0).'
+  - id: ipmi-auth-caps
+    service: asf-rmcp
+    probe: udp-ipmi-auth-caps
+    part: decoded
+    match: '(?m)^ipmi=auth-caps$'
+    product: IPMI baseboard management controller
+    details:
+      - match: '(?m)^ipmi_version=(.+)$'
+        text: IPMI $1
+        on_part: true
+      - match: '(?m)^ipmi_null_user=enabled$'
+        text: a user with no name is enabled
+        on_part: true
+      - match: '(?m)^ipmi_anonymous_login=enabled$'
+        text: anonymous sign-in enabled
+        on_part: true
+    source:
+      kind: third-party
+      entry: fingerprintx
+      detail: 'pkg/plugins/services/ipmi: Get Channel Authentication Capabilities over RMCP (IPMI v2.0 s22.13).'
+  - id: openvpn-hard-reset
+    service: openvpn
+    probe: udp-openvpn-reset
+    part: decoded
+    match: '(?m)^openvpn=hard-reset-server$'
+    product: OpenVPN
+    source:
+      kind: third-party
+      entry: fingerprintx
+      detail: 'pkg/plugins/services/openvpn: a client hard reset draws the server''s P_CONTROL_HARD_RESET_SERVER_V2.'

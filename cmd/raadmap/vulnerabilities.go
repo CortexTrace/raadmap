@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"io/fs"
 	"os"
+	"slices"
 	"strings"
 	"time"
 
@@ -201,7 +202,10 @@ const hoursPerDay = 24
 
 // addSourceNotices adds the notices the sources of the index ask a program
 // that shows their data to show, for the sources this index was built from.
+// Each is a closing note like any other, and is recorded as a notice too
+// (output.Report.SourceNotices) for the format that sets the notices apart.
 func addSourceNotices(report *output.Report, manifest vuln.Manifest) {
+	first := len(report.Notes)
 	report.AddNotef(vuln.NVDNotice)
 	if _, ok := manifest.Source(vuln.SourceKEV); ok {
 		report.AddNotef(vuln.KEVNotice)
@@ -209,6 +213,7 @@ func addSourceNotices(report *output.Report, manifest vuln.Manifest) {
 	if _, ok := manifest.Source(vuln.SourceEPSS); ok {
 		report.AddNotef(vuln.EPSSNotice)
 	}
+	report.SourceNotices = slices.Clone(report.Notes[first:])
 }
 
 // listSome joins the first limit items and says how many more there are.

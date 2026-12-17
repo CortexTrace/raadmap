@@ -1,0 +1,1546 @@
+# converted-ftp: fingerprints converted from a permissively licensed collection
+# listed in THIRD_PARTY.md, as each entry's source records. tools/convert
+# makes this file; do not edit it by hand. RaadMap's own entries are tried
+# before these, so where both match an answer RaadMap's own wins.
+family: converted-ftp
+fingerprints:
+  - id: converted-ftp-microsoft-iis
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) Microsoft FTP Service \(Version ([1234]\.\d+)\)\.$
+    product: Microsoft IIS
+    version: $2
+    os: Microsoft Windows NT
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "Microsoft FTP Server on Windows NT"
+  - id: converted-ftp-microsoft-iis-2
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) Microsoft FTP Service \(Version 5.0\)\.$
+    product: Microsoft IIS
+    version: "5.0"
+    os: Microsoft Windows 2000
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "Microsoft FTP Server on Windows 2000"
+  - id: converted-ftp-microsoft-iis-3
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) Microsoft FTP Service \(Version 5.1\)\.$
+    product: Microsoft IIS
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "Microsoft FTP Server on Windows XP, 2003 or later versions of 2000"
+  - id: converted-ftp-microsoft-iis-4
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) Microsoft FTP Service$
+    product: Microsoft IIS
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "Microsoft FTP Server on Windows XP, 2003 or later without version"
+  - id: converted-ftp-microsoft-iis-5
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^Microsoft FTP Service$
+    product: Microsoft IIS
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "Microsoft FTP Server on Windows XP, 2003 or later without version or hostname"
+  - id: converted-ftp-hp-ftpd
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?mi)^([^ ]{1,512}) +FTP +Server \(Version ([^\(]+)\(PHNE_\d+\) [^\)]+\) ready.?$
+    product: HP FTPD
+    version: $2
+    os: HP-UX
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "FTP on HPUX with a PHNE (HP Networking patch) installed"
+  - id: converted-ftp-washington-university-wu-ftpd
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?mi)^([^ ]{1,512}) +FTP +Server \(Revision \S+ Version wuftpd-([^\(]+)\(PHNE_\d+\) [^\)]+\) ready.?$
+    product: Washington University WU-FTPD
+    version: $2
+    os: HP-UX
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "WU-FTPD on HPUX with a PHNE (HP Networking patch) installed"
+  - id: converted-ftp-washington-university-wu-ftpd-2
+    service: ftp
+    probe: greeting
+    part: banner
+    match: '(?mi)^(\S{1,512})(?: \S{1,512})? FTP Server \((?:Revision [\d\.]+ )?Version wu(?:ftpd)?-([\d\.]+).*\) ready.?$'
+    product: Washington University WU-FTPD
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "WU-FTPD on various OS"
+  - id: converted-ftp-tnftpd
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?mi)^(\S{1,512})\s{1,8}FTP Server \(tnftpd (.*)\) ready\.?$
+    product: tnftpd
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "Simple tnftpd banner with a version"
+  - id: converted-ftp-ftp-server
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?mi)^(\S{1,512}) FTP Server \(SunOS 5.(1[1-9])\) ready\.?$
+    product: FTP server
+    os: Oracle Solaris $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "SunOS/Solaris"
+  - id: converted-ftp-ftp-server-2
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?mi)^(\S{1,512}) FTP Server \(SunOS 5.([789]|10)\) ready\.?$
+    product: FTP server
+    os: Sun Solaris $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "SunOS/Solaris 5.7-5.10"
+  - id: converted-ftp-ftp-server-3
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?mi)^(\S{1,512}) FTP Server \(SunOS 5.6\) ready\.
+    product: FTP server
+    os: Sun Solaris 2.6
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "SunOS 5.6 (Solaris 2.6)"
+  - id: converted-ftp-proftpd
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^ProFTPD (\d+\.[^\s]+) Server \(Debian\) \[(.+)\]$
+    product: ProFTPD
+    version: $1
+    os: Debian Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "ProFTPD on Debian Linux"
+  - id: converted-ftp-proftpd-2
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^ProFTPD (\d+\.[^\s]+) Server \(Linksys(W.+)\) \[(.+)\]$
+    product: ProFTPD
+    version: $1
+    os: Linksys $2
+    details:
+      - match: (?m)^ProFTPD (\d+\.[^\s]+) Server \(Linksys(W.+)\) \[(.+)\]$
+        text: device Linksys $2
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "ProFTPD on a Linksys Wireless Access Point/Router"
+  - id: converted-ftp-proftpd-3
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^ProFTPD (\d+\.[^\s]+) Server \(NETGEAR ReadyNAS\) \[(.+)\]$
+    product: ProFTPD
+    version: $1
+    details:
+      - match: (?m)^ProFTPD (\d+\.[^\s]+) Server \(NETGEAR ReadyNAS\) \[(.+)\]$
+        text: device Netgear ReadyNAS
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "ProFTPD on a Netgear ReadyNAS with a version and IP"
+  - id: converted-ftp-proftpd-4
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^ProFTPD Server \(NETGEAR ReadyNAS\) \[(.+)\]$
+    product: ProFTPD
+    details:
+      - match: (?m)^ProFTPD Server \(NETGEAR ReadyNAS\) \[(.+)\]$
+        text: device Netgear ReadyNAS
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "ProFTPD on a Netgear ReadyNAS with a hostname"
+  - id: converted-ftp-proftpd-5
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^ProFTPD (\d+\.[^\s]+) Server \((.*)\) \[(.+)\]$
+    product: ProFTPD
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "ProFTPD with version info but no obvious OS info"
+  - id: converted-ftp-proftpd-6
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^ProFTPD (\d+\.[^\s]+) Server ready\.$
+    product: ProFTPD
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "ProFTPD with only version info"
+  - id: converted-ftp-proftpd-7
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^ProFTPD (?:FTP )?Server ready\.$
+    product: ProFTPD
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "ProFTPD with no version info"
+  - id: converted-ftp-proftpd-8
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^ProFTPD Server \(.*\) \[([a-f\d.:]+)\]$
+    product: ProFTPD
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "ProFTPD with no version info, parenthetical form"
+  - id: converted-ftp-proftpd-9
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^ProFTPD Server$
+    product: ProFTPD
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "ProFTPD with no version info, short form"
+  - id: converted-ftp-proftpd-10
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^ProFTPD\s*$
+    product: ProFTPD
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "ProFTPD with no version info, super short form"
+  - id: converted-ftp-proftpd-11
+    service: ftp
+    probe: greeting
+    part: banner
+    match: '(?m)^(?:\d{4}\-\d\d\-\d\d \d\d:\d\d:\d\d,\d\d\d )?(\S{1,512}) proftpd\[\d+\]: error: no valid servers configured'
+    product: ProFTPD
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "ProFTPD no valid servers configured"
+  - id: converted-ftp-proftpd-12
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^ProFTPD (\d+\.[^\s]+) Server \((.*)\) \[[a-f\d.:\]]*$
+    product: ProFTPD
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "ProFTPD with version info - truncated"
+  - id: converted-ftp-proftpd-13
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^ProFTPD (\d+\.[^\s]+) Server ([\w.-]+)$
+    product: ProFTPD
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "ProFTPD with version info but no obvious OS info, take 2"
+  - id: converted-ftp-pureftpd-pure-ftpd-3
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^(?:Welcome to )?Pure-FTPd\.?$
+    product: PureFTPd Pure-FTPd
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "Basic Pure-FTPd banner, no version"
+  - id: converted-ftp-solarwinds-serv-u-ftp-server
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^Serv-U FTP Server v(15\.\S+) ready\.\.\.$
+    product: SolarWinds Serv-U FTP Server
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "SolarWinds Serv-U with version"
+  - id: converted-ftp-serv-u-ftp-server
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^Serv-U FTP[ -]Server v(\d+\.\S+) for WinSock ready
+    product: Serv-U FTP Server
+    version: $1
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "Serv-U Serv-U with version on Windows"
+  - id: converted-ftp-serv-u-ftp-server-2
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^Serv-U FTP[ -]Server v(\d+\.\S+) ready
+    product: Serv-U FTP Server
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "Serv-U Serv-U with version"
+  - id: converted-ftp-vsftpd
+    service: ftp
+    probe: greeting
+    part: banner
+    match: '(?m)^\(vsFTPd (\d+\..+)\)(?: (.+))?$'
+    product: vsftpd
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "vsFTPd (Very Secure FTP Daemon)"
+  - id: converted-ftp-vsftpd-2
+    service: ftp
+    probe: greeting
+    part: banner
+    match: '(?m)^ready, dude \(vsFTPd (\d+\..+): beat me, break me\)$'
+    product: vsftpd
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "vsFTPd (Very Secure FTP Daemon) - break me variant"
+  - id: converted-ftp-vsftpd-extended
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^vsFTPd ([\d.]+\+ \(ext\.3\)) ready\.\.\.$
+    product: vsFTPd Extended
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "vsFTPd (Very Secure FTP Daemon) extended build (vsftpd.devnet.ru)"
+  - id: converted-ftp-vsftpd-3
+    service: ftp
+    probe: greeting
+    part: banner
+    match: '(?m)^OOPS: .*vsftp'
+    product: vsftpd
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "vsFTPd (Very Secure FTP Daemon) error message"
+  - id: converted-ftp-filezilla-project-filezilla-server
+    service: ftp
+    probe: greeting
+    part: banner
+    match: '(?m)^FileZilla Server(?: version)? (?:v)?(\d\.[\w.]+(?: beta)?)'
+    product: Filezilla-Project FileZilla Server
+    version: $1
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "FileZilla FTP Server"
+  - id: converted-ftp-apc-ftp
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^\s{0,1000}APC FTP server ready\.$
+    product: APC FTP
+    details:
+      - match: (?m)^\s{0,1000}APC FTP server ready\.$
+        text: device APC Power Device
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "APC device"
+  - id: converted-ftp-apc-aos
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^(\S{1,64}) Network Management Card AOS v(\d+\..+) FTP server ready\.$
+    product: APC AOS
+    version: $2
+    os: APC $1 $2
+    details:
+      - match: (?m)^(\S{1,64}) Network Management Card AOS v(\d+\..+) FTP server ready\.$
+        text: device APC Power Device
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "APC power/cooling device"
+  - id: converted-ftp-emc-celerra
+    service: ftp
+    probe: greeting
+    part: banner
+    match: '(?m)^(\S{1,512}) FTP server \(EMC-SNAS: ([^\)]+)\)(?: \S+)?$'
+    product: EMC Celerra
+    version: $2
+    os: EMC Celerra $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "EMC Celerra"
+  - id: converted-ftp-hp-jetdirect
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^JD FTP Server Ready
+    product: HP JetDirect
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "HP JetDirect printer"
+  - id: converted-ftp-check-point-firewall-1
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^Check Point FireWall-1 Secure FTP server running on (.+)$
+    product: Check Point Firewall-1
+    os: Check Point GAiA OS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "Check Point FireWall-1"
+  - id: converted-ftp-blue-coat-proxy
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^Blue Coat FTP Service$
+    product: Blue Coat Proxy
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "Blue Coat security appliances"
+  - id: converted-ftp-nepenthes
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^---freeFTPd 1.0---warFTPd 1.65---$
+    product: Nepenthes
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "Nepenthes honeypot"
+  - id: converted-ftp-ibm-z-os-ftp-server
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^[^ ]{1,512} IBM FTP CS (V1R\d+) at ([^,]*),
+    product: IBM z/OS FTP Server
+    os: IBM z/OS $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "IBM z/OS FTP Service"
+  - id: converted-ftp-ibm-4690-ftp-server
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^FTP server \(IBM 4690 TCP/IP FTP Version 1\.0\) ready\.
+    product: IBM 4690 FTP Server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "IBM 4690 FTP Service"
+  - id: converted-ftp-ncftpd-server
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) NcFTPd Server \(licensed copy\) ready\.$
+    product: NcFTPd Server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "NcFTPd Server\n      http://www.ncftp.com/ncftpd/"
+  - id: converted-ftp-ftp-server-4
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^(\S{1,512}) DCS-2100 FTP server ready\.$
+    product: FTP server
+    os: D-Link DCS-2100
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "D-Link DCS-2100 wireless internet camera"
+  - id: converted-ftp-ftp-server-5
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^Secure Gateway FTP server ready\.$
+    product: FTP server
+    os: Symantec Raptor
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "Raptor firewall"
+  - id: converted-ftp-ftp-server-6
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^SUN StorEdge (\S+) RAID FTP server ready\.$
+    product: FTP server
+    os: Sun $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "Sun StorEdge disk array"
+  - id: converted-ftp-axis-1-ftp-server
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)(?i)^AXIS (\S+) .* Camera(?:\s+version)?\s+(\S+)
+    product: Axis $1 FTP server
+    os: AXIS Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "Axis Network Camera"
+  - id: converted-ftp-axis-1-ftp-server-2
+    service: ftp
+    probe: greeting
+    part: banner
+    match: '(?m)(?i)^AXIS (\S+) (?:(?:Mk II )?Video) (?:Encoder(?: Blade)?|Module|Server|Decoder) (\S+)'
+    product: Axis $1 FTP server
+    os: AXIS Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "Axis Video encoders/servers"
+  - id: converted-ftp-axis-1-ftp-server-3
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)(?i)^AXIS (\S+) (?:(?:Mk II )?IO Audio) (?:Encoder|Encoder Blade|Module|Server|Decoder) (\S+)
+    product: Axis $1 FTP server
+    os: AXIS Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "Axis Audio encoders/servers"
+  - id: converted-ftp-axis-1-ftp-server-4
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)(?i)^AXIS (\S+) Network Door Controller (\S+) .* ready\.?$
+    product: Axis $1 FTP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "Axis Door Controllers"
+  - id: converted-ftp-axis-1-ftp-server-5
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?mi)^AXIS (\S+) .*FTP Network Print Server V?([\d\.]+\S+) .* ready\.?$
+    product: Axis $1 FTP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "Axis print servers"
+  - id: converted-ftp-ricoh-1-ftp-server
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?mi)^RICOH Aficio ((?:[MS]P )?\S+) FTP server \(([0-9\.a-zA-Z]+)\) ready.?$
+    product: Ricoh $1 FTP server
+    os: Ricoh $1 $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "Ricoh Aficio multifunction device"
+  - id: converted-ftp-ricoh-1-ftp-server-2
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?mi)^NRG ((?:[MS]P )?\S+) FTP server \(([0-9\.a-zA-Z]+)\) ready.?$
+    product: Ricoh $1 FTP server
+    os: Ricoh $1 $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "Ricoh NRG multifunction device"
+  - id: converted-ftp-xerox-1-ftp-server
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^Xerox WorkCentre ([A-Za-z0-9]+)
+    product: Xerox $1 FTP server
+    os: Xerox WorkCentre
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "Xerox WorkCentre"
+  - id: converted-ftp-xerox-1-ftp-server-2
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^Xerox Phaser (\S+)$
+    product: Xerox $1 FTP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "Xerox Phaser Laser Printer"
+  - id: converted-ftp-xerox-1-ftp-server-3
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^XEROX (\d+) Wide Format
+    product: Xerox $1 FTP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "Xerox Wide Format Series of Printers"
+  - id: converted-ftp-ftp-server-7
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^FUJI XEROX DocuPrint (.*)$
+    product: FTP server
+    os: FUJI XEROX $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "FUJI XEROX DocuPrint Series of Printers"
+  - id: converted-ftp-lexmark-2-ftp-server
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?mi)^ET(\S{12}) Lexmark (\S+) FTP Server (\S+) ready\.?$
+    product: Lexmark $2 FTP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "Lexmark printer with MAC address"
+  - id: converted-ftp-lexmark-1-ftp-server
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?mi)Lexmark (\S+) FTP Server (\S+) ready\.?$
+    product: Lexmark $1 FTP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "Lexmark printer with OS version"
+  - id: converted-ftp-lexmark-1-ftp-server-2
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?mi)Lexmark (\S+) FTP Server ready\.?$
+    product: Lexmark $1 FTP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "Lexmark printer"
+  - id: converted-ftp-kyocera-1-ftp-server
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^220 ECOSYS ([^\s]+) FTP server$
+    product: Kyocera $1 FTP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "Kyocera Multifunction Device"
+  - id: converted-ftp-ftp-server-8
+    service: ftp
+    probe: greeting
+    part: banner
+    match: '(?mi)^(?:Tornado-)?VxWorks \((?:VxWorks)?([^\)]+)\) FTP server(?: ready)?\.?$'
+    product: FTP server
+    os: Wind River VxWorks $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "VxWorks with version information"
+  - id: converted-ftp-ftp-server-9
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?mi)^Tornado-vxWorks FTP server ready$
+    product: FTP server
+    os: Wind River VxWorks
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "VxWorks without version information"
+  - id: converted-ftp-ftp-server-10
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?mi)^[\w\-\.]{0,128} FTP server \((?:VxWorks\s?)+([\d\.]+)\) ready.$
+    product: FTP server
+    os: Wind River VxWorks $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "VxWorks 6 with version information"
+  - id: converted-ftp-ftp-server-11
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?mi)^[\w<>]{1,32}\s{1,8}Tenor Multipath Switch FTP server \(Version VxWorks([\d\.]+)\) ready\.$
+    product: FTP server
+    os: Wind River VxWorks $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "VxWorks on Tenor MultiPath with version information"
+  - id: converted-ftp-ftp-server-12
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^VxWorks FTP server \(VxWorks ([\d\.]+) - Secure NetLinx version \([\d\.]+\)\) ready.$
+    product: FTP server
+    os: Wind River VxWorks $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "VxWorks with Secure NetLinx"
+  - id: converted-ftp-adc-iscale
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^ADC iScale$
+    product: ADC iScale
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "ADC iScale"
+  - id: converted-ftp-kyocera-1-ftp-server-2
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^TASKalfa (\d+c?i) FTP server
+    product: Kyocera $1 FTP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "Taskalfa Series of Printers"
+  - id: converted-ftp-savin-1-ftp-server
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^SAVIN (\S+) FTP server \((.*)\) ready.$
+    product: Savin $1 FTP server
+    os: Savin $1 $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "SAVIN Printer FTP Server"
+  - id: converted-ftp-ftp-server-13
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^Oce (im\d+) Ver (\S+) FTP server\.$
+    product: FTP server
+    os: Oce $1 $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "OCE IM series Printer"
+  - id: converted-ftp-ftp-server-14
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^Oce (Plotwave\d+) FTP Service \(Version (\S+)\)\.$
+    product: FTP server
+    os: Oce $1 $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "OCE Printer"
+  - id: converted-ftp-mpi-technologies-1-ftp-server
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^LinkCom Xpress (.*) FTP version ([\d\.]+) ready$
+    product: MPI Technologies $1 FTP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "MPI Technologies Linkcom Express FTP Server with os version"
+  - id: converted-ftp-mpi-technologies-1-ftp-server-2
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^LinkCom Xpress (.*)$
+    product: MPI Technologies $1 FTP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "MPI Technologies Linkcom Express FTP Server"
+  - id: converted-ftp-ftp-server-15
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^LXKE\S+ IBM Infoprint (\d+) FTP Server (\d+\.\d+\.\d+) ready.$
+    product: FTP server
+    os: Ricoh $1 $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "IBM Infoprint FTP"
+  - id: converted-ftp-ftp-server-16
+    service: ftp
+    probe: greeting
+    part: banner
+    match: '(?m)^(Gestetner \S+(?: \S+)?) FTP server \((.*)\)'
+    product: FTP server
+    os: Ricoh $1 $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "Gestetner Printer FTP"
+  - id: converted-ftp-ftp-server-17
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^(Gestetner \S+)$
+    product: FTP server
+    os: Ricoh $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "Gestetner Printer FTP - short banner"
+  - id: converted-ftp-ftp-server-18
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^EUFSALE MarkNet (\S+) FTP Server (\d+\.\d+\.\d+) ready.$
+    product: FTP server
+    os: Lexmark $1 $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "Lexmark Marknet Printers FTP"
+  - id: converted-ftp-ftp-server-19
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^ET(\S{1,12}) Source Technologies (ST-96\S+) FTP Server (\S+) ready\.?$
+    product: FTP server
+    os: Source Technologies $2 $3
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "Source Technologies ST9600 Series Secure Printer"
+  - id: converted-ftp-lexmark-2-ftp-server-2
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^ET(\S{1,12}) (Pro\d+) Series FTP Server ready\.$
+    product: Lexmark $2 FTP server
+    os: Lexmark Pro Series
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "Lexmark ProXXX Series of Printers"
+  - id: converted-ftp-lexmark-2-ftp-server-3
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^ET(\S{1,12}) Lexmark Forms Printer (\d+) Ethernet FTP Server (\S+) ready\.$
+    product: Lexmark $2 FTP server
+    os: Lexmark $2 $3
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "Lexmark Forms Printer"
+  - id: converted-ftp-toshiba-e-studio-ftp-server
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^ET(\S{1,12}) TOSHIBA e-STUDIO500S FTP Server (\S+) ready\.$
+    product: Toshiba e-STUDIO FTP server
+    os: Toshiba e-STUDIO $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "Toshiba e-STUDIO Printer with MAC address"
+  - id: converted-ftp-toshiba-e-studio-ftp-server-2
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^\S{1,16} TOSHIBA e-STUDIO500S FTP Server (\S+) ready\.$
+    product: Toshiba e-STUDIO FTP server
+    os: Toshiba e-STUDIO $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "Toshiba e-STUDIO Printer"
+  - id: converted-ftp-lexmark-1-ftp-server-3
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)Lexmark Optra (\S+) FTP Server (\S+) ready\.$
+    product: Lexmark $1 FTP server
+    os: Lexmark $1 $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "Lexmark Optra Printer"
+  - id: converted-ftp-sharp-1-ftp-server
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^SHARP (MX-\S+) Ver (\S+) FTP server\.$
+    product: Sharp $1 FTP server
+    os: Sharp $1 $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "Sharp Printer/Copier/Scanne"
+  - id: converted-ftp-kyocera-1-ftp-server-3
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^(FS-\S+MFP\S*?) FTP server\.?$
+    product: Kyocera $1 FTP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "Kyocera Printer with version string"
+  - id: converted-ftp-kyocera-1-ftp-server-4
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^(FS-\S+(?:DN|D|N)) FTP server\.?$
+    product: Kyocera $1 FTP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "Kyocera Printer"
+  - id: converted-ftp-1-ftp-server
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^(ESI-\S+) Version (\S+) ready\.$
+    product: $1 FTP server
+    os: Sybase $1 $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "Extended Systems ExtendNet Print Server"
+  - id: converted-ftp-sato-printer-ftp-server
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^SATO SATO PRINTER Ver (\S+) FTP server\.$
+    product: SATO Printer FTP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "SATO Printer"
+  - id: converted-ftp-amtdatasouth-fastmark-m5-ftp-server
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^Printer FTP (\d+\.\d+\.\d+) ready at (\w{3} \d{2} \d{2}:\d{2}:\d{2})$
+    product: AMTDatasouth Fastmark M5 FTP server
+    os: AMTDatasouth Fastmark M5 $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "AMTDatasouth Fastmark M5"
+  - id: converted-ftp-efi-fiery-print-server
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^EFI FTP Print server ready\.$
+    product: EFI Fiery Print Server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "EFI FTP Print Server"
+  - id: converted-ftp-sharp-1-ftp-server-2
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^SHARP (AR-\S+) Ver (\S+) FTP server
+    product: Sharp $1 FTP server
+    os: Sharp $1 $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "Sharp AR Series multifunction device"
+  - id: converted-ftp-konica-minolta-km-ftpd
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^KONICA MINOLTA FTP server ready\.?$
+    product: Konica Minolta KM FTPD
+    os: Konica Minolta Printer
+    details:
+      - match: (?m)^KONICA MINOLTA FTP server ready\.?$
+        text: device Konica Minolta Printer
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "Konica Minolta FTP Server - w/o version"
+  - id: converted-ftp-konica-minolta-km-ftpd-2
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^(KM\S+) FTP server \(KM FTPD version (\d*(?:\.\d*))\) ready\.?$
+    product: Konica Minolta KM FTPD
+    version: $2
+    os: Konica Minolta $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "Konica Minolta FTP Server"
+  - id: converted-ftp-zebra-1-ftp-server
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^(ZBR-\d+) Version (\S+) ready\.?$
+    product: Zebra $1 FTP server
+    os: Zebra $1 Firmware $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "Zebra ZebraNet Print Server FTP"
+  - id: converted-ftp-dell-3-ftp-server
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^(ET(\S{1,32})) Dell (\S+ Laser Printer) FTP Server
+    product: Dell $3 FTP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "Dell Laser Printer"
+  - id: converted-ftp-cisco-ftp-server
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?mi)^Welcome to the (?:Cisco )?(?:TelePresence) ([a-zA-Z\s]*?) ((?:MSE )?\d+), version (\d+.\d+\(\d+.\d+\)).*?
+    product: Cisco FTP server
+    os: Cisco TelePresence $3
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "Cisco TelePresence"
+  - id: converted-ftp-ftp-server-20
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^(\S{1,512}) FTP server \((?:HP|Compaq) Tru64 UNIX Version (\S+)\) ready\.?$
+    product: FTP server
+    os: HP Tru64 Unix $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "Digital/Compaq/HP Tru64 Unix"
+  - id: converted-ftp-ftp-server-21
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^(\S{1,512}) FTP server \(Digital UNIX Version (\S+)\) ready\.?$
+    product: FTP server
+    os: HP Digital Unix $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "Digital/Compaq/HP Tru64 Unix w/o branding"
+  - id: converted-ftp-ftp-server-22
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^(\S{1,512}) FTP server \(MikroTik ([\d\.]+)\) ready\.?$
+    product: FTP server
+    os: MikroTik RouterOS $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "MikroTik"
+  - id: converted-ftp-ftp-server-23
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^.{0,1000} FTP server \(MikroTik (\d\.[\w\.]+)\) ready\.?$
+    product: FTP server
+    os: MikroTik RouterOS $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "MikroTik with description"
+  - id: converted-ftp-asus-1-ftp-server
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^Welcome to ASUS (B?RT-[\w.-]+) FTP service\.$
+    product: Asus $1 FTP server
+    os: Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "FTPD on an Asus Wireless Access Point/Router"
+  - id: converted-ftp-asus-1-ftp-server-2
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^Welcome to ASUS (DSL-[\w.-]+) FTP service\.$
+    product: Asus $1 FTP server
+    os: Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "FTPD on a ADSL/VDSL Modem/Wireless Access Point/Router"
+  - id: converted-ftp-asus-1-ftp-server-3
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^Welcome to ASUS (TM-\w+) FTP service\.$
+    product: Asus $1 FTP server
+    os: Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "FTPD on a T-Mobile branded Asus Wireless Access Point/Router"
+  - id: converted-ftp-avm-1-ftp-server
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^(FRITZ!Box[\w()]+) FTP server ready\.$
+    product: AVM $1 FTP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "FTPD on an AWM multifunction Modem/Wireless Access Point/Router/VoIP device"
+  - id: converted-ftp-gnu-inetutils-ftpd
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^HES_CPE FTP server \(GNU inetutils ([\w.]+)\) ready\.$
+    product: GNU inetutils ftpd
+    version: $1
+    details:
+      - match: (?m)^HES_CPE FTP server \(GNU inetutils ([\w.]+)\) ready\.$
+        text: device Zyxel WAP
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "FTPD on a ZyXEL (Huawei rebrand) WiMax WAP"
+  - id: converted-ftp-deutsche-telekom-1-ftp-server
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^Speedport W ?(\S+) (?:Typ [A|B] )?FTP Server v([\d.]+) ready$$
+    product: Deutsche Telekom $1 FTP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "FTPD on Speedport WLAN/ADSL routers (Deutsche Telekom mfg by misc)"
+  - id: converted-ftp-gnu-smbftpd
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^DiskStation FTP server ready\.$
+    product: GNU SmbFTPD
+    os: Linux
+    details:
+      - match: (?m)^DiskStation FTP server ready\.$
+        text: device Synology NAS
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "FTPD on a Synology DiskStation NAS"
+  - id: converted-ftp-gnu-smbftpd-2
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?mi)^Synology FTP server ready\.$
+    product: GNU SmbFTPD
+    os: Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "FTPD on a Synology device"
+  - id: converted-ftp-western-digital-my-book-live-ftp-server
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^.Welcome to MyBookLive.$
+    product: Western Digital My Book Live FTP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "FTPD on Western Digital My Book Live NAS"
+  - id: converted-ftp-multicraft
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^Multicraft ([\w.-]+) FTP server$
+    product: Multicraft
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "Multicraft FTPD Server"
+  - id: converted-ftp-bftpd
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^bftpd ([\d.]+) at ([a-f\d.:]+) ready\.$
+    product: Bftpd
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "Bftpd FTPD Server"
+  - id: converted-ftp-proftpd-14
+    service: ftp
+    probe: greeting
+    part: banner
+    match: '(?m)^NASFTPD Turbo station (?:2.x )?([\w.]+) Server \(ProFTPD\)(?: \[([a-f\d.:]+)\])?$'
+    product: ProFTPD
+    version: $1
+    details:
+      - match: '(?m)^NASFTPD Turbo station (?:2.x )?([\w.]+) Server \(ProFTPD\)(?: \[([a-f\d.:]+)\])?$'
+        text: device QNAP NAS
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "ProFTPD on QNAP Turbo Station NAS"
+  - id: converted-ftp-twisted-ftpd
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^Twisted ([\w.]+) FTP Server$
+    product: Twisted FTPD
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "Twisted (Python) FTP Server"
+  - id: converted-ftp-gene6-ftp-server
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^Gene6 FTP Server v(\d{1,2}\.\d{1,2}\.\d{1,2}\s{1,2}\(Build \d{1,2}\)) ready\.\.\.$
+    product: Gene6 FTP Server
+    version: $1
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "Gene6 FTP Server on Windows"
+  - id: converted-ftp-ipswitch-ws-ftp
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^([\w.-]{1,512}) X2 WS_FTP Server ([\d.]{3,6}\s?\(\d+\))$
+    product: Ipswitch WS_FTP
+    version: $2
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "WS_FTP FTP Server on Windows - X2 variant"
+  - id: converted-ftp-ipswitch-ws-ftp-2
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^V2 WS_FTP Server ([\d.]{3,6}\s?\(\d+\))$
+    product: Ipswitch WS_FTP
+    version: $1
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "WS_FTP FTP Server on Windows - V2 variant"
+  - id: converted-ftp-zyxel-ftpd
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^FTP Server \(ZyWALL (USG\s?[\w-]+)\) \[([a-f\d:.]+)\]$
+    product: Zyxel FTPD
+    details:
+      - match: (?m)^FTP Server \(ZyWALL (USG\s?[\w-]+)\) \[([a-f\d:.]+)\]$
+        text: device Zyxel $1
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "ZyXEL Unified Security Gateway"
+  - id: converted-ftp-tp-link-ftp-server
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^Welcome to TP-LINK FTP server$
+    product: TP-LINK FTP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "FTPD on a TP-LINK device (no version/host info)"
+  - id: converted-ftp-ftpd
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^TP-LINK FTP version ([\d\.]+)
+    product: FTPD
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "FTPD on a TP-LINK device with version, but no host info"
+  - id: converted-ftp-ucftpd
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^ucftpd\((\w{3}\s+\d{1,2} \d{4}-\d\d:\d\d:\d\d)\) FTP server ready\.$
+    product: ucftpd
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "ucftpd with version"
+  - id: converted-ftp-ucftpd-2
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^ucftpd FTP server ready\.$
+    product: ucftpd
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "ucftpd without version"
+  - id: converted-ftp-tbs-ftp-server
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^Welcome to TBS FTP Server\.$
+    product: TBS FTP Server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "TBS FTP Server"
+  - id: converted-ftp-sofrel-1-ftp-server
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^Sofrel (S5[\w]+) SN ([\d-]+)  ready. Time is (\d{2}:\d{2}:\d{2} \d{2}/\d{2}/\d{2})\.$
+    product: Sofrel $1 FTP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "Sofrel Remote Terminal Unit"
+  - id: converted-ftp-alcatel-2-ftp-server
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^TiMOS-[CB]-([\S]+) cpm/[\w]+ ALCATEL (SR [\S]+) Copyright .{1,4}$
+    product: ALCATEL $2 FTP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "ALCATEL Service Router running TiMOS"
+  - id: converted-ftp-prorat
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^Welcom to ProRat Ftp Server$
+    product: ProRat
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "The FTP server of the ProRat malware"
+  - id: converted-ftp-vermillion-ftp-daemon
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^(?:(\S{1,512}) )?FTP Server \(vftpd ([\d.]+)\) ready\.?$
+    product: Vermillion FTP Daemon
+    version: $2
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "Vermillion FTP Daemon"
+  - id: converted-ftp-qpc-software-qvt-net
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^(?:(\S{1,512}) )?FTP server \(QVT/Net ([\d.]+)\) ready\.?$
+    product: QPC Software QVT/Net
+    version: $2
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "QVT/Net FTP Server"
+  - id: converted-ftp-ftp-server-24
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)Amazon\sLinux\sAMI\srelease\s(\d+\.\d+)
+    product: FTP server
+    os: Amazon Linux AMI $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "Amazon Linux AMI"
+  - id: converted-ftp-idea-ftp-server
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^Idea FTP Server ([\d\.]+) \((.*)\) \[(.+)\]$
+    product: Idea FTP Server
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "Idea FTP Server"
+  - id: converted-ftp-amazon-ftp-server
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^Amazon Ftp$
+    product: Amazon FTP Server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "Amazon FTP endpoint"
+  - id: converted-ftp-dreamhost-ftp-server
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^Dreamhost FTP Server$
+    product: Dreamhost FTP Server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "Dreamhost FTP endpoint"
+  - id: converted-ftp-ftp-server-25
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^QTCP at ([a-zA-Z0-9\.\_\-]+)$
+    product: FTP server
+    os: IBM OS/400
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "IBM iSeries FTP"
+  - id: converted-ftp-elan-home-controller-ftp-server
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^HomeLogic FTP Server
+    product: ELAN Home Controller FTP server
+    os: ELAN Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "ELAN Smart Home Controller"
+  - id: converted-ftp-honeywell-thermal-label-printer-1-ftp-se
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^Welcome to Honeywell Printer (PM\d+)\S+?$
+    product: Honeywell Thermal Label Printer $1 FTP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "Honeywell Thermal Label Printer (Previously Intermec)"
+  - id: converted-ftp-netwin-surgeftp
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^SurgeFTP ([\S]+) \(Version ([a-f\d.]+)\)$
+    product: NetWin SurgeFTP
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "NetWin SurgeFTP"
+  - id: converted-ftp-cyberpower-power-device-ftp-server
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^CyberPower Systems FTP Server Ready
+    product: CyberPower Power Device FTP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "CyberPower UPS Device"
+  - id: converted-ftp-server-technology-1-ftp-server
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^(Sentry Switched (?:PDU|CDU)) v(\d+(?:\.\d+)*[a-z](?:-[a-z][0-9])*) FTP server ready\.
+    product: Server Technology $1 FTP server
+    os: Server Technology $1 Firmware $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "Server Technology Sentry Switched Device"
+  - id: converted-ftp-nightmare-software-medusa
+    service: ftp
+    probe: greeting
+    part: banner
+    match: (?m)^(\S{1,512})?\s*FTP server \(Medusa Async V(\d+(?:\.\d+)*) \[experimental\]\) ready\.$
+    product: Nightmare Software Medusa
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: ftp_banners.xml, "Medusa - extensible Internet server framework for Python"

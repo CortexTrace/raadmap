@@ -7,6 +7,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/cortextrace/raadmap/internal/colour"
 	"github.com/cortextrace/raadmap/internal/output"
 	"github.com/cortextrace/raadmap/internal/scan"
 )
@@ -117,10 +118,12 @@ func TestLettersRunTogether(t *testing.T) {
 }
 
 func TestOutputOptions(t *testing.T) {
-	o := mustParse(t, "-oN", "a.txt", "-oXb.xml", "-oG", "c.grep", "-oJ", "d.jsonl", "-o", "e.jsonl")
+	o := mustParse(t, "-oN", "a.txt", "-oXb.xml", "-oG", "c.grep", "-oJ", "d.jsonl", "-o", "e.jsonl",
+		"-oH", "f.html", "--output-html", "g.html")
 	want := []Output{
 		{output.FormatText, "a.txt"}, {output.FormatXML, "b.xml"}, {output.FormatGrep, "c.grep"},
 		{output.FormatJSONLines, "d.jsonl"}, {output.FormatJSONLines, "e.jsonl"},
+		{output.FormatHTML, "f.html"}, {output.FormatHTML, "g.html"},
 	}
 	if !slices.Equal(o.Outputs, want) {
 		t.Errorf("outputs = %+v, want %+v", o.Outputs, want)
@@ -129,6 +132,7 @@ func TestOutputOptions(t *testing.T) {
 	want = []Output{
 		{output.FormatText, "scan.txt"}, {output.FormatXML, "scan.xml"},
 		{output.FormatGrep, "scan.grep"}, {output.FormatJSONLines, "scan.jsonl"},
+		{output.FormatHTML, "scan.html"},
 	}
 	if !slices.Equal(o.Outputs, want) {
 		t.Errorf("-oA outputs = %+v, want %+v", o.Outputs, want)
@@ -176,7 +180,7 @@ func TestValuesAreReadAndChecked(t *testing.T) {
 	bad := [][]string{
 		{"--rate", "0"}, {"--rate", "999999"}, {"--rate", "fast"}, {"--max-retries", "99"}, {"-T9"}, {"-T", "warp"},
 		{"--timeout", "0"}, {"--timeout", "-3s"}, {"--timeout", "soon"}, {"--scan-delay", "5s"}, {"--stats-every", "1ms"},
-		{"-p", "70000"}, {"-p", "U:53"}, {"--exclude-ports", "x"}, {"-PSabc"}, {"--version-intensity", "12"},
+		{"-p", "70000"}, {"-p", "S:x"}, {"-p", "U:x"}, {"--exclude-ports", "x"}, {"-PSabc"}, {"--version-intensity", "12"},
 		{"--depth", "bottomless"}, {"--identify=perhaps"}, {"--max-targets", "0"}, {"--top-ports", "0"},
 		{"-p"}, {"--rate"}, {"--rate="}, {"-oX"}, {"-Pnx"}, {"-s"},
 	}
@@ -253,5 +257,49 @@ func TestParseSpan(t *testing.T) {
 		if _, err := parseSpan(text); err == nil {
 			t.Errorf("parseSpan(%q) should fail", text)
 		}
+	}
+}
+
+func TestColourIsReadInBothSpellings(t *testing.T) {
+	for _, c := range []struct {
+		args []string
+		want colour.Mode
+	}{
+		{[]string{"127.0.0.1"}, colour.Auto},
+		{[]string{"--color", "always", "127.0.0.1"}, colour.Always},
+		{[]string{"--colour", "never", "127.0.0.1"}, colour.Never},
+		{[]string{"--color=auto", "127.0.0.1"}, colour.Auto},
+		{[]string{"-colour=always", "127.0.0.1"}, colour.Always},
+		{[]string{"-color", "never", "127.0.0.1"}, colour.Never},
+		{[]string{"--color", "always", "--colour", "never", "127.0.0.1"}, colour.Never},
+	} {
+		opts, err := Parse(c.args)
+		if err != nil {
+			t.Errorf("Parse(%q): %v", c.args, err)
+			continue
+		}
+		if opts.Colour != c.want {
+			t.Errorf("Parse(%q): colour %v, want %v", c.args, opts.Colour, c.want)
+		}
+		if got := colour.ModeOf(c.args); got != c.want {
+			t.Errorf("colour.ModeOf(%q) = %v, want %v", c.args, got, c.want)
+		}
+	}
+	for _, value := range []string{"sometimes", "ALWAYS", "1"} {
+		_, err := Parse([]string{"--color", value, "127.0.0.1"})
+		var usage *UsageError
+		if !errors.As(err, &usage) || !strings.Contains(err.Error(), "must be auto, always or never") {
+			t.Errorf("--color %q: %v, want a usage error that names the values", value, err)
+		}
+	}
+}
+
+// TestColourShapesNoResult checks that the colour option leaves the plan's
+// digest as it is: colour shapes no result, so a run may continue a scan
+// that was made with another. The option itself is read from the parsed
+// options (Options.Colour) by the command, never from the plan.
+func TestColourShapesNoResult(t *testing.T) {
+	if a, b := build(t, testEnv(nil, ""), "--color", "always", "127.0.0.1"), build(t, testEnv(nil, ""), "127.0.0.1"); a.Digest() != b.Digest() {
+		t.Error("the colour option changed the digest of the plan")
 	}
 }

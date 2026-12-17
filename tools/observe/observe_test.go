@@ -4,6 +4,7 @@ import (
 	"context"
 	"io"
 	"regexp"
+	"strings"
 	"testing"
 	"time"
 
@@ -136,5 +137,49 @@ func TestSleepEndsWhenInterrupted(t *testing.T) {
 	}
 	if err := sleep(context.Background(), time.Millisecond); err != nil {
 		t.Errorf("sleep returned %v", err)
+	}
+}
+
+// TestUDPFlagsAreRead checks the flags for observing a UDP service: the
+// transport the port is published for, the capabilities and the network
+// kept for the container, and what the setup block records of them.
+func TestUDPFlagsAreRead(t *testing.T) {
+	args := []string{"-udp", "-cap", "NET_ADMIN", "-network", "lab", "-image", "demo:1", "-name", "demo", "-port", "500", "-family", "ike"}
+	c, err := parse(args, io.Discard)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !c.udp || c.transport() != "udp" || c.network != "lab" || len(c.caps) != 1 {
+		t.Errorf("config = %+v", c)
+	}
+	if st := newSetup(c); !st.UDP || len(st.Caps) != 1 || st.Caps[0] != "NET_ADMIN" {
+		t.Errorf("setup = %+v, want the transport and the capability recorded", st)
+	}
+	tcp, err := parse([]string{"-image", "demo:1", "-name", "demo", "-port", "80", "-family", "demo"}, io.Discard)
+	if err != nil || tcp.transport() != "tcp" || newSetup(tcp).UDP {
+		t.Errorf("a TCP observation: transport %q, %v", tcp.transport(), err)
+	}
+}
+
+// TestAddressNeedsAPinnedImage checks that a service the collector did not
+// start itself, over UDP or TCP, is observed only when the image it runs
+// from is named with its digest, so the observation can still be cited.
+func TestAddressNeedsAPinnedImage(t *testing.T) {
+	pinned := "demo:1@sha256:" + strings.Repeat("a", 64)
+	for name, good := range map[string][]string{
+		"UDP": {"-udp", "-address", "127.0.0.1:69", "-image", pinned, "-port", "69", "-family", "tftp"},
+		"TCP": {"-address", "10.0.0.5:102", "-image", pinned, "-port", "102", "-family", "s7"},
+	} {
+		if _, err := parse(good, io.Discard); err != nil {
+			t.Errorf("%s: a pinned image was refused: %v", name, err)
+		}
+	}
+	for name, bad := range map[string][]string{
+		"no digest over UDP": {"-udp", "-address", "127.0.0.1:69", "-image", "demo:1", "-port", "69", "-family", "tftp"},
+		"no digest over TCP": {"-address", "127.0.0.1:102", "-image", "demo:1", "-port", "102", "-family", "s7"},
+	} {
+		if _, err := parse(bad, io.Discard); err == nil {
+			t.Errorf("%s: -address was accepted", name)
+		}
 	}
 }

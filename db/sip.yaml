@@ -1,0 +1,26 @@
+# SIP, from the status line of the answer to OPTIONS (RFC 3261 s7.2):
+# "SIP/2.0", a three-digit status code and a reason phrase. It names a SIP
+# endpoint and not which; the converted SIP family names the software from
+# its Server or User-Agent header.
+family: sip
+fingerprints:
+  - id: sip-status-line
+    service: sip
+    probe: sip-options
+    match: '^SIP/2\.0 [1-6]\d\d '
+    product: SIP endpoint
+    generic: true
+    source:
+      kind: rfc
+      rfc: 3261
+      detail: 'Section 7.2, Responses: Status-Line = SIP-Version SP Status-Code SP Reason-Phrase CRLF.'
+  - id: sip-status-line-udp
+    service: sip
+    probe: udp-sip-options
+    match: '^SIP/2\.0 [1-6]\d\d '
+    product: SIP endpoint
+    generic: true
+    source:
+      kind: rfc
+      rfc: 3261
+      detail: 'Section 7.2, Responses: Status-Line = SIP-Version SP Status-Code SP Reason-Phrase CRLF.'

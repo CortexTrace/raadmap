@@ -223,9 +223,11 @@ func TestUPnPIgnoresAnAnswerThatIsNotADescription(t *testing.T) {
 func TestReadDescriptionTreatsEveryValueAsUntrusted(t *testing.T) {
 	long := strings.Repeat("M", 10*maxTextRunes)
 	// Every character here is one XML allows, so the document parses and
-	// the cleaning is what stands between the device and the terminal:
-	// U+009B starts a terminal control sequence, U+202E reverses the text
-	// after it, and the line break would start a line of the report.
+	// the output formats are what stand between the device and the
+	// terminal: U+009B starts a terminal control sequence, U+202E reverses
+	// the text after it, and the line break would start a line of the
+	// report. The name keeps the first two as the device sent them, for
+	// the formats to escape, and folds the line break into a space.
 	hostile := `<?xml version="1.0"?>
 <!DOCTYPE root [<!ENTITY secret SYSTEM "file:///etc/passwd"><!ENTITY big "` + strings.Repeat("A", 1000) + `">]>
 <root>
@@ -240,7 +242,7 @@ second line&#x202e;&secret;</friendlyName>
 	if len(found.names) != 1 {
 		t.Fatalf("names %q; want one", found.names)
 	}
-	if got, want := found.names[0], "Nice31m Name second line&secret;"; got != want {
+	if got, want := found.names[0], "Nice\u009b31m Name second line\u202e&secret;"; got != want {
 		t.Errorf("friendly name %q; want %q", got, want)
 	}
 	if got := len([]rune(found.details.Maker)); got != maxTextRunes {

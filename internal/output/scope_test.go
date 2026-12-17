@@ -111,7 +111,7 @@ func TestTextCutKeepsTheHighestScores(t *testing.T) {
 	text := textOf(t, reportOf(scopedRecord()), TextOptions{MaxVulnerabilities: 2})
 	wantWrapped(t, text, "CVE-2099-5003", "CVE-2099-5004", "Client-side:", "Other scope:",
 		"and 2 more, 1 of them client-side or needing a module; none of them is known to be exploited. "+
-			"The JSON lines and XML reports list every one.",
+			"The JSON lines, XML and HTML reports list every one.",
 		"Vulnerabilities (4 matched: 1 may apply to this service; 3 client-side or needing a module)")
 	for _, cut := range []string{"CVE-2099-5001", "CVE-2099-5002", "Needs a module:"} {
 		if strings.Contains(text, cut) {
@@ -161,10 +161,7 @@ func TestAScopedVulnerabilityIsKeptWhereverVulnerabilitiesAreListed(t *testing.T
 	rec.Vulnerabilities[1].Product = "Example Server"
 	report := reportOf(rec)
 
-	var lines bytes.Buffer
-	if err := WriteReport(&lines, FormatJSONLines, report); err != nil {
-		t.Fatal(err)
-	}
+	lines := bytes.NewBuffer(renderLines(t, report))
 	var port Record
 	if err := json.Unmarshal(bytes.SplitN(lines.Bytes(), []byte("\n"), 2)[0], &port); err != nil {
 		t.Fatal(err)

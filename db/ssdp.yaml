@@ -1,0 +1,34 @@
+# UPnP devices, identified from the answer to a search sent to the device
+# itself (UPnP Device Architecture 2.0 s1.3.2 and s1.3.3). The answer is an
+# HTTP response in one datagram; its SERVER header is specified as
+# "OS/version UPnP/version product/version", so the last token names the
+# product. MiniUPnPd writes "MiniUPnPd/<version>".
+# Observed: MiniUPnPd 2.3.3 from the miniupnpd package of Alpine 3.20 (see
+# db/observations/miniupnpd-alpine-3.20-udp.yaml).
+family: ssdp
+observed:
+  - image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+    version: miniupnpd 2.3.3
+    date: "2026-12-16"
+    notes: the miniupnpd package, started as "miniupnpd -d -i eth0 -a eth0 -N"
+fingerprints:
+  - id: miniupnpd-server-header-udp
+    service: ssdp
+    probe: udp-ssdp-search
+    match: '(?is)^HTTP/1\.[01] 200 OK\r\n(?:.*\r\n)?SERVER:[^\r\n]*MiniUPnPd/([0-9]+(?:\.[0-9]+)+)'
+    product: MiniUPnPd
+    version: $1
+    source:
+      kind: observed
+      image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+      detail: '"SERVER: Linux/<kernel release> UPnP/1.1 MiniUPnPd/2.3.3" in the answer to a unicast search for upnp:rootdevice.'
+  - id: ssdp-search-response-udp
+    service: ssdp
+    probe: udp-ssdp-search
+    match: '(?is)^HTTP/1\.[01] 200 OK\r\n(?:.*\r\n)?ST:'
+    product: UPnP device
+    generic: true
+    source:
+      kind: vendor-docs
+      url: https://openconnectivity.org/developer/specifications/upnp-resources/upnp/
+      detail: UPnP Device Architecture 2.0, section 1.3.3 (search response, with the ST header that echoes the search target).

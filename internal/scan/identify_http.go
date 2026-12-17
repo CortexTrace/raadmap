@@ -52,9 +52,11 @@ var reportedHeaders = []string{
 	"Via", "Alt-Svc", "X-Generator", "X-AspNet-Version", "X-AspNetMvc-Version",
 }
 
-// cleanValue makes one header value safe to report and bounds it.
+// cleanValue bounds one header value and folds its white space, keeping
+// every other character as the server sent it (safetext.Field), for the
+// output formats to escape.
 func cleanValue(value string, maxRunes int) string {
-	return safetext.Clean(value, maxRunes)
+	return safetext.Field(value, maxRunes)
 }
 
 // httpInfo describes a web port from its answer to GET /.

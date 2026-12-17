@@ -34,11 +34,11 @@ func (e env) update(ctx context.Context, args []string) int {
 	noKEV := fs.Bool("no-kev", false, "leave out the catalogue of known exploited vulnerabilities")
 	noEPSS := fs.Bool("no-epss", false, "leave out the exploitation probability scores")
 	quiet := fs.Bool("q", false, "print no progress")
-	if status, stop := parse(fs, args); stop {
+	if status, stop := e.parse(fs, args); stop {
 		return status
 	}
 	if fs.NArg() > 0 {
-		terminal.WriteLinef(e.stderr, "raadmap vuln update: unexpected argument %s", output.EchoQuoted(fs.Arg(0)))
+		e.errorLine("raadmap vuln update: unexpected argument %s", output.EchoQuoted(fs.Arg(0)))
 		return ExitUsage
 	}
 	indexDir, err := e.indexDir(*dir)
@@ -73,9 +73,9 @@ func (e env) update(ctx context.Context, args []string) int {
 		return ExitOK
 	case err != nil:
 		if ctx.Err() != nil {
-			terminal.WriteLines(e.stderr, "raadmap vuln: the update was interrupted.")
+			e.errorLine("raadmap vuln: the update was interrupted.")
 		} else {
-			terminal.WriteLinef(e.stderr, "raadmap vuln: %v", err)
+			e.errorLine("raadmap vuln: %v", err)
 		}
 		if ctx.Err() != nil || vuln.HasPending(indexDir) {
 			terminal.WriteLines(e.stderr, "Any index already in place is unchanged. Run the update again to continue from where it stopped.")

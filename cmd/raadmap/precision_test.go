@@ -165,7 +165,7 @@ func TestScanListsClientSideVulnerabilitiesLast(t *testing.T) {
 	if got.code != exitOK {
 		t.Fatalf("exit %d: %s", got.code, got.stderr)
 	}
-	wantAll(t, "the report", got.stdout,
+	wantAll(t, "the report", flat(got.stdout),
 		"Vulnerabilities (4 matched: 2 may apply to this service; 2 client-side or needing a module)",
 		"Client-side: the published description of each names only client programs of the product",
 		"Vulnerabilities: 4 matched (2 may apply to the services found; 2 client-side or needing a module)",
@@ -345,9 +345,9 @@ func TestScanNeverCutsAKnownExploitedMatch(t *testing.T) {
 		fmt.Sprintf("Vulnerabilities (%d matched: %d may apply to this service; %d client-side or needing a module)", crowdTotal, crowdUnscoped, crowdScoped+2),
 		"KNOWN EXPLOITED version match, not confirmed needs mod_rewrite",
 		fmt.Sprintf("and %d more, %d of them client-side or needing a module; none of them is known to be exploited.", crowdTotal-output.DefaultMaxVulnerabilities, crowdScoped),
-		fmt.Sprintf("The JSON lines and XML reports list %d of the %d;", vuln.DefaultLimit, crowdTotal),
+		fmt.Sprintf("The JSON lines, XML and HTML reports list %d of the %d;", vuln.DefaultLimit, crowdTotal),
 		fmt.Sprintf("More than %d vulnerabilities matched on 1 port(s), so %d match(es) are not listed in the readable report, "+
-			"the JSON lines or the XML, %d of them client-side or needing a module.",
+			"the JSON lines, the XML or the HTML report, %d of them client-side or needing a module.",
 			vuln.DefaultLimit, crowdTotal-vuln.DefaultLimit, crowdScoped),
 		"Every match known to be exploited is listed, then the highest scores.",
 		"Scan with --vuln-limit N for a longer list, or --vuln-limit 0 for every match.",
@@ -423,10 +423,10 @@ func TestVulnLimitSetsHowManyOnePortLists(t *testing.T) {
 	}
 	flat := strings.Join(strings.Fields(few.stdout), " ")
 	wantAll(t, "the report", flat,
-		fmt.Sprintf("More than %d vulnerabilities matched on 1 port(s), so %d match(es) are not listed in the readable report, the JSON lines or the XML",
+		fmt.Sprintf("More than %d vulnerabilities matched on 1 port(s), so %d match(es) are not listed in the readable report, the JSON lines, the XML or the HTML report",
 			limit, crowdTotal-limit),
 		"Scan with --vuln-limit N for a longer list, or --vuln-limit 0 for every match.",
-		fmt.Sprintf(`The JSON lines and XML reports list %d of the %d; scan with "--vuln-limit 0" for every one.`, limit, crowdTotal),
+		fmt.Sprintf(`The JSON lines, XML and HTML reports list %d of the %d; scan with "--vuln-limit 0" for every one.`, limit, crowdTotal),
 	)
 }
 

@@ -48,13 +48,12 @@ a single pattern.
 
 **Never:**
 
-- consult another scanner's or fingerprinting tool's source code, probe or fingerprint
-  data, scripts, document type definition, stylesheet or manual, in order to write
-  anything for RaadMap. That holds whatever the other tool's licence is, and above all
-  for Nmap and every file it ships;
+- read, copy, translate or paraphrase any part of Nmap's code or data, or anything it
+  ships, for anything at all;
 - read the code or the data of any tool under the GPL, the AGPL, the LGPL, a
   "non-commercial" licence or no licence at all, in order to write anything for
-  RaadMap;
+  RaadMap. Running such a tool in a laboratory to see how it answers is observation,
+  and allowed;
 - use a web page, a search result or a snippet that quotes such a file, or write from
   your memory of one;
 - copy another tool's help or manual wording. Every description in RaadMap is written
@@ -71,9 +70,12 @@ a single pattern.
   against a host you are authorised to scan and compare what each reports. When the other
   tool names a service RaadMap missed, that tells you what to observe next. It never
   tells you how to match it, and you do not look.
-- **A fingerprint collection under a permissive licence**, only after the maintainer has
-  checked its licence at the source and recorded it in [THIRD_PARTY.md](THIRD_PARTY.md)
-  with the version used. Ask in an issue first. None is used today.
+- **Fingerprint collections and detector code under a permissive licence** (MIT, BSD,
+  Apache-2.0, ISC), once the maintainer has checked the licence at a pinned commit and
+  recorded the source, its copyright line, its licence text and what was taken in
+  [THIRD_PARTY.md](THIRD_PARTY.md). Their data is converted by `tools/convert` and never
+  edited by hand; code is ported into RaadMap's own probe engine. Ask in an issue
+  before you propose a new source.
 
 **Every fingerprint carries its source.** Each entry in the database has a `source`
 field that says where its knowledge came from: `observed` (with the exact image and
@@ -101,7 +103,7 @@ You need:
 - **Docker**, only if you will observe a service with the collector.
 
 ```sh
-git clone https://github.com/cortextrace/raadmap.git
+git clone https://github.com/CortexTrace/raadmap.git
 cd raadmap
 go build ./cmd/raadmap
 ./raadmap --version
@@ -126,6 +128,8 @@ disagree with it:
 |---|---|---|
 | An option, a spelling, a timing template or a refusal | `RAADMAP_UPDATE_REFERENCE=1 go test -run TestReferenceIsCurrent ./internal/cli/` | The generated blocks of `docs/REFERENCE.md` |
 | A report format | `go test ./internal/output -run 'Golden\|Documentation' -update` | The golden files in `internal/output/testdata` and the examples in `docs/OUTPUT.md` |
+
+| The look of the readable report on a terminal: a colour, the layout of a line | `tools/screenshots/make.sh` | The pictures of a terminal in `docs/images`, each from a fresh run, on a dark and a light theme. It needs Node.js and a Chromium browser, which the script's first lines describe. It also writes `docs/images/transcripts.sha256`, the record of the runs the pictures show, and `TestThePicturedRunsAreColouredAndNameNoOne` fails while a picture is older than the output it shows |
 
 Read the difference before you commit it. Never edit a generated block by hand.
 
@@ -283,6 +287,8 @@ pull request:
 | Change | Page |
 |---|---|
 | An option, a default, a refusal | `docs/REFERENCE.md` (generated blocks, see above) and `README.md` where it is mentioned |
+| An option added, renamed or described anew | The kept manual page and completion scripts as well, rewritten with `RAADMAP_UPDATE_PACKAGING=1 go test ./internal/manual ./internal/completion` (`docs/PACKAGING.md`) |
+| What a release holds, or how one is built or installed | `docs/PACKAGING.md`, and the install section of `README.md` |
 | A report format or a field | `docs/OUTPUT.md` |
 | A fingerprint, a probe, a detail | `docs/DATABASE.md`, and the coverage table in `README.md` |
 | Vulnerability matching or a data source | `docs/VULNERABILITIES.md` |

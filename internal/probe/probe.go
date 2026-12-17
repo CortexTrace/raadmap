@@ -9,6 +9,8 @@ import (
 	"crypto/tls"
 	"net"
 	"time"
+
+	"github.com/cortextrace/raadmap/internal/jarm"
 )
 
 // Probe identifiers, used by the fingerprint database.
@@ -66,6 +68,11 @@ type Probe struct {
 	// Ports are the ports where this protocol is usually found; the probe is
 	// tried early on those ports.
 	Ports []int
+	// HintOnly keeps the probe to the ports in Ports. A probe whose
+	// conversation has several steps, or that only one well-known port
+	// serves in practice, is not tried on every other port that has not
+	// yet been identified.
+	HintOnly bool
 	// Confirming marks an HTTP follow-up that is sent only to a port whose
 	// application an earlier answer has already named, to learn that
 	// application's version. A follow-up without it is sent to any web
@@ -104,6 +111,32 @@ type Config struct {
 	SkipCapabilityQuestions bool
 	// Dial opens connections; nil means a plain net.Dialer.
 	Dial Dialer
+	// Trace, when set, is told of every request sent to a port and every
+	// answer read from it, as they happen. It is called from several
+	// goroutines.
+	Trace func(Trace)
+}
+
+// TraceMaxBytes is how many bytes of a request or an answer a Trace
+// carries: the first of them, which is where a protocol names itself.
+const TraceMaxBytes = 64
+
+// Trace is one step of the conversation with an open port: a request that
+// was sent, or what was read after it.
+type Trace struct {
+	// Address is the "ip:port" the conversation is with.
+	Address string
+	// Probe is the ID of the probe the step belongs to.
+	Probe string
+	// TLS reports whether the conversation runs inside a TLS session.
+	TLS bool
+	// Sent is true for a request and false for an answer.
+	Sent bool
+	// Data holds the first bytes, at most TraceMaxBytes, and Size how many
+	// bytes there were in all. An answer of no bytes is a port that said
+	// nothing in the time it was given.
+	Data []byte
+	Size int
 }
 
 // Runner sends probes.
@@ -151,7 +184,7 @@ func (r *Runner) Run(ctx context.Context, t Target, p Probe) (Response, error) {
 	}
 	defer conn.Close()
 	defer interruptOnDone(ctx, conn)()
-	s := r.newSession(ctx, conn, t)
+	s := r.newSession(ctx, conn, t, p.ID)
 	return Response{Probe: p.ID, TLS: t.TLS, Data: p.exchange(s)}, nil
 }
 
@@ -223,7 +256,8 @@ func (r *Runner) RunTLS(ctx context.Context, t Target) (*TLSResult, error) {
 		return nil, err
 	}
 	res := &TLSResult{State: conn.ConnectionState()}
-	s := r.newSession(ctx, conn, t)
+	s := r.newSession(ctx, conn, t, IDGreeting)
+	s.overTLS = true
 	// A mail server that greets inside TLS is asked its capability question
 	// here as it is in plain text. An SSH server is not answered here: the
 	// scanner asks for its key exchange message on a connection of its own.
@@ -260,6 +294,20 @@ func (r *Runner) RunALPN(ctx context.Context, t Target) (string, error) {
 	return conn.ConnectionState().NegotiatedProtocol, nil
 }
 
+// JARM computes the JARM fingerprint of the TLS server at t (package
+// jarm): ten connections, each opened through the runner's dialer and
+// ended after the server hello. The server name sent is t's name, or its
+// address when it has none, as the method prescribes.
+func (r *Runner) JARM(ctx context.Context, t Target) (string, error) {
+	name := t.ServerName
+	if name == "" {
+		if host, _, err := net.SplitHostPort(t.Address); err == nil {
+			name = host
+		}
+	}
+	return jarm.Fingerprint(ctx, jarm.Dialer(r.cfg.Dial), t.Address, name, r.cfg.Timeout)
+}
+
 // session wraps one connection with the timing rules.
 type session struct {
 	// ctx ends the conversation early (a per-port budget or the scan
@@ -268,11 +316,28 @@ type session struct {
 	conn   net.Conn
 	cfg    Config
 	target Target
+	// probe is the ID of the probe the conversation belongs to, and
+	// overTLS whether it runs inside a TLS session; both are for Trace.
+	probe   string
+	overTLS bool
 }
 
 // newSession wraps one open connection for the probe that will use it.
-func (r *Runner) newSession(ctx context.Context, conn net.Conn, t Target) *session {
-	return &session{ctx: ctx, conn: conn, cfg: r.cfg, target: t}
+func (r *Runner) newSession(ctx context.Context, conn net.Conn, t Target, probeID string) *session {
+	return &session{ctx: ctx, conn: conn, cfg: r.cfg, target: t, probe: probeID, overTLS: t.TLS}
+}
+
+// trace tells Config.Trace of one step of the conversation, when anybody
+// asked to be told.
+func (s *session) trace(sent bool, data []byte) {
+	if s.cfg.Trace == nil {
+		return
+	}
+	first := data[:min(len(data), TraceMaxBytes)]
+	s.cfg.Trace(Trace{
+		Address: s.target.Address, Probe: s.probe, TLS: s.overTLS,
+		Sent: sent, Data: append([]byte(nil), first...), Size: len(data),
+	})
 }
 
 // send writes a request within the probe timeout.
@@ -284,6 +349,9 @@ func (s *session) send(b []byte) bool {
 		return false
 	}
 	_, err := s.conn.Write(b)
+	if err == nil {
+		s.trace(true, b)
+	}
 	return err == nil
 }
 
@@ -292,10 +360,17 @@ func (s *session) read() []byte {
 	return s.readFor(s.cfg.Timeout)
 }
 
-// readFor reads until the server closes, goes quiet for IdleGap after its
+// readFor reads the answer as collect does and tells Config.Trace of it.
+func (s *session) readFor(wait time.Duration) []byte {
+	answer := s.collect(wait)
+	s.trace(false, answer)
+	return answer
+}
+
+// collect reads until the server closes, goes quiet for IdleGap after its
 // first byte, the wait expires, the session's context ends, or
 // MaxResponseBytes arrive.
-func (s *session) readFor(wait time.Duration) []byte {
+func (s *session) collect(wait time.Duration) []byte {
 	deadline := time.Now().Add(wait)
 	var out []byte
 	buf := make([]byte, readChunk)

@@ -1,0 +1,37 @@
+# Observation by RaadMap's collector. Answers are quoted from the service
+# itself (untrusted). A contributor checks each draft before it moves into
+# db/mdns.yaml with source {kind: observed, image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc}.
+image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+version: avahi-daemon 0.8
+date: "2026-12-16"
+collector: tools/observe 0.1.0-dev
+family: mdns
+setup:
+  port: 5353
+  udp: true
+  command:
+    - sh
+    - -c
+    - apk add --no-cache -q avahi && exec avahi-daemon --no-drop-root --no-rlimits -f /recipe/avahi-daemon.conf
+  mounts:
+    - /recipe
+answers:
+  - probe: udp-mdns-services
+    bytes: 121
+    data: TM\x84\x00\x00\x01\x00\x03\x00\x00\x00\x00\t_services\x07_dns-sd\x04_udp\x05local\x00\x00\x0c\x80\x01\xc0\x0c\x00\x0c\x00\x01\x00\x00\x00\n\x00\x14\x0c_workstation\x04_tcp\xc0#\xc0\x0c\x00\x0c\x00\x01\x00\x00\x00\n\x00\x07\x04_ssh\xc0G\xc0\x0c\x00\x0c\x00\x01\x00\x00\x00\n\x00\x0c\t_sftp-ssh\xc0G
+matches:
+  - probe: udp-mdns-services
+    fingerprint_id: mdns-service-enumeration-udp
+    product: Multicast DNS responder
+    generic: true
+drafts:
+  - id: mdns-draft-0
+    service: mdns
+    probe: udp-mdns-services
+    match: ^TM\x84\x00\x00\x01\x00\x03\x00\x00\x00\x00
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+      detail: draft from tools/observe; review before merging

@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"github.com/cortextrace/raadmap/internal/cli"
+	"github.com/cortextrace/raadmap/internal/colour"
 	"github.com/cortextrace/raadmap/internal/output"
 	"github.com/cortextrace/raadmap/internal/probe"
 	"github.com/cortextrace/raadmap/internal/scan"
@@ -26,16 +27,6 @@ type progressSource interface {
 // note of the readable report.
 const noteLabel = output.NoteLabel
 
-// noteLine returns the line of a note: the label, then the note as it is
-// printed on a line of its own (output.PrintedNote), whoever worded it: a
-// note of the plan, of local network discovery or of the report. The
-// readable report prints its closing notes through the same function, so a
-// note reads the same on the screen and in the report, to the character
-// where a long one is cut.
-func noteLine(note string) string {
-	return noteLabel + output.PrintedNote(note)
-}
-
 // screen writes what a person watching the scan sees on standard error:
 // notes before the scan, messages and progress during it, and the summary
 // after it. Every line leaves through write, which makes it safe for a
@@ -44,33 +35,54 @@ func noteLine(note string) string {
 type screen struct {
 	mu sync.Mutex
 	w  io.Writer
+	// paint colours the label of a note where standard error is coloured.
+	paint colour.Palette
 	// quiet silences everything.
 	quiet bool
 	// verbosity is 0 to 3.
 	verbosity int
 	// began is when the screen was made, the zero of the times it prints.
 	began time.Time
+	// noteWidth is the column a note wraps at, on a terminal; zero keeps
+	// each note on one line, for a file or a program that reads it.
+	noteWidth int
 	// noted is how many of the plan's notes have been printed.
 	noted int
 }
 
-// newScreen returns the screen for a plan.
-func newScreen(w io.Writer, plan *cli.Plan) *screen {
-	return &screen{w: w, quiet: plan.Quiet, verbosity: plan.Verbosity, began: time.Now()}
+// newScreen returns the screen for a plan, painting with the palette of
+// the stream it writes to.
+func newScreen(w io.Writer, paint colour.Palette, plan *cli.Plan) *screen {
+	return &screen{w: w, paint: paint, quiet: plan.Quiet, verbosity: plan.Verbosity, began: time.Now()}
+}
+
+// noteLines are the lines one note is printed on: the label, then the
+// note as it is printed on a line of its own (output.PrintedNote), whoever
+// worded it: a note of the plan, of local network discovery or of the
+// report. The readable report prints its closing notes from the same
+// text, so a note reads the same on the screen and in the report, to the
+// character where a long one is cut. On a terminal a note longer than
+// noteWidth wraps under its text, as in the report; elsewhere it stays on
+// one line (output.NoteLines).
+func (s *screen) noteLines(note string) []string {
+	return output.NoteLines(note, s.noteWidth)
 }
 
 // write prints lines, unless the screen is quiet. It is the screen's only
 // way to its writer. Each line is made safe for a terminal on the way
-// (terminal.WriteLines), whatever part of the program wrote it and wherever its
-// words come from, so no method of the screen has to know which of its
+// (internal/terminal), whatever part of the program wrote it and wherever
+// its words come from, so no method of the screen has to know which of its
 // words are RaadMap's own. Lines given together are printed together.
+//
+// A line that is a note opens with the label of one, and that label is
+// yellow where standard error is coloured; every other word is plain.
 func (s *screen) write(lines ...string) {
 	if s.quiet || len(lines) == 0 {
 		return
 	}
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	terminal.WriteLines(s.w, lines...)
+	terminal.WriteOpened(s.w, s.paint, colour.Note, output.NoteOpening, lines...)
 }
 
 // printf writes one line, unless the screen is quiet.
@@ -81,9 +93,56 @@ func (s *screen) printf(format string, args ...any) {
 // logf receives the engine's messages; it is the scan's Config.Logf. The
 // engine sends only the levels the verbosity asks for. Its messages hold
 // nothing a scanned service sent, but they name addresses, and a
-// link-local address carries the name of its interface.
+// link-local address carries the name of its interface. (What a service
+// sent is shown by versionTrace alone, quoted.)
 func (s *screen) logf(_ int, format string, args ...any) {
 	s.printf("[%7.2fs] "+format, append([]any{time.Since(s.began).Seconds()}, args...)...)
+}
+
+// packetTrace receives the lines of the packet trace; it is the scan's
+// Config.PacketTrace when --packet-trace was given. Each is printed with
+// the time since the run began, like a message of the engine, so the two
+// read in one order.
+func (s *screen) packetTrace(line string) {
+	s.printf("[%7.2fs] %s", time.Since(s.began).Seconds(), line)
+}
+
+// versionTrace receives every step of the conversations of identification;
+// it is the scan's Config.VersionTrace when --version-trace was given. Each
+// step is one line, whatever the verbosity: the request or the answer, how
+// long it was and its first bytes. The bytes are a service's own, or RaadMap's request
+// to it, and are quoted as the evidence of a report is (output.Quote), so
+// a byte that does not print is shown as an escape and nothing a service
+// sent can act on the terminal.
+func (s *screen) versionTrace(step probe.Trace) {
+	direction, verb := "to", "sent"
+	if !step.Sent {
+		direction, verb = "from", "read"
+	}
+	inside := ""
+	if step.TLS {
+		inside = " inside TLS"
+	}
+	what := fmt.Sprintf("%d byte(s)", step.Size)
+	switch {
+	case step.Size == 0:
+		what = "nothing"
+	case step.Size > len(step.Data):
+		what += fmt.Sprintf(", the first %d: \"%s\"", len(step.Data), output.Quote(step.Data))
+	default:
+		what += fmt.Sprintf(": \"%s\"", output.Quote(step.Data))
+	}
+	s.logf(scan.LogInfo, "Probe %s %s %s%s: %s %s", step.Probe, direction, step.Address, inside, verb, what)
+}
+
+// continuing says, when asked to say more, what a run that continues an
+// earlier scan takes from it and what it scans itself.
+func (s *screen) continuing(earlier *earlierScan, todo int) {
+	if s.verbosity == 0 {
+		return
+	}
+	s.printf("Continuing the scan in %s: %d address(es) are taken from it as they stand, %d are scanned now.",
+		output.EchoQuoted(earlier.path), len(earlier.finished), todo)
 }
 
 // notes prints the plan's notes: what the operator should know before the
@@ -96,7 +155,7 @@ func (s *screen) notes(plan *cli.Plan) {
 	s.noted = len(plan.Notes)
 	s.mu.Unlock()
 	for _, note := range fresh {
-		s.write(noteLine(note))
+		s.write(s.noteLines(note)...)
 	}
 }
 
@@ -109,13 +168,25 @@ func (s *screen) start(plan *cli.Plan) {
 	}
 	cfg := plan.Scan
 	what := fmt.Sprintf("%d port(s) each", len(plan.Ports))
+	if portCount(plan) > len(plan.Ports) {
+		var parts []string
+		for _, kind := range []struct {
+			n    int
+			name string
+		}{{len(plan.Ports), "TCP port(s)"}, {len(plan.UDPPorts), "UDP port(s)"}, {len(plan.SCTPPorts), "SCTP port(s)"}, {len(plan.Protocols), "IP protocol(s)"}} {
+			if kind.n > 0 {
+				parts = append(parts, fmt.Sprintf("%d %s", kind.n, kind.name))
+			}
+		}
+		what = strings.Join(parts, ", ") + " each"
+	}
 	if cfg.DiscoveryOnly {
 		what = "host discovery only"
 	}
 	s.printf("Starting RaadMap %s: %d address(es), %s. Timing template %d (%s): at most %d new connections a second, %d in flight, %s for a port to answer, a silent port tried %d more time(s).",
 		probe.Version, len(plan.Targets), what, plan.Template.Number, plan.Template.Name,
 		cfg.Rate, cfg.Concurrency, cfg.ConnectTimeout, cfg.MaxRetries)
-	if cfg.Discovers(len(plan.Ports)) {
+	if cfg.Discovers(portCount(plan)) {
 		s.printf("Host discovery %s; a host that answers none of it is not scanned.", discoveryTries(cfg))
 	}
 }
@@ -125,6 +196,9 @@ func (s *screen) start(plan *cli.Plan) {
 // methods of that as well.
 func discoveryTries(cfg scan.Config) string {
 	if cfg.Local.Finder == nil {
+		if cfg.Technique == scan.TechniqueSYN {
+			return "sends a SYN to port(s) " + joinInts(cfg.DiscoveryPorts)
+		}
 		return "connects to port(s) " + joinInts(cfg.DiscoveryPorts)
 	}
 	return "tries " + cfg.DiscoveryMethods()
@@ -146,11 +220,11 @@ func (s *screen) localLogf(format string, args ...any) {
 // Such a note carries text RaadMap did not write: the reason a reading of
 // the neighbour table failed, in the words of whatever reported it. It is
 // sanitised and cut as the closing note of the readable report is
-// (noteLine) and, like every line of the screen, checked once more by
+// (noteLines) and, like every line of the screen, checked once more by
 // write, so the note shows what the closing note of the readable report
 // shows.
 func (s *screen) localNotef(format string, args ...any) {
-	s.write(noteLine(fmt.Sprintf(format, args...)))
+	s.write(s.noteLines(fmt.Sprintf(format, args...))...)
 }
 
 // progress prints a progress line every interval until the returned

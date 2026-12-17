@@ -1,0 +1,37 @@
+# Observation by RaadMap's collector. Answers are quoted from the service
+# itself (untrusted). A contributor checks each draft before it moves into
+# db/ntp.yaml with source {kind: observed, image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc}.
+image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+version: chronyd (chrony) version 4.5 (+CMDMON +NTP +REFCLOCK +RTC +PRIVDROP +SCFILTER +SIGND +ASYNCDNS +NTS +SECHASH +IPV6 -DEBUG)
+date: "2026-12-16"
+collector: tools/observe 0.1.0-dev
+family: ntp
+setup:
+  port: 123
+  udp: true
+  command:
+    - sh
+    - -c
+    - apk add --no-cache -q chrony && exec chronyd -d -x -f /recipe/chrony.conf
+  mounts:
+    - /recipe
+answers:
+  - probe: udp-ntp-client
+    bytes: 48
+    data: $\n\x00\xe7\x00\x00\x00\x00\x00\x00\x00\x00\x7f\x7f\x01\x01\xee\xcd,\xca\xab\x8b\xfa\xb9\xee\xcd,\xce\x05\xb9\x87\xc8\xee\xcd,\xce\x18\xa1\xc1\xd9\xee\xcd,\xce\x18\xa4l\xa2
+matches:
+  - probe: udp-ntp-client
+    fingerprint_id: ntp-server-reply-udp
+    product: NTP server
+    generic: true
+drafts:
+  - id: ntp-draft-0
+    service: ntp
+    probe: udp-ntp-client
+    match: ^\$\x0a\x00\xe7\x00\x00\x00\x00\x00\x00\x00\x00
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+      detail: draft from tools/observe; review before merging

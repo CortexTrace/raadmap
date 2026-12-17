@@ -1,0 +1,37 @@
+# Observation by RaadMap's collector. Answers are quoted from the service
+# itself (untrusted). A contributor checks each draft before it moves into
+# db/ike.yaml with source {kind: observed, image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc}.
+image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+version: Linux strongSwan U5.9.13/K6.12.67-linuxkit
+date: "2026-12-16"
+collector: tools/observe 0.1.0-dev
+family: ike
+setup:
+  port: 500
+  udp: true
+  capabilities:
+    - NET_ADMIN
+  command:
+    - sh
+    - -c
+    - apk add --no-cache -q strongswan && exec ipsec start --nofork
+answers:
+  - probe: udp-ike-sa-init
+    bytes: 36
+    data: BS|G\xd29\x0c\x10\xc4\x00\xf3\xa5Yt\x8f\xac) " \x00\x00\x00\x00\x00\x00\x00$\x00\x00\x00\x08\x00\x00\x00\x0e
+matches:
+  - probe: udp-ike-sa-init
+    fingerprint_id: ikev2-sa-init-response-udp
+    product: IKEv2 responder
+    generic: true
+drafts:
+  - id: ike-draft-0
+    service: ike
+    probe: udp-ike-sa-init
+    match: ^BS\|G\xd29\x0c\x10\xc4\x00\xf3\xa5
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+      detail: draft from tools/observe; review before merging

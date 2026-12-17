@@ -403,7 +403,7 @@ func TestScanListsAConditionalKnownExploitedMatchInEveryMachineFormat(t *testing
 	wanted := map[string][]string{
 		output.FormatText: {"CVE-2099-80001  high  8.1  KNOWN EXPLOITED  version match, not confirmed\n" +
 			"          Condition: " + condition + ".\n",
-			"CVE-2099-80003  high  10.0  KNOWN EXPLOITED  product match, version not compared\n",
+			"CVE-2099-80003  high  10.0  KNOWN EXPLOITED\n          product match, version not compared\n",
 			fmt.Sprintf("%d known to be exploited", conditionalExploited)},
 		output.FormatJSONLines: {`"id":"CVE-2099-80001","severity":"high","score":8.1,"known_exploited":true,"match":"version","confirmed":false,` +
 			`"summary":"A made-up fault.","condition":"` + condition + `"`,

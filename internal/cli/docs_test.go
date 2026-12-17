@@ -106,7 +106,7 @@ func TestEveryCommandLineInTheDocumentationIsValid(t *testing.T) {
 				t.Errorf("%s shows %q, which is refused: %v", path, programName+" "+command, err)
 				continue
 			}
-			if opts.Help || opts.Version {
+			if plansNoScan(opts) {
 				continue
 			}
 			plan, err := Build(context.Background(), opts, exampleEnv())
@@ -145,6 +145,13 @@ func TestPageCommandsTellScansFromTheCommandsOfTheirOwn(t *testing.T) {
 	}
 }
 
+// otherProgramsOptions are long options the pages show that belong to
+// another program: the install script (--user) and the checksum tool
+// (--ignore-missing), in the commands that install a release. They are
+// named here one by one, so that any other word behind two dashes is
+// still held to RaadMap's own table.
+var otherProgramsOptions = []string{"user", "ignore-missing"}
+
 func TestEveryLongOptionInTheDocumentationExists(t *testing.T) {
 	for _, path := range checkedPages {
 		page, err := os.ReadFile(path)
@@ -153,6 +160,9 @@ func TestEveryLongOptionInTheDocumentationExists(t *testing.T) {
 		}
 		for _, m := range longOption.FindAllStringSubmatch(string(page), -1) {
 			name := m[1]
+			if slices.Contains(otherProgramsOptions, name) {
+				continue
+			}
 			if lookup.long[name] == nil && lookup.refuseLong[name] == nil {
 				t.Errorf("%s names --%s, which is neither an option nor a refused spelling", path, name)
 			}

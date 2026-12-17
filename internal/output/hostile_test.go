@@ -209,7 +209,7 @@ func TestXMLReportStaysWellFormed(t *testing.T) {
 
 // grepOwnLabels are the labels a host's line gives its fields, besides
 // Ports, whose entries are checked one by one.
-var grepOwnLabels = []string{"Host", "Ignored State", "OS", "Hardware Address", "Found By", "Status"}
+var grepOwnLabels = []string{"Host", "Ignored State", "OS", "Honeypot", "Hardware Address", "Found By", "Status"}
 
 // grepPort is the shape of one port inside the Ports field.
 var grepPort = regexp.MustCompile(`^\d+/[^/]*/[^/]*//[^/]*//[^/]*/$`)
@@ -257,7 +257,7 @@ func TestGrepReportKeepsToTheLinesOfItsHosts(t *testing.T) {
 
 func TestJSONLinesAreSafeAndExact(t *testing.T) {
 	for name, r := range hostileReports() {
-		out := render(t, FormatJSONLines, r)
+		out := renderLines(t, r)
 		assertPrintable(t, out, "\n")
 		lines := bytes.Split(bytes.TrimSuffix(out, []byte("\n")), []byte("\n"))
 		if want := len(r.Records) + len(r.Stats.HostDetails) + len(r.Caveats); len(lines) != want {
@@ -380,7 +380,7 @@ func TestAHostileModuleScopeIsHeldByEveryFormat(t *testing.T) {
 			t.Errorf("case %d: the scope added or removed an element: %+v", i, parsed)
 		}
 
-		lines := render(t, FormatJSONLines, report)
+		lines := renderLines(t, report)
 		assertPrintable(t, lines, "\n")
 		rows := bytes.Split(bytes.TrimSuffix(lines, []byte("\n")), []byte("\n"))
 		if want := len(report.Records) + len(report.Stats.HostDetails); len(rows) != want {

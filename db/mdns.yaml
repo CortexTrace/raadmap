@@ -1,0 +1,27 @@
+# Multicast DNS responders, recognised from the answer to a question sent
+# to the responder's own address: which service types do you offer (RFC
+# 6763 s9). A responder answers such a question from a port other than 5353
+# as a legacy unicast query (RFC 6762 s6.7): to the asker alone, echoing the
+# query ID ("TM") and repeating the question. Nothing in the answer names
+# the software, so the entry names the protocol.
+# Observed: Avahi 0.8 from the avahi package of Alpine 3.20 (see
+# db/observations/avahi-alpine-3.20-udp.yaml). The responder built into
+# macOS 15 answered the same question the same way on the loopback address
+# of the machine RaadMap was developed on.
+family: mdns
+observed:
+  - image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+    version: avahi-daemon 0.8
+    date: "2026-12-16"
+    notes: the avahi package without D-Bus (tools/observe/recipes/avahi)
+fingerprints:
+  - id: mdns-service-enumeration-udp
+    service: mdns
+    probe: udp-mdns-services
+    match: '(?s)^TM[\x80-\xff].{9}\x09_services\x07_dns-sd\x04_udp\x05local\x00\x00\x0c'
+    product: Multicast DNS responder
+    generic: true
+    source:
+      kind: rfc
+      rfc: 6762
+      detail: 'Section 6.7 (legacy unicast responses: the query ID and the question are repeated). Observed from Avahi 0.8 with three PTR records: _workstation._tcp, _ssh._tcp and _sftp-ssh._tcp.'

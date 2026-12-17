@@ -62,8 +62,34 @@ type Answer struct {
 // Parse reads an HTTP/1.x response. It reports false when data does not
 // start with a status line.
 func Parse(data []byte) (Answer, bool) {
+	return parseWith(data, statusLinePrefix)
+}
+
+// Status line prefixes of the two protocols that borrowed HTTP's message
+// format: RTSP (RFC 7826 s20.2.2, "RTSP/1.0") and SIP (RFC 3261 s7.2,
+// "SIP/2.0").
+const (
+	rtspStatusPrefix = "RTSP/1."
+	sipStatusPrefix  = "SIP/2."
+)
+
+// ParseRelated reads a response of HTTP/1.x or of RTSP or SIP, which share
+// HTTP's status line, header fields and body. Minor is then the minor
+// version of whichever protocol answered. It reports false when data starts
+// with none of their status lines.
+func ParseRelated(data []byte) (Answer, bool) {
+	for _, prefix := range []string{statusLinePrefix, rtspStatusPrefix, sipStatusPrefix} {
+		if a, ok := parseWith(data, prefix); ok {
+			return a, true
+		}
+	}
+	return Answer{}, false
+}
+
+// parseWith reads a response whose status line starts with prefix.
+func parseWith(data []byte, prefix string) (Answer, bool) {
 	line, rest := cutLine(data)
-	minor, status, ok := parseStatusLine(line)
+	minor, status, ok := parseStatusLine(line, prefix)
 	if !ok {
 		return Answer{}, false
 	}
@@ -93,9 +119,10 @@ func cutLine(data []byte) (line, rest []byte) {
 	return bytes.TrimSuffix(data[:i], []byte("\r")), data[i+1:]
 }
 
-// parseStatusLine reads "HTTP/1.x SP status [SP reason]".
-func parseStatusLine(line []byte) (minor, status int, ok bool) {
-	rest, found := bytes.CutPrefix(line, []byte(statusLinePrefix))
+// parseStatusLine reads "<prefix>x SP status [SP reason]", where prefix is
+// for example "HTTP/1.".
+func parseStatusLine(line []byte, prefix string) (minor, status int, ok bool) {
+	rest, found := bytes.CutPrefix(line, []byte(prefix))
 	if !found || len(rest) < 2+statusDigits || rest[0] < '0' || rest[0] > '9' || rest[1] != ' ' {
 		return 0, 0, false
 	}

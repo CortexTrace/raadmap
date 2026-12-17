@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="raadmap.xsl" type="text/xsl"?>
 <!DOCTYPE nmaprun>
 <!-- RaadMap 0.1.0-dev scan report, started Tue Dec 15 07:20:00 2026 -->
-<nmaprun scanner="raadmap" args="raadmap -ports top1000 -user-agent &#39;lab scan&#39; localhost ::1 127.0.0.2" start="1797319200" startstr="Tue Dec 15 07:20:00 2026" version="0.1.0-dev" xmloutputversion="1.05" xmlns:raad="https://github.com/cortextrace/raadmap/xmlns/1">
+<nmaprun scanner="raadmap" args="raadmap -ports top1000 -user-agent &#39;lab scan&#39; localhost ::1 127.0.0.2" start="1797319200" startstr="Tue Dec 15 07:20:00 2026" version="0.1.0-dev" xmloutputversion="1.05" xmlns:raad="https://github.com/CortexTrace/raadmap/xmlns/1">
   <scaninfo type="connect" protocol="tcp" numservices="1000" services="1-996,3000,5000,6379,8443"></scaninfo>
   <verbose level="0"></verbose>
   <debugging level="0"></debugging>
@@ -14,8 +15,8 @@
       <hostname name="loopback.test" type="PTR"></hostname>
     </hostnames>
     <ports>
-      <extraports state="closed" count="991">
-        <extrareasons reason="conn-refused" count="991" proto="tcp" ports="1-21,24,26-79,81-110,112-442,444-996,6379"></extrareasons>
+      <extraports state="closed" count="990">
+        <extrareasons reason="conn-refused" count="990" proto="tcp" ports="1-21,24,26-79,81-110,112-442,444-501,503-996,6379"></extrareasons>
       </extraports>
       <port protocol="tcp" portid="22">
         <state state="open" reason="syn-ack" reason_ttl="0"></state>
@@ -95,7 +96,7 @@
             <raad:header name="Strict-Transport-Security" value="max-age=63072000; includeSubDomains"></raad:header>
             <raad:header name="X-Content-Type-Options" value="nosniff"></raad:header>
           </raad:http>
-          <raad:tls version="TLS 1.3" cipher_suite="TLS_AES_128_GCM_SHA256" key_exchange="X25519MLKEM768" post_quantum="true" alpn="h2">
+          <raad:tls version="TLS 1.3" cipher_suite="TLS_AES_128_GCM_SHA256" key_exchange="X25519MLKEM768" post_quantum="true" alpn="h2" jarm="3fd3fd00000000000043d43d00043d32c43d8acf7f98719049050401317871">
             <raad:certificate subject="CN=localhost" issuer="CN=Lab Test CA,O=Lab" key_type="ECDSA" key_bits="256" not_before="2026-10-25T12:15:55Z" not_after="2028-10-24T12:15:55Z" expired="false" self_signed="false">
               <raad:dns_name name="localhost"></raad:dns_name>
               <raad:dns_name name="*.localhost"></raad:dns_name>
@@ -109,6 +110,11 @@
           <raad:ruled_out id="CVE-2099-0007" severity="high" score="8.8" known_exploited="true" likelihood="0.87" published="2099-07-08" summary="Invented example: a file-sharing module follows a crafted path on one operating system." product="nginx" scope="module:ngx_http_dav_module" condition="applies only on Windows" ruled_out_by="port 22 of this address states Linux and Debian"></raad:ruled_out>
           <raad:evidence label="service response (untrusted, quoted as received)" probe="http-get-api-health" over_tls="true" data="HTTP/1.1 200 OK\r\n\r\n{&#34;version&#34;:&#34;11.4.0&#34;}" truncated="false"></raad:evidence>
         </raad:portdetail>
+      </port>
+      <port protocol="tcp" portid="502">
+        <state state="open" reason="syn-ack" reason_ttl="0"></state>
+        <service name="mbap" method="table" conf="3"></service>
+        <raad:portdetail service="unknown" service_guess="mbap" reason="connected" kept_to_own_protocol="true"></raad:portdetail>
       </port>
       <port protocol="tcp" portid="3000">
         <state state="open" reason="syn-ack" reason_ttl="0"></state>
@@ -139,7 +145,7 @@
       </port>
     </ports>
     <times srtt="420" rttvar="0" to="0"></times>
-    <raad:hostdetail up="true" latency_ms="0.42" open="6" closed="992" filtered="2">
+    <raad:hostdetail up="true" latency_ms="0.42" open="7" closed="991" filtered="2">
       <raad:reverse_name name="localhost"></raad:reverse_name>
       <raad:reverse_name name="loopback.test"></raad:reverse_name>
       <raad:stated_os name="Debian"></raad:stated_os>
@@ -171,7 +177,7 @@
         </raad:portdetail>
       </port>
     </ports>
-    <times srtt="120500" rttvar="0" to="0"></times>
+    <times srtt="118250" rttvar="9500" to="156250"></times>
     <raad:hostdetail up="true" latency_ms="120.5" open="1" closed="999" filtered="0">
       <raad:stated_os name="Linux"></raad:stated_os>
       <raad:neighbour hardware_address="00:00:5e:00:53:07" address_kind="universal" vendor="Example Networks" interface="lo0" maker="Example Networks" model="Lab Printer 9" workgroup="LAB">
@@ -187,6 +193,12 @@
         <raad:announced_service name="_ipp._tcp"></raad:announced_service>
         <raad:announced_service name="_http._tcp"></raad:announced_service>
       </raad:neighbour>
+      <raad:answer_wait smoothed_ms="118.25" variance_ms="9.5" timeout_ms="156.25" samples="1000"></raad:answer_wait>
+      <raad:honeypot confidence="high" score="0.86">
+        <raad:program name="Cowrie"></raad:program>
+        <raad:reason name="port 2222 answers as Cowrie does by default"></raad:reason>
+        <raad:reason name="the SSH server on port 2222 offers 2 algorithm(s) the release it names could not offer"></raad:reason>
+      </raad:honeypot>
     </raad:hostdetail>
   </host>
   <host starttime="1797319200" endtime="1797319212">
@@ -198,12 +210,12 @@
         <extrareasons reason="no-response" count="1000" proto="tcp" ports="1-996,3000,5000,6379,8443"></extrareasons>
       </extraports>
     </ports>
-    <raad:hostdetail up="false" open="0" closed="0" filtered="1000"></raad:hostdetail>
+    <raad:hostdetail up="false" open="0" closed="0" filtered="1000" unfinished="true"></raad:hostdetail>
   </host>
   <runstats>
     <finished time="1797319212" timestr="Tue Dec 15 07:20:12 2026" summary="RaadMap done at Tue Dec 15 07:20:12 2026; 3 addresses (2 up) scanned in 12.34 seconds" elapsed="12.34" exit="success"></finished>
     <hosts up="2" down="1" total="3"></hosts>
-    <raad:totals hosts="3" ports="1000" open="7" closed="1991" filtered="1002" conditional="1" ruled_out_total="2" ruled_out_known_exploited="1"></raad:totals>
+    <raad:totals hosts="3" ports="1000" open="8" closed="1990" filtered="1002" conditional="1" ruled_out_total="2" ruled_out_known_exploited="1"></raad:totals>
     <raad:caveat kind="neighbour-table-partial" unread_rows="2" text="At least 2 row(s) of the neighbour table are in a form RaadMap could not read and were passed over: a device in one of them can be missed. The rest of the table was read."></raad:caveat>
     <raad:caveat kind="neighbour-table-unread" reason="netlink: operation not permitted" text="The neighbour table could not be read, so devices are found by their answers alone: a device that answers nothing RaadMap sends can be missed. The reason given: netlink: operation not permitted"></raad:caveat>
     <raad:caveat kind="ipv6-search-table-unread" reason="netlink: operation not permitted" text="The neighbour table could not be read, so the IPv6 devices this system already knew of are not looked for, only those that answered the all-nodes query. The reason given: netlink: operation not permitted"></raad:caveat>

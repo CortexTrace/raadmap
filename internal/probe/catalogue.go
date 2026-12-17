@@ -4,14 +4,22 @@ import (
 	"bytes"
 	"encoding/binary"
 	"fmt"
+
+	"github.com/cortextrace/raadmap/internal/probe/fields"
 )
 
-// Version is RaadMap's release version, sent in the HTTP User-Agent.
-const Version = "0.1.0-dev"
+// Version is RaadMap's release version, sent in the HTTP User-Agent. The
+// value here is what a build from the source tree reports. A release build
+// replaces it with the version of its tag through the linker
+// (-X github.com/cortextrace/raadmap/internal/probe.Version=...), which can
+// set a variable and cannot set a constant; nothing in the program assigns
+// to it.
+var Version = "0.1.0-dev"
 
 // DefaultUserAgent names RaadMap honestly so a server operator can see who
-// connected and why.
-const DefaultUserAgent = "RaadMap/" + Version + " (+https://github.com/cortextrace/raadmap)"
+// connected and why. It is built when the program starts, so that it
+// carries the version a release build was given.
+var DefaultUserAgent = "RaadMap/" + Version + " (+https://github.com/CortexTrace/raadmap)"
 
 // Well-known ports used as hints. Each matches the IANA registration for
 // the protocol the probe speaks.
@@ -107,6 +115,32 @@ var memcachedVersion = Probe{
 	Ports:   []int{portMemcached},
 	exchange: func(s *session) []byte {
 		if !s.send([]byte("version\r\n")) {
+			return nil
+		}
+		return s.read()
+	},
+}
+
+// IDMemcachedStats is the probe that asks memcached for its general
+// statistics.
+const IDMemcachedStats = fields.ProbeMemcachedStats
+
+// memcachedStats sends the text-protocol "stats" command with no argument,
+// which asks for memcached's general-purpose statistics (protocol.txt,
+// "General-purpose statistics"). The answer is a list of "STAT name value"
+// lines ended by "END", among them the version, the libevent release and
+// the pointer size of the build. The command reads counters and changes
+// nothing. It is sent only to port 11211, and only when "version" did not
+// already name the port: some servers that speak memcached's protocol
+// answer "version" with an error and still state their version here.
+var memcachedStats = Probe{
+	ID:       IDMemcachedStats,
+	Service:  "memcached",
+	Spec:     "memcached doc/protocol.txt, command \"stats\" (General-purpose statistics)",
+	Ports:    []int{portMemcached},
+	HintOnly: true,
+	exchange: func(s *session) []byte {
+		if !s.send([]byte("stats\r\n")) {
 			return nil
 		}
 		return s.read()
@@ -224,11 +258,18 @@ func mqttSubscribePacket() []byte {
 
 // protocolProbes are the protocol-specific probes, in the order tried when
 // no port hint applies. Cheap text and binary openings come before the
-// multi-step ones.
+// multi-step ones. The S7 probe is last: on a port that is not ISO on TCP
+// it sends one request, and it is the only one of the industrial probes
+// that runs beyond its own port (see s7Identify).
 var protocolProbes = []Probe{
-	redisInfo, memcachedVersion, postgresStartup, mqttConnectProbe,
+	redisInfo, memcachedVersion, memcachedStats, postgresStartup, mqttConnectProbe,
 	mongoDBHello, amqpHeader, boltHandshake, kafkaAPIVersions,
-	zooKeeperSrvr, ldapRootDSE, dnsVersionBind, smbNegotiate,
+	zooKeeperSrvr, ldapRootDSE, dnsVersionBind, smbNegotiate, smb1Negotiate, netbiosSession,
+	rtspOptions, sipOptions,
+	rdpNegotiate, kerberosASReq, kpasswd, epmBind, wsmanNTLM,
+	mssqlPrelogin, oracleTNS, jdwpHandshake, javaRMI, rpcbindDump,
+	modbusDeviceID, cassandraOptions, db2EXCSAT,
+	pptpStart, enipListIdentityProbe, s7Identify,
 }
 
 // Greeting returns the server-speaks-first probe.
@@ -268,6 +309,9 @@ func IDs() []string {
 	var ids []string
 	for _, p := range all() {
 		ids = append(ids, p.ID)
+	}
+	for _, d := range Datagrams() {
+		ids = append(ids, d.ID)
 	}
 	return ids
 }

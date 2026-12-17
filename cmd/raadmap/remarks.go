@@ -42,7 +42,7 @@ func (s *screen) remarks(report output.Report, facts remarkFacts) {
 	var lines []string
 	if !reportOnStdout(facts.plan.Outputs) {
 		for _, note := range report.Notes {
-			lines = append(lines, noteLine(note))
+			lines = append(lines, s.noteLines(note)...)
 		}
 	}
 	down, untested := unsettled(report.Stats, facts)
@@ -67,14 +67,22 @@ func reportOnStdout(outputs []cli.Output) bool {
 // settled. A port this machine could not test is reported on its own and
 // is not counted again here.
 func unsettled(stats output.Stats, facts remarkFacts) (down int, untested int64) {
-	discovered := facts.plan.Scan.Discovers(len(facts.plan.Ports))
+	discovered := facts.plan.Scan.Discovers(portCount(facts.plan))
 	untested = -facts.localFailures
 	for _, h := range stats.HostDetails {
 		if discovered && !h.Up {
 			down++
 			continue
 		}
-		untested += int64(stats.Ports - (h.Open + h.Closed + h.Filtered))
+		untested += int64(stats.Ports - (h.Open + h.Closed + h.Filtered + h.Unfiltered + h.OpenFiltered))
+		for _, kind := range []struct {
+			each   int
+			counts *output.PortCounts
+		}{{stats.UDPPorts, h.UDP}, {stats.SCTPPorts, h.SCTP}, {stats.Protocols, h.Protocols}} {
+			if kind.counts != nil {
+				untested += int64(kind.each - kind.counts.Total())
+			}
+		}
 	}
 	return down, max(untested, 0)
 }

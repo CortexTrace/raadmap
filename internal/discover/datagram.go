@@ -2,10 +2,8 @@ package discover
 
 import (
 	"context"
-	"errors"
 	"net"
 	"net/netip"
-	"syscall"
 	"time"
 
 	"github.com/cortextrace/raadmap/internal/realnet"
@@ -58,7 +56,7 @@ func knock(ctx context.Context, addr netip.Addr, port uint16, wait time.Duration
 	defer stop()
 	var reply [1]byte
 	_, err = udp.Read(reply[:])
-	if err == nil || errors.Is(err, syscall.ECONNREFUSED) {
+	if err == nil || refused(err) {
 		return time.Since(sent), true
 	}
 	return 0, false

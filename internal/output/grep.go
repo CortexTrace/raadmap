@@ -91,9 +91,11 @@ func grepClosing(r Report, hosts []hostReport) string {
 // the Host field and Status, and nothing else, so a tool can anchor a search
 // on either end of it. The second holds everything else that is known and is
 // left out when nothing is: the Host field again, then Ports (when any port
-// is listed), one Ignored State for each state with ports that are not
-// listed, OS (when the services state one), and Hardware Address and Found By
-// (when local network discovery found the device).
+// is listed), Protocols (when an IP protocol is listed), one Ignored State
+// for each state with ports that are not listed (Ignored UDP State, Ignored
+// SCTP State and Ignored Protocol State for the other transports), OS (when
+// the services state one), Hardware Address and Found By (when local
+// network discovery found the device) and Route (when a route was traced).
 func grepHostLines(h hostReport) []string {
 	host := grepHostField(h)
 	status := grepStatusDown
@@ -126,15 +128,29 @@ func grepHostField(h hostReport) string {
 // empty when the scan has nothing to say of the address beyond its status.
 func grepDetailFields(h hostReport) []string {
 	var fields []string
-	if len(h.Records) > 0 {
-		entries := make([]string, len(h.Records))
-		for i, rec := range h.Records {
-			entries[i] = grepPortEntry(rec)
+	var ports, protocols []string
+	for _, rec := range h.Records {
+		if rec.Protocol == ProtocolIP {
+			protocols = append(protocols, grepProtocolEntry(rec))
+			continue
 		}
-		fields = append(fields, "Ports: "+strings.Join(entries, grepPortSeparator))
+		ports = append(ports, grepPortEntry(rec))
+	}
+	if len(ports) > 0 {
+		fields = append(fields, "Ports: "+strings.Join(ports, grepPortSeparator))
+	}
+	if len(protocols) > 0 {
+		fields = append(fields, "Protocols: "+strings.Join(protocols, grepPortSeparator))
 	}
 	for _, group := range h.hidden() {
-		fields = append(fields, fmt.Sprintf("Ignored State: %s (%d)", group.State, group.Count))
+		// The field for TCP ports keeps the name tools already read; the
+		// ports of every other transport not listed get a field of their
+		// own.
+		label := map[string]string{ProtocolUDP: "Ignored UDP State", ProtocolSCTP: "Ignored SCTP State", ProtocolIP: "Ignored Protocol State"}[group.Protocol]
+		if label == "" {
+			label = "Ignored State"
+		}
+		fields = append(fields, fmt.Sprintf("%s: %s (%d)", label, group.State, group.Count))
 	}
 	if len(h.OS) > 0 {
 		names, _ := boundedList(h.OS, textListLimit, textFieldLimit)
@@ -143,7 +159,34 @@ func grepDetailFields(h hostReport) []string {
 		}
 		fields = append(fields, "OS: "+strings.Join(names, "; "))
 	}
-	return append(fields, grepNeighbourFields(h.Neighbour)...)
+	fields = append(fields, grepHoneypotField(h.Honeypot)...)
+	fields = append(fields, grepNeighbourFields(h.Neighbour)...)
+	if h.Route != nil {
+		fields = append(fields, grepRouteField(*h.Route))
+	}
+	return fields
+}
+
+// grepRouteField is the route traced to an address: how it was traced,
+// then each hop as its distance, its address and its round trip, separated
+// like the ports: "Route: TCP SYN to port 80; 1 10.0.0.1 0.21 ms, 2 no
+// answer, 3 10.0.1.5 0.40 ms".
+func grepRouteField(route Route) string {
+	hops := make([]string, len(route.Hops))
+	for i, hop := range route.Hops {
+		if hop.IP == "" {
+			hops[i] = fmt.Sprintf("%d %s", hop.TTL, noHopAnswer)
+			continue
+		}
+		hops[i] = fmt.Sprintf("%d %s %s", hop.TTL, grepValue(hop.IP), hopRTTText(hop.RTTMS))
+	}
+	return "Route: " + route.TracedBy() + "; " + strings.Join(hops, grepPortSeparator)
+}
+
+// grepProtocolEntry is one IP protocol inside the Protocols field: its
+// number, its state and its name, each followed by a slash.
+func grepProtocolEntry(rec Record) string {
+	return fmt.Sprintf("%d/%s/%s/", rec.Port, grepValue(rec.State), grepValue(rec.Service))
 }
 
 // grepNeighbourFields are the fields of a device local network discovery

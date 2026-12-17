@@ -1,0 +1,21 @@
+# Observation by RaadMap's collector. Answers are quoted from the service
+# itself (untrusted). A contributor checks each draft before it moves into
+# db/honeypots.yaml with source {kind: observed, image: dinotools/dionaea:latest@sha256:6f06d0a6035c865cb60ef51bd96ff3b1f25ee4bfcd852dad3f551bc2d93464ca}.
+image: dinotools/dionaea:latest@sha256:6f06d0a6035c865cb60ef51bd96ff3b1f25ee4bfcd852dad3f551bc2d93464ca
+date: "2026-12-17"
+collector: tools/observe 0.1.0-dev
+family: honeypots
+setup:
+  port: 445
+  platform: linux/amd64
+detail:
+  info: message signing not required; domain WORKGROUP; computer HOMEUSER-3AF6FE
+answers:
+  - probe: smb1-negotiate
+    bytes: 125
+    data: \x00\x00\x00y\xffSMBr\x00\x00\x00\x00\x98\x01@\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\xff\xff\x00\x00\x00\x00\x00\x00\x11\x00\x00\x03\x01\x00\x01\x00\x00\x10\x00\x00\x00\x00\x01\x00\x00\x00\x00\x00\xfd\xe3\x00\x00\x02\x99?\xd5\xf8\x8d\xdd\x01\xc4\xff\x004\x00W\x00O\x00R\x00K\x00G\x00R\x00O\x00U\x00P\x00\x00\x00H\x00O\x00M\x00E\x00U\x00S\x00E\x00R\x00-\x003\x00A\x00F\x006\x00F\x00E\x00\x00\x00
+matches:
+  - probe: smb1-negotiate
+    fingerprint_id: smb1-negotiate-response
+    product: SMB server (SMB1)
+drafts: []

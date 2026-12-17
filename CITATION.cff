@@ -15,17 +15,22 @@ contact:
     affiliation: CortexTrace
     email: info@cortextrace.com
 abstract: >-
-  RaadMap is an open-source scanner that finds open TCP ports, identifies the
+  RaadMap is an open-source scanner that finds open TCP and UDP ports, by
+  ordinary connection, by a half-open scan or by datagram, identifies the
   service, product and version behind each one from its own fingerprint
   database, matches what it finds against published vulnerability records on
-  the user's own machine, and finds the devices on the local network with
-  their names and makers.
+  the user's own machine, finds the devices on the local network with their
+  names and makers, and writes its results as a readable report, JSON lines,
+  XML, a line form and a self-contained HTML report.
 keywords:
   - port scanner
+  - UDP scanning
+  - half-open scan
   - service identification
   - fingerprint database
   - network security
   - vulnerability matching
+  - HTML report
   - Go
 license: Apache-2.0
-repository-code: "https://github.com/cortextrace/raadmap"
+repository-code: "https://github.com/CortexTrace/raadmap"

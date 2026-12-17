@@ -1,0 +1,29 @@
+# Observation by RaadMap's collector. Answers are quoted from the service
+# itself (untrusted). A contributor checks each draft before it moves into
+# db/windows-domain.yaml with source {kind: observed, image: debian:13-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0}.
+image: debian:13-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+version: samba 2:4.22.11+dfsg-0+deb13u2
+date: "2026-12-17"
+collector: tools/observe 0.1.0-dev
+family: windows-domain
+setup:
+  port: 389
+  capabilities:
+    - SYS_ADMIN
+  command:
+    - sh
+    - -c
+    - apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends samba samba-ad-dc samba-ad-provision krb5-user winbind >/dev/null 2>&1; rm -f /etc/samba/smb.conf; samba-tool domain provision --realm=LAB.RAADMAP.TEST --domain=LAB --server-role=dc --dns-backend=SAMBA_INTERNAL --adminpass="$ADMINPASS" >/dev/null 2>&1; exec samba --foreground --no-process-group
+  env_keys:
+    - ADMINPASS
+detail:
+  info: domain lab.raadmap.test; host edcdae4a753c.lab.raadmap.test; domain functional level Windows Server 2008 R2; global catalogue
+answers:
+  - probe: ldap-rootdse
+    bytes: 2108
+    data: 0\x82\x08*\x02\x01\x01d\x82\x08#\x04\x000\x82\x08\x1d0J\x04\x1aconfigurationNamingContext1,\x04*CN=Configuration,DC=lab,DC=raadmap,DC=test03\x04\x14defaultNamingContext1\x1b\x04\x19DC=lab,DC=raadmap,DC=test06\x04\x17rootDomainNamingContext1\x1b\x04\x19DC=lab,DC=raadmap,DC=test0M\x04\x13schemaNamingContext16\x044CN=Schema,CN=Configuration,DC=lab,DC=raadmap,DC=test0X\x04\x11subschemaSubentry1C\x04ACN=Aggregate,CN=Schema,CN=Configuration,DC=lab,DC=raadmap,DC=test0\x81\x95\x04\x15supportedCapabilities1|\x04\x161.2.840.113556.1.4.800\x04\x171.2.840.113556.1.4.1670\x04\x171.2.840.113556.1.4.1791\x04\x171.2.840.113556.1.4.1935\x04\x171.2.840.113556.1.4.20800\x1e\x04\x14supportedLDAPVersion1\x06\x04\x012\x04\x01302\x04\nvendorName1$\x04"Samba Team (https://www.samba.org)0\x18\x04\x0eisSynchronized1\x06\x04\x04TRUE0\x81\x8d\x04\rdsServiceName1|\x04zCN=NTDS Settings,CN=EDCDAE4A753C,CN=Servers,CN=Default-First-Site-Name,CN=Sites,CN=Configuration,DC=lab,DC=raadmap,DC=test0y\x04\nserverName1k\x04iCN=EDCDAE4A753C,CN=Servers,CN=Default-First-Site-Name,CN=Sites,CN=Configuration,DC=lab,DC=raadmap,DC=test0.\x04\x0bdnsHostName1\x1f\x04\x1dedcdae4a753c.lab.raadmap.test0D\x04\x0fldapServiceName11\x04/lab.raadmap.test:edcdae4a753c$@LAB.RAADMAP.TEST0"\x04\x0bcurrentTime1\x13\x04\x1120261217045658.0Z0\x82\x02K\x04\x10supportedControl1\x82\x025\x04\x171.2.840.113556.1.4.1413\x04\x171.2.840.113556.1.4.1413\x04\x171.2.840.113556.1.4.1413\x04\x171.2.840.113556.1.4.1413\x04\x171.2.840.113556.1.4.1413\x04\x161.2.840.113556.1.4.528\x04\x161.2.840.113556.1.4.841\x04\x161.2.840.113556.1.4.319\x04\x172.16.840.1.113730.3.4.9\x04\x161.2.840.113556.1.4.473\x04\x171.2.840.113556.1.4.1504\x04\x161.2.840.113556.1.4.801\x04\x161.2.840.113556.1.4.801\x04\x161.2.840.113556.1.4.801\x04\x161.2.840.113556.1.4.805\x04\x171.2.840.113556.1.4.1338\x04\x161.2.840.113556.1.4.529\x04\x161.2.840.113556.1.4.417\x04\x171.2.840.113556.1.4.2064\x04\x171.2.840.113556.1.4.1339\x04\x171.2.840.113556.1.4.1340\x04\x171.2.840.113556.1.4.1413\x04\x171.2.840.113556.1.4.13410\x81\xea\x04\x0enamingContexts1\x81\xd7\x04\x19DC=lab,DC=raadmap,DC=test\x04*CN=Configuration,DC=lab,DC=raadmap,DC=test\x044CN=Schema,CN=Configuration,DC=lab,DC=raadmap,DC=test\x04+DC=DomainDnsZones,DC=lab,DC=raadmap,DC=test\x04+DC=ForestDnsZones,DC=lab,DC=raadmap,DC=test05\x04\x17supportedSASLMechanisms1\x1a\x04\nGSS-SPNEGO\x04\x06GSSAPI\x04\x04NTLM0\x1d\x04\x13highestCommittedUSN1\x06\x04\x0441920\x1a\x04\x13domainFunctionality1\x03\x04\x0140\x1a\x04\x13forestFunctionality1\x03\x04\x0140$\x04\x1ddomainControllerFunctionality1\x03\x04\x0140\x1e\x04\x14isGlobalCatalogReady1\x06\x04\x04TRUE0\x0c\x02\x01\x01e\x07\n\x01\x00\x04\x00\x04\x00
+matches:
+  - probe: ldap-rootdse
+    fingerprint_id: samba-ad-rootdse
+    product: Samba
+drafts: []

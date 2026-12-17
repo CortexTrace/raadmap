@@ -29,7 +29,7 @@ func portsIn(t *testing.T, lines string) []float64 {
 
 func TestStreamedJSONLinesAppearAsFound(t *testing.T) {
 	var stdout bytes.Buffer
-	out, err := openSinks([]cli.Output{{Format: output.FormatJSONLines, Path: cli.StdoutPath}}, &stdout, true, output.TextOptions{})
+	out, err := openSinks([]cli.Output{{Format: output.FormatJSONLines, Path: cli.StdoutPath}}, &stdout, sinkOptions{stream: true})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -38,7 +38,7 @@ func TestStreamedJSONLinesAppearAsFound(t *testing.T) {
 		t.Fatalf("after one record the output holds ports %v, want it there already", got)
 	}
 	out.stream(twoRecords[1])
-	report := buildReport(nil, timeZero, output.Stats{}, twoRecords, nil)
+	report := finishReport(buildReport(nil, timeZero, &cli.Plan{}), output.Stats{}, twoRecords)
 	if err := out.finish(report); err != nil {
 		t.Fatal(err)
 	}
@@ -49,7 +49,7 @@ func TestStreamedJSONLinesAppearAsFound(t *testing.T) {
 
 func TestUnstreamedJSONLinesAreWrittenFromTheFinishedReport(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "scan.jsonl")
-	out, err := openSinks([]cli.Output{{Format: output.FormatJSONLines, Path: path}}, nil, false, output.TextOptions{})
+	out, err := openSinks([]cli.Output{{Format: output.FormatJSONLines, Path: path}}, nil, sinkOptions{})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -59,7 +59,7 @@ func TestUnstreamedJSONLinesAreWrittenFromTheFinishedReport(t *testing.T) {
 	if data, _ := os.ReadFile(path); len(data) != 0 {
 		t.Fatalf("nothing should be written before the scan ends, got %q", data)
 	}
-	if err := out.finish(buildReport(nil, timeZero, output.Stats{}, twoRecords, nil)); err != nil {
+	if err := out.finish(finishReport(buildReport(nil, timeZero, &cli.Plan{}), output.Stats{}, twoRecords)); err != nil {
 		t.Fatal(err)
 	}
 	data, err := os.ReadFile(path)
@@ -76,7 +76,7 @@ func TestBuildReportOrdersRecordsByHostThenPort(t *testing.T) {
 	records := []output.Record{
 		{IP: "127.0.0.1", Port: 80}, {IP: "127.0.0.2", Port: 443}, {IP: "127.0.0.1", Port: 22}, {IP: "127.0.0.2", Port: 22},
 	}
-	report := buildReport([]string{"-p", "22"}, timeZero, stats, records, []int{22, 80, 443})
+	report := finishReport(buildReport([]string{"-p", "22"}, timeZero, &cli.Plan{Ports: []int{22, 80, 443}}), stats, records)
 	var order []string
 	for _, r := range report.Records {
 		order = append(order, r.IP+":"+itoa(r.Port))
@@ -97,7 +97,7 @@ func TestBuildReportOrdersRecordsByHostThenPort(t *testing.T) {
 }
 
 func TestSinkErrorsAreReported(t *testing.T) {
-	out, err := openSinks([]cli.Output{{Format: output.FormatJSONLines, Path: cli.StdoutPath}}, failingWriter{}, true, output.TextOptions{})
+	out, err := openSinks([]cli.Output{{Format: output.FormatJSONLines, Path: cli.StdoutPath}}, failingWriter{}, sinkOptions{stream: true})
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -29,6 +29,7 @@ import (
 	"strings"
 	"sync"
 
+	"github.com/cortextrace/raadmap/internal/colour"
 	"github.com/cortextrace/raadmap/internal/output"
 )
 
@@ -49,6 +50,52 @@ func WriteLines(w io.Writer, lines ...string) {
 	for _, line := range lines {
 		fmt.Fprintln(w, output.Printable(line))
 	}
+}
+
+// WriteStyled writes each line as WriteLines does, painted in a style for
+// a terminal. The line is made safe first and painted after, so the escape
+// sequences written are the palette's own and the words are those
+// WriteLines writes. A palette that is off writes exactly what WriteLines
+// does.
+func WriteStyled(w io.Writer, paint colour.Palette, style colour.Style, lines ...string) {
+	for _, line := range lines {
+		fmt.Fprintln(w, paint.Paint(style, output.Printable(line)))
+	}
+}
+
+// WriteOpened writes each line as WriteLines does and paints the word a
+// line opens with, when it opens with it: the label of a note, say. The
+// rest of the line, and a line that opens another way, are plain. As in
+// WriteStyled the line is made safe first, and a palette that is off writes
+// exactly what WriteLines does.
+func WriteOpened(w io.Writer, paint colour.Palette, style colour.Style, opening string, lines ...string) {
+	for _, line := range lines {
+		safe := output.Printable(line)
+		if rest, opens := strings.CutPrefix(safe, opening); opens {
+			safe = paint.Paint(style, opening) + rest
+		}
+		fmt.Fprintln(w, safe)
+	}
+}
+
+// Part is a piece of a line and the style it is painted in (WriteParts).
+type Part struct {
+	// Style is the look of the piece; colour.Plain leaves it unpainted.
+	Style colour.Style
+	// Text is the piece's words.
+	Text string
+}
+
+// WriteParts writes one line made of pieces, each painted in its style
+// for a terminal. As in WriteStyled each piece is made safe first and
+// painted after, so the line holds the words WriteLines writes for the
+// pieces joined, and a palette that is off writes exactly that.
+func WriteParts(w io.Writer, paint colour.Palette, parts ...Part) {
+	var b strings.Builder
+	for _, part := range parts {
+		b.WriteString(paint.Paint(part.Style, output.Printable(part.Text)))
+	}
+	fmt.Fprintln(w, b.String())
 }
 
 // WriteLinef formats one line and writes it as WriteLines does. A value

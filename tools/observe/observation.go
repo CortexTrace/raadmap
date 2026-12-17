@@ -57,6 +57,8 @@ type observation struct {
 // case a value is a throwaway password.
 type setup struct {
 	Port     int      `yaml:"port"`
+	UDP      bool     `yaml:"udp,omitempty"`
+	Caps     []string `yaml:"capabilities,omitempty"`
 	Platform string   `yaml:"platform,omitempty"`
 	Command  []string `yaml:"command,omitempty"`
 	EnvKeys  []string `yaml:"env_keys,omitempty"`
@@ -65,7 +67,7 @@ type setup struct {
 
 // newSetup builds the setup record from the command line.
 func newSetup(c config) *setup {
-	st := &setup{Port: c.port, Platform: c.platform, Command: c.cmd}
+	st := &setup{Port: c.port, UDP: c.udp, Caps: c.caps, Platform: c.platform, Command: c.cmd}
 	for _, e := range c.env {
 		key, _, _ := strings.Cut(e, "=")
 		st.EnvKeys = append(st.EnvKeys, key)
@@ -227,6 +229,9 @@ var greetingServices = []struct{ prefix, service string }{
 func serviceFor(r probe.Response) string {
 	if p, ok := probe.ByID(r.Probe); ok && p.Service != "" {
 		return p.Service
+	}
+	if d, ok := probe.DatagramByID(r.Probe); ok && d.Service != "" {
+		return d.Service
 	}
 	for _, g := range greetingServices {
 		if strings.HasPrefix(string(r.Data), g.prefix) {

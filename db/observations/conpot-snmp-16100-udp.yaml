@@ -1,0 +1,43 @@
+# Observation by RaadMap's collector. Answers are quoted from the service
+# itself (untrusted). A contributor checks each draft before it moves into
+# db/honeypots.yaml with source {kind: observed, image: honeynet/conpot:latest@sha256:cd93e88d9e44b020db691fc4c75cb29e76b5e90ddbc408aca26e6c78c5646976}.
+image: honeynet/conpot:latest@sha256:cd93e88d9e44b020db691fc4c75cb29e76b5e90ddbc408aca26e6c78c5646976
+date: "2026-12-17"
+collector: tools/observe 0.1.0-dev
+family: honeypots
+setup:
+  port: 16100
+  udp: true
+  platform: linux/amd64
+answers:
+  - probe: udp-snmp-v3-discovery
+    bytes: 119
+    data: 0u\x02\x01\x030\x0f\x02\x02TM\x02\x03\x00\xff\xe3\x04\x01\x00\x02\x01\x03\x04%0#\x04\x15\x80\x00O\xb8\x05c5061951156e\x00\x01\x83\x08\x02\x01\x02\x02\x01\x10\x04\x00\x04\x00\x04\x0008\x04\x15\x80\x00O\xb8\x05c5061951156e\x00\x01\x83\x08\x04\x00\xa8\x1d\x02\x02TM\x02\x01\x00\x02\x01\x000\x110\x0f\x06\n+\x06\x01\x06\x03\x0f\x01\x01\x04\x00A\x01\x02
+  - probe: udp-snmp-v2c-get
+    bytes: 65
+    data: 0?\x02\x01\x01\x04\x06public\xa22\x02\x02TM\x02\x01\x00\x02\x01\x000&0$\x06\x08+\x06\x01\x02\x01\x01\x01\x00\x04\x18Siemens, SIMATIC, S7-200
+  - probe: udp-snmp-v1-get
+    bytes: 65
+    data: 0?\x02\x01\x00\x04\x06public\xa22\x02\x02TM\x02\x01\x00\x02\x01\x000&0$\x06\x08+\x06\x01\x02\x01\x01\x01\x00\x04\x18Siemens, SIMATIC, S7-200
+matches:
+  - probe: udp-snmp-v3-discovery
+    fingerprint_id: snmp-v3-report-udp
+    product: SNMP agent
+    generic: true
+  - probe: udp-snmp-v2c-get
+    fingerprint_id: converted-snmp-siemens-1-snmp-agent-13
+    product: Siemens S7-200 SNMP agent
+  - probe: udp-snmp-v1-get
+    fingerprint_id: converted-snmp-siemens-1-snmp-agent-udp-snmp-v1-get-7
+    product: Siemens S7-200 SNMP agent
+drafts:
+  - id: honeypots-draft-0
+    service: snmp
+    probe: udp-snmp-v3-discovery
+    match: ^0u\x02\x01\x030\x0f\x02\x02TM\x02
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: honeynet/conpot:latest@sha256:cd93e88d9e44b020db691fc4c75cb29e76b5e90ddbc408aca26e6c78c5646976
+      detail: draft from tools/observe; review before merging

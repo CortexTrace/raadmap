@@ -132,9 +132,9 @@ func TestXMLHostsReadBack(t *testing.T) {
 	if names["user"] != "localhost " || names["PTR"] != "localhost loopback.test " {
 		t.Errorf("host names = %v", names)
 	}
-	if len(first.ExtraPorts) != 1 || first.ExtraPorts[0].State != "closed" || first.ExtraPorts[0].Count != 991 ||
+	if len(first.ExtraPorts) != 1 || first.ExtraPorts[0].State != "closed" || first.ExtraPorts[0].Count != 990 ||
 		first.ExtraPorts[0].Reasons.Reason != "conn-refused" ||
-		first.ExtraPorts[0].Reasons.Ports != "1-21,24,26-79,81-110,112-442,444-996,6379" {
+		first.ExtraPorts[0].Reasons.Ports != "1-21,24,26-79,81-110,112-442,444-501,503-996,6379" {
 		t.Errorf("ports not listed = %+v", first.ExtraPorts)
 	}
 	if v6 := hosts[1]; v6.Address.Addr != "::1" || v6.Address.AddrType != "ipv6" || len(v6.Ports) != 1 {
@@ -152,8 +152,8 @@ func TestXMLPortsReadBack(t *testing.T) {
 	for _, p := range readXML(t).Hosts[0].Ports {
 		ports[p.PortID] = p
 	}
-	if len(ports) != 9 {
-		t.Fatalf("%d ports listed, want 9", len(ports))
+	if len(ports) != 10 {
+		t.Fatalf("%d ports listed, want 10", len(ports))
 	}
 	ssh := ports[22]
 	if ssh.State.State != "open" || ssh.State.Reason != "syn-ack" || ssh.Protocol != "tcp" ||

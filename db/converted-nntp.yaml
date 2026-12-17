@@ -1,0 +1,72 @@
+# converted-nntp: fingerprints converted from a permissively licensed collection
+# listed in THIRD_PARTY.md, as each entry's source records. tools/convert
+# makes this file; do not edit it by hand. RaadMap's own entries are tried
+# before these, so where both match an answer RaadMap's own wins.
+family: converted-nntp
+fingerprints:
+  - id: converted-nntp-youngzsoft-ccproxy
+    service: nntp
+    probe: greeting
+    part: banner
+    match: (?m)CCProxy NNTP Service$
+    product: Youngzsoft CCProxy
+    source:
+      kind: third-party
+      entry: Recog
+      detail: nntp_banners.xml, "Youngzsoft CCProxy NNTP with no version"
+  - id: converted-nntp-lyris-listmanager
+    service: nntp
+    probe: greeting
+    part: banner
+    match: (?m)^(\S{1,512}) Lyris ListManager NNTP Service ready
+    product: Lyris ListManager
+    source:
+      kind: third-party
+      entry: Recog
+      detail: nntp_banners.xml, "Lyris Listmanager"
+  - id: converted-nntp-microsoft-iis
+    service: nntp
+    probe: greeting
+    part: banner
+    match: '(?m)^NNTP Service (?:.*) Version: (5.0.2195.[0-9]+)'
+    product: Microsoft IIS
+    version: $1
+    os: Microsoft Windows 2000
+    source:
+      kind: third-party
+      entry: Recog
+      detail: nntp_banners.xml, "Microsoft IIS NNTP Server on Windows 2000"
+  - id: converted-nntp-microsoft-iis-2
+    service: nntp
+    probe: greeting
+    part: banner
+    match: '(?m)^NNTP Service (?:.*) Version: (6.0.3790.[0-9]+)'
+    product: Microsoft IIS
+    version: $1
+    os: Microsoft Windows Server 2003
+    source:
+      kind: third-party
+      entry: Recog
+      detail: nntp_banners.xml, "Microsoft IIS NNTP Server on Windows Server 2003"
+  - id: converted-nntp-microsoft-exchange-server
+    service: nntp
+    probe: greeting
+    part: banner
+    match: '(?m)^NNTP Service Microsoft. Internet Services (?:.*) Version: (?:[^ ]+)'
+    product: Microsoft Exchange Server
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: nntp_banners.xml, "Older Microsoft IIS NNTP Servers"
+  - id: converted-nntp-kerio-nntp
+    service: nntp
+    probe: greeting
+    part: banner
+    match: (?m)^Kerio (?:Connect|MailServer)\s+(\d\.[\d.]+)\s+(?:(?:patch|RC) (\d)\s+)?NNTP server ready$
+    product: Kerio NNTP
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: nntp_banners.xml, "Kerio Connect NNTP"

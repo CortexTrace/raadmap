@@ -126,7 +126,11 @@ func TestMDNSIgnoresAnAnswerFromAnotherPort(t *testing.T) {
 	}
 }
 
-func TestMDNSCleansAHostileName(t *testing.T) {
+// TestMDNSKeepsAHostileNameAsSent reads a name that holds an escape
+// sequence, a line break, a bell and a NUL. The name keeps each character
+// as the device sent it, the line break folded into a space, for the
+// output formats to escape.
+func TestMDNSKeepsAHostileNameAsSent(t *testing.T) {
 	hostile := join(
 		[]byte{0x00, 0x00, 0x84, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00},
 		[]byte("\x011\x010\x010\x03127\x07in-addr\x04arpa\x00"),
@@ -135,8 +139,8 @@ func TestMDNSCleansAHostileName(t *testing.T) {
 	)
 	device := respond(t, func(request []byte) [][]byte { return [][]byte{withID(hostile, request)} })
 	names, _, _ := mdnsResolver(device).Lookup(context.Background(), loopback)
-	if len(names) != 1 || names[0].Name != "bad[2J name.local" {
-		t.Errorf("names %+v; want the control characters gone", names)
+	if len(names) != 1 || names[0].Name != "bad\x1b[2J name\x07\x00.local" {
+		t.Errorf("names %q; want the characters as the device sent them", names)
 	}
 }
 

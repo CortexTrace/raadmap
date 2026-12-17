@@ -9,8 +9,8 @@ import "strings"
 // known to be exploited is listed first, with every other match known to be
 // exploited, and no limit cuts it. The rest are listed after the unscoped
 // entries. A limit on a long list keeps the highest scores whatever the
-// scope; the readable report, the JSON lines and the XML then say how many
-// matched in all (Record.VulnerabilitiesMatched). urgency.go gives the
+// scope; the readable report, the JSON lines, the XML and the HTML report
+// then say how many matched in all (Record.VulnerabilitiesMatched). urgency.go gives the
 // order and the rule for a cut.
 
 // Scopes, for Vulnerability.Scope.

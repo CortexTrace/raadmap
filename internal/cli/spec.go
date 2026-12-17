@@ -74,6 +74,9 @@ type spec struct {
 	topic topic
 	help  string
 	def   string
+	// values are the only words the option's value may be, when it is one
+	// of a fixed few, so that a shell can offer them; nil otherwise.
+	values []string
 	// apply stores the option. For a flag, v is "" or the text after "=".
 	apply func(o *Options, v string) error
 }

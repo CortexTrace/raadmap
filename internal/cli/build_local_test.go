@@ -32,10 +32,13 @@ func TestLocalDiscoveryMethods(t *testing.T) {
 		// A neighbour method named alone takes the place of the connections.
 		{args: []string{"-PR", "127.0.0.1"}, want: scan.LocalDiscovery{Passes: 2, Datagram: true, SkipConnections: true},
 			attachedOnly: true, requireTable: true},
+		// The echo request reaches a target elsewhere as a packet of
+		// RaadMap's own making, so a run that names it is not kept to the
+		// attached networks.
 		{args: []string{"-PE", "127.0.0.1"}, want: scan.LocalDiscovery{Passes: 2, Echo: true, SkipConnections: true},
-			attachedOnly: true, requireEcho: true},
+			requireEcho: true},
 		{args: []string{"-PR", "-PE", "127.0.0.1"}, want: scan.LocalDiscovery{Passes: 2, Echo: true, Datagram: true, SkipConnections: true},
-			attachedOnly: true, requireEcho: true, requireTable: true},
+			requireEcho: true, requireTable: true},
 		// Named beside connections, it is added to them.
 		{args: []string{"-PS", "-PR", "127.0.0.1"}, want: scan.LocalDiscovery{Passes: 2, Datagram: true}, requireTable: true},
 		{args: []string{"--discovery-ports", "80", "-PE", "127.0.0.1"}, want: scan.LocalDiscovery{Passes: 2, Echo: true}, requireEcho: true},
@@ -279,9 +282,8 @@ func TestParseLocalDiscoveryOptions(t *testing.T) {
 
 func TestWhatStaysRefusedAroundDiscovery(t *testing.T) {
 	for option, want := range map[string]string{
-		"--privileged":       "is not implemented yet",
-		"-PP":                "is not available",
-		"-PA":                "is not available",
+		"--privileged":       "is not available",
+		"-PO":                "is not available",
 		"--send-eth":         "is not available",
 		"--disable-arp-ping": "is not available",
 		"--spoof-mac":        "is out of scope",
@@ -292,7 +294,7 @@ func TestWhatStaysRefusedAroundDiscovery(t *testing.T) {
 			t.Errorf("%s: %v, want a refusal that says it %s", option, err, want)
 		}
 	}
-	for _, letters := range []string{"PR", "PE", "e"} {
+	for _, letters := range []string{"PR", "PE", "PA", "PU", "PY", "PP", "PM", "e"} {
 		if lookup.short[letters] == nil || lookup.refuseShort[letters] != nil {
 			t.Errorf("-%s should be an option and no longer a refusal", letters)
 		}

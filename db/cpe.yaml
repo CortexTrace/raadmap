@@ -59,8 +59,14 @@ products:
     cpe: [a:apache:zookeeper]
   - product: Caddy
     cpe: [a:caddyserver:caddy]
+  - product: coturn
+    cpe: [a:coturn_project:coturn]
+    note: Checked in the dictionary on 2026-12-17.
   - product: CoreDNS
     cpe: [a:coredns.io:coredns]
+  - product: dnsmasq
+    cpe: [a:thekelleys:dnsmasq]
+    note: Checked in the dictionary on 2026-12-17.
   - product: Dovecot
     cpe: [a:dovecot:dovecot]
   - product: Dropbear SSH
@@ -110,6 +116,9 @@ products:
     cpe: [a:mariadb:mariadb]
   - product: memcached
     cpe: [a:memcached:memcached]
+  - product: MiniUPnPd
+    cpe: [a:miniupnp_project:miniupnpd]
+    note: Checked in the dictionary on 2026-12-17.
   - product: MinIO
     cpe: [a:minio:minio]
     note: The Server header names the product without its release, so a scan reports the identifier and matches no vulnerability.
@@ -131,6 +140,9 @@ products:
     cpe: [a:neo4j:neo4j]
     editions: [$2]
     note: The service states its edition (community or enterprise) in the words vulnerability records use, so records limited to the other edition are left out.
+  - product: Net-SNMP
+    cpe: [a:net-snmp:net-snmp]
+    note: Checked in the dictionary on 2026-12-17. The agent's answers name it without its release, so a scan reports the identifier and matches no vulnerability.
   - product: nginx
     cpe: [a:f5:nginx, a:f5:nginx_open_source]
     match_also: [a:nginx:nginx]
@@ -138,6 +150,18 @@ products:
     note: The dictionary files releases under both f5 names, and vulnerability records use both; nginx:nginx is retired but two records still use it. igor_sysoev:nginx is retired and no record uses it. The version in a Server header is the open-source release number, so records limited to the open_source edition apply; records for the plus edition are numbered differently and do not.
   - product: OpenLDAP
     cpe: [a:openldap:openldap]
+  - product: Samba
+    cpe: [a:samba:samba]
+  - product: Microsoft SQL Server
+    cpe: [a:microsoft:sql_server]
+  - product: Oracle Database
+    cpe: [a:oracle:database_server]
+  - product: rpcbind
+    cpe: [a:rpcbind_project:rpcbind]
+  - product: Apache Cassandra
+    cpe: [a:apache:cassandra]
+  - product: OpenVPN
+    cpe: [a:openvpn:openvpn]
   - product: OpenSSH
     cpe: [a:openbsd:openssh]
   - product: Portainer
@@ -202,6 +226,66 @@ products:
   - product: IMAP server
     none: Names a protocol, not a product.
   - product: LDAP server
+    none: Names a protocol, not a product.
+  - product: Microsoft Active Directory
+    none: A role of Windows Server; its identifier is the operating system's.
+  - product: Active Directory domain controller
+    none: The answer to an LDAP ping names the role, which Windows and Samba both fill; the directory's root DSE names the product.
+  - product: Kerberos KDC
+    none: The KDC's error answer does not name the implementation.
+  - product: Kerberos password change service
+    none: The error reply does not name the implementation.
+  - product: MSRPC endpoint mapper
+    none: Windows and Samba answer the bind alike.
+  - product: SMB server
+    none: Names a protocol, not a product.
+  - product: SMB server (SMB1)
+    none: Names a protocol, not a product.
+  - product: NetBIOS session service
+    none: Names a protocol, not a product.
+  - product: Telnet server
+    none: Names a protocol, not a product.
+  - product: SIP endpoint
+    none: Names a protocol, not a product.
+  - product: Microsoft Remote Desktop Services
+    none: A component of Windows; its identifier is the operating system's.
+  - product: RDP server
+    none: Names a protocol, not a product.
+  - product: Microsoft WinRM
+    none: A component of Windows; its identifier is the operating system's.
+  - product: Java Debug Wire Protocol agent
+    none: The answer names the virtual machine, not a product with an identifier of its own.
+  - product: Java RMI
+    none: Names a protocol of the Java platform, not a product.
+  - product: Modbus device
+    none: Names a protocol; the device's own vendor and product are reported beside it.
+  - product: EtherNet/IP device
+    none: Names a protocol; the device's own product name, vendor and product code are reported beside it.
+  - product: Siemens S7 controller
+    none: Names a family of controllers; Siemens files each CPU's firmware under an identifier of its own, which RaadMap does not yet derive from the order number reported beside it.
+  - product: ISO transport service (ISO on TCP)
+    none: Names a protocol, not a product.
+  - product: PPTP server
+    none: Names a protocol; the vendor the server states is reported beside it.
+  - product: DRDA database server
+    none: Names a protocol that several databases speak.
+  - product: IPMI baseboard management controller
+    none: Names a protocol; the controller's maker is not stated.
+  - product: IKEv2 responder
+    none: Names a protocol, not a product.
+  - product: Multicast DNS responder
+    none: Names a protocol, not a product.
+  - product: NetBIOS name service
+    none: Names a protocol, not a product.
+  - product: NTP server
+    none: Names a protocol, not a product.
+  - product: SNMP agent
+    none: Names a protocol, not a product.
+  - product: STUN server
+    none: Names a protocol, not a product.
+  - product: TFTP server
+    none: Names a protocol, not a product.
+  - product: UPnP device
     none: Names a protocol, not a product.
   - product: MQTT broker
     none: Names a protocol, not a product.
@@ -310,6 +394,8 @@ operating_systems:
   - os: Solaris
     cpe: [o:oracle:solaris]
   - os: Windows
+    cpe: [o:microsoft:windows]
+  - os: Microsoft Windows
     cpe: [o:microsoft:windows]
   - os: Win64
     cpe: [o:microsoft:windows]

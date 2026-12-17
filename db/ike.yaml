@@ -1,0 +1,34 @@
+# IKEv2 responders, recognised from the answer to an IKE_SA_INIT request
+# (RFC 7296 s3.1). The answer carries the initiator's SPI, version 2.0,
+# exchange type 34 (IKE_SA_INIT) and the response flag. strongSwan with no
+# connection configured answers with the notification NO_PROPOSAL_CHOSEN
+# and names no software, so the entry names the protocol.
+# Observed: strongSwan 5.9.13 from the strongswan package of Alpine 3.20
+# (see db/observations/strongswan-alpine-3.20-udp.yaml).
+family: ike
+observed:
+  - image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+    version: Linux strongSwan U5.9.13
+    date: "2026-12-16"
+    notes: the strongswan package, started with "ipsec start --nofork" and no connection configured; the container was given NET_ADMIN
+fingerprints:
+  - id: ikev2-sa-init-response-udp
+    service: ike
+    probe: udp-ike-sa-init
+    match: '(?s)^.{16}.\x20\x22[\x20\x28\x30\x38].{4}'
+    product: IKEv2 responder
+    generic: true
+    source:
+      kind: rfc
+      rfc: 7296
+      detail: 'Section 3.1 (header: version 0x20, exchange type 34, the response flag 0x20). Observed from strongSwan 5.9.13 as a message of 36 octets with one Notify payload, NO_PROPOSAL_CHOSEN.'
+  - id: ikev2-sa-init-response-nat-t-udp
+    service: ike
+    probe: udp-ike-sa-init-nat-t
+    match: '(?s)^\x00{4}.{16}.\x20\x22[\x20\x28\x30\x38].{4}'
+    product: IKEv2 responder
+    generic: true
+    source:
+      kind: rfc
+      rfc: 7296
+      detail: Section 3.1 (four zero octets before an IKE message on port 4500, then the header as on port 500).

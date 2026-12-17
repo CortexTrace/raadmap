@@ -4,9 +4,6 @@ import "time"
 
 // Sizing of the number of connection attempts in flight.
 const (
-	// maxSensibleFiles caps the file limit we act on; some systems report a
-	// limit so large it means "unlimited".
-	maxSensibleFiles = 1 << 20
 	// reservedFiles are kept back for the program's own needs: output files,
 	// the terminal, the resolver.
 	reservedFiles = 64

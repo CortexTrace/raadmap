@@ -232,6 +232,14 @@ func exampleEnv() Env {
 	}
 }
 
+// plansNoScan reports whether a command line plans no scan of its own: it
+// prints and exits, or it takes the targets of the scan from the file of
+// an earlier one (--resume given without targets).
+func plansNoScan(opts *Options) bool {
+	continues := opts.Resume != "" && len(opts.Targets) == 0 && len(opts.TargetFiles) == 0 && !opts.LocalNetwork
+	return opts.Help || opts.Version || opts.InterfaceList || continues
+}
+
 func TestEveryOptionHasAnExampleThatRunsAgainstThisMachineOnly(t *testing.T) {
 	used := make(map[string]bool)
 	for _, s := range allSpecs() {
@@ -250,7 +258,7 @@ func TestEveryOptionHasAnExampleThatRunsAgainstThisMachineOnly(t *testing.T) {
 		if !mentions(s, strings.Fields(example)) {
 			t.Errorf("the example for %s (%q) does not use the option", name, example)
 		}
-		if opts.Help || opts.Version {
+		if plansNoScan(opts) {
 			continue
 		}
 		plan, err := Build(context.Background(), opts, exampleEnv())
@@ -294,9 +302,14 @@ func TestOptionErrorsEndWithAnExample(t *testing.T) {
 	}
 }
 
+// insideAName matches an underscore between two letters or digits, as in
+// the name of a variable of the environment. Markdown reads an underscore
+// as markup only at the edge of a word, so one inside a name is text.
+var insideAName = regexp.MustCompile(`([A-Za-z0-9])_([A-Za-z0-9])`)
+
 func TestDescriptionsAreSafeInsideMarkdown(t *testing.T) {
 	for _, s := range allSpecs() {
-		if strings.ContainsAny(s.help, "*_|<>`") {
+		if strings.ContainsAny(insideAName.ReplaceAllString(s.help, "$1$2"), "*_|<>`") {
 			t.Errorf("%s: the description holds a character Markdown would read as markup: %q", s.primary(), s.help)
 		}
 	}

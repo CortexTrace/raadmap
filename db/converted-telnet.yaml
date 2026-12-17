@@ -1,0 +1,1529 @@
+# converted-telnet: fingerprints converted from a permissively licensed collection
+# listed in THIRD_PARTY.md, as each entry's source records. tools/convert
+# makes this file; do not edit it by hand. RaadMap's own entries are tried
+# before these, so where both match an answer RaadMap's own wins.
+family: converted-telnet
+fingerprints:
+  - id: converted-telnet-cisco-telnet-server
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^(?:\r|\n)*User Access Verification(?:\r|\n)+(?:Username|Password):\s*$
+    product: Cisco telnet server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Cisco switch or router - user access variant"
+  - id: converted-telnet-cisco-telnet-server-2
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^(?:\r|\n)*Password required, but none set(?:\r|\n)*$
+    product: Cisco telnet server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Cisco switch or router - password not set variant"
+  - id: converted-telnet-mikrotik-router-telnet-server
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: '(?m)^(?:\r|\n)*MikroTik v([\w.]+)(?: \([\w-]+\))?(?:\r|\n)+Login:\s*$'
+    product: MikroTik Router telnet server
+    os: MikroTik RouterOS $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "MikroTik RouterOS"
+  - id: converted-telnet-zte-1-telnet-server
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: '(?m)^(?:\r|\n)?ZXHN (\w+)(?: V([\d.]+))?(?:\r|\n)*Login:\s*$'
+    product: ZTE $1 telnet server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "ZTE ZXHN router"
+  - id: converted-telnet-zte-1-telnet-server-2
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^(F6\d+\w?)\r\n\rLogin:\s*$
+    product: ZTE $1 telnet server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "ZTE F6xx series GPON router"
+  - id: converted-telnet-router-telnet-server
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: '(?m)^(?:\r|\n)*DD-WRT v([\d.]+)(?:-(\w+))? ([\w-]+) \(c\) \d{4} NewMedia-NET GmbH(?:\r|\n)+Release: \d+/\d+/\d+ \(SVN revision: ([:\w]+)\)(?:\r|\n)+.* login:\s*$'
+    product: Router telnet server
+    os: DD-WRT $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "DD-WRT - 24 family"
+  - id: converted-telnet-router-telnet-server-2
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: '(?m)^(?:\r|\n)*DD-WRT v(3.\d)-(r([\w]+)) ([\w-]+) \(c\) \d{4} NewMedia-NET GmbH(?:\r|\n)+Release: \d+/\d+/\d+(?:\r|\n)+.* login:\s*$'
+    product: Router telnet server
+    os: DD-WRT $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "DD-WRT - 3.0 family"
+  - id: converted-telnet-5-6-telnet-server
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: '(?m)^(?:\r|\n)*DD-WRT v(3.\d)-(r([\w]+)) ([\w-]+) \(c\) \d{4} NewMedia-NET GmbH(?:\r|\n)+Release: \d+/\d+/\d+(?:\r|\n)+Board: (\S+) ([^\n\r]+)(?:\r|\n)+.* login:\s*$'
+    product: $5 $6 telnet server
+    os: DD-WRT $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "DD-WRT - 3.0 family - with hardward product"
+  - id: converted-telnet-tp-link-1-telnet-server
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^(TD-\w+) [\d.]+ DSL Modem Router(?:\r|\n)+Authorization failed after trying \d+ times!!!\.(?:\r|\n)+Please login after \d+ seconds!\s*$
+    product: TP-LINK $1 telnet server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "TP-LINK TD Family DSL Modem/Router"
+  - id: converted-telnet-zyxel-telnet-server
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^(?:\r|\n)*ZyXEL login:$
+    product: Zyxel telnet server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "ZyXEL simple"
+  - id: converted-telnet-zyxel-router-telnet-server
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^ZyXEL \w?DSL Router\r\nLogin:$
+    product: Zyxel Router telnet server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "ZyXEL Router - simple"
+  - id: converted-telnet-telnet-server
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^Debian GNU/Linux 9(?:\r|\n)+([\w.-]+) login:\s*$
+    product: Telnet server
+    os: Debian Linux 9.0
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Debian 9.0 (stretch)"
+  - id: converted-telnet-telnet-server-2
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^Debian GNU/Linux 8(?:.0)?(?:\r|\n)+([\w.-]+) login:\s*$
+    product: Telnet server
+    os: Debian Linux 8.0
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Debian 8.0 (jessie)"
+  - id: converted-telnet-telnet-server-3
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^(?:\r|\n)*Debian GNU/Linux 7(?:.0)?(?:\r|\n)+([\w.-]+) login:\s*$
+    product: Telnet server
+    os: Debian Linux 7.0
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Debian 7.0 (wheezy)"
+  - id: converted-telnet-telnet-server-4
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^(?:\r|\n)*Debian GNU/Linux 6(?:.0)?(?:\r|\n)+([\w.-]+) login:\s*$
+    product: Telnet server
+    os: Debian Linux 6.0
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Debian 6.0 (sqeeze)"
+  - id: converted-telnet-telnet-server-5
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^(?:\r|\n)*Debian GNU/Linux 5(?:.0)?(?:\r|\n)+([\w.-]+) login:\s*$
+    product: Telnet server
+    os: Debian Linux 5.0
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Debian 5.0 (lenny)"
+  - id: converted-telnet-telnet-server-6
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^(?:\r|\n)*Debian GNU/Linux 4(?:.0)?(?:\r|\n)+([\w.-]+) login:\s*$
+    product: Telnet server
+    os: Debian Linux 4.0
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Debian 4.0 (etch)"
+  - id: converted-telnet-telnet-server-7
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: '(?m)^(?:\r|\n)*Debian GNU/Linux (3.\d)(?: [\w.-]+)?(?:\r|\n)+([\w.-]+) login:\s*$'
+    product: Telnet server
+    os: Debian Linux $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Debian 3.x (woody/sarge)"
+  - id: converted-telnet-telnet-server-8
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: '(?m)^(?:\r|\n)*Ubuntu ([\d.]+)(?: LTS)?(?:\r|\n)+([\w.-]+) login:\s*$'
+    product: Telnet server
+    os: Ubuntu Linux $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Ubuntu - most versions"
+  - id: converted-telnet-telnet-server-9
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: '(?m)(?:\r|\n)*Debian GNU/Linux (2.\d)(?: [\w.-]+)?(?:\r|\n)+([\w.-]+) login:\s*'
+    product: Telnet server
+    os: Debian Linux $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Debian 2.x (hamm/slink/potato)"
+  - id: converted-telnet-telnet-server-10
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^CentOS release ([\d.]+) \(Final\)(?:\r|\n)+Kernel ([\w.-]+) on an (\w+)(?:\r|\n)+(?:([\w.-]+) )?login:\s*$
+    product: Telnet server
+    os: CentOS Linux $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "CentOS"
+  - id: converted-telnet-asus-1-telnet-server
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^(?:\r|\n)*(RT-AC\d\d\w) login:\s*$
+    product: Asus $1 telnet server
+    os: Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Asus Wireless Access Point/Router - RT-AC prefix"
+  - id: converted-telnet-asus-1-telnet-server-2
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^(?:\r|\n)*(AC\d\d00) login:\s*$
+    product: Asus $1 telnet server
+    os: Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Asus Wireless Access Point/Router - AC prefix"
+  - id: converted-telnet-airties-1-telnet-server
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^(?:\r|\n)*(Air5\d+\w{0,2}) login:\s*$
+    product: Airties $1 telnet server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Airties"
+  - id: converted-telnet-telnet-server-11
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^Amazon Linux AMI release ([\d.]+)(?:\r|\n)+Kernel ([\w.-]+) on an (\w+)(?:\r|\n)+(?:([\w.-]+) )?login:\s*$
+    product: Telnet server
+    os: Amazon Linux $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Amazon Linux AMI"
+  - id: converted-telnet-alcatel-3-telnet-server
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?ms)(?s)^TiMOS-[CB]-([\S]+) (?:both|cpm)/([\w]+) ALCATEL (SR [\S]+) Copyright.*Login:\s*$
+    product: ALCATEL $3 telnet server
+    os: ALCATEL TimOS $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "ALCATEL Service Router running TiMOS"
+  - id: converted-telnet-nokia-3-telnet-server
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?ms)(?s)^TiMOS-[CB]-([\S]+) (?:both|cpm)/([\w]+) Nokia ([\S]+ [SRX]+) Copyright.*Login:\s*$
+    product: Nokia $3 telnet server
+    os: Nokia TimOS $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Nokia Service Router running TiMOS"
+  - id: converted-telnet-nokia-3-telnet-server-2
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?ms)(?s)^TiMOS-[CB]-([\S]+) (?:both|cpm)/([\w]+) Nokia (SAS[+\w\s-]+) Copyright.*Login:\s*$
+    product: Nokia $3 telnet server
+    os: Nokia TimOS $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Nokia Service Access Switch running TiMOS"
+  - id: converted-telnet-grandstream-1-telnet-server
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^(?:\r|\n)*Grandstream (HT[\d-]+)\s+(?:V\d\.\d\w?\s+)?Command Shell Copyright \d\d\d\d-\d\d\d\d(?:\r|\n)+Password:\s*$
+    product: Grandstream $1 telnet server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Grandstream HandyTone Analog Telephone Adapters"
+  - id: converted-telnet-grandstream-1-telnet-server-2
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^(?:\r|\n)*Grandstream (GXW[\d-]+)\s+(?:V\d\.\d\w?\s+)?Command Shell Copyright \d\d\d\d(?:-\d\d\d\d)?(?:\r|\n)+Password:\s*$
+    product: Grandstream $1 telnet server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Grandstream Analog VoIP Gateways"
+  - id: converted-telnet-grandstream-1-telnet-server-3
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^(?:\r|\n|\s){0,256}Grandstream (GXV[\w-]+)\s+(?:V\d\.\d\w?\s+)?Shell Command.Copyight \d\d\d\d-\d\d\d\d(?:\r|\n)+Username:\s*$
+    product: Grandstream $1 telnet server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Grandstream IP Cameras"
+  - id: converted-telnet-polycom-1-telnet-server
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^(?:\r|\n)*Welcome to Polycom RMX\s*(\w+) \(COP\) Console Utility(?:\r|\n)+Copyright \(C\) \d\d\d\d-\d\d\d\d POLYCOM(?:\r|\n)+Password:\s*$
+    product: Polycom $1 telnet server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Polycom Real Time Media Conferencing"
+  - id: converted-telnet-polycom-1-telnet-server-2
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^(?:\r|\n)*Hi, my name is :\s+[\w.\s-]+(?:\r|\n)+Here is what I know about myself:(?:\r|\n)+Model:\s+VSX (\w+)(?:\r|\n)+Serial Number:\s+(\w+)(?:\r|\n)+Software Version:\s+Release ([\d.-]+)\s
+    product: Polycom $1 telnet server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Polycom Video Conferencing - VSX Family"
+  - id: converted-telnet-polycom-video-conferencing-telnet-server
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: '(?m)Polycom Command Shell(?:\r|\n)+XCOM host:\s+localhost port: \d+'
+    product: Polycom Video Conferencing telnet server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Polycom Diagnotic Service"
+  - id: converted-telnet-sma-solar-technology-ag-webbox-telnet-se
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^Welcome to the Windows CE Telnet Service on (WEBBOX[\w.-]+)(?:\r|\n)+login:\s*$
+    product: SMA Solar Technology Ag WebBox telnet server
+    os: Microsoft Windows CE
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Sunny WebBox Windows CE"
+  - id: converted-telnet-telnet-server-12
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^Welcome to the Windows CE Telnet Service on ([\w.-]+)(?:\r|\n)+login:\s*$
+    product: Telnet server
+    os: Microsoft Windows CE
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Windows CE"
+  - id: converted-telnet-hp-jetdirect
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^(?:\r|\n)*HP JetDirect(?:\r|\n)+
+    product: HP JetDirect
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "HP Printer - Jet Direct"
+  - id: converted-telnet-hp-switch-telnet-server
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^(?:\r|\n)*%connection closed by remote host!(?:\x00)?$
+    product: HP Switch telnet server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "HP switch blocking connection using network ACL"
+  - id: converted-telnet-huawei-router-telnet-server
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^(?:\r|\n)*Welcome Visiting Huawei Home Gateway\r\nCopyright by Huawei Technologies Co., Ltd.\r\n\r\nLogin:$
+    product: Huawei Router telnet server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Huawei HG series Home Gateway routers"
+  - id: converted-telnet-huawei-router-telnet-server-2
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: '(?m)^(?:\r|\n)*Warning: Telnet is not a secure protocol, and it is recommended to use Stelnet.(?:(?:\r|\n)+Login authentication)?(?:\r|\n)+Username:$'
+    product: Huawei Router telnet server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Huawei Router"
+  - id: converted-telnet-cisco-router-telnet-server
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^(?:\r|\n)*(?:% Password expiration warning.\r\n)?-+\r\nCisco Configuration Professional \(Cisco CP\) is installed on this device. \r\nThis feature requires the one-time use of the username
+    product: Cisco Router telnet server
+    os: Cisco IOS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Cisco router - Cisco Configuration Pro  variant"
+  - id: converted-telnet-cisco-catalyst-1900-telnet-server
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?ms)(?s)^(?:\r|\n)*Catalyst 1900 Management Console(?:\r|\n)+.*Ethernet Address:\s+([\w-]+)(?:\r|\n)+.*Model Number:\s+([\w-]+)(?:\r|\n)+System Serial Number:\s+(\w+)(?:\r|\n)+Power Supply
+    product: Cisco Catalyst 1900 telnet server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Cisco Catalyst 1900"
+  - id: converted-telnet-hikvision-telnet-server
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^192.0.0.64 login:\s*$
+    product: Hikvision telnet server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Hikvision cameras and NVRs (multiple)"
+  - id: converted-telnet-juniper-netscreen-telnet-server
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^Remote Management Console\r\nlogin:\s*$
+    product: Juniper NetScreen telnet server
+    os: Juniper ScreenOS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Juniper Netscreen"
+  - id: converted-telnet-fortinet-firewall-telnet-server
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^(?:\r|\n)*(FGT\w{13}) login:\s*$
+    product: Fortinet Firewall telnet server
+    os: Fortinet FortiOS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Fortinet FortiGate - w/ autogenerated hostname"
+  - id: converted-telnet-clipcomm-kws-1043n-telnet-server
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^(?:\r|\n)*KWS-1043N login:\s*$
+    product: Clipcomm KWS-1043N telnet server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Clipcomm KWS router"
+  - id: converted-telnet-smc-networks-1-telnet-server
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^(?:\r|\n)*(SMCD3\w+-\w\w\w) login:\s*$
+    product: SMC Networks $1 telnet server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "SMC Cable Modem"
+  - id: converted-telnet-adb-4820cd-telnet-server
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^(?:\r|\n)*ADB-4820CD login:\s*$
+    product: ADB-4820CD telnet server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "ADB ADB-4820CD DVR"
+  - id: converted-telnet-rifatron-dvr-telnet-server
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^(?:\r|\n)*IMDVRS login:\s*$
+    product: Rifatron DVR telnet server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Rifatron IMDVRS DVR"
+  - id: converted-telnet-ruijie-telnet-server
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^(?:\r|\n)*Ruijie login:\s*$
+    product: Ruijie telnet server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Ruijie device (likely router/switch)"
+  - id: converted-telnet-telnet-server-13
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^Welcome to Microsoft Telnet Service \r\n\n\rlogin:\s*$
+    product: Telnet server
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Microsoft Windows"
+  - id: converted-telnet-1-telnet-server
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^(BCM\d+) (?:Broadband|ADSL|xDSL|DSL) Router\r\nLogin:\s*
+    product: $1 telnet server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "OEM'd Broadcom Router"
+  - id: converted-telnet-1-telnet-server-2
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^(BCM\d+) Broadband Router\r\nTelnet is Disabled in WAN Side$
+    product: $1 telnet server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "OEM'd Broadcom Router - telnet disabled on WAN side"
+  - id: converted-telnet-1-telnet-server-3
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?ms)(?s)^(BCM\d+) Broadband Router\r\n.*Please input the verification code:$
+    product: $1 telnet server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "OEM'd Broadcom Router - input validation code"
+  - id: converted-telnet-1-telnet-server-4
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^(BCM\d+) Broadband Router\r\nMaximum number of incorrect account entries exceeded.
+    product: $1 telnet server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "OEM'd Broadcom Router - Max incorrect tries - variant 1"
+  - id: converted-telnet-1-telnet-server-5
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^(BCM\d+) Broadband Router\r\nSorry, you need to wait for \d+ second before next login attempt.(?:\r|\n)*
+    product: $1 telnet server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "OEM'd Broadcom Router - Max incorrect tries - variant 2"
+  - id: converted-telnet-moxa-1-telnet-server
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^(?:\r|\n)*NPort (NP6[\w-]+)(?:\r|\n|\x00)+Console terminal type
+    product: Moxa $1 telnet server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Moxa NPort Terminal Server - 6xxx Series"
+  - id: converted-telnet-moxa-1-telnet-server-2
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: '(?m)^Model name\s+: NPort (IA-\d+)(?:\r|\n|\x00)+MAC address\s+: ([\w:]+)(?:\r|\n|\x00)+Serial No.\s+: (\d+)(?:\r|\n|\x00)+Firmware version : ([\d.]+) Build (\d+)(?:\r|\n|\x00)+System uptime'
+    product: Moxa $1 telnet server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Moxa NPort Device Server - IA Series"
+  - id: converted-telnet-moxa-1-telnet-server-3
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: '(?m)^(?:\r|\n|\x00|-)*Model name\s+: NPort (5[\w-]+)(?:\r|\n|\x00)+MAC address\s+: ([\w:]+)(?:\r|\n|\x00)+Serial No.\s+: (\d+)(?:\r|\n|\x00)+Firmware version : ([\d.]+) Build (\d+)(?:\r|\n|\x00)+'
+    product: Moxa $1 telnet server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Moxa NPort Device Server - 5xxx Series"
+  - id: converted-telnet-moxa-1-telnet-server-4
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: '(?m)^(?:\r|\n|\x00|-)*Model name\s+: NPort (5[\w-]+)(?:\r|\n|\x00)+Please keyin your username:'
+    product: Moxa $1 telnet server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Moxa NPort Device Server - 5xxx Series - Model only"
+  - id: converted-telnet-moxa-1-telnet-server-5
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: '(?m)^Model name\s+: MGate (MB3[\w-]+)(?:\r|\n|\x00|)+MAC address\s+: ([\w:]+)(?:\r|\n|\x00)+Serial No.\s+: (\d+)(?:\r|\n|\x00)+Firmware version : ([\d.]+) Build (\d+)(?:\r|\n|\x00)+'
+    product: Moxa $1 telnet server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Moxa MGate Modbus Gateway"
+  - id: converted-telnet-moxa-1-telnet-server-6
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: '(?m)^Model name\s+: (NE[\w-]+)(?:\r|\n|\x00)+MAC address\s+: ([\w:]+)(?:\r|\n|\x00)+Serial No.\s+: (\d+)(?:\r|\n|\x00)+Firmware version\s+: ([\d.]+)(?: Build (\d+)(?:\r|\n|\x00)+)?'
+    product: Moxa $1 telnet server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Moxa NE Series Embedded device server"
+  - id: converted-telnet-moxa-1-telnet-server-7
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: '(?m)^Model name\s+: (MiiNePort [\w-]+)(?:\r|\n|\x00)+Serial No.\s+: (\d+)(?:\r|\n|\x00)+Device name\s+: [\w:&-]+(?:\r|\n|\x00)+Firmware version\s+: ([\d.]+) Build (\d+)(?:\r|\n|\x00)+Ethernet MAC address: ([\w:]+)(?:\r|\n|\x00)+'
+    product: Moxa $1 telnet server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Moxa MiiNePort Series Embedded device server"
+  - id: converted-telnet-moxa-edr-g903-telnet-server
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: '(?m)^EDR-G903 login:'
+    product: Moxa EDR-G903 telnet server
+    os: Moxa EDR-G903 Firmware
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Moxa EDR Secure Routers - EDR-G903"
+  - id: converted-telnet-moxa-edr-g902-telnet-server
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: '(?m)^EDR-G902 login:'
+    product: Moxa EDR-G902 telnet server
+    os: Moxa EDR G902 Firmware
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Moxa EDR Secure Routers - EDR-G902"
+  - id: converted-telnet-telnet-server-14
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^Red Hat Linux release ([^\\s]+)\\s*
+    product: Telnet server
+    os: Red Hat Linux $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "RedHat general purpose linux"
+  - id: converted-telnet-telnet-server-15
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?ms)(?s)^Red Hat Enterprise Linux ES release (.*) \(.*\).*Kernel (.*) on a[^ ]* ([^ ]*\d)
+    product: Telnet server
+    os: Red Hat Linux $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "RedHat Enterprise Linux ES"
+  - id: converted-telnet-telnet-server-16
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?ms)(?s)^Red Hat Enterprise Linux AS release (.*) \(.*\).*Kernel (.*) on a[^ ]* ([^ ]*\d)
+    product: Telnet server
+    os: RedHat Enterprise AS $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "RedHat Enterprise Linux AS"
+  - id: converted-telnet-telnet-server-17
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?ms)(?s)^Red Hat Enterprise Linux WS release (.*) \(.*\).*Kernel (.*) on a[^ ]* ([^ ]*)
+    product: Telnet server
+    os: RedHat Enterprise WS $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "RedHat Enterprise Linux WS"
+  - id: converted-telnet-telnet-server-18
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?ms)(?s)^Fedora Core.release (.*) \(.*\).*Kernel (.*) on a[^ ]* ([^ ]*\d)
+    product: Telnet server
+    os: Red Hat Fedora $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Fedora Core Release"
+  - id: converted-telnet-telnet-server-19
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: '(?m)(?s)^Welcome to SuSE Linux (.*) \(([^\)]+)\) - Kernel (.*) '
+    product: Telnet server
+    os: SUSE Linux $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "SuSE Linux"
+  - id: converted-telnet-telnet-server-20
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^Turbolinux ApplianceServer (\d+\.\d+)
+    product: Telnet server
+    os: Turbolinux Linux $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Turbolinux ApplianceServer"
+  - id: converted-telnet-telnet-server-21
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^UnixWare ([^ ]+)
+    product: Telnet server
+    os: SCO UnixWare $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "UnixWare"
+  - id: converted-telnet-telnet-server-22
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)(?s)^Telnet Server Build (5\.[.\d]+)
+    product: Telnet server
+    os: Microsoft Windows 2000 $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Windows 2000"
+  - id: converted-telnet-telnet-server-23
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: '(?m)^Welcome. Type return, enter password at # prompt'
+    product: Telnet server
+    os: Brother Printer
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Brother Printer"
+  - id: converted-telnet-arescom-wap-telnet-server
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^\s{0,256}(\S{1,64}) Copyright by ARESCOM
+    product: Arescom WAP telnet server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Arescom System"
+  - id: converted-telnet-telnet-server-24
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^Welcome to ViewStation
+    product: Telnet server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Polycom ViewStation Video Conference System"
+  - id: converted-telnet-dsl-router-telnet-server
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^FlowPoint/(.*) SDSL \[ATM\] Router .*v(.*) Ready
+    product: DSL Router telnet server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "FlowPoint 2200 DSL router"
+  - id: converted-telnet-broadband-router-telnet-server
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^GlobespanVirata Inc\., Software Release (.*)
+    product: Broadband Router telnet server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "GlobespanVirata broadband router"
+  - id: converted-telnet-telnet-server-25
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: '(?m)^VxWorks login:'
+    product: Telnet server
+    os: VxWorks
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "VxWorks embedded device"
+  - id: converted-telnet-telnet-server-26
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)Nortel.*Passport ([^ ]*) .*Software Release ([^ ]*)
+    product: Telnet server
+    os: Nortel $1 $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Nortel Passport"
+  - id: converted-telnet-telnet-server-27
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^IPSO.* \((.*)\) \(tty.*\)
+    product: Telnet server
+    os: Check Point IPSO
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Checkpoint Firewall-1 running on a Nokia IPSO appliance"
+  - id: converted-telnet-telnet-server-28
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)Tasman Networks Inc.*Telnet Login
+    product: Telnet server
+    os: Tasman Networks router
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Tasman Networks Login"
+  - id: converted-telnet-telnet-server-29
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)Pragma Systems
+    product: Telnet server
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "MS Windows running Pragma TelnetD server"
+  - id: converted-telnet-telnet-server-30
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^Application Required. No Installation Default
+    product: Telnet server
+    os: IBM OS/400
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "probably IBM AS/400 running TN3270 or 5250 emulation server"
+  - id: converted-telnet-telnet-server-31
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^This copy of the Ataman TCP Remote Logon Services
+    product: Telnet server
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Windows NT/2k/2k3 running Ataman telnet server"
+  - id: converted-telnet-telnet-server-32
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)Cobalt Linux release\W(.*)\W\(
+    product: Telnet server
+    os: Cobalt Linux $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Cobalt Linux"
+  - id: converted-telnet-telnet-server-33
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^Check Point FireWall-1 authenticated Telnet server running on (.*)
+    product: Telnet server
+    os: Checkpoint FW1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Check Point Firewall-1"
+  - id: converted-telnet-telnet-server-34
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^Raptor Firewall
+    product: Telnet server
+    os: Symantec Raptor
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Raptor Firewall"
+  - id: converted-telnet-telnet-server-35
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)UNIX\(r\) System V Release (\d*.\d*)
+    product: Telnet server
+    os: Sun Solaris $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "SunOS (Solaris)"
+  - id: converted-telnet-telnet-server-36
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)Solaris (.*)
+    product: Telnet server
+    os: Sun Solaris $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Solaris"
+  - id: converted-telnet-telnet-server-37
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^Digital UNIX \(([^)]+)
+    product: Telnet server
+    os: HP Digital Unix
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Digital Unix"
+  - id: converted-telnet-telnet-server-38
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: '(?m)(?s)^Compaq Tru64 UNIX V(.*) \(Rev. (.*\d)\) '
+    product: Telnet server
+    os: HP TRU64 $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Compaq Tru64 UNIX V"
+  - id: converted-telnet-telnet-server-39
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)HP-UX ([^ ]+) [A-Z]\.([^ ]+) ([^ ]+) ([^ ]+)\s([^ ]+\))
+    product: Telnet server
+    os: HP-UX $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "System HP-UX"
+  - id: converted-telnet-netapp-data-ontap-telnet-server
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^Data ONTAP
+    product: NetApp Data ONTAP telnet server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "A NetApp apliance"
+  - id: converted-telnet-telnet-server-40
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)OpenVMS.*Version\sV([^\s]+)
+    product: Telnet server
+    os: HP VMS $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "OpenVMS"
+  - id: converted-telnet-telnet-server-41
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)(?s)^SCO OpenServer\(TM\) Release ([^ ]+)
+    product: Telnet server
+    os: SCO OpenServer $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "SCO OpenServer"
+  - id: converted-telnet-telnet-server-42
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: '(?m)^% Username:  timeout expired!'
+    product: Telnet server
+    os: Cisco IOS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Some kind of Cisco device"
+  - id: converted-telnet-telnet-server-43
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^Welcome to MKS Telnet Server Version
+    product: Telnet server
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Windows running MKS Telnet Server"
+  - id: converted-telnet-telnet-server-44
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^Sorry, this system is engaged\.
+    product: Telnet server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "an embedded print server"
+  - id: converted-telnet-telnet-server-45
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^TELNET session now in ESTABLISHED state
+    product: Telnet server
+    os: Allied Telesyn router
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "an Allied Telesyn router"
+  - id: converted-telnet-telnet-server-46
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^CONEXANT SYSTEMS.*ACCESS RUNNER ADSL
+    product: Telnet server
+    os: Conexant AccessRunner ADSL router
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "a Conexant ADSL router"
+  - id: converted-telnet-draytek-vigor-telnet-server
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^System administrator is connecting from
+    product: DrayTek Vigor telnet server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "a DrayTek Vigor SOHO Router"
+  - id: converted-telnet-telnet-server-47
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)Version\s(\d*.\d*)/OpenBSD
+    product: Telnet server
+    os: OpenBSD $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "OpenBSD"
+  - id: converted-telnet-telnet-server-48
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^FreeBSD/([^\\s]+)\s+\(([^\s]+)\)
+    product: Telnet server
+    os: FreeBSD
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "a FreeBSD"
+  - id: converted-telnet-telnet-server-49
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^NetBSD
+    product: Telnet server
+    os: NetBSD
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "NetBSD"
+  - id: converted-telnet-telnet-server-50
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^IRIX\W\((.*)\)
+    product: Telnet server
+    os: SGI IRIX
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "SGI IRIX"
+  - id: converted-telnet-telnet-server-51
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?ms)(?s)(ES|RS)\s([^\s]+) System Software, Version ([^\s]+).*Riverstone Networks
+    product: Telnet server
+    os: Riverstone $2 $3
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "a Riverstone router"
+  - id: converted-telnet-telnet-server-52
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)(?s)^HP ([^\s]+) ProCurve Switch
+    product: Telnet server
+    os: HP $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "HP ProCurve Switch"
+  - id: converted-telnet-telnet-server-53
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)(?s)^.*ConnectUPS
+    product: Telnet server
+    os: PowerWare ConnectUPS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "PowerWare ConnectUPS"
+  - id: converted-telnet-telnet-server-54
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^Imagistics.*im
+    product: Telnet server
+    os: Imagistics im
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "an Imagistics device"
+  - id: converted-telnet-telnet-server-55
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^NRG Maintenance Shell
+    product: Telnet server
+    os: Ricoh NRG Printer
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "a Ricoh NRG device"
+  - id: converted-telnet-telnet-server-56
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^SHARP (AR-[^\\s]+) Ver ([^\\s]+) TELNET server
+    product: Telnet server
+    os: Sharp $1 $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "SHARP AR Series multifunction device"
+  - id: converted-telnet-telnet-server-57
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^SHARP (MX-[^\\s]+) Ver ([^\\s]+) TELNET server
+    product: Telnet server
+    os: Sharp $1 $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "SHARP MX Series multifunction device"
+  - id: converted-telnet-buffalo-print-server-telnet-server
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: '(?m)(?s)^.*Welcome to MELCO Print Server.*Server Name *: *([^ ]*)\W.*Server Model *: *([^ ]*).*F / W Version *: *([^ ]*).*MAC Address *: *(.. .. .. .. .. ..)'
+    product: Buffalo Print Server telnet server
+    os: Buffalo PrintServer $3
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "System is a Buffalo/MELCO Embedded Print Server"
+  - id: converted-telnet-telnet-server-58
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)(?s)^AIX Version\W(\d)
+    product: Telnet server
+    os: IBM AIX $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "System is IBM AIX v"
+  - id: converted-telnet-telnet-server-59
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)(?s)^CIMC Debug Firmware Utility Shell\W([^\s]+)
+    product: Telnet server
+    os: Cisco UCS Device
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "System is Cisco UCS Device"
+  - id: converted-telnet-telnet-server-60
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)(?s)^HP ProLiant.*v(\d+.\d+)
+    product: Telnet server
+    os: HP ProLiant $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Sytem is HP ProLiant server"
+  - id: converted-telnet-power-measurement-ltd-telnet-server
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^Power Measurement Ltd. Meter ION ([a-zA-Z0-9]+)
+    product: Power Measurement Ltd. telnet server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Power Measurement ION Power Meter"
+  - id: converted-telnet-satelitech-telnet-server
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^GW25 v([\d.]+) - Intelligent Power Meters GPRS Gateway\s+Developed by Satelitech
+    product: Satelitech telnet server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Satelitech Power Meter"
+  - id: converted-telnet-docsis-cable-modem-telnet-server
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^RDK \(A Yocto Project based Distro\) ([^ ]+) (?:Docsis-Gateway|Business)
+    product: DOCSIS Cable Modem telnet server
+    os: Yocto RDK $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "DOCSIS Cable Modem Running RDK"
+  - id: converted-telnet-telnet-server-61
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^RICOH Maintenance Shell
+    product: Telnet server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "a Ricoh device"
+  - id: converted-telnet-liebert-power-device-telnet-server
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)Precise/RTCS v([\d\.]+) Telnet server
+    product: Liebert Power Device telnet server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Liebert UPS"
+  - id: converted-telnet-keenetic-router-telnet-server
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^KeeneticOS version ([\w.-]+), copyright
+    product: Keenetic Router telnet server
+    os: KeeneticOS $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Keentic KeeneticOS"
+  - id: converted-telnet-h3c-telnet-server
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^\**(?:\r|\n)+\* Copyright \(c\) \d\d\d\d-\d\d\d\d New H3C Technologies Co., Ltd. All rights reserved.\*(?:\r|\n)+\* Without the owner's prior written consent,\s+\*(?:\r|\n)+\* no decompiling or reverse-engineering shall be allowed.\s+\*(?:\r|\n)+\*+(?:\r|\n)+login:\s*$
+    product: H3C telnet server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Generic H3C Technologies banner"
+  - id: converted-telnet-sap-netweaver-application-server-java
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)Telnet Administration (?:\r|\n)+   SAP J2EE Engine v([\d.]+)(?:\r|\n)+
+    product: SAP NetWeaver Application Server Java
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "SAP NetWeaver Application Server Java telnet service"
+  - id: converted-telnet-sap-netweaver-application-server-java-2
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)Telnet Administration (?:\r|\n)+   SAP Java EE Application Server v([\d.]+)(?:\r|\n)+
+    product: SAP NetWeaver Application Server Java
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "SAP NetWeaver Application Server Java telnet service - newer variant"
+  - id: converted-telnet-act-security-ip-camera-telnet-server
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: '(?m)^(?:\r|\n|\s){0,256}UDP/TCP/IP Stack: ACT Video security'
+    product: ACT Security IP Camera telnet server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "ACT Security IP Cameras"
+  - id: converted-telnet-alpha-technologies-novus-ups-telnet-serv
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)Novus Telnet Interface \(v(\S+)\)
+    product: Alpha Technologies Novus UPS telnet server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Alpha Technologies Novus UPS"
+  - id: converted-telnet-psion-teklogix-commserver-telnet-server
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)New Telnet Console Client Attached
+    product: Psion Teklogix CommServer telnet server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Psion Teklogix"
+  - id: converted-telnet-apc-ups-telnet-server
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)UPS SYSTEMS SNMP/Web agent Configuration menu
+    product: APC UPS telnet server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "APC UPS Network Card"
+  - id: converted-telnet-bosch-1-telnet-server
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)(?i)Welcome to (\S+Dome [^\)]+) \d+\.\d+.\d+\.\d+ from
+    product: Bosch $1 telnet server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Bosch Dome IP Cameras"
+  - id: converted-telnet-redline-wireless-radio-telnet-server
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)(?:RDL-\d+ Ellipse\s+|Connect-OWS?) .{0,1000} Copyright .{0,1000} Redline Communications Inc
+    product: Redline Wireless Radio telnet server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Redline Communication Radios"
+  - id: converted-telnet-vaddio-doccam-telnet-server
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)Vaddio VNG (\S+) vaddio-doccam-([a-fA-F0-9-]{17})
+    product: Vaddio DocCam telnet server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Vadio VNG DocCom"
+  - id: converted-telnet-phoenix-contact-1-telnet-server
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)\((FL WLAN \S+)\)
+    product: Phoenix Contact $1 telnet server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Phoenix Contact Wireless Module"
+  - id: converted-telnet-control-solutions-1-telnet-server
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)Welcome to i\.CanDoIt (.{0,1000}) v(\S+)
+    product: Control Solutions $1 telnet server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Control Solutions i.CanDoIt PLC"
+  - id: converted-telnet-mrv-communications-device-server-telnet
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)Welcome to the MRV Communications' LX Series Server
+    product: MRV Communications Device Server telnet server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "MRV Communications LX Series"
+  - id: converted-telnet-lantronix-1-telnet-server
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)(?s)\*\*\* Lantronix ([\S]+) Device Server \*\*\*(?:\r|\n)+MAC address ([a-fA-F0-9]{12})(?:\r|\n)+Software version V(\S+)
+    product: Lantronix $1 telnet server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Lantronix device server - w/o Serial"
+  - id: converted-telnet-lantronix-uds-telnet-server
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)(?s)\*\*\* Lantronix Universal Device Server \*\*\*(?:\r|\n)+Serial Number (\d+)\s+MAC address ([a-fA-F0-9:]{17})(?:\r|\n)+Software version (\S+)
+    product: Lantronix UDS telnet server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Lantronix device server - w/ Serial"
+  - id: converted-telnet-eltex-1-telnet-server
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^(TAU-\d+[A-Z]*(?:\.IP)?) login:$$
+    product: Eltex $1 telnet server
+    os: Eltex $1 Firmware
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Eltex TAU model VoIP gateway"
+  - id: converted-telnet-eltex-1-telnet-server-2
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)(?s)^\**(?:\r|\n)*\**\s*Welcome to (SMG-?\d+[A-Z]?)\s*\**(?:\r|\n)*\**(?:\r|\n)+(\S+) login:\s*$
+    product: Eltex $1 telnet server
+    os: Eltex $1 Firmware
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Eltex SMG model VoIP gateway - banner with model number"
+  - id: converted-telnet-eltex-nv-1-telnet-server
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: (?m)^eltex-nv(\d+) login:$
+    product: Eltex NV$1 telnet server
+    os: Eltex Firmware
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Eltex - NV model IPTV set top box"
+  - id: converted-telnet-device-telnet-server
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: '(?m)"BeerTemp":.*"FridgeTemp":'
+    product: Device telnet server
+    os: Fermentrack
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Fermentrack Beer Brewing Monitor"
+  - id: converted-telnet-baxter-sigma-spectrum-infusion-system-te
+    service: telnet
+    probe: greeting
+    part: telnet-text
+    match: '(?m)(?s)^Welcome to the SIGMA Spectrum Diagnostic Terminal(?:\r|\n)*Wireless Battery Module \(802\.11[abgn/]+\)(?:\r|\n)*MAC Address: ((?:[0-9a-f]{2}-?){6}) SW: \d+[\sD]*\d+\s*(?:\r|\n)*Sigma Spectrum SN: (\d+) SW: v([\d.]+)(?:\r|\n)*Radio up since: [\w\s:]+(?:\r|\n)*login:\s*$'
+    product: Baxter SIGMA Spectrum Infusion System telnet server
+    os: Baxter SIGMA Spectrum Infusion System Firmware $3
+    source:
+      kind: third-party
+      entry: Recog
+      detail: telnet_banners.xml, "Baxter SIGMA Spectrum Infusion System with Wireless Battery Module"

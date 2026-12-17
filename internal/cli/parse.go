@@ -40,11 +40,13 @@ type parser struct {
 func Parse(args []string) (*Options, error) {
 	p := &parser{args: args, opts: newOptions()}
 	for p.next < len(p.args) {
+		start, resumed := p.next, p.opts.Resume != ""
 		arg := p.args[p.next]
 		p.next++
 		switch {
 		case arg == endOfOptions:
 			p.opts.Targets = append(p.opts.Targets, p.args[p.next:]...)
+			p.opts.Rest = append(p.opts.Rest, p.args[start:]...)
 			return p.opts, nil
 		case arg == bareDash:
 			return nil, usagef("a bare \"-\" is only meaningful as the value of an option, for example -p- or -oX -")
@@ -58,6 +60,12 @@ func Parse(args []string) (*Options, error) {
 			}
 		default:
 			p.opts.Targets = append(p.opts.Targets, arg)
+		}
+		if resumed == (p.opts.Resume != "") {
+			// Every argument but --resume and its file is kept, so that a
+			// run which continues an earlier scan can tell whether it was
+			// given a command line of its own.
+			p.opts.Rest = append(p.opts.Rest, p.args[start:p.next]...)
 		}
 	}
 	return p.opts, nil

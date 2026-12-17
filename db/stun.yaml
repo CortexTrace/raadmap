@@ -1,0 +1,33 @@
+# STUN servers, identified from the answer to a Binding request (RFC 8489
+# s5 and s7). A success response has the type 0x0101, the magic cookie
+# 0x2112A442 and the transaction ID of the request. Many servers add the
+# SOFTWARE attribute (0x8022, RFC 8489 s14.14), which names the product:
+# coturn writes "Coturn-<version> '<release name>'".
+# Observed: coturn 4.6.3 (see db/observations/coturn-4.6.3-udp.yaml).
+family: stun
+observed:
+  - image: coturn/coturn:4.6.3-alpine@sha256:e2bca2f79a4269d7240de5872ab60a9305013ad37296d2acf14f9510874346be
+    version: Coturn 4.6.3
+    date: "2026-12-16"
+    notes: default configuration
+fingerprints:
+  - id: coturn-software-udp
+    service: stun
+    probe: udp-stun-binding
+    match: '(?s)^\x01\x01.{2}\x21\x12\xa4\x42.{12}.*\x80\x22\x00.Coturn-([0-9]+(?:\.[0-9]+)+)'
+    product: coturn
+    version: $1
+    source:
+      kind: observed
+      image: coturn/coturn:4.6.3-alpine@sha256:e2bca2f79a4269d7240de5872ab60a9305013ad37296d2acf14f9510874346be
+      detail: SOFTWARE attribute "Coturn-4.6.3 'Gorst'" in the Binding success response.
+  - id: stun-binding-response-udp
+    service: stun
+    probe: udp-stun-binding
+    match: '(?s)^\x01[\x01\x11].{2}\x21\x12\xa4\x42'
+    product: STUN server
+    generic: true
+    source:
+      kind: rfc
+      rfc: 8489
+      detail: Section 5 (message header, the magic cookie) and section 6 (Binding success 0x0101 and error 0x0111 responses).

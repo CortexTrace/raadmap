@@ -1,0 +1,873 @@
+# converted-http-auth: fingerprints converted from a permissively licensed collection
+# listed in THIRD_PARTY.md, as each entry's source records. tools/convert
+# makes this file; do not edit it by hand. RaadMap's own entries are tried
+# before these, so where both match an answer RaadMap's own wins.
+family: converted-http-auth
+fingerprints:
+  - id: converted-http-auth-transmissionbt-transmission
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)^(?:Basic|Digest) realm="Transmission"$
+    product: TransmissionBT Transmission
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "Transmission"
+  - id: converted-http-auth-tildeslash-monit
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)^(?:Basic|Digest) realm="monit"$
+    product: Tildeslash Monit
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "Monit"
+  - id: converted-http-auth-cisco-ios
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)^(?:Basic|Digest) realm="access"$
+    product: Cisco IOS
+    version: "11"
+    os: Cisco IOS 11
+    details:
+      - match: (?m)^(?:Basic|Digest) realm="access"$
+        text: device Cisco Router
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "Cisco IOS 11.x"
+  - id: converted-http-auth-cisco-ios-2
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)^(?:Basic|Digest) realm="level[ _]15[ _]or[ _]view[ _]access"$
+    product: Cisco IOS
+    version: "12"
+    os: Cisco IOS 12
+    details:
+      - match: (?m)^(?:Basic|Digest) realm="level[ _]15[ _]or[ _]view[ _]access"$
+        text: device Cisco Router
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "Cisco IOS 12.x - view access variant"
+  - id: converted-http-auth-cisco-ios-3
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)^(?:Basic|Digest) realm="level[ _]\d\d?[ _]access"$
+    product: Cisco IOS
+    version: "12"
+    os: Cisco IOS 12
+    details:
+      - match: (?m)^(?:Basic|Digest) realm="level[ _]\d\d?[ _]access"$
+        text: device Cisco Router
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "Cisco IOS 12.x"
+  - id: converted-http-auth-adtran-1-web-application
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)^Basic realm="(NetVanta [^"]+)"$
+    product: ADTRAN $1 web application
+    os: ADTRAN NetVanta
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "ADTRAN Netvanta Router"
+  - id: converted-http-auth-cisco-web-application
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)^(?:Basic|Digest) realm="Cisco_CCSP_CWMP_TCPCR"
+    product: Cisco web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "Generic Cisco CWMP/CPE equipment"
+  - id: converted-http-auth-check-point-firewall-1
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: '(?m)^(?:Basic|Digest) realm="FW-1.      Reason: no user      Server "$'
+    product: Check Point Firewall-1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "Check Point FireWall-1"
+  - id: converted-http-auth-cpanel
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)(?i)^(?:Basic|Digest).*realm="cpanel"
+    product: cPanel
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "cPanel"
+  - id: converted-http-auth-apc-http
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)^(?:Basic|Digest) realm="APC Management Card"$
+    product: APC HTTP
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "APC device"
+  - id: converted-http-auth-adsl-modem-web-application
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)^(?:Basic|Digest) realm="ADSL\S* (?:Modem|Router|Modem/Router)"
+    product: ADSL Modem web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "Generic ADSL modems/routers"
+  - id: converted-http-auth-broadband-router-web-application
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)^(?:Basic|Digest) realm="Broadband Router"
+    product: Broadband Router web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "Generic Broadband modems/routers"
+  - id: converted-http-auth-dsl-modem-web-application
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)^(?:Basic|Digest) realm="DSL\S* (?:Modem|Router|Modem/Router)"
+    product: DSL Modem web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "Generic DSL modems/routers"
+  - id: converted-http-auth-dvr-web-application
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)^(?:Basic|Digest) realm="DVR"
+    product: DVR web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "Generic DVR"
+  - id: converted-http-auth-hikvision-web-server
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)(?i)^(?:Basic|Digest) realm="hikvision"
+    product: Hikvision Web Server
+    details:
+      - match: (?m)(?i)^(?:Basic|Digest) realm="hikvision"
+        text: device Hikvision DVR
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "Web server found on DVR and webcam servers sourced from Hikvision"
+  - id: converted-http-auth-merit-lilin-web-application
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)^(?:Basic|Digest) realm="Merit LILIN Ent\. Co\., Ltd."
+    product: Merit LILIN web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "Merit LILIN generic device"
+  - id: converted-http-auth-wap-web-application
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)^(?:Basic|Digest) realm="Wireless Access Point"
+    product: WAP web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "Generic WAP"
+  - id: converted-http-auth-ip-camera-web-application
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: '(?m)(?i)^(?:Basic|Digest).*realm="(?:(?:Cube|(?:Mini )?Dome|Day/Night|PAN/Tilt|POE|IR|HD|H.264|Surveillance|Wired|Wireless(?: N)?|Network|Internet|(?:IP(?:[\s_-])?)?Cameras?[\s_]*\d*) ?){1,4}?(?: Login)?"'
+    product: IP Camera web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "Generic IP Cameras"
+  - id: converted-http-auth-d-link-1-web-application
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)^(?:Basic|Digest) realm="(DCS-[^"]+)"
+    product: D-Link $1 web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "D-Link DCS IP Cameras"
+  - id: converted-http-auth-oracle-goahead-webserver
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)^(?:Basic|Digest) realm="GoAhead"
+    product: Oracle GoAhead Webserver
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "GoAhead webserver"
+  - id: converted-http-auth-logitech-squeezebox
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)^(?:Basic|Digest) realm="Logitech Media Server"
+    product: Logitech Squeezebox
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "Logitech Media server"
+  - id: converted-http-auth-kubernetes
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)^(?:Basic|Digest) realm="kubernetes-master"
+    product: Kubernetes
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "Kubernetes master nodes"
+  - id: converted-http-auth-ruijie-web-application
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)(?i)^(?:Basic|Digest) realm="RUIJIE(?:-CPE)?"
+    product: Ruijie web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "Ruijie Networks generic"
+  - id: converted-http-auth-thomson-speedtouch
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)^Basic realm="SpeedTouch"$
+    product: Thomson SpeedTouch
+    details:
+      - match: (?m)^Basic realm="SpeedTouch"$
+        text: device Thomson Broadband Router
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "Thomson SpeedTouch xDSL router - short variant"
+  - id: converted-http-auth-thomson-speedtouch-2
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)^(?:Basic|Digest) realm="SpeedTouch \(([0-9A-F]{2}-[0-9A-F]{2}-[0-9A-F]{2}-[0-9A-F]{2}-[0-9A-F]{2}-[0-9A-F]{2})\)"$
+    product: Thomson SpeedTouch
+    details:
+      - match: (?m)^(?:Basic|Digest) realm="SpeedTouch \(([0-9A-F]{2}-[0-9A-F]{2}-[0-9A-F]{2}-[0-9A-F]{2}-[0-9A-F]{2}-[0-9A-F]{2})\)"$
+        text: device Thomson Broadband Router
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "Thomson SpeedTouch xDSL router"
+  - id: converted-http-auth-thomson-speedtouch-3
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)^(?:Basic|Digest) realm="SpeedTouch", nonce="[0-9A-Z]+:([0-9A-F]{2}-[0-9A-F]{2}-[0-9A-F]{2}-[0-9A-F]{2}-[0-9A-F]{2}-[0-9A-F]{2}):\d+:\d+", qop="auth"$
+    product: Thomson SpeedTouch
+    details:
+      - match: (?m)^(?:Basic|Digest) realm="SpeedTouch", nonce="[0-9A-Z]+:([0-9A-F]{2}-[0-9A-F]{2}-[0-9A-F]{2}-[0-9A-F]{2}-[0-9A-F]{2}-[0-9A-F]{2}):\d+:\d+", qop="auth"$
+        text: device Thomson Broadband Router
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "Thomson SpeedTouch xDSL router - qop variant"
+  - id: converted-http-auth-thomson-speedtouch-4
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)^(?:Basic|Digest) realm="ST (\d+) R 5.x Telecom Italia", nonce="[0-9A-Z]+:([0-9A-F]{2}-[0-9A-F]{2}-[0-9A-F]{2}-[0-9A-F]{2}-[0-9A-F]{2}-[0-9A-F]{2}):\d+:\d+", qop="auth"$
+    product: Thomson SpeedTouch
+    os: Thomson $1
+    details:
+      - match: (?m)^(?:Basic|Digest) realm="ST (\d+) R 5.x Telecom Italia", nonce="[0-9A-Z]+:([0-9A-F]{2}-[0-9A-F]{2}-[0-9A-F]{2}-[0-9A-F]{2}-[0-9A-F]{2}-[0-9A-F]{2}):\d+:\d+", qop="auth"$
+        text: device Thomson Broadband Router
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "Thomson SpeedTouch xDSL router - Telecom Italia"
+  - id: converted-http-auth-thomson-broadband-router-web-application
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: '(?m)^(?:Basic|Digest).*realm="Thomson(?: Gateway)?"'
+    product: Thomson Broadband Router web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "Thomson generic devices"
+  - id: converted-http-auth-huawei-1
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: '(?m)^(?:Basic|Digest) realm="(?:SmartAX )?(MT\d+[^ ]*)(?: ADSL Router)?"$'
+    product: Huawei $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "Huawei xDSL routers"
+  - id: converted-http-auth-huawei-home-gateway-web-application
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)^(?:Basic|Digest) realm="HuaweiHomeGateway"
+    product: Huawei Home Gateway web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "Huawei Home Gateway Routers"
+  - id: converted-http-auth-huawei-echolife-home-gateway-web-applica
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)^(?:Basic|Digest) realm="EchoLife .*"
+    product: Huawei EchoLife Home Gateway web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "Huawei EchoLife Home Gateways"
+  - id: converted-http-auth-linksys-1-web-application
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)^(?:Basic|Digest) realm="(WRT54G\w*)"$
+    product: Linksys $1 web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "Linksys WRT54G wireless access point (dozen of variants of the product)"
+  - id: converted-http-auth-tp-link-1-web-application
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)^(?:Basic|Digest) realm="(TD-[VW8][A-Z0-9]+)(?:| \d+\.\d+)"$
+    product: TP-LINK $1 web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "TP-LINK SoHo Router - dash variant"
+  - id: converted-http-auth-tp-link-1-web-application-2
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)^(?:Basic|Digest) realm="(TD8[A-Z0-9]+)"$
+    product: TP-LINK $1 web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "TP-LINK SoHo Router"
+  - id: converted-http-auth-tp-link-1-web-application-3
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)^(?:Basic|Digest) realm="TP-LINK.*(?:Access Point|Extender|AP) ([A-Z0-9\-\+]+)"
+    product: TP-LINK $1 web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "TP-LINK SoHo Router - verbose variant"
+  - id: converted-http-auth-tp-link-1-web-application-4
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)(?i)^(?:Basic|Digest).*realm="TP-LINK (.*Router.*)"
+    product: TP-LINK $1 web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "TP-LINK Routers"
+  - id: converted-http-auth-tp-link-ip-camera-web-application
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)(?i)^(?:Basic|Digest).*realm="TP-LINK IP-Camera"
+    product: TP-LINK IP Camera web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "TP-LINK IP-Cameras"
+  - id: converted-http-auth-broadcom-management-service
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)(?i)^(?:Basic|Digest) .*realm="Broadcom Management Service"
+    product: Broadcom Management Service
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "Supposedly part of Broadcom Advanced Control Suite 3 (BACS3) or something similar"
+  - id: converted-http-auth-samba-swat
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)^(?:Basic|Digest) .*realm="SWAT"
+    product: Samba SWAT
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "Samba Web Administration Tool (SWAT)"
+  - id: converted-http-auth-spip
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)^.{0,1000}(?:Basic|Digest) realm="SPIP Configuration"
+    product: SPIP
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "SPIP publishing system (www.spip.net)"
+  - id: converted-http-auth-hp-isee
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)^.{0,1000}(?:Basic|Digest) .*realm="HP ISEE @ ([^"]+)"
+    product: HP ISEE
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "HP Instant Support Enterprise Edition with a hostname"
+  - id: converted-http-auth-f5-big-ip-ltm
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)^.{0,1000}(?:Basic|Digest) .*realm="BIG-IP"
+    product: F5 BIG-IP LTM
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "Generic F5 Big-IP"
+  - id: converted-http-auth-prowlarr
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)^(?:Basic|Digest) realm="Prowlarr"$
+    product: Prowlarr
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "Prowlarr"
+  - id: converted-http-auth-web-application
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)(?i)^(?:Basic|Digest) realm="(?:HP|ProCurve) (J[3]\d{3}A)"$
+    product: Web application
+    os: HP $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "HP ProCurve Hubs"
+  - id: converted-http-auth-web-application-2
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)(?i)^(?:Basic|Digest) realm="(?:HP|ProCurve) (J[489]\d{3}A)"$
+    product: Web application
+    os: HP $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "HP ProCurve Switches"
+  - id: converted-http-auth-sercomm-web-application
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)(?i)^(?:Basic|Digest).*realm="SERCOMM CPE Authentication"
+    product: Sercomm web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "Assorted Sercomm CPE devices"
+  - id: converted-http-auth-tivo-dvr-web-application
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)(?i)^(?:Basic|Digest).*realm="TiVo DVR"
+    product: Tivo DVR web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "Tivo DVR"
+  - id: converted-http-auth-ubee-broadband-router-web-application
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)(?i)^(?:Basic|Digest).*realm="UBEE"
+    product: Ubee Broadband Router web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "Ubee Cable Modems"
+  - id: converted-http-auth-oracle-xml-db
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)^(?:Basic|Digest) realm="XDB"$
+    product: Oracle XML DB
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "Web server providing web services for Oracle's XML DB."
+  - id: converted-http-auth-zte-web-application
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)(?i)^(?:Basic|Digest).*realm="cpe@zte.com"
+    product: ZTE web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "Assorted ZTE CPE devices"
+  - id: converted-http-auth-zte-1-web-application
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)(?i)^(?:Basic|Digest).*realm="ZXHN (\S+)"
+    product: ZTE $1 web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "ZTE ZXHN router"
+  - id: converted-http-auth-zte-1-web-application-2
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)(?i)^(?:Basic|Digest).*realm="(ZXV\S* \S+)"
+    product: ZTE $1 web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "ZTE ZXV router"
+  - id: converted-http-auth-siqura-video-encoder-web-application
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)(?i)^(?:Basic|Digest)\s+realm="Siqura"$
+    product: Siqura Video Encoder web application
+    os: Siqura Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "Siqura Video Encoder"
+  - id: converted-http-auth-steinsvik-1-web-application
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)^Digest realm="(Orbit-351)"
+    product: Steinsvik $1 web application
+    os: Steinsvik Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "Steinsvik Orbit 351 IP Camera (Truen TCAM Rebrand)"
+  - id: converted-http-auth-netgear-1-web-application
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)^(?:Basic|Digest) realm="NETGEAR (Orbi(?:-(?:micro|mini))?)"
+    product: Netgear $1 web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "Netgear Orbi"
+  - id: converted-http-auth-netgear-1-web-application-2
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)(?:Basic|Digest) realm="NETGEAR ([a-zA-Z0-9\-\+]+)\s*"
+    product: Netgear $1 web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "Netgear Routers"
+  - id: converted-http-auth-netgear-router-web-application
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)(?:Basic|Digest) realm="Netgear"
+    product: Netgear Router web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "Netgear Unspecified Router"
+  - id: converted-http-auth-netgear-1-web-application-3
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)^(?:NETGEAR|NetGear) Router ([a-zA-Z0-9\-\+]+)$
+    product: Netgear $1 web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "Netgear Routers w/o Authentication Type"
+  - id: converted-http-auth-fujitsu-siemens-remoteview
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)^(?:Basic|Digest) realm="[iI]RMC(?:@(IRMC[0-9a-fA-F]{6}))?"
+    product: Fujitsu Siemens RemoteView
+    details:
+      - match: (?m)^(?:Basic|Digest) realm="[iI]RMC(?:@(IRMC[0-9a-fA-F]{6}))?"
+        text: device Fujitsu Siemens Primergy
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "Fujitsu Siemens Primergy with BMC RemoteView on an iRMC card"
+  - id: converted-http-auth-sonicwall-sonicpoint-web-application
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)^(?:Basic|Digest) realm="DELL \| SonicWALL SonicPoint
+    product: SonicWall SonicPoint web application
+    os: SonicWall SonicOS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "SonicWall SonicPoint (non-specific)"
+  - id: converted-http-auth-roku-media-server-web-application
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)(?i)^(?:Basic|Digest).*realm="rokudev"
+    product: Roku Media Server web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "Roku Streaming Device"
+  - id: converted-http-auth-patton-shdsl-router-web-application
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)(?i)^Basic realm="System Setup"
+    product: Patton SHDSL Router web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "Patton DSL Router"
+  - id: converted-http-auth-lorex-nr900-web-application
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)(?i)^Digest realm="Login to ND[0-9]{3,20}", nonce=
+    product: Lorex NR900 web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "Lorex NR900 Series DVR"
+  - id: converted-http-auth-psion-teklogix-commserver-web-applicatio
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)(?i)^Basic realm="the Access Point"
+    product: Psion Teklogix CommServer web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "Psion Teklogix"
+  - id: converted-http-auth-bosch-autodome-web-application
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)(?i)^Digest realm="Use 'live' as User Name
+    product: Bosch AutoDome web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "Bosch AutoDome IP Camera"
+  - id: converted-http-auth-shelly-device-web-application
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)(?i)^Basic realm="Shelly"
+    product: Shelly Device web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "Shelly Smart Device"
+  - id: converted-http-auth-schneider-electric-device-web-applicatio
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)(?i)^Basic realm="Eurotherm"
+    product: Schneider Electric Device web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "Schneider Electric Eurotherm Device"
+  - id: converted-http-auth-web-application-3
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)(?i)^Basic realm="TomatoUSB"
+    product: Web application
+    os: TomatoUSB
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "TomatoUSB Router Firmware"
+  - id: converted-http-auth-web-application-4
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)(?i)^Basic realm="FreshTomato"
+    product: Web application
+    os: FreshTomato
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "FreshTomato Router Firmware"
+  - id: converted-http-auth-alentis-electronics-netping-web-applicat
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)(?i)^Basic realm="NetPing \d+/PWR-220\s*v\d+/(?:ETH|SMS|GSM(?:3G)?)"
+    product: Alentis Electronics NetPing web application
+    os: Alentis Electronics NetPing Firmware
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "Alentis Electronics NetPing PDU"
+  - id: converted-http-auth-amazon-opensearch
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)(?i)^Basic realm="OpenSearch Security"
+    product: Amazon OpenSearch
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "OpenSearch"
+  - id: converted-http-auth-server-technology-1-web-application
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)(?i)^Basic realm="(Sentry Switched (?:CDU|(?:DC )*PDU))"
+    product: Server Technology $1 web application
+    os: Server Technology $1 Firmware
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "Server Technology Sentry Switched Device"
+  - id: converted-http-auth-lidarr
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)(?i)^Basic realm="Lidarr"
+    product: Lidarr
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "Lidarr"
+  - id: converted-http-auth-d-link-1-web-application-2
+    service: http
+    probe: http-get
+    part: header:WWW-Authenticate
+    layer: application
+    match: (?m)^(?:Basic|Digest) realm="(DNR-[^"]+)"
+    product: D-Link $1 web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: http_wwwauth.xml, "D-Link DNR Cloud Network Video Recorder"

@@ -1,0 +1,42 @@
+# Observation by RaadMap's collector. Answers are quoted from the service
+# itself (untrusted). A contributor checks each draft before it moves into
+# db/windows-domain.yaml with source {kind: observed, image: debian:13-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0}.
+image: debian:13-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+version: samba 2:4.22.11+dfsg-0+deb13u2
+date: "2026-12-17"
+collector: tools/observe 0.1.0-dev
+family: windows-domain
+setup:
+  port: 135
+  capabilities:
+    - SYS_ADMIN
+  command:
+    - sh
+    - -c
+    - apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends samba samba-ad-dc samba-ad-provision krb5-user winbind >/dev/null 2>&1; rm -f /etc/samba/smb.conf; samba-tool domain provision --realm=LAB.RAADMAP.TEST --domain=LAB --server-role=dc --dns-backend=SAMBA_INTERNAL --adminpass="$ADMINPASS" >/dev/null 2>&1; exec samba --foreground --no-process-group
+  env_keys:
+    - ADMINPASS
+detail:
+  info: fragments up to 4280 bytes
+answers:
+  - probe: msrpc-epm
+    bytes: 60
+    data: \x05\x00\x0c\x03\x10\x00\x00\x00<\x00\x00\x00\x01\x00\x00\x00\xb8\x10\xb8\x10\xcdV\x00\x00\x04\x00135\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\x04]\x88\x8a\xeb\x1c\xc9\x11\x9f\xe8\x08\x00+\x10H`\x02\x00\x00\x00
+  - probe: smb-negotiate
+    bytes: 24
+    data: \x05\x00\r\x03\x10\x00\x00\x00\x18\x00\x00\x00\x00\x00\x00\x00\x04\x00\x01\x05\x00\x00\x00\x00
+matches:
+  - probe: msrpc-epm
+    fingerprint_id: msrpc-epm-bind-ack
+    product: MSRPC endpoint mapper
+drafts:
+  - id: windows-domain-draft-14
+    service: smb
+    probe: smb-negotiate
+    match: ^\x05\x00\x0d\x03\x10\x00\x00\x00\x18\x00\x00\x00
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: debian:13-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+      detail: draft from tools/observe; review before merging

@@ -1,0 +1,6 @@
+# RaadMap 0.1.0-dev scan started Tue Dec 15 07:20:00 2026 as: raadmap -sA -sY -sO --traceroute --show-all -p T:22,80,443,S:2905,3868 127.0.0.1 127.0.0.2
+Host: 127.0.0.1 ()	Status: Up
+Host: 127.0.0.1 ()	Ports: 22/unfiltered/tcp//ssh?///, 443/filtered/tcp//https?///, 2905/closed/sctp//m3ua?///, 3868/open/sctp//diameter?///	Protocols: 1/open/icmp/, 6/open/tcp/, 17/open/udp/, 47/closed/gre/, 50/open|filtered/esp/	Ignored State: unfiltered (1)	Ignored Protocol State: closed (249)	Ignored Protocol State: open|filtered (2)	Route: TCP ACK to port 22; 1 127.0.0.254 0.21 ms, 2 no answer, 3 127.0.0.1 0.40 ms
+Host: 127.0.0.2 ()	Status: Down
+Host: 127.0.0.2 ()	Ignored State: filtered (3)	Ignored SCTP State: filtered (2)	Ignored Protocol State: open|filtered (256)
+# RaadMap done at Tue Dec 15 07:20:12 2026 -- 2 addresses (1 up) scanned in 12.34 seconds

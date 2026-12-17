@@ -1,0 +1,272 @@
+# How a release of RaadMap is built. docs/PACKAGING.md explains every part
+# and how to try it without publishing anything:
+#
+#   goreleaser release --snapshot --clean --parallelism 1 --skip=sign
+#
+# The version of GoReleaser this file was written for is pinned in
+# docs/PACKAGING.md.
+version: 2
+
+project_name: raadmap
+dist: dist
+
+# The address the download links of the packages are built from. Nothing is
+# uploaded without the maintainer running a release by hand.
+release:
+  github:
+    owner: CortexTrace
+    name: raadmap
+  draft: true
+
+before:
+  hooks:
+    # Gathers the licence papers of everything compiled in and compresses
+    # the manual page, under build/.
+    - sh packaging/prepare.sh
+    # The manual page and the completions are kept as files; refuse to
+    # package copies the option table has moved on from.
+    - go test -count=1 ./internal/manual ./internal/completion
+
+builds:
+  # The program, for every system RaadMap is released for.
+  - id: raadmap
+    main: ./cmd/raadmap
+    binary: raadmap
+    env:
+      - CGO_ENABLED=0
+    flags:
+      - -trimpath
+    ldflags:
+      - -s -w -X github.com/cortextrace/raadmap/internal/probe.Version={{ .Version }}
+    mod_timestamp: "{{ .CommitTimestamp }}"
+    goos: [linux, darwin, windows, freebsd]
+    goarch: [amd64, arm64]
+    ignore:
+      - goos: freebsd
+        goarch: arm64
+  # The same program under its short name, for Windows only. Elsewhere the
+  # short name is a link to the program; Windows has no link an archive can
+  # carry, and a second program file is the one form that behaves the same
+  # in every Windows shell and under Scoop and winget.
+  - id: raad-windows
+    main: ./cmd/raadmap
+    binary: raad
+    env:
+      - CGO_ENABLED=0
+    flags:
+      - -trimpath
+    ldflags:
+      - -s -w -X github.com/cortextrace/raadmap/internal/probe.Version={{ .Version }}
+    mod_timestamp: "{{ .CommitTimestamp }}"
+    goos: [windows]
+    goarch: [amd64, arm64]
+
+archives:
+  - id: default
+    ids: [raadmap, raad-windows]
+    # A Windows archive holds two program files and the others hold one.
+    allow_different_binary_count: true
+    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    formats: [tar.gz]
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+    # Every file is given the time of the commit and no owner's name, so
+    # that the same commit always gives the same archive.
+    builds_info:
+      owner: root
+      group: root
+      mtime: "{{ .CommitDate }}"
+    files:
+      - src: LICENSE
+        info: &plain
+          owner: root
+          group: root
+          mode: 0644
+          mtime: "{{ .CommitDate }}"
+      - src: NOTICE
+        info: *plain
+      - src: README.md
+        info: *plain
+      - src: THIRD_PARTY.md
+        info: *plain
+      - src: packaging/man/raadmap.1
+        dst: man
+        strip_parent: true
+        info: *plain
+      - src: packaging/completions/*
+        dst: completions
+        strip_parent: true
+        info: *plain
+      - src: build/licences/**/*
+        dst: licences
+        info: *plain
+
+checksum:
+  name_template: SHA256SUMS
+  algorithm: sha256
+
+# One signature over the checksum file covers every archive and package.
+# It is an OpenSSH signature, which the ssh-keygen already on macOS, Linux
+# and Windows verifies with nothing more to install. The private key never
+# enters the repository: its path is given in RAADMAP_SIGNING_KEY.
+signs:
+  - id: release-key
+    cmd: ssh-keygen
+    args:
+      - -Y
+      - sign
+      - -f
+      - "{{ .Env.RAADMAP_SIGNING_KEY }}"
+      - -n
+      - raadmap-release
+      - "${artifact}"
+    signature: "${artifact}.sig"
+    artifacts: checksum
+
+nfpms:
+  - id: packages
+    package_name: raadmap
+    ids: [raadmap]
+    formats: [deb, rpm]
+    vendor: CortexTrace
+    maintainer: CortexTrace <info@cortextrace.com>
+    homepage: https://github.com/CortexTrace/raadmap
+    license: Apache-2.0
+    description: |-
+      Network port and service scanner
+      RaadMap finds which TCP and UDP ports a host has open and identifies the
+      service, product and version behind each one, with its own
+      fingerprint database. It also lists the devices on the local network.
+    section: net
+    priority: optional
+    bindir: /usr/bin
+    mtime: "{{ .CommitDate }}"
+    contents:
+      # The short name: a link to the program.
+      - src: raadmap
+        dst: /usr/bin/raad
+        type: symlink
+      # The manual page, under both names.
+      - src: build/man/raadmap.1.gz
+        dst: /usr/share/man/man1/raadmap.1.gz
+        file_info: &packaged
+          mode: 0644
+          mtime: "{{ .CommitDate }}"
+      - src: raadmap.1.gz
+        dst: /usr/share/man/man1/raad.1.gz
+        type: symlink
+      # bash looks a completion up by the name of the command.
+      - src: packaging/completions/raadmap.bash
+        dst: /usr/share/bash-completion/completions/raadmap
+        file_info: *packaged
+      - src: raadmap
+        dst: /usr/share/bash-completion/completions/raad
+        type: symlink
+      # zsh: Debian and Fedora read different system folders.
+      - src: packaging/completions/_raadmap
+        dst: /usr/share/zsh/vendor-completions/_raadmap
+        packager: deb
+        file_info: *packaged
+      - src: packaging/completions/_raadmap
+        dst: /usr/share/zsh/site-functions/_raadmap
+        packager: rpm
+        file_info: *packaged
+      # fish reads one file for each command name.
+      - src: packaging/completions/raadmap.fish
+        dst: /usr/share/fish/vendor_completions.d/raadmap.fish
+        file_info: *packaged
+      - src: packaging/completions/raad.fish
+        dst: /usr/share/fish/vendor_completions.d/raad.fish
+        file_info: *packaged
+      # The papers. The package owns their folder too, so that removing
+      # the package removes the folder and leaves nothing behind.
+      - dst: /usr/share/doc/raadmap
+        type: dir
+        file_info:
+          mode: 0755
+          mtime: "{{ .CommitDate }}"
+      - src: LICENSE
+        dst: /usr/share/doc/raadmap/LICENSE
+        file_info: *packaged
+      - src: NOTICE
+        dst: /usr/share/doc/raadmap/NOTICE
+        file_info: *packaged
+      - src: README.md
+        dst: /usr/share/doc/raadmap/README.md
+        file_info: *packaged
+      - src: THIRD_PARTY.md
+        dst: /usr/share/doc/raadmap/THIRD_PARTY.md
+        file_info: *packaged
+      # A tree keeps the modes and times packaging/prepare.sh gave it: a
+      # mode set here would be given to its folders as well as its files.
+      - src: build/licences/
+        dst: /usr/share/doc/raadmap/licences
+        type: tree
+
+# The Homebrew formula. It is written into dist/ and never pushed from
+# here: the maintainer copies it to the tap (docs/PACKAGING.md).
+brews:
+  - name: raadmap
+    ids: [default]
+    repository:
+      owner: CortexTrace
+      name: homebrew-tap
+    directory: Formula
+    homepage: https://github.com/CortexTrace/raadmap
+    description: Network port and service scanner with its own fingerprint database
+    license: Apache-2.0
+    skip_upload: true
+    install: |
+      bin.install "raadmap"
+      bin.install_symlink bin/"raadmap" => "raad"
+      man1.install "man/raadmap.1"
+      man1.install_symlink man1/"raadmap.1" => "raad.1"
+      bash_completion.install "completions/raadmap.bash" => "raadmap"
+      bash_completion.install_symlink bash_completion/"raadmap" => "raad"
+      zsh_completion.install "completions/_raadmap"
+      fish_completion.install "completions/raadmap.fish", "completions/raad.fish"
+    test: |
+      assert_match "raadmap #{version}", shell_output("#{bin}/raadmap --version")
+      assert_match "raadmap #{version}", shell_output("#{bin}/raad --version")
+
+# The Scoop manifest, written into dist/ and never pushed from here.
+scoops:
+  - name: raadmap
+    ids: [default]
+    repository:
+      owner: CortexTrace
+      name: scoop-bucket
+    homepage: https://github.com/CortexTrace/raadmap
+    description: Network port and service scanner with its own fingerprint database
+    license: Apache-2.0
+    skip_upload: true
+
+# The winget manifests, written into dist/ and never pushed from here.
+winget:
+  - name: RaadMap
+    ids: [default]
+    publisher: CortexTrace
+    package_identifier: CortexTrace.RaadMap
+    short_description: Network port and service scanner with its own fingerprint database
+    description: |-
+      RaadMap finds which TCP and UDP ports a host has open and identifies the
+      service, product and version behind each one, with its own
+      fingerprint database. It also lists the devices on the local network.
+    license: Apache-2.0
+    license_url: https://github.com/CortexTrace/raadmap/blob/main/LICENSE
+    homepage: https://github.com/CortexTrace/raadmap
+    publisher_url: https://github.com/CortexTrace
+    publisher_support_url: https://github.com/CortexTrace/raadmap/issues
+    tags: [network, scanner, security]
+    repository:
+      owner: CortexTrace
+      name: winget-pkgs
+    skip_upload: true
+
+# A build that is not of a tag is a snapshot, and says so in its version.
+snapshot:
+  version_template: "{{ incpatch .Version }}-snapshot"
+
+changelog:
+  disable: true

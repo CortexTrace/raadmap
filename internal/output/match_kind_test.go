@@ -76,7 +76,7 @@ func TestMatchTextNamesEveryKind(t *testing.T) {
 // XML give a product match its own value, with the condition beside it.
 func TestMachineFormatsCarryTheKindOfMatch(t *testing.T) {
 	report := reportOf(portWith(productMatch(), Vulnerability{ID: "CVE-2099-6002", Score: 5.0, Match: MatchVersion}))
-	wantLines(t, string(render(t, FormatJSONLines, report)),
+	wantLines(t, string(renderLines(t, report)),
 		`{"id":"CVE-2099-6001","score":9,"known_exploited":true,"match":"product","confirmed":false,"condition":"`+noReleaseCondition+`"}`,
 		`{"id":"CVE-2099-6002","score":5,"match":"version","confirmed":false}`)
 	wantLines(t, string(render(t, FormatXML, report)),

@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"net/netip"
+	"slices"
 	"strings"
 	"time"
 
@@ -12,6 +13,7 @@ import (
 	"github.com/cortextrace/raadmap/internal/maker"
 	"github.com/cortextrace/raadmap/internal/names"
 	"github.com/cortextrace/raadmap/internal/output"
+	"github.com/cortextrace/raadmap/internal/packet"
 	"github.com/cortextrace/raadmap/internal/scan"
 	"github.com/cortextrace/raadmap/internal/targets"
 )
@@ -67,6 +69,11 @@ func systemNames(plan *cli.Plan) discover.NameLookup {
 // systemNames describes.
 func resolverFor(plan *cli.Plan) *names.Resolver {
 	resolver := &names.Resolver{AnyAddress: plan.Local.TargetsNamed}
+	if plan.DNS != nil {
+		// The names addresses resolve back to are asked of the DNS servers
+		// the operator named, like every other name of the run.
+		resolver.DNS = plan.DNS
+	}
 	if plan.Scan.Reverse == scan.ReverseOff {
 		resolver.Without = []string{output.NameReverseDNS}
 	}
@@ -150,7 +157,16 @@ func prepareLocal(ctx context.Context, plan *cli.Plan, scr *screen, newFinder fi
 		if local.AttachedOnly {
 			return nil, &cli.UsageError{Msg: "this machine is attached to no network, so local network discovery has nowhere to look"}
 		}
-		if named := namedMethods(local); len(named) > 0 {
+		named := namedMethods(local)
+		if plan.Scan.Discover && local.RequireEcho {
+			// No target is on an attached network, so every one is sent an
+			// echo request of RaadMap's own making.
+			named = slices.DeleteFunc(named, func(option string) bool { return option == echoOption })
+			if err := addEchoProbe(plan); err != nil {
+				return nil, err
+			}
+		}
+		if len(named) > 0 {
 			plan.Notef(methodsReachNothingNote, optionsApply(named))
 		}
 		plan.Scan.Local = scan.LocalDiscovery{}
@@ -158,7 +174,7 @@ func prepareLocal(ctx context.Context, plan *cli.Plan, scr *screen, newFinder fi
 	}
 	finder := newFinder(discover.Config{
 		Networks: local.Networks,
-		Loopback: local.AttachedOnly,
+		Loopback: local.Loopback,
 		Named:    local.Interface != "",
 		Vendors:  vendorLookup,
 		Names:    namesFor(plan),
@@ -178,7 +194,7 @@ func prepareLocal(ctx context.Context, plan *cli.Plan, scr *screen, newFinder fi
 // neighbour methods alone.
 func usable(local cli.LocalPlan) bool {
 	for _, n := range local.Networks {
-		if !n.Loopback || local.AttachedOnly {
+		if !n.Loopback || local.Loopback {
 			return true
 		}
 	}
@@ -207,6 +223,11 @@ func settleLocal(ctx context.Context, plan *cli.Plan, finder localFinder) error 
 		if err := requireEcho(plan, finder); err != nil {
 			return err
 		}
+		if elsewhere(plan, finder) {
+			if err := addEchoProbe(plan); err != nil {
+				return err
+			}
+		}
 	}
 	if !local.AttachedOnly {
 		noteUnreached(plan, finder)
@@ -221,6 +242,65 @@ func settleLocal(ctx context.Context, plan *cli.Plan, finder localFinder) error 
 	return nil
 }
 
+// addEchoProbe adds to host discovery the echo request of RaadMap's own
+// making that -PE sends a target not on an attached network, and refuses
+// it beside --unprivileged, which forbids what it needs.
+func addEchoProbe(plan *cli.Plan) error {
+	if plan.Unprivileged {
+		return refusedf(echoOption, "cannot be combined with --unprivileged for a target not on an attached network: "+
+			"the echo request to such a target is a packet of RaadMap's own making, which needs special privileges")
+	}
+	plan.Scan.Probes = append(plan.Scan.Probes, scan.Probe{Kind: scan.ProbeEcho})
+	return nil
+}
+
+// echoOption is the option of the echo request.
+const echoOption = "-PE"
+
+// choosePacketDiscovery gives a run that named no method of host discovery
+// the methods of a run that may send packets of its own making
+// (scan.Config.UsePacketDefault), when this machine gives it that right
+// and a target is on no attached network and is not this machine's own.
+// The right is found by opening the packet transport, which sends nothing,
+// and closing it again. Without the right, or with every target on an
+// attached network or this machine's own, where local network discovery
+// and connections find what answers, the run keeps its connections to the
+// discovery ports.
+func choosePacketDiscovery(plan *cli.Plan, finder localFinder, open transportOpener) {
+	if !plan.DefaultDiscovery || !plan.Scan.Discover || !anyElsewhere(plan, finder) {
+		return
+	}
+	if open == nil {
+		open = packet.Open
+	}
+	transport, err := open(func(packet.Reply) {})
+	if err != nil {
+		return
+	}
+	_ = transport.Close()
+	plan.Scan.UsePacketDefault()
+}
+
+// anyElsewhere reports whether a target of the plan is on no attached
+// network and is not this machine's own address. With no finder, no
+// network but the loopback one is attached, and only a loopback address
+// is this machine's own.
+func anyElsewhere(plan *cli.Plan, finder localFinder) bool {
+	if finder != nil {
+		return elsewhere(plan, finder)
+	}
+	return slices.ContainsFunc(plan.Targets, func(t targets.Target) bool { return !t.Addr.Unmap().IsLoopback() })
+}
+
+// elsewhere reports whether a target of the plan is on no attached network
+// and is not this machine's own address: such a target is sent an echo
+// request of RaadMap's own making when -PE is named.
+func elsewhere(plan *cli.Plan, finder localFinder) bool {
+	return slices.ContainsFunc(plan.Targets, func(t targets.Target) bool {
+		return !finder.Attached(t.Addr) && !finder.Own(t.Addr)
+	})
+}
+
 // namedMethods lists the neighbour methods the operator named as options of
 // their own: -PR for the neighbour table and its datagram, -PE for the echo
 // request. A local network discovery (--local-network) names neither; it
@@ -231,7 +311,7 @@ func namedMethods(local cli.LocalPlan) []string {
 		named = append(named, "-PR")
 	}
 	if local.RequireEcho {
-		named = append(named, "-PE")
+		named = append(named, echoOption)
 	}
 	return named
 }
@@ -257,6 +337,9 @@ func noteUnreached(plan *cli.Plan, finder localFinder) {
 	if len(named) == 0 {
 		return
 	}
+	// -PE reaches a target elsewhere with an echo request of RaadMap's own
+	// making, so only the neighbour table misses it there.
+	reachless := slices.DeleteFunc(slices.Clone(named), func(option string) bool { return option == echoOption })
 	var own, elsewhere []netip.Addr
 	for _, t := range plan.Targets {
 		switch {
@@ -266,9 +349,9 @@ func noteUnreached(plan *cli.Plan, finder localFinder) {
 			elsewhere = append(elsewhere, t.Addr)
 		}
 	}
-	if len(elsewhere) > 0 {
+	if len(elsewhere) > 0 && len(reachless) > 0 {
 		plan.Notef(methodsMissElsewhereNote,
-			optionsApply(named), someAddresses(elsewhere, "is", "are"), oneOrMany(len(elsewhere), "is", "are"))
+			optionsApply(reachless), someAddresses(elsewhere, "is", "are"), oneOrMany(len(elsewhere), "is", "are"))
 	}
 	if len(own) > 0 {
 		plan.Notef(methodsMissOwnNote,
@@ -291,7 +374,7 @@ func oneOrMany(count int, one, many string) string {
 // separately, so each is asked about: a run of IPv6 addresses is not served
 // by a system that allows echo requests for IPv4 alone.
 func requireEcho(plan *cli.Plan, finder localFinder) error {
-	for _, family := range echoFamilies(plan) {
+	for _, family := range echoFamilies(plan, finder) {
 		if err := finder.EchoError(family); err != nil {
 			return refusedf("-PE", "is refused for %s addresses: %v. Leave -PE out and RaadMap sends echo requests wherever a system allows them, and none here", family, err)
 		}
@@ -299,13 +382,17 @@ func requireEcho(plan *cli.Plan, finder localFinder) error {
 	return nil
 }
 
-// echoFamilies lists the address families a run reaches: those of its
-// targets and, when it goes on to look for IPv6 devices on an attached IPv6
-// network, IPv6.
-func echoFamilies(plan *cli.Plan) []discover.Family {
+// echoFamilies lists the address families in which a run sends echo
+// requests through the unprivileged socket: those of its targets on an
+// attached network and, when it goes on to look for IPv6 devices on an
+// attached IPv6 network, IPv6. A target elsewhere is sent an echo request
+// of RaadMap's own making, which this socket has nothing to do with.
+func echoFamilies(plan *cli.Plan, finder localFinder) []discover.Family {
 	reached := make(map[discover.Family]bool)
 	for _, t := range plan.Targets {
-		reached[discover.FamilyOf(t.Addr)] = true
+		if finder.Attached(t.Addr) || finder.Own(t.Addr) {
+			reached[discover.FamilyOf(t.Addr)] = true
+		}
 	}
 	if plan.Local.Enumerate {
 		for _, n := range plan.Local.Networks {

@@ -3,9 +3,12 @@ package scan
 import (
 	"errors"
 	"fmt"
+	"strings"
 	"time"
 
 	"github.com/cortextrace/raadmap/internal/fingerprint"
+	"github.com/cortextrace/raadmap/internal/packet"
+	"github.com/cortextrace/raadmap/internal/probe"
 )
 
 // Defaults for the scanner's knobs.
@@ -78,6 +81,22 @@ type Config struct {
 	IdentifyConcurrency int
 	// ConnectTimeout bounds each connection attempt.
 	ConnectTimeout time.Duration
+	// InitialRTTTimeout and MinRTTTimeout bound the wait for a TCP port,
+	// which adapts to each host (see rtt.go). A host's ports are waited for
+	// InitialRTTTimeout until the host has answered once, and afterwards
+	// for a time worked out from how quickly it answers, never less than
+	// MinRTTTimeout and never more than ConnectTimeout. No port is settled
+	// on a shortened wait: the last try of a port always waits the whole
+	// ConnectTimeout. A zero InitialRTTTimeout means ConnectTimeout and a
+	// zero MinRTTTimeout means DefaultMinRTTTimeout, or ConnectTimeout when
+	// that is shorter. A MinRTTTimeout equal to ConnectTimeout makes the
+	// wait fixed.
+	//
+	// A UDP port is waited for the whole ConnectTimeout unless either of
+	// the two is set: then its wait adapts as well, and each request it is
+	// sent gets one try that waits the whole ConnectTimeout.
+	InitialRTTTimeout time.Duration
+	MinRTTTimeout     time.Duration
 	// ProbeTimeout bounds each probe's conversation.
 	ProbeTimeout time.Duration
 	// GreetingWait is how long to wait for a server that speaks first.
@@ -85,6 +104,42 @@ type Config struct {
 	// PortBudget caps the time spent identifying one port; zero means no
 	// limit. See Identifier.Budget.
 	PortBudget time.Duration
+	// Technique is how the state of a TCP port is learnt: by ordinary
+	// connection, the zero value, or by a probe of RaadMap's own making.
+	// Host discovery by TCP port (-PS) sends a bare SYN whenever the run
+	// opens the packet transport for any reason (PacketNeeds), and
+	// otherwise connects. Identification always connects.
+	Technique Technique
+	// SCTPScan asks for the SCTP INIT scan (-sY), whose ports are given to
+	// RunPorts. It needs the packet transport.
+	SCTPScan bool
+	// ProtocolScan asks for the IP protocol scan (-sO), whose protocol
+	// numbers are given to RunPorts. It needs the packet transport.
+	ProtocolScan bool
+	// Probes are the methods of host discovery by packet (-PA, -PU, -PY,
+	// -PE, -PP, -PM), each sent to every target before its ports are
+	// scanned. A host that answers any of them is up.
+	Probes []Probe
+	// SkipPortDiscovery leaves out the attempts to every discovery port
+	// (-PS) that otherwise open host discovery, for a run that named other
+	// methods and not that one.
+	SkipPortDiscovery bool
+	// packetDefault marks discovery methods RaadMap chose for a run that
+	// named none (UsePacketDefault), so Discovers keeps the small-scan rule
+	// for them.
+	packetDefault bool
+	// Traceroute traces the route to every host that is up, once its ports
+	// are scanned (--traceroute). It needs the packet transport.
+	Traceroute bool
+	// OpenTransport opens the packet transport of a scan that needs one;
+	// nil means packet.Open, the system's. A test supplies one that exists
+	// only in memory.
+	OpenTransport func(deliver func(packet.Reply)) (packet.Transport, error)
+	// PacketTrace, when set, receives one line for each packet a half-open
+	// scan sends or receives, one for each connection attempt and one for
+	// each datagram exchange of a UDP scan, with how it ended. It is called
+	// from several goroutines.
+	PacketTrace func(line string)
 	// Identify turns service identification on.
 	Identify bool
 	// Exhaustive sends every probe to every open port, even after one has
@@ -96,6 +151,9 @@ type Config struct {
 	// file transfer server what it supports on the connection its greeting
 	// arrived on (EHLO, FEAT, CAPA, CAPABILITY). The zero value asks.
 	SkipCapabilityQuestions bool
+	// ProbeFragilePorts sends every probe to the fragile ports as well (see
+	// probe.Fragile). The zero value keeps them to their own protocol.
+	ProbeFragilePorts bool
 	// DB is the fingerprint database; required when Identify is set.
 	DB *fingerprint.DB
 
@@ -104,9 +162,12 @@ type Config struct {
 	// retried.
 	MaxRetries int
 	// RetrySample, when positive, makes each retry round test this many of
-	// a host's unanswered ports first and give up on the rest when none of
-	// them answers. It trades a little certainty for a lot of time on hosts
-	// whose silence is plainly a filter. Zero retries every port.
+	// a host's unanswered ports first, each waiting the whole
+	// ConnectTimeout, and give up on the rest when none of them answers. It
+	// trades a little certainty for a lot of time on hosts whose silence is
+	// plainly a filter. A port of the rest whose every try was shortened is
+	// first given one try that waits the whole ConnectTimeout. Zero retries
+	// every port.
 	RetrySample int
 	// HostTimeout is the longest a host may take, counted from its first
 	// connection attempt; zero means no limit. Ports not reached in time are
@@ -142,6 +203,15 @@ type Config struct {
 	// closed or filtered port as well as each open one.
 	ReportClosed   bool
 	ReportFiltered bool
+	// OpenOnly keeps the scan from listing, unasked, the few silent UDP
+	// ports of a host that reports its closed ones (see settleSilent). The
+	// zero value lists them.
+	OpenOnly bool
+
+	// VersionTrace, when set, receives every request identification sends
+	// to an open port and every answer it reads (see probe.Trace). It is
+	// called from several goroutines.
+	VersionTrace func(probe.Trace)
 
 	// Logf, when set, receives progress messages of level LogLevel and
 	// below; level is one of the Log constants. It is called from several
@@ -159,6 +229,14 @@ func (c Config) Validate() error {
 	if c.MinRate < 0 || c.MinRate > c.Rate {
 		return errors.New("minimum rate must lie between zero and the rate")
 	}
+	if c.Technique < TechniqueConnect || c.Technique > TechniqueMaimon {
+		return errors.New("the scan technique is not one RaadMap has")
+	}
+	for _, p := range c.Probes {
+		if err := p.validate(); err != nil {
+			return err
+		}
+	}
 	if c.Concurrency < 1 {
 		return errors.New("concurrency must be at least 1")
 	}
@@ -167,6 +245,15 @@ func (c Config) Validate() error {
 	}
 	if c.ConnectTimeout <= 0 || c.ProbeTimeout <= 0 {
 		return errors.New("timeouts must be positive")
+	}
+	if c.InitialRTTTimeout < 0 || c.MinRTTTimeout < 0 {
+		return errors.New("the first and the least wait for a port cannot be negative")
+	}
+	if c.InitialRTTTimeout > c.ConnectTimeout || c.MinRTTTimeout > c.ConnectTimeout {
+		return errors.New("the first and the least wait for a port cannot be longer than the connection timeout, which is their ceiling")
+	}
+	if c.InitialRTTTimeout > 0 && c.MinRTTTimeout > c.InitialRTTTimeout {
+		return errors.New("the least wait for a port cannot be longer than the first")
 	}
 	if c.PortBudget < 0 {
 		return errors.New("port budget must be zero (no limit) or positive")
@@ -183,6 +270,9 @@ func (c Config) Validate() error {
 	if err := c.Local.validate(); err != nil {
 		return err
 	}
+	if c.SkipPortDiscovery && len(c.Probes) == 0 && !c.Local.on() {
+		return errors.New("host discovery that sends nothing to a port needs another method: a probe by packet or a finder for attached networks")
+	}
 	for _, p := range c.DiscoveryPorts {
 		if p < minTCPPort || p > maxTCPPort {
 			return fmt.Errorf("discovery port %d is outside %d-%d", p, minTCPPort, maxTCPPort)
@@ -192,6 +282,43 @@ func (c Config) Validate() error {
 		return errors.New("identification needs a fingerprint database")
 	}
 	return nil
+}
+
+// PacketNeeds names, with its option, everything the configuration asks
+// for that builds its own packets, in the order the reference describes
+// them: "a half-open scan (-sS)", "host discovery by ACK (-PA)". An empty
+// list means the run needs no special privileges. A run that asks for any
+// of them opens the packet transport before it sends anything, and stops
+// with a PrivilegeError when it may not.
+func (c Config) PacketNeeds() []string {
+	var needs []string
+	if c.Technique.Packet() {
+		needs = append(needs, c.Technique.title()+" ("+c.Technique.option()+")")
+	}
+	if c.SCTPScan {
+		needs = append(needs, "an SCTP INIT scan (-sY)")
+	}
+	if c.ProtocolScan {
+		needs = append(needs, "an IP protocol scan (-sO)")
+	}
+	for _, p := range c.Probes {
+		if p.Kind != ProbeUDP {
+			needs = append(needs, p.Kind.title()+" ("+p.Kind.option()+")")
+		}
+	}
+	if c.Traceroute {
+		needs = append(needs, "a route trace (--traceroute)")
+	}
+	return needs
+}
+
+// joinNeeds lists what needs the packet transport for a message: "a, b and
+// c".
+func joinNeeds(needs []string) string {
+	if len(needs) == 1 {
+		return needs[0]
+	}
+	return strings.Join(needs[:len(needs)-1], ", ") + " and " + needs[len(needs)-1]
 }
 
 // TCP port bounds, for validating discovery ports.

@@ -66,7 +66,7 @@ func absolutePath(path string) string {
 var examplePages = map[string]int{
 	"README.md":               1,
 	"docs/DISCOVERY.md":       1,
-	"docs/OUTPUT.md":          10,
+	"docs/OUTPUT.md":          15,
 	"docs/VENDORS.md":         2,
 	"docs/VULNERABILITIES.md": 4,
 }
@@ -122,26 +122,39 @@ func pagePath(root, name string) string {
 }
 
 // A run measures time: when it started and finished, how long it took, how
-// quickly the address answered, and how many days a certificate has left.
+// quickly the address answered, the figures of the adaptive wait worked
+// out from those answers, and how many days a certificate has left.
 // Those figures differ on every run, so they are replaced, on the page and
 // in the fresh run alike, before the two are compared. Nothing else is: a
 // page shows the figures of the run it was last written from, and every
 // other character of it must be what a run prints today.
 var measuredTimes = []*regexp.Regexp{
-	// The readable report.
-	regexp.MustCompile(`(?m)^(Started|Finished|Elapsed): .*$`),
+	// The readable report. The zone after a moment is kept, so a page
+	// written in another zone than the laboratory's UTC is out of date.
+	regexp.MustCompile(`(?m)^(Started|Finished): \d{4}-\d\d-\d\d \d\d:\d\d:\d\d`),
+	regexp.MustCompile(`(?m)^Elapsed: .*$`),
 	regexp.MustCompile(`\(\S+ ms median latency\)`),
 	regexp.MustCompile(`\(expires in \d+ days\)`),
-	// The JSON lines.
+	regexp.MustCompile(`\S+ ms for a shortened try`),
+	regexp.MustCompile(`smoothed round trip \S+ ms, variance \S+ ms`),
+	// The JSON lines: the latency of a host, the figures of its adaptive
+	// wait, and on the line that opens a run the moment it started.
 	regexp.MustCompile(`"latency_ms":[0-9.e+-]+`),
+	regexp.MustCompile(`"(smoothed_ms|variance_ms|timeout_ms)":[0-9.e+-]+`),
+	regexp.MustCompile(`"started":"[^"]*"`),
 	// The XML document.
 	regexp.MustCompile(`scan report, started [^>]*-->`),
-	regexp.MustCompile(` (start|startstr|starttime|endtime|srtt|time|timestr|elapsed|latency_ms)="[^"]*"`),
+	regexp.MustCompile(` (start|startstr|starttime|endtime|srtt|rttvar|to|time|timestr|elapsed|latency_ms|smoothed_ms|variance_ms|timeout_ms)="[^"]*"`),
 	// The XML document's closing sentence and the line form's first and
 	// last lines.
 	regexp.MustCompile(`scan started .*? as:`),
 	regexp.MustCompile(`done at [^;]*?(;| --)`),
 	regexp.MustCompile(`scanned in [0-9.]+ seconds`),
+	// The HTML report: its moments, how long the scan took and the
+	// latency in the table of hosts.
+	regexp.MustCompile(`<time datetime="[^"]*">[^<]*</time>`),
+	regexp.MustCompile(`<dt>Elapsed</dt>\n<dd>[^<]*</dd>`),
+	regexp.MustCompile(`<td class="number">[0-9.e+-]+ ms</td>`),
 }
 
 // measuredTime stands where a figure of measuredTimes was.
@@ -184,9 +197,15 @@ type laboratory struct {
 }
 
 // openLaboratory starts the stand-ins and builds the recorded index and the
-// recorded registry. All are gone when the test ends.
+// recorded registry. All are gone when the test ends. Reports print their
+// times in the local zone, so the laboratory runs in UTC: a published
+// example then shows the same zone wherever it was made, and says nothing
+// of where that was.
 func openLaboratory(t *testing.T) *laboratory {
 	t.Helper()
+	local := time.Local
+	time.Local = time.UTC
+	t.Cleanup(func() { time.Local = local })
 	services, err := doclab.Start(t.Context())
 	if err != nil {
 		t.Fatal(err)
@@ -493,7 +512,10 @@ func exampleReport(t *testing.T) string {
 // times a run measures, so that a quotation is found whatever line it wraps
 // on and whichever run the page was written from.
 func flatExample(text string) string {
-	return withoutMeasuredTimes(strings.Join(strings.Fields(text), " "))
+	// The times are replaced before the lines are joined, since some of
+	// their patterns match a whole line, and again after, since a figure
+	// and its words may wrap onto two lines.
+	return withoutMeasuredTimes(strings.Join(strings.Fields(withoutMeasuredTimes(text)), " "))
 }
 
 // TestDocumentedExamplesShowEveryKindOfEntry holds the laboratory to its
@@ -533,7 +555,7 @@ func TestDocumentedExamplesShowEveryKindOfEntry(t *testing.T) {
 		"XML: the scan's counts of records not matched":     strings.Contains(document, `conditional="1" ruled_out_total="3" ruled_out_known_exploited="2"></raad:totals>`),
 		"scan: the stated operating system":                 strings.Contains(report, "\nOperating system: Ubuntu"),
 		"discovery: a device that answered an echo request": strings.Contains(devices, "Found by: echo, neighbour-table (interface en0)"),
-		"discovery: a randomised hardware address":          strings.Contains(devices, "(set locally or randomised, so it names no maker)"),
+		"discovery: a randomised hardware address":          strings.Contains(flat(devices), "(set locally or randomised, so it names no maker)"),
 		"discovery: the names a device gives itself":        strings.Contains(devices, "Device names: lab-printer.local (mdns), LABPRINTER (netbios)"),
 		"discovery: a device's maker and model":             strings.Contains(devices, "Device: maker Example Networks, model Lab Printer 9"),
 		"discovery: a device held from before the scan":     strings.Contains(devices, "Found by: neighbour-cache (interface en0)"),

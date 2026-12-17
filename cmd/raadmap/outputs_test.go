@@ -16,7 +16,7 @@ func formatWritten(format string) bool {
 }
 
 func TestEveryFormatIsWrittenOrRefusedBeforeTheScan(t *testing.T) {
-	flags := map[string]string{output.FormatText: "-oN", output.FormatXML: "-oX", output.FormatGrep: "-oG"}
+	flags := map[string]string{output.FormatText: "-oN", output.FormatXML: "-oX", output.FormatGrep: "-oG", output.FormatHTML: "-oH"}
 	for format, flag := range flags {
 		path := filepath.Join(t.TempDir(), "scan.out")
 		got := scanLoopback("", "-p", sshServer(t), flag, path, "127.0.0.1")
@@ -48,7 +48,7 @@ func TestOutputAllWritesOneFilePerFormat(t *testing.T) {
 	if got.code != exitOK {
 		t.Fatalf("exit %d: %s", got.code, got.stderr)
 	}
-	for _, ext := range []string{".txt", ".xml", ".grep", ".jsonl"} {
+	for _, ext := range []string{".txt", ".xml", ".grep", ".jsonl", ".html"} {
 		if data, err := os.ReadFile(base + ext); err != nil || len(data) == 0 {
 			t.Errorf("%s: %v, %d bytes", base+ext, err, len(data))
 		}

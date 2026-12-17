@@ -1,0 +1,35 @@
+# NTP servers, recognised from the answer to a client request (RFC 5905
+# s7.3). The first octet of a server's answer holds the leap indicator, the
+# version and mode 4 (server). Nothing in the answer names the software:
+# chrony 4.5 and NTPsec 1.2.3 answer alike but for the values of their
+# clocks, so the entry names the protocol and no product.
+# Observed: chrony 4.5 and NTPsec 1.2.3 from the packages of Alpine 3.20
+# (see db/observations/chrony-alpine-3.20-udp.yaml and
+# ntpsec-alpine-3.20-udp.yaml).
+family: ntp
+observed:
+  - image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+    version: chronyd (chrony) version 4.5
+    date: "2026-12-16"
+    notes: the chrony package, serving its own clock (tools/observe/recipes/chrony)
+  - image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+    version: ntpd ntpsec-1.2.3
+    date: "2026-12-16"
+    notes: the ntpsec package, serving its own clock (tools/observe/recipes/ntpsec); observed in its first seconds, before its clock was synchronised
+fingerprints:
+  - id: ntp-server-reply-udp
+    service: ntp
+    probe: udp-ntp-client
+    match: '(?s)^[\x1c\x5c\x9c\xdc\x24\x64\xa4\xe4].{47}'
+    product: NTP server
+    generic: true
+    details:
+      - match: '^[\x24\x64\xa4\xe4]'
+        text: NTP version 4
+        otherwise: NTP version 3
+      - match: '^[\xdc\xe4]'
+        text: clock not synchronised
+    source:
+      kind: rfc
+      rfc: 5905
+      detail: 'Section 7.3 (leap indicator, version and mode in the first octet; mode 4 is a server). Observed as 0x24 from chrony 4.5 and as 0xe4, leap indicator 3 for a clock not yet synchronised, from NTPsec 1.2.3.'

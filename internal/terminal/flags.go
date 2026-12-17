@@ -58,10 +58,21 @@ type switchValue interface {
 //
 // It returns nil when the command should go on, flag.ErrHelp when the list
 // of flags was asked for and has been printed, and ErrUsage when the
-// command line was wrong. A mistake is printed to the output of fs, in one
-// line that begins with the name of fs and repeats the word at fault
-// through output.Echo, followed by the usage of fs.
-func ParseFlags(fs *flag.FlagSet, args []string) error {
+// command line was wrong. A mistake is one line that begins with the name
+// of fs and repeats the word at fault through output.Echo, followed by the
+// usage of fs. The line goes to fail, which a command uses to print it red
+// where its errors are coloured; a nil fail prints it to the output of fs.
+func ParseFlags(fs *flag.FlagSet, args []string, fail func(line string)) error {
+	mistake := func(format string, args ...any) error {
+		line := fs.Name() + ": " + fmt.Sprintf(format, args...)
+		if fail != nil {
+			fail(line)
+		} else {
+			WriteLines(fs.Output(), line)
+		}
+		fs.Usage()
+		return ErrUsage
+	}
 	for len(args) > 0 {
 		word := args[0]
 		if len(word) < 2 || !strings.HasPrefix(word, flagDash) {
@@ -73,7 +84,7 @@ func ParseFlags(fs *flag.FlagSet, args []string) error {
 		}
 		name, value, hasValue := strings.Cut(strings.TrimPrefix(strings.TrimPrefix(word, flagDash), flagDash), valueMark)
 		if name == "" || strings.HasPrefix(name, flagDash) {
-			return mistake(fs, "%s is not a flag: a flag is one or two dashes and a name", output.EchoQuoted(word))
+			return mistake("%s is not a flag: a flag is one or two dashes and a name", output.EchoQuoted(word))
 		}
 		declared := fs.Lookup(name)
 		switch {
@@ -81,16 +92,16 @@ func ParseFlags(fs *flag.FlagSet, args []string) error {
 			fs.Usage()
 			return flag.ErrHelp
 		case declared == nil:
-			return mistake(fs, "unknown flag -%s", output.Echo(name))
+			return mistake("unknown flag -%s", output.Echo(name))
 		case !hasValue && isSwitch(declared):
 			value = switchedOn
 		case !hasValue && len(args) == 0:
-			return mistake(fs, "-%s needs a value", name)
+			return mistake("-%s needs a value", name)
 		case !hasValue:
 			value, args = args[0], args[1:]
 		}
 		if err := fs.Set(name, value); err != nil {
-			return mistake(fs, "%s is not a value for -%s: %v", output.EchoQuoted(value), name, err)
+			return mistake("%s is not a value for -%s: %v", output.EchoQuoted(value), name, err)
 		}
 	}
 	// The flag set takes the remaining words as its arguments. After the
@@ -102,14 +113,4 @@ func ParseFlags(fs *flag.FlagSet, args []string) error {
 func isSwitch(declared *flag.Flag) bool {
 	value, ok := declared.Value.(switchValue)
 	return ok && value.IsBoolFlag()
-}
-
-// mistake prints what is wrong with the command line, then the usage of
-// fs, and returns ErrUsage. The words of a mistake that came from the
-// command line are echoed by the caller, so the line holds text that
-// prints and one kind of escape.
-func mistake(fs *flag.FlagSet, format string, args ...any) error {
-	WriteLinef(fs.Output(), "%s: %s", fs.Name(), fmt.Sprintf(format, args...))
-	fs.Usage()
-	return ErrUsage
 }

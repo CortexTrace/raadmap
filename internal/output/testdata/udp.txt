@@ -1,0 +1,28 @@
+RaadMap 0.1.0-dev scan report
+Started: 2026-12-15 07:20:00 UTC
+Command: raadmap -sU -sT -p T:53,80,U:top100 127.0.0.1 127.0.0.2
+
+Scan report for 127.0.0.1
+Host is up (0.31 ms median latency).
+Not shown: 1 closed tcp port (refused), 96 closed udp ports (port-unreachable)
+
+PORT     STATE          SERVICE  VERSION
+53/tcp   open           dns      CoreDNS 1.12.0
+53/udp   open           dns      CoreDNS 1.12.0
+    Identifiers:        cpe:2.3:a:coredns.io:coredns:1.12.0:*:*:*:*:*:*:*
+69/udp   closed         tftp?
+161/udp  open|filtered  snmp?
+500/udp  filtered       isakmp?
+
+Scan report for 127.0.0.2
+Host did not answer: none of the 102 ports tried drew an answer from it.
+Not shown: 2 filtered tcp ports (no-answer or unreachable), 100 open|filtered
+           udp ports (no-answer)
+
+RaadMap done: 2 addresses scanned (1 up), 2 TCP ports each: 1 open, 1 closed, 2
+              filtered; 100 UDP ports each: 1 open, 97 closed, 1 filtered, 101
+              open|filtered.
+Services: 2 open ports listed; 2 identified, 2 of them with a version; 0 not
+          identified.
+Finished: 2026-12-15 07:20:12 UTC
+Elapsed: 12.34s

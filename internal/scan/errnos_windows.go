@@ -24,11 +24,15 @@ const (
 // say about the port.
 var (
 	// refusedErrnos mean the host answered and turned the connection down.
-	refusedErrnos = []syscall.Errno{wsaECONNREFUSED, wsaECONNRESET}
+	refusedErrnos = []errno{wsaECONNREFUSED, wsaECONNRESET}
 	// unreachableErrnos mean the network, or this machine's own routing or
 	// packet filter, reported that the address or port cannot be reached.
-	unreachableErrnos = []syscall.Errno{wsaEHOSTUNREACH, wsaENETUNREACH, wsaEHOSTDOWN, wsaENETDOWN, wsaEACCES}
+	unreachableErrnos = []errno{wsaEHOSTUNREACH, wsaENETUNREACH, wsaEHOSTDOWN, wsaENETDOWN, wsaEACCES}
+	// udpUnreachableErrnos are further error numbers a datagram socket can
+	// be handed about an unreachable UDP port; Windows has none beyond the
+	// list above.
+	udpUnreachableErrnos = []errno{}
 	// localErrnos mean this machine ran out of something it needs to open a
 	// connection: sockets, local ports or buffer memory.
-	localErrnos = []syscall.Errno{wsaEMFILE, wsaEADDRNOTAVAIL, wsaENOBUFS}
+	localErrnos = []errno{wsaEMFILE, wsaEADDRNOTAVAIL, wsaENOBUFS}
 )

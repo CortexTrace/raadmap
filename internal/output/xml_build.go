@@ -14,16 +14,17 @@ import (
 // the common layout.
 func xmlPortDetailOf(rec Record) xmlPortDetail {
 	detail := xmlPortDetail{
-		Service:         safeText(rec.Service),
-		ServiceGuess:    safeText(rec.ServiceGuess),
-		Info:            safeText(rec.Info),
-		Reason:          safeText(rec.Reason),
-		FingerprintID:   safeText(rec.FingerprintID),
-		StoppedOnBudget: rec.StoppedOnBudget,
-		SSH:             xmlSSHOf(rec.SSH),
-		HTTP:            xmlHTTPOf(rec.HTTP),
-		TLS:             xmlTLSOf(rec.TLS),
-		CPE:             named(rec.CPE),
+		Service:           safeText(rec.Service),
+		ServiceGuess:      safeText(rec.ServiceGuess),
+		Info:              safeText(rec.Info),
+		Reason:            safeText(rec.Reason),
+		FingerprintID:     safeText(rec.FingerprintID),
+		StoppedOnBudget:   rec.StoppedOnBudget,
+		KeptToOwnProtocol: rec.KeptToOwnProtocol,
+		SSH:               xmlSSHOf(rec.SSH),
+		HTTP:              xmlHTTPOf(rec.HTTP),
+		TLS:               xmlTLSOf(rec.TLS),
+		CPE:               named(rec.CPE),
 
 		VulnerabilitiesMatched: rec.VulnerabilitiesMatched,
 		VulnerabilitiesScoped:  rec.VulnerabilitiesScoped,
@@ -114,6 +115,7 @@ func xmlTLSOf(info *tlsinfo.Info) *xmlTLS {
 		KeyExchange: safeText(info.KeyExchange),
 		PostQuantum: postQuantum(info.KeyExchange),
 		ALPN:        safeText(info.ALPN),
+		JARM:        safeText(info.JARM),
 	}
 	if c := info.Certificate; c != nil {
 		tls.Certificate = &xmlCertificate{

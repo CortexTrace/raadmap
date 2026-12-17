@@ -70,7 +70,7 @@ func wholeRun(ctx context.Context, t *testing.T, networks []discover.Network, sc
 	result := scriptedResult{run: &scriptedRun{plan: plan}}
 	var out, errOut bytes.Buffer
 	started := time.Now()
-	result.err = execute(ctx, plan, args, stdio{out: &out, err: &errOut}, makerOf(result.run, script))
+	result.err = execute(ctx, plan, args, stdio{out: &out, err: &errOut}, makerOf(result.run, script), nil, nil)
 	result.took = time.Since(started)
 	result.stdout, result.stderr = out.String(), errOut.String()
 	return result
@@ -349,7 +349,7 @@ func TestTheReportItselfSaysTheTableWasNotReadWhole(t *testing.T) {
 			}
 			continue
 		}
-		if notes := strings.Count(text, c.note); notes != 1 {
+		if notes := strings.Count(flat(text), c.note); notes != 1 {
 			t.Errorf("%s: the readable report holds the closing note %q %d time(s), want once:\n%s", c.what, c.note, notes, text)
 		}
 		if len(caveats) != 1 || caveats[0] != *c.want {

@@ -364,17 +364,25 @@ func TestDiscoveryMethodsAreSaidInWords(t *testing.T) {
 		// Nor does a discovery that has no port to try.
 		{Config{DiscoveryPorts: []int{}, Local: LocalDiscovery{Finder: finder, Datagram: true, SkipConnections: true, ConnectionPasses: true, Passes: 2}},
 			"the neighbour table and a datagram, on attached networks"},
+		// Methods by packet come after the connections; the echo request
+		// of RaadMap's own making goes only where local discovery sends
+		// none, so it is named after it.
+		{Config{SkipPortDiscovery: true, Probes: []Probe{{Kind: ProbeACK}, {Kind: ProbeEcho}}, Local: LocalDiscovery{Finder: finder, Echo: true}},
+			"an ACK to port(s) 80; the neighbour table and an echo request, on attached networks; an echo request, elsewhere"},
+		{Config{Probes: []Probe{{Kind: ProbeUDP, Ports: []int{53, 161}}, {Kind: ProbeEcho}}},
+			"a SYN to port(s) 22, 80, 443, 445; a UDP datagram to port(s) 53, 161; an echo request"},
 	}
-	// connectionFirst is how the methods begin when host discovery opens
-	// with a connection attempt to every discovery port.
-	const connectionFirst = "a connection to port(s) "
+	// connectionFirst and synFirst are how the methods begin when host
+	// discovery opens with an attempt on every discovery port: a
+	// connection, or a SYN in a run that sends packets of its own.
+	const connectionFirst, synFirst = "a connection to port(s) ", "a SYN to port(s) "
 	for _, c := range cases {
 		if got := c.cfg.DiscoveryMethods(); got != c.want {
 			t.Errorf("DiscoveryMethods() = %q, want %q", got, c.want)
 		}
 		// Whoever asks whether discovery connects is told what the
 		// methods say: yes exactly when they open with the connections.
-		if got, want := c.cfg.DiscoveryConnects(), strings.HasPrefix(c.want, connectionFirst); got != want {
+		if got, want := c.cfg.DiscoveryConnects(), strings.HasPrefix(c.want, connectionFirst) || strings.HasPrefix(c.want, synFirst); got != want {
 			t.Errorf("DiscoveryConnects() = %v for a discovery that tries %q, want %v", got, c.want, want)
 		}
 	}

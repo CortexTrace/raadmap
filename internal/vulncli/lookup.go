@@ -8,7 +8,6 @@ import (
 	"github.com/cortextrace/raadmap/internal/components"
 	"github.com/cortextrace/raadmap/internal/cpe"
 	"github.com/cortextrace/raadmap/internal/output"
-	"github.com/cortextrace/raadmap/internal/terminal"
 	"github.com/cortextrace/raadmap/internal/vuln"
 )
 
@@ -114,11 +113,11 @@ func (e env) lookup(args []string) int {
 	edition := fs.String("edition", "", "edition or build of the product, as vulnerability records spell it (for example enterprise); comma-separated for several; includes vulnerabilities published for it only")
 	limit := fs.Int("limit", vuln.DefaultLimit, "most vulnerabilities to list; 0 for all. Every match known to be exploited is listed whatever the limit")
 	asJSON := fs.Bool("json", false, "print the result as JSON")
-	if status, stop := parse(fs, args); stop {
+	if status, stop := e.parse(fs, args); stop {
 		return status
 	}
 	if *limit < 0 {
-		terminal.WriteLines(e.stderr, "raadmap vuln lookup: -limit must be 0 or more")
+		e.errorLine("raadmap vuln lookup: -limit must be 0 or more")
 		return ExitUsage
 	}
 	products, err := table(*dbDir)
@@ -131,7 +130,7 @@ func (e env) lookup(args []string) int {
 	}
 	subject, err := question(products, *cpeName, *system, *edition, fs.Args())
 	if err != nil {
-		terminal.WriteLinef(e.stderr, "raadmap vuln lookup: %v", err)
+		e.errorLine("raadmap vuln lookup: %v", err)
 		return ExitUsage
 	}
 	indexDir, err := e.indexDir(*dir)

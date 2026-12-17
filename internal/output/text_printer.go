@@ -6,6 +6,8 @@ import (
 	"slices"
 	"strings"
 	"unicode/utf8"
+
+	"github.com/cortextrace/raadmap/internal/colour"
 )
 
 // Layout of the lines printed under a port in the text report.
@@ -41,23 +43,92 @@ var ownIndents = []int{0, portIndent, sectionIndent, answerIndent, quoteIndent}
 // written, so whatever a field holds, no control character reaches the
 // reader's terminal and no field can begin a line of its own. The first
 // write error is kept and later calls do nothing.
+//
+// Colour is added here and nowhere else in the report, and last of all:
+// every piece of a line is checked by Printable, which writes out any
+// escape character it holds, and only then painted (see parts). So the
+// escape sequences of a report are the palette's own, whatever a service
+// sent, and the report with them taken out is the report without colour,
+// character for character.
 type printer struct {
 	w     *bufio.Writer
 	width int
+	// paint colours the pieces of a line; the zero palette leaves them
+	// as they are.
+	paint colour.Palette
 	err   error
 }
 
-// newPrinter returns a printer that wraps long values at width columns.
-func newPrinter(w io.Writer, width int) *printer {
-	return &printer{w: bufio.NewWriter(w), width: width}
+// newPrinter returns a printer that wraps long values at width columns and
+// paints with the palette given.
+func newPrinter(w io.Writer, width int, paint colour.Palette) *printer {
+	return &printer{w: bufio.NewWriter(w), width: width, paint: paint}
+}
+
+// part is a piece of a line and the style it is painted in.
+type part struct {
+	style colour.Style
+	text  string
+}
+
+// plain returns a piece of a line in the terminal's own colour.
+func plain(text string) part {
+	return part{text: text}
+}
+
+// styled returns a piece of a line in a style.
+func styled(style colour.Style, text string) part {
+	return part{style: style, text: text}
 }
 
 // line writes one line at the given indent.
 func (p *printer) line(indent int, text string) {
+	p.parts(indent, plain(text))
+}
+
+// styledLine writes one line at the given indent, all of it in one style.
+func (p *printer) styledLine(indent int, style colour.Style, text string) {
+	p.parts(indent, styled(style, text))
+}
+
+// parts writes one line at the given indent from its pieces, each painted
+// in its style. It is the printer's one way to its writer. Each piece is
+// checked by Printable first and painted after, so the line holds the same
+// characters as its pieces joined and written by line, with the palette's
+// sequences around those that have a style.
+func (p *printer) parts(indent int, pieces ...part) {
 	if p.err != nil {
 		return
 	}
-	_, p.err = p.w.WriteString(strings.Repeat(" ", indent) + Printable(text) + "\n")
+	var b strings.Builder
+	b.WriteString(strings.Repeat(" ", indent))
+	for _, piece := range pieces {
+		b.WriteString(p.paint.Paint(piece.style, Printable(piece.text)))
+	}
+	b.WriteString("\n")
+	_, p.err = p.w.WriteString(b.String())
+}
+
+// leading writes a line that is known as plain text, painting the pieces
+// it begins with. pieces are the start of the line as it was built, before
+// it was wrapped or cut; whatever of them the line still begins with is
+// painted, and the rest of the line is written plain. A line that does not
+// begin with them, because wrapping moved its words, is written plain.
+func (p *printer) leading(indent int, line string, pieces ...part) {
+	rest := Printable(line)
+	var painted []part
+	for _, piece := range pieces {
+		text := Printable(piece.text)
+		if !strings.HasPrefix(rest, text) {
+			// The line ends inside this piece, or goes another way.
+			if strings.HasPrefix(text, rest) {
+				painted, rest = append(painted, styled(piece.style, rest)), ""
+			}
+			break
+		}
+		painted, rest = append(painted, styled(piece.style, text)), rest[len(text):]
+	}
+	p.parts(indent, append(painted, plain(rest))...)
 }
 
 // blank writes an empty line.
@@ -73,15 +144,16 @@ func (p *printer) field(indent int, label, value string) {
 
 // rows writes a label followed by several values, one to a line, each value
 // wrapped under itself: the form of a list whose items are long, such as
-// response headers.
+// response headers. The label is painted as one; the values are plain.
 func (p *printer) rows(indent int, label string, values []string) {
 	labelWidth := max(valueColumn-indent, 0)
 	room := max(p.width-indent-labelWidth, minValueWidth)
-	head := padRight(label+":", labelWidth)
+	name := label + ":"
+	head := padRight(name, labelWidth)
 	for _, value := range values {
 		for _, row := range wrapWords(Printable(value), room) {
-			p.line(indent, strings.TrimRight(head+row, " "))
-			head = strings.Repeat(" ", labelWidth)
+			p.leading(indent, strings.TrimRight(head+row, " "), styled(colour.Label, name))
+			head, name = strings.Repeat(" ", labelWidth), ""
 		}
 	}
 }
@@ -106,14 +178,41 @@ func (p *printer) list(indent int, label string, items []string, omitted int) {
 // can never pass for a heading, a port or a field. lead is the report's own
 // words and ends with the space that separates it from text.
 func (p *printer) hanging(indent int, lead, text string) {
+	p.hangingIn(indent, colour.Plain, lead, text)
+}
+
+// labelled is hanging for a lead that names what follows it, such as
+// "Command: ": the lead is painted as a label.
+func (p *printer) labelled(indent int, lead, text string) {
+	p.hangingIn(indent, colour.Label, lead, text)
+}
+
+// hangingIn is hanging with the lead painted in a style. The text after
+// the lead is always plain.
+func (p *printer) hangingIn(indent int, style colour.Style, lead, text string) {
 	hang := indent + utf8.RuneCountInString(lead)
 	for slices.Contains(ownIndents, hang) {
 		hang++
 	}
 	rows := wrapWords(Printable(text), max(p.width-hang, minValueWidth))
-	p.line(indent, strings.TrimRight(lead+rows[0], " "))
+	p.leading(indent, strings.TrimRight(lead+rows[0], " "), styled(style, strings.TrimRight(lead, " ")))
 	for _, row := range rows[1:] {
 		p.line(hang, row)
+	}
+}
+
+// summary writes a line of the closing summary, lead and text, all in one
+// style. A summary that runs past the width wraps with a hanging indent
+// under the first word after its lead, as a note does, so that a total
+// carried onto the next line is not mistaken for a line of its own. The
+// summary is RaadMap's own words and counts, never a service's text, so
+// the indent stays under that word even where it is one of ownIndents.
+func (p *printer) summary(style colour.Style, lead, text string) {
+	hang := utf8.RuneCountInString(lead)
+	rows := wrapWords(Printable(text), max(p.width-hang, minValueWidth))
+	p.styledLine(0, style, lead+rows[0])
+	for _, row := range rows[1:] {
+		p.styledLine(hang, style, row)
 	}
 }
 
@@ -121,7 +220,25 @@ func (p *printer) hanging(indent int, lead, text string) {
 // indent, every line starting at that indent. Text a service supplied goes
 // through hanging instead.
 func (p *printer) paragraph(indent int, text string) {
+	p.paragraphIn(indent, colour.Plain, text)
+}
+
+// paragraphIn is paragraph with every line in one style.
+func (p *printer) paragraphIn(indent int, style colour.Style, text string) {
 	for _, row := range wrapWords(Printable(text), max(p.width-indent, minValueWidth)) {
+		p.styledLine(indent, style, row)
+	}
+}
+
+// opened is paragraph for prose that opens with a word of its own, such as
+// "Note:" or "Condition:". opening is that word, which text begins with;
+// it is painted in the style and the rest is plain.
+func (p *printer) opened(indent int, style colour.Style, opening, text string) {
+	for i, row := range wrapWords(Printable(text), max(p.width-indent, minValueWidth)) {
+		if i == 0 {
+			p.leading(indent, row, styled(style, opening))
+			continue
+		}
 		p.line(indent, row)
 	}
 }
@@ -131,23 +248,68 @@ func (p *printer) paragraph(indent int, text string) {
 // fit are written as they stand, so the columns of a long row still line up
 // with its neighbours, and the columns left over follow on further lines
 // indented under the first, still set apart by the gap between columns.
-func (p *printer) row(indent int, text string) {
-	text = Printable(text)
+//
+// The row is given in pieces, each with its style. The first line written
+// is painted as far as it still begins with them (see leading); the lines
+// that follow it are plain.
+func (p *printer) row(indent int, pieces ...part) {
+	text := Printable(joinParts(pieces))
 	room := p.width - indent
 	if utf8.RuneCountInString(text) <= room {
-		p.line(indent, text)
+		p.leading(indent, text, pieces...)
 		return
 	}
 	head, rest := splitAtColumn(text, room)
 	if head != "" {
-		p.line(indent, head)
+		p.leading(indent, head, pieces...)
 	}
-	for i, part := range wrapColumns(rest, max(room-portIndent, minValueWidth)) {
+	for i, column := range wrapColumns(rest, max(room-portIndent, minValueWidth)) {
 		if i == 0 && head == "" {
-			p.line(indent, part)
+			p.leading(indent, column, pieces...)
 			continue
 		}
-		p.line(indent+portIndent, part)
+		p.line(indent+portIndent, column)
+	}
+}
+
+// joinParts returns the text of the pieces of a line, as it is printed
+// with colour off.
+func joinParts(pieces []part) string {
+	var b strings.Builder
+	for _, piece := range pieces {
+		b.WriteString(piece.text)
+	}
+	return b.String()
+}
+
+// tableRow writes one row of a table whose last column holds a value that
+// may be long, such as the version of a service. A row that fits the
+// report's width is written as it stands. Otherwise the last cell is
+// wrapped, and its further lines start under its own column, so the columns
+// before it still line up with the rows above and below.
+//
+// The last cell is text a service supplied. Like the further lines of
+// hanging, the lines it continues on never start at an indent where the
+// report starts lines of its own, so no part of it can pass for a heading,
+// a port or a field.
+//
+// styles gives the style of each cell; the gaps between cells are plain.
+func (p *printer) tableRow(cells []string, styles []colour.Style, widths []int) {
+	pieces := alignParts(cells, styles, widths)
+	whole := Printable(alignRow(cells, widths))
+	last := Printable(cells[len(cells)-1])
+	hang := lastColumnStart(widths)
+	if utf8.RuneCountInString(whole) <= p.width || last == "" {
+		p.leading(0, whole, pieces...)
+		return
+	}
+	for slices.Contains(ownIndents, hang) {
+		hang++
+	}
+	rows := wrapWords(last, max(p.width-hang, minValueWidth))
+	p.leading(0, strings.TrimSuffix(whole, last)+rows[0], pieces...)
+	for _, row := range rows[1:] {
+		p.styledLine(hang, styles[len(styles)-1], row)
 	}
 }
 

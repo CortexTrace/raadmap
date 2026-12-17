@@ -30,7 +30,7 @@ const fixtureElapsed = 12*time.Second + 340*time.Millisecond
 func fullReport() Report {
 	records := []Record{
 		// Out of port order on purpose: the reports sort them.
-		fixtureGrafana(), fixtureSSH(), fixtureRedirect(), fixtureGenericHTTP(), fixtureSilent(),
+		fixtureGrafana(), fixtureSSH(), fixtureRedirect(), fixtureGenericHTTP(), fixtureSilent(), fixtureFragile(),
 		fixtureExpiredTLS(), fixtureClosed(), fixtureNoAnswer(), fixtureUnreachable(),
 		{Host: "ip6-localhost", IP: "::1", Port: 6379, Protocol: ProtocolTCP, State: StateOpen, Service: "redis",
 			Product: "Redis", Version: "7.4.11", OS: "Linux", FingerprintID: "redis-info", Reason: ReasonConnected,
@@ -43,10 +43,15 @@ func fullReport() Report {
 		Started:      fixtureStarted,
 		Finished:     fixtureFinished,
 		Records:      records,
+		Scan:         ScanConnect,
 		ScannedPorts: fixturePorts(),
+		Plan:         "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+		Stylesheet:   "raadmap.xsl",
 		Notes: []string{
 			"vulnerabilities were matched on this machine against the local index built 2026-12-14; nothing about a target was sent anywhere.",
+			fixtureNotice,
 		},
+		SourceNotices: []string{fixtureNotice},
 		// Every kind of caveat: rows of the neighbour table were passed
 		// over, a sweep could not read it, and the search for IPv6 devices
 		// could not either.
@@ -54,18 +59,31 @@ func fullReport() Report {
 			NeighbourTablePartial(2), NeighbourTableUnread(fixtureTableFailure), IPv6SearchTableUnread(fixtureTableFailure),
 		},
 		Stats: Stats{
-			Hosts: 3, Ports: 1000, Open: 7, Closed: 1991, Filtered: 1002, Elapsed: fixtureElapsed,
+			Hosts: 3, Ports: 1000, Open: 8, Closed: 1990, Filtered: 1002, Elapsed: fixtureElapsed,
 			HostDetails: []Host{
 				{IP: "127.0.0.1", Name: "localhost", ReverseNames: []string{"localhost", "loopback.test"}, Up: true,
-					LatencyMS: 0.42, Open: 6, Closed: 992, Filtered: 2, OS: []string{"Debian", "Linux"},
+					LatencyMS: 0.42, Open: 7, Closed: 991, Filtered: 2, OS: []string{"Debian", "Linux"},
 					OSCPE: []string{"cpe:2.3:o:debian:debian_linux:12:*:*:*:*:*:*:*", "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*"}},
 				{IP: "::1", Name: "ip6-localhost", Up: true, LatencyMS: 120.5, Open: 1, Closed: 999, OS: []string{"Linux"},
-					Neighbour: fixtureNeighbour()},
-				{IP: "127.0.0.2", Filtered: 1000},
+					Neighbour: fixtureNeighbour(),
+					// The wait for a port adapted to this address.
+					Wait: &AnswerWait{SmoothedMS: 118.25, VarianceMS: 9.5, TimeoutMS: 156.25, Samples: 1000},
+					// The address showed the signs of a honeypot.
+					Honeypot: &Honeypot{Confidence: ConfidenceHigh, Score: 0.86, Programs: []string{"Cowrie"}, Reasons: []string{
+						"port 2222 answers as Cowrie does by default",
+						"the SSH server on port 2222 offers 2 algorithm(s) the release it names could not offer",
+					}}},
+				// The scan was stopped before it was done with this address.
+				{IP: "127.0.0.2", Filtered: 1000, Unfinished: true},
 			},
 		},
 	}
 }
+
+// fixtureNotice stands for the notice a source of vulnerability data asks a
+// report that shows its data to carry. It is a closing note like any other,
+// and the HTML report sets it apart.
+const fixtureNotice = "The invented records of this example come from no public source and are endorsed by none."
 
 // fixtureTableFailure is the reason the full report gives for a neighbour
 // table that could not be read, in the form an operating system words one.
@@ -165,6 +183,7 @@ func fixtureGrafana() Record {
 		Via: &Via{Product: "nginx", Version: "1.27.5", FingerprintID: "nginx-server-header"},
 		TLS: &tlsinfo.Info{
 			Version: "TLS 1.3", CipherSuite: "TLS_AES_128_GCM_SHA256", KeyExchange: "X25519MLKEM768", ALPN: "h2",
+			JARM: "3fd3fd00000000000043d43d00043d32c43d8acf7f98719049050401317871",
 			Certificate: &tlsinfo.Certificate{
 				Subject: "CN=localhost", Issuer: "CN=Lab Test CA,O=Lab", DNSNames: []string{"localhost", "*.localhost"},
 				KeyType: "ECDSA", KeyBits: 256,
@@ -234,6 +253,16 @@ func fixtureSilent() Record {
 		Host: "localhost", IP: "127.0.0.1", Port: 5000, Protocol: ProtocolTCP, State: StateOpen, Service: ServiceUnknown,
 		ServiceGuess: "upnp", StoppedOnBudget: true, Reason: ReasonConnected,
 		Answers: []Evidence{*NewEvidence("greeting", false, append([]byte{0x00, 0x1b, '[', '2', 'J', 0xff}, "hello"...))},
+	}
+}
+
+// fixtureFragile is an open Modbus port that said nothing to its own
+// protocol's request and, being a port industrial controllers use, was sent
+// no probe written for another protocol.
+func fixtureFragile() Record {
+	return Record{
+		Host: "localhost", IP: "127.0.0.1", Port: 502, Protocol: ProtocolTCP, State: StateOpen, Service: ServiceUnknown,
+		ServiceGuess: "mbap", KeptToOwnProtocol: true, Reason: ReasonConnected,
 	}
 }
 

@@ -1,0 +1,1009 @@
+.\" Generated from RaadMap's option table by "raadmap man". Do not edit by hand.
+.TH "RAADMAP" "1" "" "RaadMap" "User Commands"
+.SH "NAME"
+raadmap, raad \- find open TCP ports and identify the service behind each one
+.SH "SYNOPSIS"
+.B "raadmap"
+[options] target [target ...]
+.br
+.B "raadmap"
+\-\-local\-network [options] [target ...]
+.br
+.B "raadmap"
+vuln <update|status|lookup> [flags]
+.br
+.B "raadmap"
+vendor <update|status|lookup> [flags]
+.SH "DESCRIPTION"
+Scan only systems you own or are authorised in writing to test.
+.PP
+RaadMap connects to the ports of the hosts it is given, reports which are
+open, and names the service, the product and the version behind each open
+port from what the service itself answers. Every request it sends is one an
+ordinary client sends.
+.PP
+With \-\-local\-network it lists every device on the networks this machine is
+attached to, with its hardware address, its maker and the names it gives
+itself, and scans no port.
+.PP
+After a scan each product is given its identifiers and, when a local index
+has been built with "raadmap vuln update", its version is compared with the
+published vulnerabilities in that index. The comparison is made on this
+machine and sends nothing.
+.PP
+A target is a host name, an address, a range (127.0.0.1\-4) or a CIDR block
+(127.0.0.0/30). A long option may be written with one dash or two and takes
+its value after a space or an equals sign. A time is written like 500ms, 2s
+or 5m, and a bare number is seconds.
+.PP
+The readable report is written to standard output, every other format to the
+file named with its output option, and notes, progress and closing remarks
+to standard error.
+.PP
+The program is installed under two names, raadmap and the shorter raad. They
+are one program and take the same command line.
+.SH "OPTIONS"
+.SS "Targets"
+.TP
+.B "\-\-targets LIST"
+Targets, separated by commas: host names, addresses, ranges (127.0.0.1\-4,
+127.0.0.1\-127.0.0.4) and CIDR blocks, IPv4 or IPv6. Targets may also be
+given as plain arguments.
+.br
+Example: raadmap \-\-targets 127.0.0.1,::1
+.TP
+.B "\-iL FILE, \-\-targets\-file FILE"
+Read more targets from FILE, separated by spaces, commas or new lines; "#"
+starts a comment. "\-" reads standard input.
+.br
+Example: raadmap \-iL hosts.txt
+.TP
+.B "\-\-exclude LIST"
+Never connect to these addresses, written like targets. A name that cannot
+be resolved stops the scan rather than being skipped.
+.br
+Example: raadmap \-\-exclude 127.0.0.2 127.0.0.0/30
+.TP
+.B "\-\-exclude\-file FILE, \-\-excludefile FILE"
+Read addresses never to connect to from FILE, in the format of
+\-targets\-file.
+.br
+Example: raadmap \-\-exclude\-file skip.txt 127.0.0.0/30
+.TP
+.B "\-\-max\-targets N"
+Refuse to start when the targets expand to more than N addresses, so a slip
+such as /8 for /28 stops with a message.
+.br
+Default: 65536.
+.br
+Example: raadmap \-\-max\-targets 8 127.0.0.0/29
+.TP
+.B "\-6, \-\-ipv6"
+Use only IPv6: names resolve to their IPv6 addresses and an IPv4 target is
+refused. Without \-4 or \-6 both families are used, and an IPv6 address needs
+no option.
+.br
+Example: raadmap \-6 localhost
+.TP
+.B "\-4, \-\-ipv4"
+Use only IPv4: names resolve to their IPv4 addresses and an IPv6 target is
+refused.
+.br
+Example: raadmap \-4 localhost
+.TP
+.B "\-sL, \-\-list\-targets"
+List the addresses the targets expand to and stop. Nothing is sent to any of
+them.
+.br
+Example: raadmap \-sL 127.0.0.0/30
+.SS "Ports"
+.TP
+.B "\-p PORTS, \-\-ports PORTS"
+Ports to scan: numbers, ranges and named sets separated by commas
+(22,80,8000\-8100). "\-" or "all" is every port; "\-1024" and "60000\-" are
+open\-ended ranges; top100, top1000 and topN are the N most common. "T:"
+before an item makes it and the items after it TCP ports and "U:" makes them
+UDP ports (U:53,161,T:22); an item before any such mark is for every kind of
+scan asked for.
+.br
+Default: top1000 for TCP, top100 for UDP.
+.br
+Example: raadmap \-p 22,80,8000\-8100 127.0.0.1
+.TP
+.B "\-\-top\-ports N"
+Scan the N most common ports, by RaadMap's own ranking, of each transport
+scanned.
+.br
+Example: raadmap \-\-top\-ports 50 127.0.0.1
+.TP
+.B "\-F, \-\-fast"
+Scan the fast set: the 100 most common ports of each transport scanned.
+.br
+Example: raadmap \-F 127.0.0.1
+.TP
+.B "\-\-exclude\-ports PORTS"
+Never send to these ports, written like \-ports. Host discovery leaves them
+alone too.
+.br
+Example: raadmap \-p 1\-1024 \-\-exclude\-ports 25,110 127.0.0.1
+.TP
+.B "\-r, \-\-in\-order"
+Take ports in ascending order. RaadMap always does; the option is accepted
+so existing command lines keep working.
+.br
+Default: always on.
+.br
+Example: raadmap \-r 127.0.0.1
+.SS "Host discovery"
+.TP
+.B "\-Pn, \-P0, \-PN, \-\-skip\-discovery"
+Scan every target without first checking that it answers. Slower on empty
+address space, but finds hosts that answer on none of the discovery ports.
+Every target is reported up, as this option says; one that answered nothing
+is up because \-Pn said so, and the report says that.
+.br
+Example: raadmap \-Pn 127.0.0.1
+.TP
+.B "\-sn, \-sP, \-\-discovery\-only"
+Find which hosts are up and stop: no port is scanned.
+.br
+Example: raadmap \-sn 127.0.0.0/30
+.TP
+.B "\-\-discovery\-ports PORTS"
+Ports host discovery connects to. A host that accepts or refuses a
+connection on any of them is up. Named, they keep discovery to these ports
+even in a run that may send packets of its own making, which otherwise asks
+a target on no attached network by echo, timestamp, a SYN to 443 and an ACK
+to 80.
+.br
+Default: 22,80,443,445.
+.br
+Example: raadmap \-\-discovery\-ports 22,3389 127.0.0.0/30
+.TP
+.B "\-PS[PORTS]"
+The same as \-discovery\-ports, with the list joined on (\-PS22,443); alone it
+keeps the default ports. RaadMap completes each connection and closes it,
+unless the run sends packets of its own making for another option: it then
+sends a bare SYN and answers a SYN\-ACK with a reset.
+.br
+Example: raadmap \-PS22,3389 127.0.0.0/30
+.TP
+.B "\-PA[PORTS]"
+Find hosts by sending each port a TCP ACK (\-PA80,443); alone it uses port
+80. Every TCP port, open or closed, answers an ACK that belongs to no
+connection with a reset, so this finds a host whose filter drops connection
+attempts and lets such segments through. It needs the right to send packets
+of RaadMap's own making.
+.br
+Example: raadmap \-sn \-PA80,443 127.0.0.1
+.TP
+.B "\-PU[PORTS]"
+Find hosts by sending each UDP port a datagram (\-PU53,161): the request
+written for the port, or an empty one; alone it uses port 33434, which IANA
+registers for tracing routes and almost nothing listens on. An answer, or a
+report from the host that nothing listens on the port, shows the host. It
+goes through an ordinary socket and needs no special privileges. A UDP scan
+with no method of discovery named adds it by itself.
+.br
+Example: raadmap \-sn \-PU53,161 127.0.0.1
+.TP
+.B "\-PY[PORTS]"
+Find hosts by sending each port an SCTP INIT (\-PY3868); alone it uses port
+80. An INIT\-ACK or an ABORT shows the host. It needs the right to send
+packets of RaadMap's own making.
+.br
+Example: raadmap \-sn \-PY 127.0.0.1
+.TP
+.B "\-PP, \-\-discovery\-timestamp"
+Find hosts by an ICMP timestamp request, which some hosts that filter echo
+requests still answer. IPv4 only: IPv6 has no such request. It needs the
+right to send packets of RaadMap's own making.
+.br
+Example: raadmap \-sn \-PP 127.0.0.1
+.TP
+.B "\-PM, \-\-discovery\-mask"
+Find hosts by an ICMP address mask request (RFC 950). Few hosts answer one
+today; it finds the old and the oddly set up. IPv4 only. It needs the right
+to send packets of RaadMap's own making.
+.br
+Example: raadmap \-sn \-PM 127.0.0.1
+.TP
+.B "\-\-local\-network"
+Find the devices on the networks this machine is directly attached to and
+stop: no port is scanned. With no target it covers every attached network in
+a private or link\-local range and asks the IPv6 all\-nodes group of each;
+targets narrow it to the addresses named. Each pass sends an address one
+datagram or one connection attempt, and the hardware address the operating
+system then resolves shows a device even when it filters every port. It
+needs no special privileges.
+.br
+Example: raadmap \-\-local\-network 127.0.0.0/30
+.TP
+.B "\-PR, \-\-discovery\-neighbours"
+Find hosts on attached networks through the neighbour table: each address is
+sent one empty datagram, and the hardware address the operating system then
+resolves shows the device. Named without \-PS, it takes the place of the
+connection attempts of host discovery. Without this option the table is
+still read, after the connection attempts.
+.br
+Example: raadmap \-sn \-PR 127.0.0.1
+.TP
+.B "\-PE, \-\-discovery\-echo"
+Find hosts by an ICMP echo request. To a host on an attached network it is
+sent through the socket an unprivileged program may open, and refused, with
+the reason, where the system does not allow that; to any other target it is
+a packet of RaadMap's own making, which needs the right to send those. Named
+without \-PS, it takes the place of the connection attempts of host
+discovery. Without this option an echo request is still sent to hosts on
+attached networks where the system allows it, after the connection attempts.
+.br
+Example: raadmap \-sn \-PE 127.0.0.1
+.TP
+.B "\-e NAME, \-\-interface NAME"
+Keep local network discovery to the network of the interface NAME, as the
+system names it: en0 or eth0, say, and lo0 or lo for the loopback interface.
+It chooses where discovery looks, not how a connection travels: the
+operating system routes each one.
+.br
+Default: every attached network.
+.br
+Example: raadmap \-\-local\-network \-e lo0 127.0.0.1
+.TP
+.B "\-\-discovery\-passes N"
+How many times local network discovery goes over the addresses that have not
+answered. Each pass sends an address one datagram or one connection attempt.
+.br
+Default: 1; 2 with \-PR, \-PE or \-local\-network.
+.br
+Example: raadmap \-\-local\-network \-\-discovery\-passes 3 127.0.0.0/30
+.TP
+.B "\-n, \-\-no\-reverse"
+Never look up the names addresses resolve back to.
+.br
+Example: raadmap \-n 127.0.0.1
+.TP
+.B "\-R, \-\-reverse\-always"
+Look up the name of every target address, not only of hosts that are up.
+.br
+Example: raadmap \-R 127.0.0.0/30
+.TP
+.B "\-\-system\-dns"
+Resolve names with the operating system's resolver. This is the default; the
+option states it, and cannot be combined with \-dns\-servers.
+.br
+Default: on.
+.br
+Example: raadmap \-\-system\-dns localhost
+.TP
+.B "\-\-dns\-servers LIST"
+Resolve names through these DNS servers instead of the operating system's
+resolver: the host names given as targets and exclusions, and the names
+addresses resolve back to. LIST is one or more IP addresses separated by
+commas; each server is asked on port 53, and the next one only when the one
+before gave no usable answer. A name is asked exactly as it is written: no
+search list is tried and no hosts file is read, because both belong to the
+operating system's resolver.
+.br
+Example: raadmap \-\-dns\-servers 127.0.0.1 localhost
+.TP
+.B "\-\-reverse\-timeout TIME"
+Longest wait for one reverse name lookup.
+.br
+Default: 2s.
+.br
+Example: raadmap \-\-reverse\-timeout 500ms 127.0.0.1
+.SS "Scanning and service identification"
+.TP
+.B "\-sT, \-\-connect"
+Scan TCP ports by opening an ordinary connection to each, which needs no
+special privileges. It is what RaadMap does when no kind of scan is named;
+give it beside \-sU to scan TCP and UDP ports in one run.
+.br
+Default: on, unless another TCP scan is named, or \-sU, \-sY or \-sO without
+one.
+.br
+Example: raadmap \-sT 127.0.0.1
+.TP
+.B "\-sS, \-\-syn"
+Scan TCP ports half\-open: send each port the first segment of a connection
+(a SYN) and read the answer, without completing the connection. A SYN\-ACK
+means open, and RaadMap answers it with a reset so the port keeps nothing
+waiting; a reset means closed; no answer after the retries, or an ICMP
+unreachable report, means filtered. Host discovery by port sends a SYN too.
+It needs the right to send and read packets of RaadMap's own making: root,
+or on Linux the capability to open raw sockets. Without it RaadMap stops
+before sending anything and says what is needed; it never falls back to
+another kind of scan. Services are identified afterwards by ordinary
+connection, as always. Give it beside \-sU to scan TCP ports half\-open and
+UDP ports in one run. It is not offered on Windows.
+.br
+Example: raadmap \-sS \-p 22,80,443 127.0.0.1
+.TP
+.B "\-sA, \-\-ack"
+Send each TCP port a segment that acknowledges data no connection sent (an
+ACK) and read the answer. Every TCP port, open or closed, answers it with a
+reset, so this scan does not say which ports are open: it says which ones a
+filter lets through. A reset makes the port unfiltered; no answer, or an
+ICMP unreachable report, makes it filtered. It is for mapping a firewall's
+rules. It needs the right to send packets of RaadMap's own making, and is
+not offered on Windows.
+.br
+Example: raadmap \-sA \-p 22,80,443 127.0.0.1
+.TP
+.B "\-sW, \-\-window"
+Send the ACK of \-sA and read the receive window of the reset that answers. A
+few systems offer a window in the reset of a listening port and none in that
+of a closed one, and there a window makes the port open and none closed.
+Most systems offer none in either, and on them every port this scan reaches
+reads closed: trust it only where a known open port reads open. It needs the
+right to send packets of RaadMap's own making, and is not offered on
+Windows.
+.br
+Example: raadmap \-sW \-p 22,80,443 127.0.0.1
+.TP
+.B "\-sM, \-\-fin\-ack"
+Send each TCP port a segment with FIN and ACK set. RFC 9293 has every port
+answer it with a reset, and most systems do, so on them every port reads
+closed; some systems derived from BSD drop it at a listening port instead,
+and there a port that does not answer is left between open and filtered. It
+needs the right to send packets of RaadMap's own making, and is not offered
+on Windows.
+.br
+Example: raadmap \-sM \-p 22,80,443 127.0.0.1
+.TP
+.B "\-sY, \-\-sctp"
+Scan SCTP ports by sending each an INIT, the first chunk of an association,
+and reading the answer (RFC 9260): an INIT\-ACK means open, an ABORT closed,
+no answer after the retries or an ICMP unreachable report filtered. The port
+keeps no state for an INIT it answers, so nothing more is sent. Without \-p
+it scans every port IANA registers for SCTP; S: marks SCTP ports in \-p. It
+needs the right to send packets of RaadMap's own making, and is not offered
+on Windows.
+.br
+Example: raadmap \-sY \-p 2905,3868 127.0.0.1
+.TP
+.B "\-sO, \-\-ip\-protocols"
+Find which protocols on top of IP a host speaks, by protocol number. ICMP,
+TCP, UDP and SCTP are sent a message the host answers when it speaks the
+protocol; every other protocol a packet with nothing in it. A protocol is
+open when the host answers in it, closed when the host reports it
+unreachable, filtered on another unreachable report, and left between open
+and filtered when nothing comes back. Without \-p, or beside another kind of
+scan, it tries all 256 numbers; given alone, \-p names protocol numbers from
+0 to 255. Each is named from the IANA registry. It needs the right to send
+packets of RaadMap's own making, and is not offered on Windows.
+.br
+Example: raadmap \-sO \-p 1,6,17,132 127.0.0.1
+.TP
+.B "\-\-traceroute"
+After the scan, trace the route to each host that is up, hop by hop: a probe
+leaves with a time to live of one, then two and so on, each router where it
+runs out answers, and the host itself answers last. The probe is one the
+scan learnt the host answers, sent as it was answered: a SYN to a TCP port
+that answered one, an ACK or a FIN with ACK to a port that answered only
+that, an INIT to an SCTP port, a datagram to a closed UDP port, an echo
+request, the probe that found the host, or else a datagram to port 33434.
+Every report format shows the route. It needs the right to send packets of
+RaadMap's own making, and is not offered on Windows.
+.br
+Example: raadmap \-\-traceroute \-p 22,80 127.0.0.1
+.TP
+.B "\-sU, \-\-udp"
+Scan UDP ports, with ordinary sockets that need no special privileges. Each
+port is sent one request in the protocol its number suggests: it is open
+when it answers, closed when the host reports that nothing listens there,
+filtered when the network reports it unreachable, and left between open and
+filtered when nothing comes back, because silence is what both look like.
+With identification on, a silent port no request is written for is then
+asked in three protocols often found away from their usual ports (SNMPv3
+discovery, DNS and STUN), one request at a time. Without \-p the 100 most
+common UDP ports are scanned. Given alone it scans no TCP port; add \-sT or
+\-sS for both.
+.br
+Example: raadmap \-sU \-p 53,123,161 127.0.0.1
+.TP
+.B "\-sV, \-\-identify"
+Identify the service, product and version behind each open port;
+\-identify=false reports open ports only.
+.br
+Default: on.
+.br
+Example: raadmap \-sV \-p 22,80,443 127.0.0.1
+.TP
+.B "\-\-depth DEPTH"
+How far identification goes on each port: light (at most 5s a port),
+standard (stop at the first match) or full (send every probe, so a later
+answer can add a version an earlier one lacked).
+.br
+Default: standard.
+.br
+Example: raadmap \-\-depth full \-p 22,80,443 127.0.0.1
+.TP
+.B "\-\-version\-light"
+The same as \-depth light.
+.br
+Example: raadmap \-\-version\-light 127.0.0.1
+.TP
+.B "\-\-version\-all"
+The same as \-depth full.
+.br
+Example: raadmap \-\-version\-all \-p 80,443 127.0.0.1
+.TP
+.B "\-\-version\-intensity 0\-9"
+Depth on the 0 to 9 scale other tools use. RaadMap has three depths: 0 to 2
+is light, 3 to 8 standard and 9 full.
+.br
+Example: raadmap \-\-version\-intensity 2 127.0.0.1
+.TP
+.B "\-A, \-\-all\-detail"
+Turn on every kind of detail RaadMap has: identification at full depth and
+the reason for each port's state. It does not add operating system detection
+by network stack or scripts, which RaadMap does not have, or route tracing,
+which is asked for with \-\-traceroute.
+.br
+Example: raadmap \-A \-p 22,80,443 127.0.0.1
+.TP
+.B "\-\-no\-capability\-questions"
+Send nothing on a connection a server opened with a greeting. By default a
+mail or file transfer server that greets is asked the one question its
+protocol defines for learning what it supports (EHLO for SMTP, FEAT for FTP,
+CAPA for POP3, CAPABILITY for IMAP) and is then told goodbye; none of the
+four needs a sign\-in or changes anything on the server. With this option the
+greeting alone is recorded, and the extra information read from the reply is
+not reported.
+.br
+Example: raadmap \-\-no\-capability\-questions \-p 21,25,110,143 127.0.0.1
+.TP
+.B "\-\-probe\-fragile\-ports"
+Send every probe to the ports industrial controllers and raw printers use
+(Modbus 502, S7 102, DNP3 20000, EtherNet/IP 44818, printing 9100 to 9107,
+BACnet/IP 47808 over UDP and the others listed in RESPONSIBLE_USE.md). By
+default such a port is only waited on for a greeting and asked in its own
+protocol, and such a UDP port is sent only its own requests, because a
+controller may stop on a request written for another protocol and a printer
+prints whatever arrives. Use it only where the devices are known to tolerate
+it.
+.br
+Example: raadmap \-\-probe\-fragile\-ports \-p 502 127.0.0.1
+.TP
+.B "\-\-version\-trace"
+Show on standard error, as it happens, every request identification sends to
+an open port and the answer it reads: the probe, the number of bytes and the
+first 64 of them, with every byte that does not print written as an escape.
+It shows what a service was asked and what it said when an identification is
+not the one expected.
+.br
+Example: raadmap \-\-version\-trace \-p 22 127.0.0.1
+.TP
+.B "\-\-user\-agent TEXT"
+User\-Agent sent with HTTP probes.
+.br
+Default: RaadMap/<version> (+https://github.com/CortexTrace/raadmap).
+.br
+Example: raadmap \-\-user\-agent lab\-scan/1.0 127.0.0.1
+.TP
+.B "\-\-db DIR"
+Load fingerprints from the directory DIR instead of the database built into
+the program.
+.br
+Example: raadmap \-\-db ./fingerprints 127.0.0.1
+.TP
+.B "\-\-unprivileged"
+Run without special privileges. RaadMap does unless something that sends
+packets of its own making is asked for (\-sS, \-sA, \-sW, \-sM, \-sY, \-sO, \-PA,
+\-PY, \-PP, \-PM, \-PE to a target not on an attached network, \-\-traceroute), so
+the option changes nothing by itself; given together with one of those it is
+a contradiction and is refused.
+.br
+Default: on.
+.br
+Example: raadmap \-\-unprivileged 127.0.0.1
+.SS "Timing and speed"
+.TP
+.B "\-T 0\-5, \-\-timing 0\-5"
+Timing template: one number that sets rate, connections in flight, time
+limits and retries together, from 0 (slowest) to 5 (fastest). Any option
+below overrides its part of the template.
+.br
+Default: 3.
+.br
+Example: raadmap \-T4 127.0.0.1
+.TP
+.B "\-\-rate N, \-\-max\-rate N"
+Most new connections a second, service probes included (ceiling 10000). A
+scan starts at 100 a second and doubles its pace while connections keep
+being answered.
+.br
+Default: 100.
+.br
+Example: raadmap \-\-rate 500 127.0.0.1
+.TP
+.B "\-\-min\-rate N"
+Never slow below N connections a second, even when connections stop being
+answered. If N is above \-rate the rate is raised to N, which fixes the pace.
+.br
+Default: 1.
+.br
+Example: raadmap \-\-rate 1000 \-\-min\-rate 200 127.0.0.1
+.TP
+.B "\-\-scan\-delay TIME"
+Leave at least TIME between the starts of two connections. It is another way
+to write \-rate: 100ms is 10 a second. The longest delay is 1s.
+.br
+Example: raadmap \-\-scan\-delay 50ms 127.0.0.1
+.TP
+.B "\-\-max\-scan\-delay TIME"
+Never let the pace fall below one connection every TIME. A scan slows down
+when connections stop being answered, as far as one connection a second;
+this sets the slowest pace it may be brought to. It is another way to write
+\-min\-rate: 100ms is 10 a second. It never makes a scan faster than \-rate.
+The longest delay is 1s.
+.br
+Default: 1s.
+.br
+Example: raadmap \-\-max\-scan\-delay 100ms 127.0.0.1
+.TP
+.B "\-\-concurrency N, \-\-max\-parallelism N"
+Most connection attempts in flight at once. By default it is sized so the
+rate can be kept up against ports that never answer: rate times \-timeout, at
+least 50.
+.br
+Default: from rate and timeout.
+.br
+Example: raadmap \-\-concurrency 100 127.0.0.1
+.TP
+.B "\-\-min\-concurrency N, \-\-min\-parallelism N"
+Allow at least N connection attempts in flight, raising \-concurrency if it
+is lower.
+.br
+Example: raadmap \-\-min\-concurrency 200 127.0.0.1
+.TP
+.B "\-\-identify\-concurrency N"
+Most services identified at once.
+.br
+Default: 50.
+.br
+Example: raadmap \-\-identify\-concurrency 10 127.0.0.1
+.TP
+.B "\-\-timeout TIME, \-\-max\-rtt\-timeout TIME"
+Longest wait for a port to answer. The wait for a TCP port adapts to each
+host below this ceiling (\-initial\-rtt\-timeout, \-min\-rtt\-timeout), and a UDP
+port is waited for this long unless one of those two is given. No port is
+settled on a shorter wait: a TCP port silent for this long is filtered, and
+a UDP port is left between open and filtered.
+.br
+Default: 2s.
+.br
+Example: raadmap \-\-timeout 800ms 127.0.0.1
+.TP
+.B "\-\-initial\-rtt\-timeout TIME"
+Wait TIME for a port of a host that has not answered yet. The wait for a TCP
+port adapts to each host: once a host has answered, every try of its ports
+but the last is waited for as long as its answers show is needed, the
+smoothed round\-trip time plus four times its variance, the arithmetic of
+TCP's own timer (RFC 6298), never less than \-min\-rtt\-timeout and never more
+than \-timeout. The last try of a port always waits \-timeout, so a slow
+answer is not taken for silence. A host that answers quickly is then scanned
+quickly, and a slow one keeps the time it needs. Giving this option or
+\-min\-rtt\-timeout makes the wait for a UDP port adapt as well, and each
+request a UDP port is sent then gets one try that waits \-timeout.
+.br
+Default: \-timeout.
+.br
+Example: raadmap \-\-initial\-rtt\-timeout 500ms 127.0.0.1
+.TP
+.B "\-\-min\-rtt\-timeout TIME"
+Never wait less than TIME for a port, however quickly its host answers (see
+\-initial\-rtt\-timeout). Giving it makes the wait for a UDP port adapt as
+well. Give it the value of \-timeout to wait the same for every port.
+.br
+Default: 100ms, or \-timeout when that is shorter.
+.br
+Example: raadmap \-\-min\-rtt\-timeout 50ms 127.0.0.1
+.TP
+.B "\-\-retries N, \-\-max\-retries N"
+Try a silent port N more times before calling it filtered. A port that
+refuses is never retried: a refusal is an answer.
+.br
+Default: 1.
+.br
+Example: raadmap \-\-retries 3 127.0.0.1
+.TP
+.B "\-\-retry\-sample N"
+In each retry round, try N of a host's silent ports first, each waited for
+the whole \-timeout; when none answers, settle the rest without retrying them
+(a TCP port as filtered), except that one never yet waited for the whole
+\-timeout first gets one try that waits that long. 0 retries every silent
+port.
+.br
+Default: 0.
+.br
+Example: raadmap \-\-retries 2 \-\-retry\-sample 32 127.0.0.1
+.TP
+.B "\-\-host\-timeout TIME"
+Give up on a host TIME after its first connection attempt. What was found is
+kept; ports not reached are left untested and the closing remarks say so. 0
+is no limit.
+.br
+Default: 0.
+.br
+Example: raadmap \-\-host\-timeout 5m 127.0.0.0/30
+.TP
+.B "\-\-probe\-timeout TIME"
+Time allowed for each service probe's conversation.
+.br
+Default: 3s.
+.br
+Example: raadmap \-\-probe\-timeout 5s 127.0.0.1
+.TP
+.B "\-\-greeting\-wait TIME"
+How long to wait for a service that speaks first.
+.br
+Default: 2s.
+.br
+Example: raadmap \-\-greeting\-wait 1s 127.0.0.1
+.TP
+.B "\-\-port\-budget TIME"
+Most time spent identifying one port. The greeting and the probes registered
+for the port number always run in full; 0 is no limit.
+.br
+Default: 20s.
+.br
+Example: raadmap \-\-port\-budget 10s 127.0.0.1
+.TP
+.B "\-\-host\-group N, \-\-max\-hostgroup N"
+Scan N hosts side by side, taking each port across all of them before the
+next port, so consecutive connections go to different hosts.
+.br
+Default: 256.
+.br
+Example: raadmap \-\-host\-group 4 127.0.0.0/29
+.TP
+.B "\-\-min\-hostgroup N"
+Scan at least N hosts side by side, raising \-host\-group if it is lower.
+.br
+Example: raadmap \-\-min\-hostgroup 8 127.0.0.0/29
+.SS "Output"
+.TP
+.B "\-oN FILE, \-\-output\-text FILE"
+Write the readable report to FILE ("\-" for standard output).
+.br
+Example: raadmap \-oN scan.txt 127.0.0.1
+.TP
+.B "\-oX FILE, \-\-output\-xml FILE"
+Write the XML report to FILE ("\-" for standard output).
+.br
+Example: raadmap \-oX scan.xml 127.0.0.1
+.TP
+.B "\-oG FILE, \-\-output\-grep FILE"
+Write the line form to FILE ("\-" for standard output): for each host a
+status line, then one line with its ports.
+.br
+Example: raadmap \-oG scan.grep 127.0.0.1
+.TP
+.B "\-oJ FILE, \-o FILE, \-\-output\-jsonl FILE"
+Write JSON lines to FILE ("\-" for standard output): one object for each
+reported port, then one for each host.
+.br
+Example: raadmap \-oJ scan.jsonl 127.0.0.1
+.TP
+.B "\-oH FILE, \-\-output\-html FILE"
+Write the HTML report to FILE ("\-" for standard output): one page for a
+browser, with nothing to fetch, that shows every host, port, service and
+vulnerability.
+.br
+Example: raadmap \-oH scan.html 127.0.0.1
+.TP
+.B "\-oA BASE, \-\-output\-all BASE"
+Write every format at once: BASE.txt, BASE.xml, BASE.grep, BASE.jsonl and
+BASE.html.
+.br
+Example: raadmap \-oA scan 127.0.0.1
+.TP
+.B "\-\-append\-output"
+Add to the results files named instead of replacing them. The readable
+report, the line form and the JSON lines of this run are written after what
+a file already holds. An XML file holds one document, and a second document
+after the first would leave a file no reader accepts, so an XML file that
+already holds something is refused before the scan starts: give that output
+a new name.
+.br
+Example: raadmap \-\-append\-output \-oN scan.txt 127.0.0.1
+.TP
+.B "\-\-resume FILE"
+Continue a scan that was stopped, from the JSON lines (\-oJ) it wrote. Every
+address the earlier scan was done with is taken from FILE as it stands and
+is not scanned again; every other address is scanned. Given without targets,
+the option repeats the command line recorded in FILE, so the results go
+where they went before, the complete results in place of the partial ones;
+options given beside it are added to that command line. Given with targets,
+the run brings its own command line, which must describe the same scan: FILE
+is refused when it was written for other targets, other ports or other
+options that shape a result.
+.br
+Example: raadmap \-\-resume scan.jsonl
+.TP
+.B "\-\-stylesheet ADDRESS"
+Name an XSL stylesheet in the XML report: a path or a URL from which a
+reader, a browser for one, loads the rules that show the report as a page.
+RaadMap's own stylesheet is docs/raadmap.xsl in its repository. The report
+itself is the same with or without one.
+.br
+Example: raadmap \-\-stylesheet raadmap.xsl \-oX scan.xml 127.0.0.1
+.TP
+.B "\-\-webxml"
+The same as \-stylesheet with the address of RaadMap's own stylesheet on the
+web, in the project's repository (docs/REFERENCE.md gives the address in
+full).
+.br
+Example: raadmap \-\-webxml \-oX scan.xml 127.0.0.1
+.TP
+.B "\-\-no\-stylesheet"
+Name no stylesheet in the XML report. This is the default; the option states
+it.
+.br
+Default: on.
+.br
+Example: raadmap \-\-no\-stylesheet \-oX scan.xml 127.0.0.1
+.TP
+.B "\-\-open"
+Report open ports only. This is the default for TCP ports, and the option
+states it. In a UDP scan it also leaves out the few silent ports that are
+otherwise listed for a host that reports its closed ones.
+.br
+Example: raadmap \-\-open 127.0.0.1
+.TP
+.B "\-\-show\-closed"
+Report each closed port as well, with the reason.
+.br
+Example: raadmap \-p 1\-100 \-\-show\-closed 127.0.0.1
+.TP
+.B "\-\-show\-filtered"
+Report each filtered port as well, with the reason.
+.br
+Example: raadmap \-\-show\-filtered 127.0.0.1
+.TP
+.B "\-\-show\-all"
+Report every port in every state: \-show\-closed and \-show\-filtered together.
+.br
+Example: raadmap \-p 20\-25 \-\-show\-all 127.0.0.1
+.TP
+.B "\-\-no\-vuln"
+Leave product identifiers and vulnerabilities out of the results. By default
+each product reported is given its identifiers (CPE 2.3) and, when a local
+index has been built with raadmap vuln update, its version is checked
+against the published vulnerabilities in it. That reads files on this
+machine only and sends nothing. Results are then written when the scan ends;
+with this option JSON lines are written port by port while it runs.
+.br
+Example: raadmap \-\-no\-vuln \-oJ \- 127.0.0.1
+.TP
+.B "\-\-vuln\-limit N"
+List at most N vulnerabilities for one port, in the readable report, the
+JSON lines, the XML and the HTML report. Every match known to be exploited
+is listed whatever the limit; the rest of the room goes to the highest
+scores. Each port still says how many matched in all, and a closing note
+says how many the limit left out. 0 lists every match.
+.br
+Default: 50.
+.br
+Example: raadmap \-\-vuln\-limit 0 \-oJ scan.jsonl 127.0.0.1
+.TP
+.B "\-\-reason"
+Add a REASON column to the readable report, saying why each port is in its
+state, and say what shows that each host is up. The other formats carry the
+reason whether or not this is given.
+.br
+Example: raadmap \-\-reason 127.0.0.1
+.TP
+.B "\-\-color WHEN, \-\-colour WHEN"
+Say when the screen is coloured: auto, always or never. With "auto", the
+readable report on standard output and the lines on standard error are each
+coloured when that stream is a terminal, and plain when it is a pipe or a
+file, when the NO_COLOR variable is set or when TERM is "dumb". "always"
+colours both whatever they are written to, and "never" colours neither. A
+report written to a file named with an output option is never coloured. Also
+spelt \-\-colour.
+.br
+Default: auto.
+.br
+Example: raadmap \-\-color never 127.0.0.1
+.TP
+.B "\-\-packet\-trace"
+Print a line on standard error for every packet of the scan. A half\-open
+scan (\-sS) shows each segment it sends (SENT) and each answer it reads
+(RCVD), with addresses, ports, flags and sequence numbers. A scan by
+connection or by datagram (\-sU) sends no packet of its own making, so it
+shows one line for each connection attempt (CONN) or datagram exchange
+(DGRM) and how it ended.
+.br
+Example: raadmap \-\-packet\-trace \-p 80 127.0.0.1
+.TP
+.B "\-v, \-\-verbose"
+Say more. On standard error \-v reports hosts and open ports as they are
+found, \-vv adds changes of pace and each host's totals, \-vvv every
+connection attempt. From \-v the readable report is also written in full
+detail: no list is cut short, and each port carries the reason for its
+state, the database entry that matched and the answer the identification
+came from.
+.br
+Example: raadmap \-vv 127.0.0.1
+.TP
+.B "\-d, \-\-debug"
+The same as \-vvv.
+.br
+Example: raadmap \-d \-p 22 127.0.0.1
+.TP
+.B "\-q, \-\-quiet"
+Print nothing on standard error but errors: no notes, no progress and no
+closing remarks. When results go to files, the readable report is not shown
+on standard output either.
+.br
+Example: raadmap \-q \-oJ scan.jsonl 127.0.0.1
+.TP
+.B "\-\-noninteractive"
+Read no key from the keyboard while a scan runs. RaadMap never does: a scan
+is steered by its command line alone, and Ctrl\-C stops it and writes what
+was found. The option is accepted so existing command lines keep working.
+.br
+Default: always on.
+.br
+Example: raadmap \-\-noninteractive 127.0.0.1
+.TP
+.B "\-\-stats\-every TIME"
+Print a progress line on standard error every TIME.
+.br
+Example: raadmap \-p\- \-\-stats\-every 10s 127.0.0.1
+.SS "Other"
+.TP
+.B "\-\-iflist"
+Print the network interfaces of this machine (name, state, hardware address
+and addresses) and its routes, and exit. Nothing is sent.
+.br
+Example: raadmap \-\-iflist
+.TP
+.B "\-V, \-\-version"
+Print the version and exit.
+.br
+Example: raadmap \-\-version
+.TP
+.B "\-h, \-\-help"
+Print this help and exit.
+.br
+Example: raadmap \-h
+.SH "TIMING TEMPLATES"
+A timing template sets the rate, the time limits and the retries together.
+It is chosen by its number or by either of its names.
+.TP
+.B "\-T0, crawl, paranoid"
+New connections a second, at most: 1. Time for a port to answer: 10s.
+Retries: 3.
+.br
+In short: one connection a second, for equipment that a busier scan could
+upset.
+.TP
+.B "\-T1, careful, sneaky"
+New connections a second, at most: 5. Time for a port to answer: 5s.
+Retries: 2.
+.br
+In short: five connections a second, for fragile hosts and thin links.
+.TP
+.B "\-T2, gentle, polite"
+New connections a second, at most: 25. Time for a port to answer: 3s.
+Retries: 2.
+.br
+In short: a quarter of the normal pace, for production systems in working
+hours.
+.TP
+.B "\-T3, normal, normal"
+New connections a second, at most: 100. Time for a port to answer: 2s.
+Retries: 1.
+.br
+In short: the default: one hundred connections a second.
+.TP
+.B "\-T4, brisk, aggressive"
+New connections a second, at most: 1000. Time for a port to answer: 1.5s.
+Retries: 1.
+.br
+In short: a thousand connections a second, for a fast and reliable network.
+.TP
+.B "\-T5, sprint, insane"
+New connections a second, at most: 5000. Time for a port to answer: 1s.
+Retries: 0.
+.br
+In short: five thousand connections a second and no retries, for a local
+network where speed matters more than certainty.
+.SH "COMMANDS"
+When the first word of the command line is one of these, the rest is read by
+that command and no scan is run.
+.TP
+.B "vuln update"
+Download the public vulnerability data and build the local index. It says
+nothing about any target.
+.TP
+.B "vuln status"
+Show when the local index was built, from what, and what it covers.
+.TP
+.B "vuln lookup PRODUCT VERSION"
+List the published vulnerabilities the index holds for one product and
+version.
+.TP
+.B "vendor update"
+Download the public registry that names the maker of a hardware address.
+.TP
+.B "vendor status"
+Show when the local copy of the registry was downloaded and what it holds.
+.TP
+.B "vendor lookup ADDRESS ..."
+Name the maker of one or more hardware addresses.
+.TP
+.B "completion SHELL"
+Print the completion script for bash, zsh, fish or powershell.
+.TP
+.B "man"
+Print this page in the format the man program reads.
+.SH "NOT OFFERED"
+An option is accepted only when RaadMap does what it asks for. Every other
+spelling is refused with a message that says why, and none is silently
+ignored. Options whose purpose is to hide a scan from the people defending a
+network are out of scope. "raadmap \-h" lists what is refused.
+.SH "EXIT STATUS"
+.TP
+.B "0"
+The run finished.
+.TP
+.B "1"
+The run could not start, could not finish or could not write its results.
+.TP
+.B "2"
+The command line was wrong, or asked for something RaadMap refuses.
+.SH "ENVIRONMENT"
+.TP
+.B "RAADMAP_VULN_DIR"
+The directory of the local vulnerability index, in place of the one in the
+user's cache directory.
+.TP
+.B "RAADMAP_VENDOR_DIR"
+The directory of the local copy of the hardware address registry, in place
+of the one in the user's cache directory.
+.TP
+.B "NVD_API_KEY"
+An API key of the National Vulnerability Database, which lets "raadmap vuln
+update" download faster. It is optional.
+.TP
+.B "NO_COLOR"
+Set to anything but the empty string, it keeps colour off the screen, as
+no\-color.org describes. "\-\-color always" overrides it.
+.TP
+.B "TERM"
+Set to "dumb", it keeps colour off the screen: such a terminal shows no
+colour. "\-\-color always" overrides it.
+.SH "EXAMPLES"
+Every example scans the machine it is run on.
+.TP
+.B "raadmap 127.0.0.1"
+Scan the 1000 most common ports of this machine and identify every service.
+.TP
+.B "raadmap \-p 22,80,443 \-oA scan 127.0.0.1 ::1"
+Scan three ports over IPv4 and IPv6 and write every format to files named
+scan.
+.TP
+.B "raadmap \-p\- \-T4 127.0.0.1"
+Scan every port at up to a thousand connections a second.
+.TP
+.B "raadmap \-sn 127.0.0.0/30"
+Say which of four addresses are up, and scan no port.
+.TP
+.B "raadmap \-\-local\-network"
+List every device on the networks this machine is attached to.
+.TP
+.B "raadmap \-sL 127.0.0.0/30"
+Print the addresses a scan would cover, and send nothing.
+.SH "SEE ALSO"
+The full reference, the output formats and the other pages of the
+documentation are at https://github.com/CortexTrace/raadmap.
+.SH "AUTHORS"
+RaadMap is made by Hassan A., Security Engineer, CortexTrace, and the
+CortexTrace team.
+.SH "COPYRIGHT"
+Copyright 2026 CortexTrace. Released under the Apache License 2.0.

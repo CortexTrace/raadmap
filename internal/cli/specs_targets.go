@@ -1,8 +1,15 @@
 package cli
 
 import (
+	"errors"
+	"fmt"
+	"math"
+	"net/netip"
+	"slices"
+	"strings"
 	"time"
 
+	"github.com/cortextrace/raadmap/internal/output"
 	"github.com/cortextrace/raadmap/internal/ports"
 	"github.com/cortextrace/raadmap/internal/scan"
 	"github.com/cortextrace/raadmap/internal/targets"
@@ -11,8 +18,9 @@ import (
 // Bounds on counts given on the command line.
 const (
 	// maxTargetsCeiling is the most addresses -max-targets may be raised
-	// to: every IPv4 address.
-	maxTargetsCeiling = 1 << 32
+	// to: every IPv4 address, or on a 32-bit system, whose whole numbers
+	// stop short of that, the largest number it holds.
+	maxTargetsCeiling = min(1<<32, math.MaxInt)
 )
 
 // allSpecs returns every option RaadMap accepts.
@@ -83,10 +91,10 @@ func portSpecs() []*spec {
 	return []*spec{
 		{
 			long: []string{"ports"}, short: []string{"p"}, kind: value, arg: "PORTS", topic: topicPorts,
-			help: "Ports to scan: numbers, ranges and named sets separated by commas (22,80,8000-8100). \"-\" or \"all\" is every port; \"-1024\" and \"60000-\" are open-ended ranges; top100, top1000 and topN are the N most common.",
-			def:  ports.SetTop1000,
+			help: "Ports to scan: numbers, ranges and named sets separated by commas (22,80,8000-8100). \"-\" or \"all\" is every port; \"-1024\" and \"60000-\" are open-ended ranges; top100, top1000 and topN are the N most common. \"T:\" before an item makes it and the items after it TCP ports and \"U:\" makes them UDP ports (U:53,161,T:22); an item before any such mark is for every kind of scan asked for.",
+			def:  ports.SetTop1000 + " for TCP, " + ports.SetTop100 + " for UDP",
 			apply: func(o *Options, v string) error {
-				if _, err := ports.Parse(v); err != nil {
+				if _, err := ports.ParseSelection(v); err != nil {
 					return err
 				}
 				o.Ports.set(v)
@@ -95,19 +103,19 @@ func portSpecs() []*spec {
 		},
 		{
 			long: []string{"top-ports"}, kind: value, arg: "N", topic: topicPorts,
-			help:  "Scan the N most common ports, by RaadMap's own ranking.",
+			help:  "Scan the N most common ports, by RaadMap's own ranking, of each transport scanned.",
 			apply: number(func(o *Options) *setting[int] { return &o.TopPorts }, ports.MinPort, ports.MaxPort),
 		},
 		{
 			long: []string{"fast"}, short: []string{"F"}, topic: topicPorts,
-			help:  "Scan the fast set: the 100 most common ports.",
+			help:  "Scan the fast set: the 100 most common ports of each transport scanned.",
 			apply: on(func(o *Options) *bool { return &o.Fast }),
 		},
 		{
 			long: []string{"exclude-ports"}, kind: value, arg: "PORTS", topic: topicPorts,
-			help: "Never connect to these ports, written like -ports. Host discovery leaves them alone too.",
+			help: "Never send to these ports, written like -ports. Host discovery leaves them alone too.",
 			apply: func(o *Options, v string) error {
-				if _, err := ports.Parse(v); err != nil {
+				if _, err := ports.ParseSelection(v); err != nil {
 					return err
 				}
 				o.ExcludePorts = v
@@ -133,7 +141,7 @@ func discoverySpecs() []*spec {
 		o.ConnectionDiscovery = true
 		return nil
 	}
-	return append(connectionDiscoverySpecs(discoveryPorts), append(localDiscoverySpecs(), nameSpecs()...)...)
+	return slices.Concat(connectionDiscoverySpecs(discoveryPorts), packetDiscoverySpecs(), localDiscoverySpecs(), nameSpecs())
 }
 
 // connectionDiscoverySpecs are the options for host discovery as a whole
@@ -142,7 +150,7 @@ func connectionDiscoverySpecs(discoveryPorts func(o *Options, v string) error) [
 	return []*spec{
 		{
 			long: []string{"skip-discovery"}, short: []string{"Pn", "P0", "PN"}, topic: topicDiscovery,
-			help:  "Scan every target without first checking that it answers. Slower on empty address space, but finds hosts that answer on none of the discovery ports.",
+			help:  "Scan every target without first checking that it answers. Slower on empty address space, but finds hosts that answer on none of the discovery ports. Every target is reported up, as this option says; one that answered nothing is up because -Pn said so, and the report says that.",
 			apply: on(func(o *Options) *bool { return &o.SkipDiscovery }),
 		},
 		{
@@ -152,13 +160,13 @@ func connectionDiscoverySpecs(discoveryPorts func(o *Options, v string) error) [
 		},
 		{
 			long: []string{"discovery-ports"}, kind: value, arg: "PORTS", topic: topicDiscovery,
-			help:  "Ports host discovery connects to. A host that accepts or refuses a connection on any of them is up.",
+			help:  "Ports host discovery connects to. A host that accepts or refuses a connection on any of them is up. Named, they keep discovery to these ports even in a run that may send packets of its own making, which otherwise asks a target on no attached network by echo, timestamp, a SYN to 443 and an ACK to 80.",
 			def:   "22,80,443,445",
 			apply: discoveryPorts,
 		},
 		{
 			short: []string{"PS"}, kind: joined, arg: "PORTS", topic: topicDiscovery,
-			help: "The same as -discovery-ports, with the list joined on (-PS22,443); alone it keeps the default ports. RaadMap completes each connection and closes it.",
+			help: "The same as -discovery-ports, with the list joined on (-PS22,443); alone it keeps the default ports. RaadMap completes each connection and closes it, unless the run sends packets of its own making for another option: it then sends a bare SYN and answers a SYN-ACK with a reset.",
 			apply: func(o *Options, v string) error {
 				o.ConnectionDiscovery = true
 				if v == "" {
@@ -166,6 +174,50 @@ func connectionDiscoverySpecs(discoveryPorts func(o *Options, v string) error) [
 				}
 				return discoveryPorts(o, v)
 			},
+		},
+	}
+}
+
+// packetDiscoverySpecs are the methods of host discovery by packet beside
+// -PS. Each may be combined with the others and with -PS, -PE and -PR; a
+// host that answers any of them is up.
+func packetDiscoverySpecs() []*spec {
+	portList := func(field func(o *Options) *setting[string]) func(*Options, string) error {
+		return func(o *Options, v string) error {
+			if v != "" {
+				if _, err := ports.Parse(v); err != nil {
+					return err
+				}
+			}
+			field(o).set(v)
+			return nil
+		}
+	}
+	return []*spec{
+		{
+			short: []string{"PA"}, kind: joined, arg: "PORTS", topic: topicDiscovery,
+			help:  "Find hosts by sending each port a TCP ACK (-PA80,443); alone it uses port 80. Every TCP port, open or closed, answers an ACK that belongs to no connection with a reset, so this finds a host whose filter drops connection attempts and lets such segments through. It needs the right to send packets of RaadMap's own making.",
+			apply: portList(func(o *Options) *setting[string] { return &o.ACKDiscovery }),
+		},
+		{
+			short: []string{"PU"}, kind: joined, arg: "PORTS", topic: topicDiscovery,
+			help:  "Find hosts by sending each UDP port a datagram (-PU53,161): the request written for the port, or an empty one; alone it uses port 33434, which IANA registers for tracing routes and almost nothing listens on. An answer, or a report from the host that nothing listens on the port, shows the host. It goes through an ordinary socket and needs no special privileges. A UDP scan with no method of discovery named adds it by itself.",
+			apply: portList(func(o *Options) *setting[string] { return &o.UDPDiscovery }),
+		},
+		{
+			short: []string{"PY"}, kind: joined, arg: "PORTS", topic: topicDiscovery,
+			help:  "Find hosts by sending each port an SCTP INIT (-PY3868); alone it uses port 80. An INIT-ACK or an ABORT shows the host. It needs the right to send packets of RaadMap's own making.",
+			apply: portList(func(o *Options) *setting[string] { return &o.SCTPDiscovery }),
+		},
+		{
+			long: []string{"discovery-timestamp"}, short: []string{"PP"}, topic: topicDiscovery,
+			help:  "Find hosts by an ICMP timestamp request, which some hosts that filter echo requests still answer. IPv4 only: IPv6 has no such request. It needs the right to send packets of RaadMap's own making.",
+			apply: on(func(o *Options) *bool { return &o.TimestampDiscovery }),
+		},
+		{
+			long: []string{"discovery-mask"}, short: []string{"PM"}, topic: topicDiscovery,
+			help:  "Find hosts by an ICMP address mask request (RFC 950). Few hosts answer one today; it finds the old and the oddly set up. IPv4 only. It needs the right to send packets of RaadMap's own making.",
+			apply: on(func(o *Options) *bool { return &o.MaskDiscovery }),
 		},
 	}
 }
@@ -186,7 +238,7 @@ func localDiscoverySpecs() []*spec {
 		},
 		{
 			long: []string{"discovery-echo"}, short: []string{"PE"}, topic: topicDiscovery,
-			help:  "Find hosts on attached networks by an echo request, sent through the socket an unprivileged program may open. It is refused, with the reason, where the system does not allow that. Named without -PS, it takes the place of the connection attempts of host discovery. Without this option an echo request is still sent where the system allows it, after the connection attempts.",
+			help:  "Find hosts by an ICMP echo request. To a host on an attached network it is sent through the socket an unprivileged program may open, and refused, with the reason, where the system does not allow that; to any other target it is a packet of RaadMap's own making, which needs the right to send those. Named without -PS, it takes the place of the connection attempts of host discovery. Without this option an echo request is still sent to hosts on attached networks where the system allows it, after the connection attempts.",
 			apply: on(func(o *Options) *bool { return &o.EchoDiscovery }),
 		},
 		{
@@ -222,9 +274,14 @@ func nameSpecs() []*spec {
 		},
 		{
 			long: []string{"system-dns"}, topic: topicDiscovery,
-			help:  "Resolve names with the operating system's resolver. RaadMap always does; the option is accepted so existing command lines keep working.",
-			def:   alwaysOn,
-			apply: always("resolves names with the operating system's resolver"),
+			help:  "Resolve names with the operating system's resolver. This is the default; the option states it, and cannot be combined with -dns-servers.",
+			def:   "on",
+			apply: choose(func(o *Options) { o.SystemDNS = true }),
+		},
+		{
+			long: []string{"dns-servers"}, kind: value, arg: "LIST", topic: topicDiscovery,
+			help:  "Resolve names through these DNS servers instead of the operating system's resolver: the host names given as targets and exclusions, and the names addresses resolve back to. LIST is one or more IP addresses separated by commas; each server is asked on port 53, and the next one only when the one before gave no usable answer. A name is asked exactly as it is written: no search list is tried and no hosts file is read, because both belong to the operating system's resolver.",
+			apply: dnsServers,
 		},
 		{
 			long: []string{"reverse-timeout"}, kind: value, arg: "TIME", topic: topicDiscovery,
@@ -233,6 +290,26 @@ func nameSpecs() []*spec {
 			apply: span(func(o *Options) *setting[time.Duration] { return &o.ReverseTimeout }, false),
 		},
 	}
+}
+
+// dnsServers reads the list of -dns-servers. Each entry must be an IP
+// address: a server named by a host name would itself need a resolver.
+func dnsServers(o *Options, v string) error {
+	for _, word := range strings.Split(v, ",") {
+		word = strings.TrimSpace(word)
+		if word == "" {
+			continue
+		}
+		addr, err := netip.ParseAddr(word)
+		if err != nil {
+			return fmt.Errorf("%s is not an IP address; name each DNS server by its address, for a name would itself need a resolver", output.EchoQuoted(word))
+		}
+		o.DNSServers = append(o.DNSServers, addr)
+	}
+	if len(o.DNSServers) == 0 {
+		return errors.New("names no DNS server")
+	}
+	return nil
 }
 
 // defaultMaxTargets is the default for -max-targets.

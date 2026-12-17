@@ -80,6 +80,38 @@ func TestCleanBoundsHostileValues(t *testing.T) {
 	}
 }
 
+// TestAProductKeepsWhatTheServiceSent fills a product and a version from a
+// Server header that holds an escape character and the four characters a
+// service types to look like one. Both are kept as the service sent them,
+// so that each output format can write the first as \x1b and the second
+// as \\x1b; a product with the escape character silently taken out would
+// show a name the service never sent.
+func TestAProductKeepsWhatTheServiceSent(t *testing.T) {
+	const quoting = `family: demo
+observed:
+  - image: demo:1@sha256:0000
+    version: "1.0"
+    date: "2026-12-14"
+fingerprints:
+  - id: demo-server-header
+    service: http
+    probe: http-get
+    match: '(?m)^Server: ([^/\r\n]+)/([^\r\n]+)\r\n'
+    product: $1
+    version: $2
+    generic: true
+    source: {kind: rfc, rfc: 9110}
+`
+	db, err := load(t, quoting)
+	if err != nil {
+		t.Fatal(err)
+	}
+	r, ok := db.Match("http-get", []byte("HTTP/1.1 200 OK\r\nServer: Ap\x1b[5mache/2.4 \\x1b[5m\r\n\r\n"))
+	if !ok || r.Product != "Ap\x1b[5mache" || r.Version != `2.4 \x1b[5m` {
+		t.Errorf("product %q, version %q (%v); want both as the service sent them", r.Product, r.Version, ok)
+	}
+}
+
 func TestSchemaRejects(t *testing.T) {
 	entry := func(src, match, version string) string {
 		return `family: demo

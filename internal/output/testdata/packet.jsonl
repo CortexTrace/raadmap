@@ -1,0 +1,12 @@
+{"record":"run","scanner":"raadmap","layout":1,"version":"0.1.0-dev","args":["raadmap","-sA","-sY","-sO","--traceroute","--show-all","-p","T:22,80,443,S:2905,3868","127.0.0.1","127.0.0.2"],"started":"2026-12-15T07:20:00Z"}
+{"host":"127.0.0.1","ip":"127.0.0.1","port":22,"protocol":"tcp","state":"unfiltered","service":"unknown","reason":"reset","service_guess":"ssh"}
+{"host":"127.0.0.1","ip":"127.0.0.1","port":443,"protocol":"tcp","state":"filtered","service":"unknown","reason":"no-answer","service_guess":"https"}
+{"host":"127.0.0.1","ip":"127.0.0.1","port":3868,"protocol":"sctp","state":"open","service":"unknown","reason":"init-ack","service_guess":"diameter"}
+{"host":"127.0.0.1","ip":"127.0.0.1","port":2905,"protocol":"sctp","state":"closed","service":"unknown","reason":"abort","service_guess":"m3ua"}
+{"host":"127.0.0.1","ip":"127.0.0.1","port":1,"protocol":"ip","state":"open","service":"icmp","reason":"protocol-response"}
+{"host":"127.0.0.1","ip":"127.0.0.1","port":6,"protocol":"ip","state":"open","service":"tcp","reason":"protocol-response"}
+{"host":"127.0.0.1","ip":"127.0.0.1","port":17,"protocol":"ip","state":"open","service":"udp","reason":"port-unreachable"}
+{"host":"127.0.0.1","ip":"127.0.0.1","port":47,"protocol":"ip","state":"closed","service":"gre","reason":"protocol-unreachable"}
+{"host":"127.0.0.1","ip":"127.0.0.1","port":50,"protocol":"ip","state":"open|filtered","service":"esp","reason":"no-answer"}
+{"record":"host","ip":"127.0.0.1","up":true,"latency_ms":0.08,"found_by":"ack","found_reason":"reset","open":0,"closed":0,"filtered":1,"unfiltered":2,"sctp":{"open":1,"closed":1,"filtered":0,"open_filtered":0},"ip_protocols":{"open":3,"closed":250,"filtered":0,"open_filtered":3},"route":{"protocol":"tcp","probe":"ack","port":22,"hops":[{"ttl":1,"ip":"127.0.0.254","rtt_ms":0.21,"names":["gateway.lab.test"]},{"ttl":2},{"ttl":3,"ip":"127.0.0.1","rtt_ms":0.4}],"reached":true}}
+{"record":"host","ip":"127.0.0.2","up":false,"open":0,"closed":0,"filtered":3,"sctp":{"open":0,"closed":0,"filtered":2,"open_filtered":0},"ip_protocols":{"open":0,"closed":0,"filtered":0,"open_filtered":256},"rejected":{"tcp":{"admin-prohibited":2}}}

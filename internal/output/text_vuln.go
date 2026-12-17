@@ -4,6 +4,8 @@ import (
 	"fmt"
 	"strings"
 	"unicode/utf8"
+
+	"github.com/cortextrace/raadmap/internal/colour"
 )
 
 // This file writes the vulnerabilities under a port in the text report. A
@@ -66,18 +68,18 @@ func (t *textReport) vulnerabilities(rec Record) {
 	}
 	shown := Shorten(rec.Vulnerabilities, t.opts.vulnerabilityLimit())
 	matched, scoped := rec.vulnerabilityTotals()
-	t.paragraph(portIndent, fmt.Sprintf("Vulnerabilities (%s)",
+	t.paragraphIn(portIndent, colour.Label, fmt.Sprintf("Vulnerabilities (%s)",
 		withRuledOut(applyCount(matched, scoped, "this service"), rec.ruledOutCount())))
 	idWidth, severityWidth := vulnerabilityWidths(shown)
 	section := ScopeKindService
 	for _, v := range shown {
 		if next := ListSection(v); next != section {
 			section = next
-			t.paragraph(sectionIndent, ScopeHeading(section))
+			t.scopeHeading(ScopeHeading(section))
 		}
-		t.row(sectionIndent, vulnerabilityLine(v, idWidth, severityWidth))
+		t.row(sectionIndent, vulnerabilityLine(v, idWidth, severityWidth)...)
 		if v.Condition != "" {
-			t.paragraph(quoteIndent, conditionLabel+bounded(v.Condition, textFieldLimit*2)+".")
+			t.condition(bounded(v.Condition, textFieldLimit*2))
 		}
 		t.about(v)
 	}
@@ -113,13 +115,27 @@ func (t *textReport) ruledOut(list []RuledOut) {
 	for i, r := range sorted {
 		entries[i] = r.Figures()
 	}
-	t.paragraph(sectionIndent, RuledOutHeading)
+	t.scopeHeading(RuledOutHeading)
 	idWidth, severityWidth := vulnerabilityWidths(entries)
 	for i, r := range sorted {
-		t.row(sectionIndent, ruledOutLine(entries[i], idWidth, severityWidth))
-		t.paragraph(quoteIndent, conditionLabel+bounded(r.ConditionLine(), textFieldLimit*2)+".")
+		t.row(sectionIndent, ruledOutLine(entries[i], idWidth, severityWidth)...)
+		t.condition(bounded(r.ConditionLine(), textFieldLimit*2))
 		t.about(entries[i])
 	}
+}
+
+// condition writes the line that states the condition of an entry, its
+// label painted as one. text is sanitised already.
+func (t *textReport) condition(text string) {
+	t.opened(quoteIndent, colour.Label, strings.TrimRight(conditionLabel, " "), conditionLabel+text+".")
+}
+
+// scopeHeading writes the sentence that heads a group of entries: those of
+// one scope, or those ruled out. It opens with the name of the group and a
+// colon, and the name is painted as a label.
+func (t *textReport) scopeHeading(heading string) {
+	name, _, _ := strings.Cut(heading, ":")
+	t.opened(sectionIndent, colour.Label, name+":", heading)
 }
 
 // withRuledOut adds to a count of matches, after a semicolon, how many
@@ -145,10 +161,10 @@ func (r Record) vulnerabilityTotals() (matched, scoped int) {
 // Where a reader finds the matches a list left out.
 const (
 	// elsewhereAll says the other formats hold every match.
-	elsewhereAll = "The JSON lines and XML reports list every one."
+	elsewhereAll = "The JSON lines, XML and HTML reports list every one."
 	// elsewhereSome says the other formats were cut too, and names the
 	// scan option that lifts their limit.
-	elsewhereSome = "The JSON lines and XML reports list %d of the %d; " +
+	elsewhereSome = "The JSON lines, XML and HTML reports list %d of the %d; " +
 		`scan with "--vuln-limit 0" for every one.`
 )
 
@@ -195,15 +211,16 @@ func vulnerabilityWidths(list []Vulnerability) (idWidth, severityWidth int) {
 	return idWidth, severityWidth
 }
 
-// vulnerabilityLine is the one-line statement of a vulnerability.
-func vulnerabilityLine(v Vulnerability, idWidth, severityWidth int) string {
+// vulnerabilityLine is the one-line statement of a vulnerability, in
+// pieces (see entryLine).
+func vulnerabilityLine(v Vulnerability, idWidth, severityWidth int) []part {
 	return entryLine(v, idWidth, severityWidth, matchText(v))
 }
 
 // ruledOutLine is the one-line statement of a record that was ruled out.
 // It has the columns of a vulnerability's line without the one that says
 // how the match was made: the record is not a match.
-func ruledOutLine(v Vulnerability, idWidth, severityWidth int) string {
+func ruledOutLine(v Vulnerability, idWidth, severityWidth int) []part {
 	return entryLine(v, idWidth, severityWidth, "")
 }
 
@@ -211,14 +228,26 @@ func ruledOutLine(v Vulnerability, idWidth, severityWidth int) string {
 // score, a mark when it is known to be exploited, the likelihood of
 // exploitation, how it was matched (empty for an entry that is not a
 // match), its scope and the product it is for.
-func entryLine(v Vulnerability, idWidth, severityWidth int, match string) string {
-	head := padRight(bounded(v.ID, vulnerabilityIDLimit), idWidth+len(columnGap)) +
-		padRight(severityText(v), severityWidth+len(columnGap)) + scoreText(v.Score)
-	exploited := ""
-	if v.KnownExploited {
-		exploited = exploitedMark
+//
+// The line is returned in pieces, for the writer to paint: the identifier
+// and the severity in the colour of the severity band, the mark of a
+// vulnerability known to be exploited in its own, and the rest plain.
+// Joined, the pieces are the line as it is printed with colour off.
+func entryLine(v Vulnerability, idWidth, severityWidth int, match string) []part {
+	id, severity := bounded(v.ID, vulnerabilityIDLimit), severityText(v)
+	band := colour.Severity(v.Severity)
+	pieces := []part{
+		styled(band, id), plain(strings.TrimPrefix(padRight(id, idWidth+len(columnGap)), id)),
+		styled(band, severity), plain(strings.TrimPrefix(padRight(severity, severityWidth+len(columnGap)), severity)),
+		plain(scoreText(v.Score)),
 	}
-	return joinNonEmpty(columnGap, head, exploited, likelihoodText(v.Likelihood), match, scopeText(v.Scope), productText(v.Product))
+	if v.KnownExploited {
+		pieces = append(pieces, plain(columnGap), styled(colour.Exploited, exploitedMark))
+	}
+	if rest := joinNonEmpty(columnGap, likelihoodText(v.Likelihood), match, scopeText(v.Scope), productText(v.Product)); rest != "" {
+		pieces = append(pieces, plain(columnGap+rest))
+	}
+	return pieces
 }
 
 // scopeText names, on a vulnerability's line, where its description places

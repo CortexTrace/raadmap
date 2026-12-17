@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<!-- RaadMap 0.1.0-dev scan report, started Tue Dec 15 07:20:00 2026 -->
+<nmaprun scanner="raadmap" args="raadmap -sM -p 22,80,443 127.0.0.1" start="1797319200" startstr="Tue Dec 15 07:20:00 2026" version="0.1.0-dev" xmloutputversion="1.05" xmlns:raad="https://github.com/CortexTrace/raadmap/xmlns/1">
+  <scaninfo type="maimon" protocol="tcp" numservices="3" services="22,80,443"></scaninfo>
+  <verbose level="0"></verbose>
+  <debugging level="0"></debugging>
+  <host starttime="1797319200" endtime="1797319212">
+    <status state="up" reason="reset" reason_ttl="0"></status>
+    <address addr="127.0.0.1" addrtype="ipv4"></address>
+    <hostnames></hostnames>
+    <ports>
+      <extraports state="closed" count="2">
+        <extrareasons reason="reset" count="2" proto="tcp" ports="22,443"></extrareasons>
+      </extraports>
+      <port protocol="tcp" portid="80">
+        <state state="open|filtered" reason="no-response" reason_ttl="0"></state>
+        <service name="http" method="table" conf="3"></service>
+        <raad:portdetail service="unknown" service_guess="http" reason="no-answer"></raad:portdetail>
+      </port>
+    </ports>
+    <times srtt="50" rttvar="0" to="0"></times>
+    <raad:hostdetail up="true" latency_ms="0.05" open="0" closed="2" filtered="0" open_filtered="1"></raad:hostdetail>
+  </host>
+  <runstats>
+    <finished time="1797319212" timestr="Tue Dec 15 07:20:12 2026" summary="RaadMap done at Tue Dec 15 07:20:12 2026; 1 address (1 up) scanned in 12.34 seconds" elapsed="12.34" exit="success"></finished>
+    <hosts up="1" down="0" total="1"></hosts>
+    <raad:totals hosts="1" ports="3" open="0" closed="2" filtered="0" open_filtered="1"></raad:totals>
+  </runstats>
+</nmaprun>

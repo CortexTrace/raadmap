@@ -1,0 +1,8 @@
+{"record":"run","scanner":"raadmap","layout":1,"version":"0.1.0-dev","args":["raadmap","-sU","-sT","-p","T:53,80,U:top100","127.0.0.1","127.0.0.2"],"started":"2026-12-15T07:20:00Z"}
+{"host":"127.0.0.1","ip":"127.0.0.1","port":53,"protocol":"udp","state":"open","service":"dns","product":"CoreDNS","version":"1.12.0","fingerprint_id":"coredns-version-bind-udp","evidence":{"label":"service response (untrusted, quoted as received)","probe":"udp-dns-version-bind","data":"TM\\x80\\x00\\x00\\x01\\x00\\x01\\x0eCoreDNS-1.12.0","truncated":false},"reason":"udp-response","cpe":["cpe:2.3:a:coredns.io:coredns:1.12.0:*:*:*:*:*:*:*"]}
+{"host":"127.0.0.1","ip":"127.0.0.1","port":53,"protocol":"tcp","state":"open","service":"dns","product":"CoreDNS","version":"1.12.0","fingerprint_id":"coredns-version-bind","reason":"connected"}
+{"host":"127.0.0.1","ip":"127.0.0.1","port":69,"protocol":"udp","state":"closed","service":"unknown","reason":"port-unreachable","service_guess":"tftp"}
+{"host":"127.0.0.1","ip":"127.0.0.1","port":161,"protocol":"udp","state":"open|filtered","service":"unknown","reason":"no-answer","service_guess":"snmp"}
+{"host":"127.0.0.1","ip":"127.0.0.1","port":500,"protocol":"udp","state":"filtered","service":"unknown","reason":"unreachable","service_guess":"isakmp"}
+{"record":"host","ip":"127.0.0.1","up":true,"latency_ms":0.31,"open":1,"closed":1,"filtered":0,"udp":{"open":1,"closed":97,"filtered":1,"open_filtered":1}}
+{"record":"host","ip":"127.0.0.2","up":false,"open":0,"closed":0,"filtered":2,"udp":{"open":0,"closed":0,"filtered":0,"open_filtered":100}}

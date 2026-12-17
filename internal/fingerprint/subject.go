@@ -6,8 +6,8 @@ import (
 	"github.com/cortextrace/raadmap/internal/probe/httpmsg"
 )
 
-// detailSeparator joins the statements an entry's details produce.
-const detailSeparator = "; "
+// DetailSeparator joins the statements an entry's details produce.
+const DetailSeparator = "; "
 
 // maxInfoRunes bounds the joined details of one match.
 const maxInfoRunes = 200
@@ -55,6 +55,21 @@ func (s *subject) parse() {
 	s.parsed = true
 }
 
+// parseFor reads the answer in the message format of the probe that drew
+// it, once: HTTP for an HTTP probe, and HTTP, RTSP or SIP for a probe that
+// speaks RTSP or SIP, whose answers share HTTP's format.
+func (s *subject) parseFor(probeID string) {
+	if s.parsed {
+		return
+	}
+	if strings.HasPrefix(probeID, httpProbePrefix) {
+		s.parse()
+		return
+	}
+	s.answer, s.isHTTP = httpmsg.ParseRelated(s.raw)
+	s.parsed = true
+}
+
 // wholeView returns the byte-per-character view of the whole answer.
 func (s *subject) wholeView() []byte {
 	if s.whole == nil {
@@ -85,9 +100,12 @@ func (s *subject) partViews(e *Entry) [][]byte {
 	if views, done := s.parts[e.Part]; done {
 		return views
 	}
-	s.parse()
 	var values []string
-	if s.isHTTP {
+	if field, ok := fieldParts[e.Part]; ok {
+		if v, found := field.read(e.Probe, s.raw); found {
+			values = []string{v}
+		}
+	} else if s.parseFor(e.Probe); s.isHTTP {
 		switch {
 		case e.Part == PartTitle:
 			values = []string{s.answer.Title()}
@@ -113,7 +131,10 @@ func (s *subject) partViews(e *Entry) [][]byte {
 // details runs an entry's detail patterns over the whole answer and joins
 // what they report (a detail's text where its pattern is found, its
 // otherwise text where it is not), bounded to maxInfoRunes.
-func (s *subject) details(e *Entry) string {
+//
+// matched is the view of the part the entry matched, which a detail with
+// OnPart reads instead of the whole answer.
+func (s *subject) details(e *Entry, matched []byte) string {
 	if len(e.Details) == 0 {
 		return ""
 	}
@@ -121,6 +142,9 @@ func (s *subject) details(e *Entry) string {
 	for i := range e.Details {
 		d := &e.Details[i]
 		text := s.wholeView()
+		if d.OnPart {
+			text = matched
+		}
 		statement := clean(d.Otherwise)
 		if m := d.re.FindSubmatchIndex(text); m != nil {
 			statement = expand(d.re, d.Text, text, m)
@@ -129,7 +153,7 @@ func (s *subject) details(e *Entry) string {
 			found = append(found, statement)
 		}
 	}
-	return boundRunes(strings.Join(found, detailSeparator), maxInfoRunes)
+	return boundRunes(strings.Join(found, DetailSeparator), maxInfoRunes)
 }
 
 // boundRunes cuts s to at most limit characters.

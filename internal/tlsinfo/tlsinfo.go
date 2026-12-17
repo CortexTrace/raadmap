@@ -27,6 +27,10 @@ type Info struct {
 	KeyExchange string `json:"key_exchange,omitempty"`
 	// ALPN is the application protocol the server selected, if any.
 	ALPN string `json:"alpn,omitempty"`
+	// JARM is the server's JARM fingerprint: 62 characters that sum up
+	// how it answered ten different TLS client hellos (internal/jarm).
+	// Servers of the same TLS stack and configuration share it.
+	JARM string `json:"jarm,omitempty"`
 	// Certificate describes the server's leaf certificate.
 	Certificate *Certificate `json:"certificate,omitempty"`
 }

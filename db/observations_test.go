@@ -55,6 +55,16 @@ var expected = map[string]expectation{
 	"openssh-debian-13-default.yaml":   {"openssh-debian-release-banner", "OpenSSH", "10.0p2", "Debian 13"},
 	"openssh-debian-13-refusing.yaml":  {"openssh-source-penalty", "OpenSSH", "", ""},
 	"openssh-ubuntu-24.04.yaml":        {"openssh-ubuntu-banner", "OpenSSH", "9.6p1", "Ubuntu"},
+	"cowrie-2222.yaml":                 {"openssh-debian-release-banner", "OpenSSH", "9.2p1", "Debian 12"},
+	"dionaea-ftp.yaml":                 {"converted-ftp-gnu-smbftpd", "GNU SmbFTPD", "", "Linux"},
+	"dionaea-smb.yaml":                 {"smb1-negotiate-response", "SMB server (SMB1)", "", ""},
+	"dionaea-mysql.yaml":               {"mysql-handshake", "MySQL", "5.7.16", ""},
+	"dionaea-memcached.yaml":           {"memcached-stats", "memcached", "1.4.25", ""},
+	"conpot-ftp.yaml":                  {"", "", "", ""},
+	"conpot-http.yaml":                 {"http-generic", "HTTP server", "", ""},
+	"dionaea-pptp.yaml":                {"pptp-start-control-reply", "PPTP server", "", ""},
+	"conpot-s7.yaml":                   {"s7-communication", "Siemens S7 controller", "", ""},
+	"conpot-enip.yaml":                 {"enip-identity", "EtherNet/IP device", "20.11", ""},
 	"mysql-8.4.yaml":                   {"mysql-handshake", "MySQL", "8.4.13", ""},
 	"mysql-8.0.yaml":                   {"mysql-handshake", "MySQL", "8.0.46", ""},
 	"mariadb-11.4.yaml":                {"mariadb-handshake", "MariaDB", "11.4.14", ""},
@@ -157,6 +167,37 @@ var expected = map[string]expectation{
 	"jenkins-2.479.3.yaml":          {"jenkins-version-header", "Jenkins", "2.479.3", ""},
 	"jenkins-2.440.3.yaml":          {"jenkins-version-header", "Jenkins", "2.440.3", ""},
 	"dovecot-2.4-pop3.yaml":         {"dovecot-pop3-greeting", "Dovecot", "", ""},
+	// Services asked over UDP.
+	"coredns-1.12.0-udp.yaml":         {"coredns-version-bind-udp", "CoreDNS", "1.12.0", ""},
+	"bind9-9.20-udp.yaml":             {"bind-version-bind-udp", "ISC BIND", "9.20.32", ""},
+	"dnsmasq-alpine-3.20-udp.yaml":    {"dnsmasq-version-bind-udp", "dnsmasq", "2.90", ""},
+	"memcached-1.6-alpine-udp.yaml":   {"memcached-version-udp", "memcached", "1.6.47", ""},
+	"coturn-4.6.3-udp.yaml":           {"coturn-software-udp", "coturn", "4.6.3", ""},
+	"chrony-alpine-3.20-udp.yaml":     {"ntp-server-reply-udp", "NTP server", "", ""},
+	"ntpsec-alpine-3.20-udp.yaml":     {"ntp-server-reply-udp", "NTP server", "", ""},
+	"net-snmp-alpine-3.20-udp.yaml":   {"net-snmp-system-linux-udp", "Net-SNMP", "", "Linux"},
+	"samba-nmbd-alpine-3.20-udp.yaml": {"nbns-node-status-udp", "NetBIOS name service", "", ""},
+	"miniupnpd-alpine-3.20-udp.yaml":  {"miniupnpd-server-header-udp", "MiniUPnPd", "2.3.3", ""},
+	"avahi-alpine-3.20-udp.yaml":      {"mdns-service-enumeration-udp", "Multicast DNS responder", "", ""},
+	"strongswan-alpine-3.20-udp.yaml": {"ikev2-sa-init-response-udp", "IKEv2 responder", "", ""},
+	"tftp-hpa-alpine-3.20-udp.yaml":   {"tftp-error-udp", "TFTP server", "", ""},
+	"samba-ad-dc-debian-13-88.yaml":   {"kerberos-kdc-error", "Kerberos KDC", "", ""},
+	"samba-ad-dc-debian-13-135.yaml":  {"msrpc-epm-bind-ack", "MSRPC endpoint mapper", "", ""},
+	"samba-ad-dc-debian-13-389.yaml":  {"samba-ad-rootdse", "Samba", "", ""},
+	"samba-ad-dc-debian-13-445.yaml":  {"smb-dialect-3.1.1", "SMB server (dialect 3.1.1)", "", ""},
+	"samba-ad-dc-debian-13-464.yaml":  {"kpasswd-error-reply", "Kerberos password change service", "", ""},
+	// Port 139: the session response names an SMB server; the detail
+	// stage then reads the rest of the answer as port 445's
+	// (observation_answers_test.go, TestNetBIOSAnswersReadAsPort445).
+	"samba-alpine-3.20-139.yaml":     {"smb-over-netbios", "SMB server", "", ""},
+	"samba-ad-dc-debian-13-139.yaml": {"smb-over-netbios", "SMB server", "", ""},
+	// The domain controller's services over UDP, and SNMP agents on ports
+	// no request is written for, found by the off-port requests.
+	"samba-ad-dc-debian-13-88-udp.yaml":  {"kerberos-kdc-error-udp", "Kerberos KDC", "", ""},
+	"samba-ad-dc-debian-13-389-udp.yaml": {"samba-ad-rootdse-udp", "Samba", "", ""},
+	"samba-ad-dc-debian-13-464-udp.yaml": {"kpasswd-error-reply-udp", "Kerberos password change service", "", ""},
+	"net-snmp-alpine-3.20-udp-1161.yaml": {"net-snmp-system-linux-udp", "Net-SNMP", "", "Linux"},
+	"conpot-snmp-16100-udp.yaml":         {"converted-snmp-siemens-1-snmp-agent-13", "Siemens S7-200 SNMP agent", "", "Microsoft Windows"},
 }
 
 // TestObservationsReplay replays every stored observation through the

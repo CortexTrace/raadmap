@@ -1,0 +1,15 @@
+RaadMap 0.1.0-dev scan report
+Started: 2026-12-15 07:20:00 UTC
+Command: raadmap -sM -p 22,80,443 127.0.0.1
+
+Scan report for 127.0.0.1
+Host is up (0.05 ms median latency).
+Not shown: 2 closed tcp ports (reset)
+
+PORT    STATE          SERVICE  VERSION
+80/tcp  open|filtered  http?
+
+RaadMap done: 1 address scanned (1 up), 3 ports each: 0 open, 2 closed, 0
+              filtered, 1 open|filtered.
+Finished: 2026-12-15 07:20:12 UTC
+Elapsed: 12.34s

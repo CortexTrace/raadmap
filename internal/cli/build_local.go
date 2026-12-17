@@ -50,12 +50,18 @@ type LocalPlan struct {
 	// included. It therefore says nothing about whether targets were
 	// named (see TargetsNamed).
 	Enumerate bool
-	// AttachedOnly reports that the run named the neighbour methods and no
-	// other, so every target must be on an attached network. The addresses
-	// of the loopback interface then count as attached.
+	// AttachedOnly reports that the run named the neighbour table (-PR) or
+	// --local-network and no method that reaches beyond the attached
+	// networks, so every target must be on an attached network.
 	AttachedOnly bool
+	// Loopback reports that the addresses of the loopback interface count
+	// as attached: in a run that named the neighbour methods (-PR, -PE) and
+	// no method by connection or packet, which would reach them as well.
+	Loopback bool
 	// RequireEcho reports that the operator asked for echo requests (-PE),
-	// so the run stops when the system does not allow them.
+	// so the run stops when the system does not allow them to the targets
+	// on attached networks, and sends one of RaadMap's own making to every
+	// other target.
 	RequireEcho bool
 	// RequireTable reports that the operator asked for the neighbour table
 	// (-PR, --local-network), so the run stops on a system RaadMap cannot
@@ -194,17 +200,23 @@ func (p *Plan) planLocal(o *Options) {
 		}
 		return
 	}
+	packets := len(probeOptions(o)) > 0
+	reaches := o.ConnectionDiscovery || packets
 	p.Local.Sweep = o.LocalNetwork
 	p.Local.RequireEcho = o.EchoDiscovery
 	p.Local.RequireTable = o.LocalNetwork || o.NeighbourDiscovery
-	p.Local.AttachedOnly = named && (o.LocalNetwork || !o.ConnectionDiscovery)
+	p.Local.Loopback = named && (o.LocalNetwork || !reaches)
+	p.Local.AttachedOnly = p.Local.Loopback && (o.LocalNetwork || !o.EchoDiscovery)
+	if named && !o.LocalNetwork && !o.ConnectionDiscovery {
+		p.Scan.SkipPortDiscovery = true
+	}
 	p.Scan.Local = scan.LocalDiscovery{
 		Passes:           o.DiscoveryPasses.or(defaultPasses),
 		Echo:             !named || o.LocalNetwork || o.EchoDiscovery,
 		Datagram:         o.LocalNetwork || o.NeighbourDiscovery,
 		ConnectionPasses: o.LocalNetwork,
 		Names:            o.LocalNetwork || o.DiscoveryOnly,
-		SkipConnections:  p.Local.AttachedOnly,
+		SkipConnections:  p.Local.Loopback,
 	}
 	if named {
 		p.Scan.Local.Passes = o.DiscoveryPasses.or(namedPasses)

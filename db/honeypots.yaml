@@ -1,0 +1,171 @@
+# Honeypot signatures RaadMap observed itself: default answers of honeypot
+# programs, each run in its published image on an isolated test network
+# and scanned. A signature never identifies a service (docs/DATABASE.md,
+# "Honeypot signatures"); the honeypot assessment weighs it
+# (docs/HONEYPOTS.md). Each weight is set by how often a real service sends
+# the same answer.
+family: honeypots
+observed:
+  - image: cowrie/cowrie@sha256:c1eb55a0c1786fb7e29dad77b51974c50ddc8363c6fbcc876cdcfbd79bedf284
+    version: Cowrie, the image's default configuration
+    date: "2026-12-17"
+    notes: It listens on port 2222 for SSH alone; its telnet service is off.
+  - image: honeynet/conpot@sha256:cd93e88d9e44b020db691fc4c75cb29e76b5e90ddbc408aca26e6c78c5646976
+    version: Conpot, the image's default template
+    date: "2026-12-17"
+    notes: Its file transfer service on port 2121 greets with reply code 200, not 220.
+  - image: dinotools/dionaea@sha256:6f06d0a6035c865cb60ef51bd96ff3b1f25ee4bfcd852dad3f551bc2d93464ca
+    version: Dionaea, the image's default configuration
+    date: "2026-12-17"
+    notes: Its SQL Server service on port 1433 states version 8.0.528 in its PRELOGIN answer; its memcached service on port 11211 states version 1.4.25 in its statistics.
+fingerprints:
+  - id: conpot-ftp-greeting-200
+    service: honeypot
+    probe: greeting
+    match: '^200 FTP server ready\.\r\n'
+    product: Conpot
+    honeypot: Conpot
+    weight: 0.5
+    source:
+      kind: observed
+      image: honeynet/conpot@sha256:cd93e88d9e44b020db691fc4c75cb29e76b5e90ddbc408aca26e6c78c5646976
+      detail: 'The greeting "200 FTP server ready." A file transfer server greets with reply code 220 (RFC 959 s5.4); 200 is the reply to a command, so a real server does not send it first.'
+  - id: conpot-s7-default-serial
+    service: honeypot
+    probe: s7-identify
+    part: decoded
+    match: '(?m)^s7_serial=88111222$'
+    product: Conpot
+    honeypot: Conpot
+    weight: 0.7
+    source:
+      kind: observed
+      image: honeynet/conpot@sha256:cd93e88d9e44b020db691fc4c75cb29e76b5e90ddbc408aca26e6c78c5646976
+      detail: 'The S7 component identification Conpot answers with by default: serial 88111222, with system name Technodrome and plant Mouser Factory. A serial number belongs to one physical module, so a controller stating this one is the default template.'
+  - id: conpot-enip-default-serial
+    service: honeypot
+    probe: enip-list-identity
+    part: decoded
+    match: '(?m)^enip_serial=0x006c061a$'
+    product: Conpot
+    honeypot: Conpot
+    weight: 0.7
+    source:
+      kind: observed
+      image: honeynet/conpot@sha256:cd93e88d9e44b020db691fc4c75cb29e76b5e90ddbc408aca26e6c78c5646976
+      detail: 'The EtherNet/IP identity Conpot answers with by default: product 1756-L61/B LOGIX5561 with serial 0x006c061a. A serial number belongs to one physical device, so a device stating this one is the default template.'
+  - id: dionaea-mssql-8.0.528
+    service: honeypot
+    probe: mssql-prelogin
+    part: decoded
+    match: '(?m)^mssql_version=8\.0\.528$'
+    product: Dionaea
+    honeypot: Dionaea
+    weight: 0.3
+    source:
+      kind: observed
+      image: dinotools/dionaea@sha256:6f06d0a6035c865cb60ef51bd96ff3b1f25ee4bfcd852dad3f551bc2d93464ca
+      detail: 'The PRELOGIN answer states version 8.0.528, the first release of SQL Server 2000, out of support since 2013; a real server so old is rare.'
+  - id: cowrie-ssh-greeting
+    service: honeypot
+    probe: greeting
+    match: '^SSH-2\.0-OpenSSH_9\.2p1 Debian-2\+deb12u3\r?\n'
+    product: Cowrie
+    honeypot: Cowrie
+    weight: 0.2
+    source:
+      kind: observed
+      image: cowrie/cowrie@sha256:c1eb55a0c1786fb7e29dad77b51974c50ddc8363c6fbcc876cdcfbd79bedf284
+      detail: 'The greeting "SSH-2.0-OpenSSH_9.2p1 Debian-2+deb12u3", which a Debian 12 server at that update sends as well, so it only adds to a verdict another sign opens.'
+  - id: cowrie-hassh-server
+    service: honeypot
+    probe: ssh-kexinit
+    part: hassh-server
+    match: '^6fa2f18e2061da02d6c8a9009674fa4e$'
+    product: Cowrie
+    honeypot: Cowrie
+    weight: 0.75
+    source:
+      kind: observed
+      image: cowrie/cowrie@sha256:c1eb55a0c1786fb7e29dad77b51974c50ddc8363c6fbcc876cdcfbd79bedf284
+      detail: 'The server HASSH 6fa2f18e2061da02d6c8a9009674fa4e. Its key exchange message offers ML-KEM key exchange beside compression before sign-in and the cast128-cbc cipher: OpenSSH added the first in 9.9 and had dropped the second in 7.4, so no OpenSSH release sends this message.'
+  - id: cowrie-ssh-refusal-lf
+    service: honeypot
+    probe: http-get
+    match: '^SSH-2\.0-OpenSSH_[^\r\n]*\r\nInvalid SSH identification string\.\n'
+    product: Cowrie
+    honeypot: Cowrie
+    weight: 0.6
+    source:
+      kind: observed
+      image: cowrie/cowrie@sha256:c1eb55a0c1786fb7e29dad77b51974c50ddc8363c6fbcc876cdcfbd79bedf284
+      detail: 'Asked for a web page, it states an OpenSSH release and refuses with "Invalid SSH identification string." ended by a bare line feed. OpenSSH ends that line with a carriage return and a line feed (db/observations/openssh-debian-12.yaml), so a server naming OpenSSH that ends it with a line feed alone is not OpenSSH.'
+  - id: dionaea-ftp-diskstation
+    service: honeypot
+    probe: greeting
+    match: '^220 DiskStation FTP server ready\.\r\n'
+    product: Dionaea
+    honeypot: Dionaea
+    weight: 0.45
+    source:
+      kind: observed
+      image: dinotools/dionaea@sha256:6f06d0a6035c865cb60ef51bd96ff3b1f25ee4bfcd852dad3f551bc2d93464ca
+      detail: 'The file transfer greeting "220 DiskStation FTP server ready.", the greeting a Synology NAS sends as well, so it only adds to a verdict another sign opens.'
+  - id: dionaea-smb1-homeuser
+    service: honeypot
+    probe: smb1-negotiate
+    part: decoded
+    match: '(?m)^smb1_server=HOMEUSER-3AF6FE$'
+    product: Dionaea
+    honeypot: Dionaea
+    weight: 0.6
+    source:
+      kind: observed
+      image: dinotools/dionaea@sha256:6f06d0a6035c865cb60ef51bd96ff3b1f25ee4bfcd852dad3f551bc2d93464ca
+      detail: 'The SMB1 NEGOTIATE answer names the computer HOMEUSER-3AF6FE in domain WORKGROUP. The name, with its fixed suffix, is the same on every copy of the image; a real computer is named by its owner or given a suffix of its own.'
+  - id: dionaea-memcached-memory-limit
+    service: honeypot
+    probe: memcached-stats
+    part: decoded
+    match: '(?m)^memcached_limit_maxbytes=[1-9][0-9]{0,5}$'
+    product: Dionaea
+    honeypot: Dionaea
+    weight: 0.6
+    source:
+      kind: observed
+      image: dinotools/dionaea@sha256:6f06d0a6035c865cb60ef51bd96ff3b1f25ee4bfcd852dad3f551bc2d93464ca
+      detail: 'Its memcached service answers "version" with ERROR and "stats" with figures in the hundreds, drawn afresh each time it starts (a memory limit of 495 bytes, then 451 after a restart). memcached is given its memory limit in megabytes (memcached(1), option -m; 64 by default), so a real server states at least 1048576 bytes, as memcached 1.6.46 and 1.5.22 did (67108864).'
+  - id: dionaea-mysql-fixed-scramble
+    service: honeypot
+    probe: greeting
+    match: '(?s)^.{4}\x0a[^\x00]*\x00.{4}aaaaaaaa\x00.{18} {12}\x00'
+    product: Dionaea
+    honeypot: Dionaea
+    weight: 0.75
+    source:
+      kind: observed
+      image: dinotools/dionaea@sha256:6f06d0a6035c865cb60ef51bd96ff3b1f25ee4bfcd852dad3f551bc2d93464ca
+      detail: 'The MySQL handshake carries the same connection identifier and the same challenge on every connection: eight letters "a" and twelve spaces. A real server draws a new random challenge for every connection.'
+  - id: conpot-http-last-modified-1993
+    service: honeypot
+    probe: http-get-redirect
+    match: '(?m)^Last-Modified: Tue, 19 May 1993 09:00:00 GMT\r?$'
+    product: Conpot
+    honeypot: Conpot
+    weight: 0.6
+    source:
+      kind: observed
+      image: honeynet/conpot@sha256:cd93e88d9e44b020db691fc4c75cb29e76b5e90ddbc408aca26e6c78c5646976
+      detail: 'Its web service on port 8800 redirects / to /index.html, which it serves with "Last-Modified: Tue, 19 May 1993 09:00:00 GMT" while the page shows the current time and uptime: a page that changes on every request, dated 1993.'
+  - id: conpot-http-title-s7-200
+    service: honeypot
+    probe: http-get-redirect
+    part: title
+    match: '^Overview - Siemens, SIMATIC, S7-200$'
+    product: Conpot
+    honeypot: Conpot
+    weight: 0.45
+    source:
+      kind: observed
+      image: honeynet/conpot@sha256:cd93e88d9e44b020db691fc4c75cb29e76b5e90ddbc408aca26e6c78c5646976
+      detail: 'The page /index.html is titled "Overview - Siemens, SIMATIC, S7-200". A controller''s own web page may carry its model, so the title only adds to a verdict another sign opens.'

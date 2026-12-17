@@ -2,6 +2,8 @@ package output
 
 import (
 	"fmt"
+
+	"github.com/cortextrace/raadmap/internal/colour"
 )
 
 // This file writes the block for a service nothing specific in the database
@@ -16,6 +18,17 @@ const (
 		"or record a copy you run yourself with the collector, tools/observe."
 	// quotingNote explains the escapes in a quoted answer.
 	quotingNote = `Answers are quoted as received and are untrusted; \r, \n, \t and \xNN stand for bytes, and \\ for a backslash.`
+	// noFingerprintText says that a service is unidentified.
+	noFingerprintText = "No specific fingerprint in RaadMap's database matched this service."
+	// registeredForLabel opens the line naming the service registered for
+	// the port. It is a label, so the hanging indent that keeps the name
+	// (which a hostile input may set) from starting a line also reads as
+	// the layout of every other "Label: value" line.
+	registeredForLabel = "Registered for: "
+	// guessFromNumberText follows the quoted name and takes the port number.
+	guessFromNumberText = ", a guess from port %d, not an identification."
+	// nothingQuotedText is said of a service that answered no probe.
+	nothingQuotedText = "It sent nothing RaadMap could quote in answer to its probes."
 	// textAnswerLimit is the most characters printed of one quoted answer:
 	// what EvidenceMaxBytes bytes come to when every one needs an escape, so
 	// an answer the scanner quoted is never cut here.
@@ -63,14 +76,14 @@ func (t *textReport) notIdentified(rec Record) {
 	if !unidentified(rec) {
 		return
 	}
-	t.line(portIndent, "Not identified")
-	t.paragraph(sectionIndent, "No specific fingerprint in RaadMap's database matched this service.")
+	t.styledLine(portIndent, colour.Label, "Not identified")
+	t.paragraph(sectionIndent, noFingerprintText)
 	if rec.ServiceGuess != "" {
-		t.hanging(sectionIndent, fmt.Sprintf("Port %d is registered for ", rec.Port),
-			`"`+bounded(rec.ServiceGuess, textShortLimit)+`"; that is a guess from the number, not an identification.`)
+		t.hanging(sectionIndent, registeredForLabel,
+			`"`+bounded(rec.ServiceGuess, textShortLimit)+`"`+fmt.Sprintf(guessFromNumberText, rec.Port))
 	}
 	if len(rec.Answers) == 0 {
-		t.paragraph(sectionIndent, "It sent nothing RaadMap could quote in answer to its probes.")
+		t.paragraph(sectionIndent, nothingQuotedText)
 		return
 	}
 	t.paragraph(sectionIndent, quotingNote)

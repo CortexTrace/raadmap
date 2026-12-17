@@ -120,11 +120,36 @@ func assertFormatsHold(t *testing.T, text string, width int) {
 	if err := xml.Unmarshal(document, new(readerRun)); err != nil {
 		t.Errorf("the XML document does not parse with %q in every field: %v", text, err)
 	}
-	lines := render(t, FormatJSONLines, r)
+	page := htmlOf(t, r, TextOptions{Reasons: true})
+	assertPrintable(t, page, "\n")
+	assertSelfContained(t, page)
+	assertHTMLKeepsItsShape(t, text)
+	lines := renderLines(t, r)
 	assertPrintable(t, lines, "\n")
 	for _, line := range bytes.Split(bytes.TrimSuffix(lines, []byte("\n")), []byte("\n")) {
 		if !json.Valid(line) {
 			t.Errorf("a JSON line is not valid with %q in every field", text)
 		}
+	}
+}
+
+// assertHTMLKeepsItsShape renders the small report twice, once with text
+// and once with a harmless word in every field but those that steer the
+// layout, and checks that the two pages have the same elements: text can
+// change what a page says and nothing else about it. Two texts change the
+// elements by design and are left out: none at all, which leaves the lines
+// of empty fields out, and a well-formed CVE identifier, which is linked.
+func assertHTMLKeepsItsShape(t *testing.T, text string) {
+	t.Helper()
+	if text == "" || cveIdentifier.MatchString(text) {
+		return
+	}
+	filled, harmless := smallReport(), smallReport()
+	poison(reflect.ValueOf(&filled).Elem(), text, layoutFields)
+	poison(reflect.ValueOf(&harmless).Elem(), "harmless", layoutFields)
+	options := TextOptions{Reasons: true}
+	got, want := shape(parsePage(t, htmlOf(t, filled, options))), shape(parsePage(t, htmlOf(t, harmless, options)))
+	if !reflect.DeepEqual(got, want) {
+		t.Errorf("the HTML report has other elements with %q in its fields: %d, want %d", text, len(got), len(want))
 	}
 }

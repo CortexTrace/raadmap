@@ -1,0 +1,294 @@
+# Observation by RaadMap's collector. Answers are quoted from the service
+# itself (untrusted). A contributor checks each draft before it moves into
+# db/honeypots.yaml with source {kind: observed, image: dinotools/dionaea:latest@sha256:6f06d0a6035c865cb60ef51bd96ff3b1f25ee4bfcd852dad3f551bc2d93464ca}.
+image: dinotools/dionaea:latest@sha256:6f06d0a6035c865cb60ef51bd96ff3b1f25ee4bfcd852dad3f551bc2d93464ca
+date: "2026-12-17"
+collector: tools/observe 0.1.0-dev
+family: honeypots
+setup:
+  port: 21
+  platform: linux/amd64
+detail:
+  info: device Synology NAS
+answers:
+  - probe: greeting
+    bytes: 73
+    data: 220 DiskStation FTP server ready.\r\n530 Please login with USER and PASS.\r\n
+  - probe: http-get
+    bytes: 225
+    data: 220 DiskStation FTP server ready.\r\n530 Please login with USER and PASS.\r\n530 Please login with USER and PASS.\r\n530 Please login with USER and PASS.\r\n530 Please login with USER and PASS.\r\n530 Please login with USER and PASS.\r\n
+  - probe: redis-info
+    bytes: 73
+    data: 220 DiskStation FTP server ready.\r\n530 Please login with USER and PASS.\r\n
+  - probe: memcached-version
+    bytes: 73
+    data: 220 DiskStation FTP server ready.\r\n530 Please login with USER and PASS.\r\n
+  - probe: postgres-startup
+    bytes: 35
+    data: 220 DiskStation FTP server ready.\r\n
+  - probe: mqtt-connect
+    bytes: 35
+    data: 220 DiskStation FTP server ready.\r\n
+  - probe: mongodb-hello
+    bytes: 35
+    data: 220 DiskStation FTP server ready.\r\n
+  - probe: amqp-header
+    bytes: 35
+    data: 220 DiskStation FTP server ready.\r\n
+  - probe: bolt-handshake
+    bytes: 35
+    data: 220 DiskStation FTP server ready.\r\n
+  - probe: kafka-apiversions
+    bytes: 35
+    data: 220 DiskStation FTP server ready.\r\n
+  - probe: zookeeper-srvr
+    bytes: 35
+    data: 220 DiskStation FTP server ready.\r\n
+  - probe: ldap-rootdse
+    bytes: 111
+    data: 220 DiskStation FTP server ready.\r\n530 Please login with USER and PASS.\r\n530 Please login with USER and PASS.\r\n
+  - probe: dns-version-bind
+    bytes: 35
+    data: 220 DiskStation FTP server ready.\r\n
+  - probe: smb-negotiate
+    bytes: 73
+    data: 220 DiskStation FTP server ready.\r\n530 Please login with USER and PASS.\r\n
+  - probe: rtsp-options
+    bytes: 149
+    data: 220 DiskStation FTP server ready.\r\n530 Please login with USER and PASS.\r\n530 Please login with USER and PASS.\r\n530 Please login with USER and PASS.\r\n
+  - probe: sip-options
+    bytes: 453
+    data: 220 DiskStation FTP server ready.\r\n530 Please login with USER and PASS.\r\n530 Please login with USER and PASS.\r\n530 Please login with USER and PASS.\r\n530 Please login with USER and PASS.\r\n530 Please login with USER and PASS.\r\n530 Please login with USER and PASS.\r\n530 Please login with USER and PASS.\r\n530 Please login with USER and PASS.\r\n530 Please login with USER and PASS.\r\n530 Please login with USER and PASS.\r\n530 Please login with USER and PASS.\r\n
+  - probe: rdp-negotiate
+    bytes: 35
+    data: 220 DiskStation FTP server ready.\r\n
+  - probe: mssql-prelogin
+    bytes: 35
+    data: 220 DiskStation FTP server ready.\r\n
+  - probe: oracle-tns
+    bytes: 35
+    data: 220 DiskStation FTP server ready.\r\n
+  - probe: jdwp-handshake
+    bytes: 35
+    data: 220 DiskStation FTP server ready.\r\n
+  - probe: java-rmi
+    bytes: 35
+    data: 220 DiskStation FTP server ready.\r\n
+  - probe: cassandra-options
+    bytes: 35
+    data: 220 DiskStation FTP server ready.\r\n
+matches:
+  - probe: greeting
+    fingerprint_id: converted-ftp-gnu-smbftpd
+    product: GNU SmbFTPD
+drafts:
+  - id: honeypots-draft-1
+    service: http
+    probe: http-get
+    match: ^220 DiskStat
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: dinotools/dionaea:latest@sha256:6f06d0a6035c865cb60ef51bd96ff3b1f25ee4bfcd852dad3f551bc2d93464ca
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-2
+    service: redis
+    probe: redis-info
+    match: ^220 DiskStat
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: dinotools/dionaea:latest@sha256:6f06d0a6035c865cb60ef51bd96ff3b1f25ee4bfcd852dad3f551bc2d93464ca
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-3
+    service: memcached
+    probe: memcached-version
+    match: ^220 DiskStat
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: dinotools/dionaea:latest@sha256:6f06d0a6035c865cb60ef51bd96ff3b1f25ee4bfcd852dad3f551bc2d93464ca
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-4
+    service: postgresql
+    probe: postgres-startup
+    match: ^220 DiskStat
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: dinotools/dionaea:latest@sha256:6f06d0a6035c865cb60ef51bd96ff3b1f25ee4bfcd852dad3f551bc2d93464ca
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-5
+    service: mqtt
+    probe: mqtt-connect
+    match: ^220 DiskStat
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: dinotools/dionaea:latest@sha256:6f06d0a6035c865cb60ef51bd96ff3b1f25ee4bfcd852dad3f551bc2d93464ca
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-6
+    service: mongodb
+    probe: mongodb-hello
+    match: ^220 DiskStat
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: dinotools/dionaea:latest@sha256:6f06d0a6035c865cb60ef51bd96ff3b1f25ee4bfcd852dad3f551bc2d93464ca
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-7
+    service: amqp
+    probe: amqp-header
+    match: ^220 DiskStat
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: dinotools/dionaea:latest@sha256:6f06d0a6035c865cb60ef51bd96ff3b1f25ee4bfcd852dad3f551bc2d93464ca
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-8
+    service: bolt
+    probe: bolt-handshake
+    match: ^220 DiskStat
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: dinotools/dionaea:latest@sha256:6f06d0a6035c865cb60ef51bd96ff3b1f25ee4bfcd852dad3f551bc2d93464ca
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-9
+    service: kafka
+    probe: kafka-apiversions
+    match: ^220 DiskStat
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: dinotools/dionaea:latest@sha256:6f06d0a6035c865cb60ef51bd96ff3b1f25ee4bfcd852dad3f551bc2d93464ca
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-10
+    service: zookeeper
+    probe: zookeeper-srvr
+    match: ^220 DiskStat
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: dinotools/dionaea:latest@sha256:6f06d0a6035c865cb60ef51bd96ff3b1f25ee4bfcd852dad3f551bc2d93464ca
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-11
+    service: ldap
+    probe: ldap-rootdse
+    match: ^220 DiskStat
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: dinotools/dionaea:latest@sha256:6f06d0a6035c865cb60ef51bd96ff3b1f25ee4bfcd852dad3f551bc2d93464ca
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-12
+    service: dns
+    probe: dns-version-bind
+    match: ^220 DiskStat
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: dinotools/dionaea:latest@sha256:6f06d0a6035c865cb60ef51bd96ff3b1f25ee4bfcd852dad3f551bc2d93464ca
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-13
+    service: smb
+    probe: smb-negotiate
+    match: ^220 DiskStat
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: dinotools/dionaea:latest@sha256:6f06d0a6035c865cb60ef51bd96ff3b1f25ee4bfcd852dad3f551bc2d93464ca
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-14
+    service: rtsp
+    probe: rtsp-options
+    match: ^220 DiskStat
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: dinotools/dionaea:latest@sha256:6f06d0a6035c865cb60ef51bd96ff3b1f25ee4bfcd852dad3f551bc2d93464ca
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-15
+    service: sip
+    probe: sip-options
+    match: ^220 DiskStat
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: dinotools/dionaea:latest@sha256:6f06d0a6035c865cb60ef51bd96ff3b1f25ee4bfcd852dad3f551bc2d93464ca
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-16
+    service: ms-wbt-server
+    probe: rdp-negotiate
+    match: ^220 DiskStat
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: dinotools/dionaea:latest@sha256:6f06d0a6035c865cb60ef51bd96ff3b1f25ee4bfcd852dad3f551bc2d93464ca
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-17
+    service: ms-sql-s
+    probe: mssql-prelogin
+    match: ^220 DiskStat
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: dinotools/dionaea:latest@sha256:6f06d0a6035c865cb60ef51bd96ff3b1f25ee4bfcd852dad3f551bc2d93464ca
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-18
+    service: oracle-tns
+    probe: oracle-tns
+    match: ^220 DiskStat
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: dinotools/dionaea:latest@sha256:6f06d0a6035c865cb60ef51bd96ff3b1f25ee4bfcd852dad3f551bc2d93464ca
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-19
+    service: jdwp
+    probe: jdwp-handshake
+    match: ^220 DiskStat
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: dinotools/dionaea:latest@sha256:6f06d0a6035c865cb60ef51bd96ff3b1f25ee4bfcd852dad3f551bc2d93464ca
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-20
+    service: java-rmi
+    probe: java-rmi
+    match: ^220 DiskStat
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: dinotools/dionaea:latest@sha256:6f06d0a6035c865cb60ef51bd96ff3b1f25ee4bfcd852dad3f551bc2d93464ca
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-21
+    service: cassandra
+    probe: cassandra-options
+    match: ^220 DiskStat
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: dinotools/dionaea:latest@sha256:6f06d0a6035c865cb60ef51bd96ff3b1f25ee4bfcd852dad3f551bc2d93464ca
+      detail: draft from tools/observe; review before merging

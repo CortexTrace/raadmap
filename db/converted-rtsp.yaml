@@ -1,0 +1,136 @@
+# converted-rtsp: fingerprints converted from a permissively licensed collection
+# listed in THIRD_PARTY.md, as each entry's source records. tools/convert
+# makes this file; do not edit it by hand. RaadMap's own entries are tried
+# before these, so where both match an answer RaadMap's own wins.
+family: converted-rtsp
+fingerprints:
+  - id: converted-rtsp-flussonic-media-server
+    service: rtsp
+    probe: rtsp-options
+    part: header:Server
+    match: (?m)^Flussonic \(http://www.flussonic.com/\) ([\d\.]+)$
+    product: Flussonic Media Server
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: rtsp_servers.xml, "Flussonic Media Server"
+  - id: converted-rtsp-realnetworks-realserver
+    service: rtsp
+    probe: rtsp-options
+    part: header:Server
+    match: (?m)^Hipcam RealServer/V([\d\.]+)$
+    product: RealNetworks RealServer
+    version: $1
+    details:
+      - match: (?m)^Hipcam RealServer/V([\d\.]+)$
+        text: device Hipcam IP Camera
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: rtsp_servers.xml, "Hipcam IP camera running the RealServer RTSP server."
+  - id: converted-rtsp-dahua-ip-camera-rtsp-server
+    service: rtsp
+    probe: rtsp-options
+    part: header:Server
+    match: (?m)^Dahua Rtsp Server$
+    product: Dahua IP Camera RTSP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: rtsp_servers.xml, "Dahua IP Camera"
+  - id: converted-rtsp-gstreamer-rtsp-server
+    service: rtsp
+    probe: rtsp-options
+    part: header:Server
+    match: (?m)^GStreamer RTSP server$
+    product: GStreamer RTSP Server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: rtsp_servers.xml, "GStreamer RTSP Server (https://github.com/GStreamer/gst-rtsp-server)"
+  - id: converted-rtsp-microsoft-windows-media-server
+    service: rtsp
+    probe: rtsp-options
+    part: header:Server
+    match: (?m)^WMServer/([\d\.]+)$
+    product: Microsoft Windows Media Server
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: rtsp_servers.xml, "Windows Media Server"
+  - id: converted-rtsp-wowza-media-systems-1
+    service: rtsp
+    probe: rtsp-options
+    part: header:Server
+    match: (?m)^Wowza (Streaming Engine|Media Server) ([\d\.]+) build(\d*)$
+    product: Wowza Media Systems $1
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: rtsp_servers.xml, "Wowza Media Systems Streaming Video Services"
+  - id: converted-rtsp-foscam-ip-camera-rtsp-server
+    service: rtsp
+    probe: rtsp-options
+    part: header:Server
+    match: (?m)^HiIpcam/V\d+R\d+ VodServer/[\d\.]+$
+    product: Foscam IP Camera RTSP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: rtsp_servers.xml, "Foscam IP Camera"
+  - id: converted-rtsp-indigo-security-ip-camera-rtsp-server
+    service: rtsp
+    probe: rtsp-options
+    part: header:Server
+    match: (?m)^Indigo\-Security/[\d\.]+$
+    product: Indigo Security IP Camera RTSP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: rtsp_servers.xml, "Indigo Security IP Camera"
+  - id: converted-rtsp-cisco-mediasense
+    service: rtsp
+    probe: rtsp-options
+    part: header:Server
+    match: (?m)^Cisco MediaSense Media Server$
+    product: Cisco MediaSense
+    source:
+      kind: third-party
+      entry: Recog
+      detail: rtsp_servers.xml, "Cisco MediaSense Media Server (RTSP)"
+  - id: converted-rtsp-avigilon-ip-camera-rtsp-server
+    service: rtsp
+    probe: rtsp-options
+    part: header:Server
+    match: (?m)^AvigilonOnvifNvt/(\d+\.\S+)
+    product: Avigilon IP Camera RTSP server
+    os: Avigilon Linux $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: rtsp_servers.xml, "Avigilon IP Camera"
+  - id: converted-rtsp-sony-ip-camera-rtsp-server
+    service: rtsp
+    probe: rtsp-options
+    part: header:Server
+    match: (?m)^Linux/2\.6\.35\.14_nl-xarina\+ Ze-PRO$
+    product: Sony IP Camera RTSP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: rtsp_servers.xml, "Sony Network Camera"
+  - id: converted-rtsp-freebox-rtsp-server
+    service: rtsp
+    probe: rtsp-options
+    part: header:Server
+    match: (?m)^fbxrtspd/([0-9.]+) Freebox RTSP server$
+    product: Freebox RTSP server
+    os: Freebox OS $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: rtsp_servers.xml, "Freebox OS on Freebox Set-top Box Devices"

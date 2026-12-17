@@ -9,9 +9,22 @@ import (
 )
 
 // jsonLinesOf renders a report as JSON lines and returns the lines.
+// renderLines renders a report as JSON lines and returns what follows the
+// line that opens the run: the ports, the hosts and the caveats. It fails
+// the test when the first line is not that line.
+func renderLines(t *testing.T, report Report) []byte {
+	t.Helper()
+	first, rest, _ := bytes.Cut(render(t, FormatJSONLines, report), []byte("\n"))
+	var opening runLine
+	if err := json.Unmarshal(first, &opening); err != nil || opening.Record != runRecordKind {
+		t.Fatalf("the JSON lines do not open with the line of the run: %s", first)
+	}
+	return rest
+}
+
 func jsonLinesOf(t *testing.T, report Report) [][]byte {
 	t.Helper()
-	return bytes.Split(bytes.TrimSuffix(render(t, FormatJSONLines, report), []byte("\n")), []byte("\n"))
+	return bytes.Split(bytes.TrimSuffix(renderLines(t, report), []byte("\n")), []byte("\n"))
 }
 
 func TestJSONLinesArePortsThenHostsThenCaveats(t *testing.T) {
@@ -73,7 +86,7 @@ func TestARunWithNoCaveatWritesNoCaveatLine(t *testing.T) {
 	if want := len(report.Records) + len(report.Stats.HostDetails); len(lines) != want {
 		t.Fatalf("%d lines, want %d: the ports and the hosts and nothing after them", len(lines), want)
 	}
-	if out := render(t, FormatJSONLines, report); bytes.Contains(out, []byte(`"record":"caveat"`)) {
+	if out := renderLines(t, report); bytes.Contains(out, []byte(`"record":"caveat"`)) {
 		t.Errorf("a run with no caveat wrote a caveat's line:\n%s", out)
 	}
 }

@@ -98,9 +98,9 @@ func parseIdentLine(line []byte) (Identification, bool) {
 		return Identification{}, false
 	}
 	id := Identification{
-		Protocol: safetext.Clean(protocol, maxFieldRunes),
-		Software: safetext.Clean(software, maxFieldRunes),
-		Comment:  safetext.Clean(comment, maxFieldRunes),
+		Protocol: safetext.Field(protocol, maxFieldRunes),
+		Software: safetext.Field(software, maxFieldRunes),
+		Comment:  safetext.Field(comment, maxFieldRunes),
 	}
 	id.Distribution, id.PackageRevision = distributionOf(id.Comment)
 	return id, true

@@ -3,6 +3,8 @@ package output
 import (
 	"fmt"
 	"strings"
+
+	"github.com/cortextrace/raadmap/internal/colour"
 )
 
 // This file writes what the text report says about devices on the local
@@ -55,7 +57,7 @@ func (t *textReport) neighbour(h hostReport) {
 // value, only when there is a value.
 func (t *textReport) optionalHanging(lead, value string) {
 	if value != "" {
-		t.hanging(0, lead, value)
+		t.labelled(0, lead, value)
 	}
 }
 
@@ -131,10 +133,10 @@ func (t *textReport) devices(hosts []hostReport) {
 	}
 	widths := columnWidths(devicesHeader, rows)
 	t.blank()
-	t.line(0, devicesTitle)
-	t.line(0, alignRow(devicesHeader, widths))
+	t.styledLine(0, colour.Label, devicesTitle)
+	t.styledLine(0, colour.Label, alignRow(devicesHeader, widths))
 	for _, row := range rows {
-		t.line(0, alignRow(row, widths))
+		t.leading(0, alignRow(row, widths), styled(colour.Host, row[0]))
 	}
 	t.paragraph(0, devicesSummary(len(rows), answered, held))
 }

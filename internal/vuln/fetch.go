@@ -91,7 +91,7 @@ const messageHeader = "message"
 const maxMessageLen = 200
 
 // DefaultUserAgent identifies the updater to the servers it downloads from.
-const DefaultUserAgent = "RaadMap vulnerability index update (+https://github.com/cortextrace/raadmap)"
+const DefaultUserAgent = "RaadMap vulnerability index update (+https://github.com/CortexTrace/raadmap)"
 
 // errTooLarge marks a response that went past its size limit.
 var errTooLarge = errors.New("the response is larger than the limit")

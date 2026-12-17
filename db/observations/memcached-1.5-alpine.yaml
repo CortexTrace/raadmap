@@ -3,26 +3,74 @@
 # db/memcached.yaml with source {kind: observed, image: memcached:1.5-alpine@sha256:6627e971255440a1bd789ca709d8c6c767b98ad4ba0b29d49c7949ba3275cbf9}.
 image: memcached:1.5-alpine@sha256:6627e971255440a1bd789ca709d8c6c767b98ad4ba0b29d49c7949ba3275cbf9
 version: memcached 1.5.22
-date: "2026-12-14"
+date: "2026-12-17"
 collector: tools/observe 0.1.0-dev
 family: memcached
+setup:
+  port: 11211
 answers:
-  - probe: redis-info
-    bytes: 7
-    data: ERROR\r\n
   - probe: memcached-version
     bytes: 16
     data: VERSION 1.5.22\r\n
+  - probe: memcached-stats
+    bytes: 1906
+    data: STAT pid 1\r\nSTAT uptime 705\r\nSTAT time 1797502372\r\nSTAT version 1.5.22\r\nSTAT libevent 2.1.11-stable\r\nSTAT pointer_size 64\r\nSTAT rusage_user 0.071420\r\nSTAT rusage_system 0.037589\r\nSTAT max_connections 1024\r\nSTAT curr_connections 2\r\nSTAT total_connections 35\r\nSTAT rejected_connections 33\r\nSTAT connection_structures 3\r\nSTAT reserved_fds 20\r\nSTAT cmd_get 0\r\nSTAT cmd_set 0\r\nSTAT cmd_flush 0\r\nSTAT cmd_touch 0\r\nSTAT cmd_meta 0\r\nSTAT get_hits 0\r\nSTAT get_misses 0\r\nSTAT get_expired 0\r\nSTAT get_flushed 0\r\nSTAT delete_misses 0\r\nSTAT delete_hits 0\r\nSTAT incr_misses 0\r\nSTAT incr_hits 0\r\nSTAT decr_misses 0\r\nSTAT decr_hits 0\r\nSTAT cas_misses 0\r\nSTAT cas_hits 0\r\nSTAT cas_badval 0\r\nSTAT touch_hits 0\r\nSTAT touch_misses 0\r\nSTAT auth_cmds 0\r\nSTAT auth_errors 0\r\nSTAT bytes_read 3049\r\nSTAT bytes_written 5928\r\nSTAT limit_maxbytes 67108864\r\nSTAT accepting_conns 1\r\nSTAT listen_disabled_num 0\r\nSTAT time_in_listen_disabled_us 0\r\nSTAT threads 4\r\nSTAT conn_yields 0\r\nSTAT hash_power_level 16\r\nSTAT hash_bytes 524288\r\nSTAT hash_is_expanding
+  - probe: redis-info
+    bytes: 7
+    data: ERROR\r\n
+  - probe: ldap-rootdse
+    bytes: 14
+    data: ERROR\r\nERROR\r\n
+  - probe: rtsp-options
+    bytes: 28
+    data: ERROR\r\nERROR\r\nERROR\r\nERROR\r\n
+  - probe: sip-options
+    bytes: 84
+    data: ERROR\r\nERROR\r\nERROR\r\nERROR\r\nERROR\r\nERROR\r\nERROR\r\nERROR\r\nERROR\r\nERROR\r\nERROR\r\nERROR\r\n
 matches:
   - probe: memcached-version
     fingerprint_id: memcached-version
     product: memcached
     version: 1.5.22
+  - probe: memcached-stats
+    fingerprint_id: memcached-stats
+    product: memcached
+    version: 1.5.22
 drafts:
-  - id: memcached-draft-2
+  - id: memcached-draft-4
     service: redis
     probe: redis-info
     match: ^ERROR\x0d\x0a
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: memcached:1.5-alpine@sha256:6627e971255440a1bd789ca709d8c6c767b98ad4ba0b29d49c7949ba3275cbf9
+      detail: draft from tools/observe; review before merging
+  - id: memcached-draft-12
+    service: ldap
+    probe: ldap-rootdse
+    match: ^ERROR\x0d\x0aERROR
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: memcached:1.5-alpine@sha256:6627e971255440a1bd789ca709d8c6c767b98ad4ba0b29d49c7949ba3275cbf9
+      detail: draft from tools/observe; review before merging
+  - id: memcached-draft-15
+    service: rtsp
+    probe: rtsp-options
+    match: ^ERROR\x0d\x0aERROR
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: memcached:1.5-alpine@sha256:6627e971255440a1bd789ca709d8c6c767b98ad4ba0b29d49c7949ba3275cbf9
+      detail: draft from tools/observe; review before merging
+  - id: memcached-draft-16
+    service: sip
+    probe: sip-options
+    match: ^ERROR\x0d\x0aERROR
     product: REVIEW
     version: ""
     source:

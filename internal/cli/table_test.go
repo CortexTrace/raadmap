@@ -10,8 +10,8 @@ import (
 // sampleValues gives a value each option that takes one accepts, by the
 // name of its argument in the help text.
 var sampleValues = map[string]string{
-	"LIST": "127.0.0.1", "FILE": "list.txt", "N": "7", "PORTS": "80", "TIME": "1s",
-	"0-5": "3", "0-9": "5", "DEPTH": "light", "TEXT": "example", "DIR": "db", "BASE": "scan", "NAME": "lo0",
+	"LIST": "127.0.0.1", "FILE": "list.txt", "N": "7", "PORTS": "80", "TIME": "1s", "WHEN": "never",
+	"0-5": "3", "0-9": "5", "DEPTH": "light", "TEXT": "example", "DIR": "db", "BASE": "scan", "NAME": "lo0", "ADDRESS": "raadmap.xsl",
 }
 
 // typedForms returns every way to type an option on the command line.
@@ -117,8 +117,8 @@ func TestEveryRefusedSpellingIsRefusedWithItsReason(t *testing.T) {
 	}
 }
 
-func TestTheFourNamedGapsSayNotImplementedYet(t *testing.T) {
-	for _, arg := range []string{"-sS", "-sU", "-O", "-sC", "--script"} {
+func TestTheNamedGapsSayNotImplementedYet(t *testing.T) {
+	for _, arg := range []string{"-O", "-sC", "--script"} {
 		_, err := Parse([]string{arg})
 		if err == nil || !strings.Contains(err.Error(), "not implemented yet") {
 			t.Errorf("%s gave %v, want a refusal that says it is not implemented yet", arg, err)
@@ -130,8 +130,11 @@ func TestTheFourNamedGapsSayNotImplementedYet(t *testing.T) {
 			t.Errorf("%s gave %v, want a refusal that says hiding a scan is out of scope", arg, err)
 		}
 	}
-	if _, err := Parse([]string{"-sVS"}); err == nil {
+	if _, err := Parse([]string{"-sVC"}); err == nil {
 		t.Error("a refused scan type after an accepted one must still be refused")
+	}
+	if _, err := Parse([]string{"-sUZ"}); err == nil {
+		t.Error("a refused scan type after the UDP scan must still be refused")
 	}
 }
 

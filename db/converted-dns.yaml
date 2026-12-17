@@ -1,0 +1,1538 @@
+# converted-dns: fingerprints converted from a permissively licensed collection
+# listed in THIRD_PARTY.md, as each entry's source records. tools/convert
+# makes this file; do not edit it by hand. RaadMap's own entries are tried
+# before these, so where both match an answer RaadMap's own wins.
+family: converted-dns
+fingerprints:
+  - id: converted-dns-isc-bind
+    service: dns
+    probe: dns-version-bind
+    part: dns-txt
+    match: (?m)^(9.[^-]+(?:-rpz\d?[+.]rl[\d.]+)?(?:-[SP]\d)?)-RedHat-[\d.]+[-.][\w.]+el([\d]+)_?(\d*)(?:.[\w.]+)?$
+    product: ISC BIND
+    version: $1
+    os: Red Hat Enterprise Linux $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'dns_versionbind.xml, "ISC BIND: Red Hat Enterprise Linux"'
+  - id: converted-dns-isc-bind-udp-dns-version-bind
+    service: dns
+    probe: udp-dns-version-bind
+    part: dns-txt
+    match: (?m)^(9.[^-]+(?:-rpz\d?[+.]rl[\d.]+)?(?:-[SP]\d)?)-RedHat-[\d.]+[-.][\w.]+el([\d]+)_?(\d*)(?:.[\w.]+)?$
+    product: ISC BIND
+    version: $1
+    os: Red Hat Enterprise Linux $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'dns_versionbind.xml, "ISC BIND: Red Hat Enterprise Linux"'
+  - id: converted-dns-isc-bind-3
+    service: dns
+    probe: dns-version-bind
+    part: dns-txt
+    match: (?m)^(9.[^-]+(?:-rl[.\d]+)?(?:-[SP]\d)?)-RedHat-[\d.]+-[\w.]+fc([\d]+)$
+    product: ISC BIND
+    version: $1
+    os: Fedora Core $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'dns_versionbind.xml, "ISC BIND: Fedora"'
+  - id: converted-dns-isc-bind-udp-dns-version-bind-2
+    service: dns
+    probe: udp-dns-version-bind
+    part: dns-txt
+    match: (?m)^(9.[^-]+(?:-rl[.\d]+)?(?:-[SP]\d)?)-RedHat-[\d.]+-[\w.]+fc([\d]+)$
+    product: ISC BIND
+    version: $1
+    os: Fedora Core $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'dns_versionbind.xml, "ISC BIND: Fedora"'
+  - id: converted-dns-isc-bind-5
+    service: dns
+    probe: dns-version-bind
+    part: dns-txt
+    match: (?m)^(9.[^-]+(?:-[SP]\d)?)-RedHat-[\w.-]+amzn1$
+    product: ISC BIND
+    version: $1
+    os: Red Hat Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'dns_versionbind.xml, "ISC BIND: Red Hat - Amazon hosted"'
+  - id: converted-dns-isc-bind-udp-dns-version-bind-3
+    service: dns
+    probe: udp-dns-version-bind
+    part: dns-txt
+    match: (?m)^(9.[^-]+(?:-[SP]\d)?)-RedHat-[\w.-]+amzn1$
+    product: ISC BIND
+    version: $1
+    os: Red Hat Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'dns_versionbind.xml, "ISC BIND: Red Hat - Amazon hosted"'
+  - id: converted-dns-isc-bind-7
+    service: dns
+    probe: dns-version-bind
+    part: dns-txt
+    match: (?m)(9.[^-]+(?:-[SP]\d)?)-RedHat-[\w.-]+alios([\d\.]+)$
+    product: ISC BIND
+    version: $1
+    os: Red Hat Enterprise Linux $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'dns_versionbind.xml, "ISC BIND: Red Hat - Alibaba Customized EL"'
+  - id: converted-dns-isc-bind-udp-dns-version-bind-4
+    service: dns
+    probe: udp-dns-version-bind
+    part: dns-txt
+    match: (?m)(9.[^-]+(?:-[SP]\d)?)-RedHat-[\w.-]+alios([\d\.]+)$
+    product: ISC BIND
+    version: $1
+    os: Red Hat Enterprise Linux $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'dns_versionbind.xml, "ISC BIND: Red Hat - Alibaba Customized EL"'
+  - id: converted-dns-isc-bind-9
+    service: dns
+    probe: dns-version-bind
+    part: dns-txt
+    match: (?m)^(9.[^-]+(?:rc\d)?(?:-[SP]\d)?)-RedHat-[\d.-]+(?:[-\.][SP]\d)?(?:rc[\d\.]+)?$
+    product: ISC BIND
+    version: $1
+    os: Red Hat Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'dns_versionbind.xml, "ISC BIND: Red Hat nonspecific platform"'
+  - id: converted-dns-isc-bind-udp-dns-version-bind-5
+    service: dns
+    probe: udp-dns-version-bind
+    part: dns-txt
+    match: (?m)^(9.[^-]+(?:rc\d)?(?:-[SP]\d)?)-RedHat-[\d.-]+(?:[-\.][SP]\d)?(?:rc[\d\.]+)?$
+    product: ISC BIND
+    version: $1
+    os: Red Hat Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'dns_versionbind.xml, "ISC BIND: Red Hat nonspecific platform"'
+  - id: converted-dns-isc-bind-11
+    service: dns
+    probe: dns-version-bind
+    part: dns-txt
+    match: (?m)^(9.[^-]+(?:-[SP]\d)?)-[\d.]+ubuntu[\d.]+-Ubuntu$
+    product: ISC BIND
+    version: $1
+    os: Ubuntu Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'dns_versionbind.xml, "ISC BIND: Ubuntu"'
+  - id: converted-dns-isc-bind-udp-dns-version-bind-6
+    service: dns
+    probe: udp-dns-version-bind
+    part: dns-txt
+    match: (?m)^(9.[^-]+(?:-[SP]\d)?)-[\d.]+ubuntu[\d.]+-Ubuntu$
+    product: ISC BIND
+    version: $1
+    os: Ubuntu Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'dns_versionbind.xml, "ISC BIND: Ubuntu"'
+  - id: converted-dns-isc-bind-13
+    service: dns
+    probe: dns-version-bind
+    part: dns-txt
+    match: (?m)^(9.[^-]+-rpz\d?[+.]rl[\d.]+(?:-[SP]\d)?)-Ubuntu-[\d\.:]+[\w\.]+(?:-[SP]\d)?-\d?ubuntu[\d\.]+$
+    product: ISC BIND
+    version: $1
+    os: Ubuntu Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'dns_versionbind.xml, "ISC BIND: Ubuntu with Response Policy Zone and Request Limiting patches"'
+  - id: converted-dns-isc-bind-udp-dns-version-bind-7
+    service: dns
+    probe: udp-dns-version-bind
+    part: dns-txt
+    match: (?m)^(9.[^-]+-rpz\d?[+.]rl[\d.]+(?:-[SP]\d)?)-Ubuntu-[\d\.:]+[\w\.]+(?:-[SP]\d)?-\d?ubuntu[\d\.]+$
+    product: ISC BIND
+    version: $1
+    os: Ubuntu Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'dns_versionbind.xml, "ISC BIND: Ubuntu with Response Policy Zone and Request Limiting patches"'
+  - id: converted-dns-isc-bind-15
+    service: dns
+    probe: dns-version-bind
+    part: dns-txt
+    match: (?m)^(9.[^-]+(?:-[SP]\d)?)(?:-[\d\.]+)?-Ubuntu$
+    product: ISC BIND
+    version: $1
+    os: Ubuntu Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'dns_versionbind.xml, "ISC BIND: Ubuntu short"'
+  - id: converted-dns-isc-bind-udp-dns-version-bind-8
+    service: dns
+    probe: udp-dns-version-bind
+    part: dns-txt
+    match: (?m)^(9.[^-]+(?:-[SP]\d)?)(?:-[\d\.]+)?-Ubuntu$
+    product: ISC BIND
+    version: $1
+    os: Ubuntu Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'dns_versionbind.xml, "ISC BIND: Ubuntu short"'
+  - id: converted-dns-isc-bind-17
+    service: dns
+    probe: dns-version-bind
+    part: dns-txt
+    match: (?m)^(9.[\d\.]+(?:[+-]rpz\d?[+.]rl[\d.]+)?(?:-[SP]\d)?).*[+-]zentyal\d*
+    product: ISC BIND
+    version: $1
+    os: Ubuntu Zentyal
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'dns_versionbind.xml, "ISC BIND: Ubuntu Zentyal custom distribution"'
+  - id: converted-dns-isc-bind-udp-dns-version-bind-9
+    service: dns
+    probe: udp-dns-version-bind
+    part: dns-txt
+    match: (?m)^(9.[\d\.]+(?:[+-]rpz\d?[+.]rl[\d.]+)?(?:-[SP]\d)?).*[+-]zentyal\d*
+    product: ISC BIND
+    version: $1
+    os: Ubuntu Zentyal
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'dns_versionbind.xml, "ISC BIND: Ubuntu Zentyal custom distribution"'
+  - id: converted-dns-isc-bind-19
+    service: dns
+    probe: dns-version-bind
+    part: dns-txt
+    match: (?m)^(9.[^-]+(?:-[SP]\d)?)(?:-[\d\.]+)?\+deb10[\w~\.]+-Debian$
+    product: ISC BIND
+    version: $1
+    os: Debian Linux 10.0
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'dns_versionbind.xml, "ISC BIND: Debian 10.0 (buster)"'
+  - id: converted-dns-isc-bind-udp-dns-version-bind-10
+    service: dns
+    probe: udp-dns-version-bind
+    part: dns-txt
+    match: (?m)^(9.[^-]+(?:-[SP]\d)?)(?:-[\d\.]+)?\+deb10[\w~\.]+-Debian$
+    product: ISC BIND
+    version: $1
+    os: Debian Linux 10.0
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'dns_versionbind.xml, "ISC BIND: Debian 10.0 (buster)"'
+  - id: converted-dns-isc-bind-21
+    service: dns
+    probe: dns-version-bind
+    part: dns-txt
+    match: (?m)^(9.[^-]+(?:-[SP]\d)?)-9\+deb8u[\w~\.]+-Debian$
+    product: ISC BIND
+    version: $1
+    os: Debian Linux 8.0
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'dns_versionbind.xml, "ISC BIND: Debian 8.0 (jessie)"'
+  - id: converted-dns-isc-bind-udp-dns-version-bind-11
+    service: dns
+    probe: udp-dns-version-bind
+    part: dns-txt
+    match: (?m)^(9.[^-]+(?:-[SP]\d)?)-9\+deb8u[\w~\.]+-Debian$
+    product: ISC BIND
+    version: $1
+    os: Debian Linux 8.0
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'dns_versionbind.xml, "ISC BIND: Debian 8.0 (jessie)"'
+  - id: converted-dns-isc-bind-23
+    service: dns
+    probe: dns-version-bind
+    part: dns-txt
+    match: (?m)^(9.[^-]+(?:-[SP]\d)?)-9wheezy\w+-Debian$
+    product: ISC BIND
+    version: $1
+    os: Debian Linux 7.0
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'dns_versionbind.xml, "ISC BIND: Debian 7.0 (wheezy)"'
+  - id: converted-dns-isc-bind-udp-dns-version-bind-12
+    service: dns
+    probe: udp-dns-version-bind
+    part: dns-txt
+    match: (?m)^(9.[^-]+(?:-[SP]\d)?)-9wheezy\w+-Debian$
+    product: ISC BIND
+    version: $1
+    os: Debian Linux 7.0
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'dns_versionbind.xml, "ISC BIND: Debian 7.0 (wheezy)"'
+  - id: converted-dns-isc-bind-25
+    service: dns
+    probe: dns-version-bind
+    part: dns-txt
+    match: (?m)^(9.[^-]+(?:-[SP]\d)?)-(?:[\d\.]+-)?Debian$
+    product: ISC BIND
+    version: $1
+    os: Debian Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'dns_versionbind.xml, "ISC BIND: Debian no version simple"'
+  - id: converted-dns-isc-bind-udp-dns-version-bind-13
+    service: dns
+    probe: udp-dns-version-bind
+    part: dns-txt
+    match: (?m)^(9.[^-]+(?:-[SP]\d)?)-(?:[\d\.]+-)?Debian$
+    product: ISC BIND
+    version: $1
+    os: Debian Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'dns_versionbind.xml, "ISC BIND: Debian no version simple"'
+  - id: converted-dns-isc-bind-27
+    service: dns
+    probe: dns-version-bind
+    part: dns-txt
+    match: (?m)^(9\.\d{1,2}\.\d{1,2}-rpz\d?[+.]rl[\d.]+(?:-[SPW]\d+)?)$
+    product: ISC BIND
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'dns_versionbind.xml, "ISC BIND: Response Policy Zone and Request Limiting patches"'
+  - id: converted-dns-isc-bind-udp-dns-version-bind-14
+    service: dns
+    probe: udp-dns-version-bind
+    part: dns-txt
+    match: (?m)^(9\.\d{1,2}\.\d{1,2}-rpz\d?[+.]rl[\d.]+(?:-[SPW]\d+)?)$
+    product: ISC BIND
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'dns_versionbind.xml, "ISC BIND: Response Policy Zone and Request Limiting patches"'
+  - id: converted-dns-isc-bind-29
+    service: dns
+    probe: dns-version-bind
+    part: dns-txt
+    match: (?m)^DNS Server BIND (9\.\d{1,2}-ESV(?:-R\d+)?(?:-[SPW]\d+)?)$
+    product: ISC BIND
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'dns_versionbind.xml, "ISC BIND: ESV"'
+  - id: converted-dns-isc-bind-udp-dns-version-bind-15
+    service: dns
+    probe: udp-dns-version-bind
+    part: dns-txt
+    match: (?m)^DNS Server BIND (9\.\d{1,2}-ESV(?:-R\d+)?(?:-[SPW]\d+)?)$
+    product: ISC BIND
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'dns_versionbind.xml, "ISC BIND: ESV"'
+  - id: converted-dns-isc-bind-31
+    service: dns
+    probe: dns-version-bind
+    part: dns-txt
+    match: (?m)^(?:BIND )?([89]\.[\d\.]+(?:[ab]\d+)?(?:-ESV(?:-R\d+)?)?(?:-[SPW][\d\.]+)?(?:-REL)?(?:-[W]\d+)?(?:rc\d)?)(?:-NOESW)?$
+    product: ISC BIND
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'dns_versionbind.xml, "ISC BIND: bare release number - ESV REL NOESW"'
+  - id: converted-dns-isc-bind-udp-dns-version-bind-16
+    service: dns
+    probe: udp-dns-version-bind
+    part: dns-txt
+    match: (?m)^(?:BIND )?([89]\.[\d\.]+(?:[ab]\d+)?(?:-ESV(?:-R\d+)?)?(?:-[SPW][\d\.]+)?(?:-REL)?(?:-[W]\d+)?(?:rc\d)?)(?:-NOESW)?$
+    product: ISC BIND
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'dns_versionbind.xml, "ISC BIND: bare release number - ESV REL NOESW"'
+  - id: converted-dns-dnsmasq
+    service: dns
+    probe: dns-version-bind
+    part: dns-txt
+    match: (?m)^dnsmasq-(\d.[\w\.]+)$
+    product: dnsmasq
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'dns_versionbind.xml, "dnsmasq: simple"'
+  - id: converted-dns-dnsmasq-udp-dns-version-bind
+    service: dns
+    probe: udp-dns-version-bind
+    part: dns-txt
+    match: (?m)^dnsmasq-(\d.[\w\.]+)$
+    product: dnsmasq
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'dns_versionbind.xml, "dnsmasq: simple"'
+  - id: converted-dns-dnsmasq-3
+    service: dns
+    probe: dns-version-bind
+    part: dns-txt
+    match: (?m)^dnsmasq-(\d.[\w]+-\d)-ubnt\d$
+    product: dnsmasq
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'dns_versionbind.xml, "dnsmasq: Ubiquiti"'
+  - id: converted-dns-dnsmasq-udp-dns-version-bind-2
+    service: dns
+    probe: udp-dns-version-bind
+    part: dns-txt
+    match: (?m)^dnsmasq-(\d.[\w]+-\d)-ubnt\d$
+    product: dnsmasq
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'dns_versionbind.xml, "dnsmasq: Ubiquiti"'
+  - id: converted-dns-dnsmasq-5
+    service: dns
+    probe: dns-version-bind
+    part: dns-txt
+    match: (?m)^dnsmasq-(\d.[\w]+)-OpenDNS-\d$
+    product: dnsmasq
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'dns_versionbind.xml, "dnsmasq: OpenDNS variant"'
+  - id: converted-dns-dnsmasq-udp-dns-version-bind-3
+    service: dns
+    probe: udp-dns-version-bind
+    part: dns-txt
+    match: (?m)^dnsmasq-(\d.[\w]+)-OpenDNS-\d$
+    product: dnsmasq
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'dns_versionbind.xml, "dnsmasq: OpenDNS variant"'
+  - id: converted-dns-dnsmasq-7
+    service: dns
+    probe: dns-version-bind
+    part: dns-txt
+    match: (?m)^dnsmasq-?(?:UNKNOWN)?$
+    product: dnsmasq
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'dns_versionbind.xml, "dnsmasq: no version"'
+  - id: converted-dns-dnsmasq-udp-dns-version-bind-4
+    service: dns
+    probe: udp-dns-version-bind
+    part: dns-txt
+    match: (?m)^dnsmasq-?(?:UNKNOWN)?$
+    product: dnsmasq
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'dns_versionbind.xml, "dnsmasq: no version"'
+  - id: converted-dns-powerdns-recursor
+    service: dns
+    probe: dns-version-bind
+    part: dns-txt
+    match: (?m)^PowerDNS Recursor (\d\.[\d.]+(?:-\w+)?) \(\w+@[\w.]+ built \d+ \w+@[\w.-]*\)$
+    product: PowerDNS Recursor
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: dns_versionbind.xml, "PowerDNS Recursor"
+  - id: converted-dns-powerdns-recursor-udp-dns-version-bind
+    service: dns
+    probe: udp-dns-version-bind
+    part: dns-txt
+    match: (?m)^PowerDNS Recursor (\d\.[\d.]+(?:-\w+)?) \(\w+@[\w.]+ built \d+ \w+@[\w.-]*\)$
+    product: PowerDNS Recursor
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: dns_versionbind.xml, "PowerDNS Recursor"
+  - id: converted-dns-powerdns-recursor-3
+    service: dns
+    probe: dns-version-bind
+    part: dns-txt
+    match: (?m)^PowerDNS Recursor (\d\.[\d.]+) \(built [\w\s:]+ by [\w]+@[\w.-]*\)$
+    product: PowerDNS Recursor
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'dns_versionbind.xml, "PowerDNS Recursor: format 2"'
+  - id: converted-dns-powerdns-recursor-udp-dns-version-bind-2
+    service: dns
+    probe: udp-dns-version-bind
+    part: dns-txt
+    match: (?m)^PowerDNS Recursor (\d\.[\d.]+) \(built [\w\s:]+ by [\w]+@[\w.-]*\)$
+    product: PowerDNS Recursor
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'dns_versionbind.xml, "PowerDNS Recursor: format 2"'
+  - id: converted-dns-powerdns-recursor-5
+    service: dns
+    probe: dns-version-bind
+    part: dns-txt
+    match: (?m)^PowerDNS Recursor (\d\.[\d.]+(?:-\w+)?)$
+    product: PowerDNS Recursor
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'dns_versionbind.xml, "PowerDNS Recursor: version only"'
+  - id: converted-dns-powerdns-recursor-udp-dns-version-bind-3
+    service: dns
+    probe: udp-dns-version-bind
+    part: dns-txt
+    match: (?m)^PowerDNS Recursor (\d\.[\d.]+(?:-\w+)?)$
+    product: PowerDNS Recursor
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'dns_versionbind.xml, "PowerDNS Recursor: version only"'
+  - id: converted-dns-powerdns-recursor-7
+    service: dns
+    probe: dns-version-bind
+    part: dns-txt
+    match: (?m)^PowerDNS Recursor (\d\.[\d.]+) \$Id[^$]*\$$
+    product: PowerDNS Recursor
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'dns_versionbind.xml, "PowerDNS Recursor: ID format"'
+  - id: converted-dns-powerdns-recursor-udp-dns-version-bind-4
+    service: dns
+    probe: udp-dns-version-bind
+    part: dns-txt
+    match: (?m)^PowerDNS Recursor (\d\.[\d.]+) \$Id[^$]*\$$
+    product: PowerDNS Recursor
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'dns_versionbind.xml, "PowerDNS Recursor: ID format"'
+  - id: converted-dns-powerdns-recursor-9
+    service: dns
+    probe: dns-version-bind
+    part: dns-txt
+    match: (?m)^PowerDNS Recursor$
+    product: PowerDNS Recursor
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'dns_versionbind.xml, "PowerDNS Recursor: no version"'
+  - id: converted-dns-powerdns-recursor-udp-dns-version-bind-5
+    service: dns
+    probe: udp-dns-version-bind
+    part: dns-txt
+    match: (?m)^PowerDNS Recursor$
+    product: PowerDNS Recursor
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'dns_versionbind.xml, "PowerDNS Recursor: no version"'
+  - id: converted-dns-powerdns-authoritative-server
+    service: dns
+    probe: dns-version-bind
+    part: dns-txt
+    match: (?m)^PowerDNS Authoritative Server (\d\.[\d.]+(?:-rc\d)?) \(\w+@[\w.]+ built [\d\s]+\w*@[\w.-]*\)$
+    product: PowerDNS Authoritative Server
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: dns_versionbind.xml, "PowerDNS Authoritative Server"
+  - id: converted-dns-powerdns-authoritative-server-udp-dns-ve
+    service: dns
+    probe: udp-dns-version-bind
+    part: dns-txt
+    match: (?m)^PowerDNS Authoritative Server (\d\.[\d.]+(?:-rc\d)?) \(\w+@[\w.]+ built [\d\s]+\w*@[\w.-]*\)$
+    product: PowerDNS Authoritative Server
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: dns_versionbind.xml, "PowerDNS Authoritative Server"
+  - id: converted-dns-powerdns-authoritative-server-3
+    service: dns
+    probe: dns-version-bind
+    part: dns-txt
+    match: (?m)^PowerDNS Authoritative Server (\d\.[\w.]+(?:-rc\d)?(?:-alpha\d)?(?:-beta\d)?[^ ]*) \(built [\w\s:]+ by [\w]+@[\w.:-]*\)$
+    product: PowerDNS Authoritative Server
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'dns_versionbind.xml, "PowerDNS Authoritative Server: format 2"'
+  - id: converted-dns-powerdns-authoritative-server-udp-dns-ve-2
+    service: dns
+    probe: udp-dns-version-bind
+    part: dns-txt
+    match: (?m)^PowerDNS Authoritative Server (\d\.[\w.]+(?:-rc\d)?(?:-alpha\d)?(?:-beta\d)?[^ ]*) \(built [\w\s:]+ by [\w]+@[\w.:-]*\)$
+    product: PowerDNS Authoritative Server
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'dns_versionbind.xml, "PowerDNS Authoritative Server: format 2"'
+  - id: converted-dns-powerdns-authoritative-server-5
+    service: dns
+    probe: dns-version-bind
+    part: dns-txt
+    match: (?m)^PowerDNS Authoritative Server (\d\.[\d.]+(?:-\w+)?)$
+    product: PowerDNS Authoritative Server
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'dns_versionbind.xml, "PowerDNS Authoritative Server: version only"'
+  - id: converted-dns-powerdns-authoritative-server-udp-dns-ve-3
+    service: dns
+    probe: udp-dns-version-bind
+    part: dns-txt
+    match: (?m)^PowerDNS Authoritative Server (\d\.[\d.]+(?:-\w+)?)$
+    product: PowerDNS Authoritative Server
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'dns_versionbind.xml, "PowerDNS Authoritative Server: version only"'
+  - id: converted-dns-powerdns
+    service: dns
+    probe: dns-version-bind
+    part: dns-txt
+    match: (?m)^Served by POWERDNS (\d\.[\d.]+) \$Id[^$]*\$$
+    product: PowerDNS
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'dns_versionbind.xml, "PowerDNS: Served by format with version"'
+  - id: converted-dns-powerdns-udp-dns-version-bind
+    service: dns
+    probe: udp-dns-version-bind
+    part: dns-txt
+    match: (?m)^Served by POWERDNS (\d\.[\d.]+) \$Id[^$]*\$$
+    product: PowerDNS
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'dns_versionbind.xml, "PowerDNS: Served by format with version"'
+  - id: converted-dns-powerdns-3
+    service: dns
+    probe: dns-version-bind
+    part: dns-txt
+    match: (?m)^Served by PowerDNS - https?://www.powerdns.com/?$
+    product: PowerDNS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'dns_versionbind.xml, "PowerDNS: Served by format without version"'
+  - id: converted-dns-powerdns-udp-dns-version-bind-2
+    service: dns
+    probe: udp-dns-version-bind
+    part: dns-txt
+    match: (?m)^Served by PowerDNS - https?://www.powerdns.com/?$
+    product: PowerDNS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'dns_versionbind.xml, "PowerDNS: Served by format without version"'
+  - id: converted-dns-nominum-cacheserve
+    service: dns
+    probe: dns-version-bind
+    part: dns-txt
+    match: '(?m)^Nominum Vantio(?: CacheServe)? ([\d.]+)$'
+    product: Nominum CacheServe
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: dns_versionbind.xml, "Nominum Vantio CacheServe"
+  - id: converted-dns-nominum-cacheserve-udp-dns-version-bind
+    service: dns
+    probe: udp-dns-version-bind
+    part: dns-txt
+    match: '(?m)^Nominum Vantio(?: CacheServe)? ([\d.]+)$'
+    product: Nominum CacheServe
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: dns_versionbind.xml, "Nominum Vantio CacheServe"
+  - id: converted-dns-nominum-cacheserve-3
+    service: dns
+    probe: dns-version-bind
+    part: dns-txt
+    match: (?m)^Nominum Vantio ([\d.]+) \(build (\d+)\)$
+    product: Nominum CacheServe
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: dns_versionbind.xml, "Nominum Vantio CacheServe, with build"
+  - id: converted-dns-nominum-cacheserve-udp-dns-version-bind-2
+    service: dns
+    probe: udp-dns-version-bind
+    part: dns-txt
+    match: (?m)^Nominum Vantio ([\d.]+) \(build (\d+)\)$
+    product: Nominum CacheServe
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: dns_versionbind.xml, "Nominum Vantio CacheServe, with build"
+  - id: converted-dns-nominum-authserv
+    service: dns
+    probe: dns-version-bind
+    part: dns-txt
+    match: (?m)^Nominum ANS(?:Premier)? ([\d\.]+)$
+    product: Nominum AuthServ
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: dns_versionbind.xml, "Nominum Vantio AuthServ"
+  - id: converted-dns-nominum-authserv-udp-dns-version-bind
+    service: dns
+    probe: udp-dns-version-bind
+    part: dns-txt
+    match: (?m)^Nominum ANS(?:Premier)? ([\d\.]+)$
+    product: Nominum AuthServ
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: dns_versionbind.xml, "Nominum Vantio AuthServ"
+  - id: converted-dns-nlnet-labs-unbound
+    service: dns
+    probe: dns-version-bind
+    part: dns-txt
+    match: (?m)^unbound ([\d.]+)$
+    product: NLnet Labs unbound
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: dns_versionbind.xml, "NLnet Labs Unbound"
+  - id: converted-dns-nlnet-labs-unbound-udp-dns-version-bind
+    service: dns
+    probe: udp-dns-version-bind
+    part: dns-txt
+    match: (?m)^unbound ([\d.]+)$
+    product: NLnet Labs unbound
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: dns_versionbind.xml, "NLnet Labs Unbound"
+  - id: converted-dns-nlnet-labs-unbound-3
+    service: dns
+    probe: dns-version-bind
+    part: dns-txt
+    match: (?m)(?i)^unbound$
+    product: NLnet Labs unbound
+    source:
+      kind: third-party
+      entry: Recog
+      detail: dns_versionbind.xml, "NLnet Labs Unbound no version string"
+  - id: converted-dns-nlnet-labs-unbound-udp-dns-version-bind-2
+    service: dns
+    probe: udp-dns-version-bind
+    part: dns-txt
+    match: (?m)(?i)^unbound$
+    product: NLnet Labs unbound
+    source:
+      kind: third-party
+      entry: Recog
+      detail: dns_versionbind.xml, "NLnet Labs Unbound no version string"
+  - id: converted-dns-isc-bind-33
+    service: dns
+    probe: dns-version-bind
+    part: dns-txt
+    match: (?m)^(?:BIND )?(9.[^-]+(?:-[SP]\d)?)(?:-[\d\.]+)?\+deb10u\d+-Raspbian$
+    product: ISC BIND
+    version: $1
+    os: Raspbian Linux 10.0
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'dns_versionbind.xml, "ISC BIND: Raspbian based on Debian Buster"'
+  - id: converted-dns-isc-bind-udp-dns-version-bind-17
+    service: dns
+    probe: udp-dns-version-bind
+    part: dns-txt
+    match: (?m)^(?:BIND )?(9.[^-]+(?:-[SP]\d)?)(?:-[\d\.]+)?\+deb10u\d+-Raspbian$
+    product: ISC BIND
+    version: $1
+    os: Raspbian Linux 10.0
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'dns_versionbind.xml, "ISC BIND: Raspbian based on Debian Buster"'
+  - id: converted-dns-isc-bind-35
+    service: dns
+    probe: dns-version-bind
+    part: dns-txt
+    match: (?m)^(?:BIND )?(9.[^-]+(?:-[SP]\d)?)-9\+deb8u\d+-Raspbian$
+    product: ISC BIND
+    version: $1
+    os: Raspbian Linux 8.0
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'dns_versionbind.xml, "ISC BIND: Raspbian based on Debian Jessie"'
+  - id: converted-dns-isc-bind-udp-dns-version-bind-18
+    service: dns
+    probe: udp-dns-version-bind
+    part: dns-txt
+    match: (?m)^(?:BIND )?(9.[^-]+(?:-[SP]\d)?)-9\+deb8u\d+-Raspbian$
+    product: ISC BIND
+    version: $1
+    os: Raspbian Linux 8.0
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'dns_versionbind.xml, "ISC BIND: Raspbian based on Debian Jessie"'
+  - id: converted-dns-isc-bind-37
+    service: dns
+    probe: dns-version-bind
+    part: dns-txt
+    match: (?m)^(9.[^-]+(?:-[SP]\d)?)-(?:\d-)?Raspbian$
+    product: ISC BIND
+    version: $1
+    os: Raspbian Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'dns_versionbind.xml, "ISC BIND: Raspbian based on Debian Jessie no version simple"'
+  - id: converted-dns-isc-bind-udp-dns-version-bind-19
+    service: dns
+    probe: udp-dns-version-bind
+    part: dns-txt
+    match: (?m)^(9.[^-]+(?:-[SP]\d)?)-(?:\d-)?Raspbian$
+    product: ISC BIND
+    version: $1
+    os: Raspbian Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'dns_versionbind.xml, "ISC BIND: Raspbian based on Debian Jessie no version simple"'
+  - id: converted-dns-cz-nic-knot-dns
+    service: dns
+    probe: dns-version-bind
+    part: dns-txt
+    match: (?m)^Knot DNS ([\d.]+(?:-dev)?)$
+    product: cz.nic Knot DNS
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: dns_versionbind.xml, "Knot DNS"
+  - id: converted-dns-cz-nic-knot-dns-udp-dns-version-bind
+    service: dns
+    probe: udp-dns-version-bind
+    part: dns-txt
+    match: (?m)^Knot DNS ([\d.]+(?:-dev)?)$
+    product: cz.nic Knot DNS
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: dns_versionbind.xml, "Knot DNS"
+  - id: converted-dns-neustar-resolver
+    service: dns
+    probe: dns-version-bind
+    part: dns-txt
+    match: (?m)^UltraDNS Resolver$
+    product: Neustar Resolver
+    source:
+      kind: third-party
+      entry: Recog
+      detail: dns_versionbind.xml, "Neustar UltraDNS Resolver"
+  - id: converted-dns-neustar-resolver-udp-dns-version-bind
+    service: dns
+    probe: udp-dns-version-bind
+    part: dns-txt
+    match: (?m)^UltraDNS Resolver$
+    product: Neustar Resolver
+    source:
+      kind: third-party
+      entry: Recog
+      detail: dns_versionbind.xml, "Neustar UltraDNS Resolver"
+  - id: converted-dns-neustar-resolver-3
+    service: dns
+    probe: dns-version-bind
+    part: dns-txt
+    match: (?m)^UltraDNS TLD Platform - www\.ultradns\.com$
+    product: Neustar Resolver
+    source:
+      kind: third-party
+      entry: Recog
+      detail: dns_versionbind.xml, "Neustar UltraDNS TLD Platform"
+  - id: converted-dns-neustar-resolver-udp-dns-version-bind-2
+    service: dns
+    probe: udp-dns-version-bind
+    part: dns-txt
+    match: (?m)^UltraDNS TLD Platform - www\.ultradns\.com$
+    product: Neustar Resolver
+    source:
+      kind: third-party
+      entry: Recog
+      detail: dns_versionbind.xml, "Neustar UltraDNS TLD Platform"
+  - id: converted-dns-microsoft-dns
+    service: dns
+    probe: dns-version-bind
+    part: dns-txt
+    match: '(?m)^Microsoft DNS (10.0.\d+)(?: \(([^)]+)\))?$'
+    product: Microsoft DNS
+    version: $1
+    os: Microsoft Windows Server 2016
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'dns_versionbind.xml, "Microsoft DNS on Windows 2016: GA"'
+  - id: converted-dns-microsoft-dns-udp-dns-version-bind
+    service: dns
+    probe: udp-dns-version-bind
+    part: dns-txt
+    match: '(?m)^Microsoft DNS (10.0.\d+)(?: \(([^)]+)\))?$'
+    product: Microsoft DNS
+    version: $1
+    os: Microsoft Windows Server 2016
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'dns_versionbind.xml, "Microsoft DNS on Windows 2016: GA"'
+  - id: converted-dns-microsoft-dns-3
+    service: dns
+    probe: dns-version-bind
+    part: dns-txt
+    match: '(?m)^Microsoft DNS 6.3.9600(?: \(([^)]+)\))?$'
+    product: Microsoft DNS
+    version: 6.3.9600
+    os: Microsoft Windows Server 2012 R2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: dns_versionbind.xml, "Microsoft DNS on Windows 2012 R2"
+  - id: converted-dns-microsoft-dns-udp-dns-version-bind-2
+    service: dns
+    probe: udp-dns-version-bind
+    part: dns-txt
+    match: '(?m)^Microsoft DNS 6.3.9600(?: \(([^)]+)\))?$'
+    product: Microsoft DNS
+    version: 6.3.9600
+    os: Microsoft Windows Server 2012 R2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: dns_versionbind.xml, "Microsoft DNS on Windows 2012 R2"
+  - id: converted-dns-microsoft-dns-5
+    service: dns
+    probe: dns-version-bind
+    part: dns-txt
+    match: '(?m)^Microsoft DNS 6.2.9200(?: \(([^)]+)\))?$'
+    product: Microsoft DNS
+    version: 6.2.9200
+    os: Microsoft Windows Server 2012
+    source:
+      kind: third-party
+      entry: Recog
+      detail: dns_versionbind.xml, "Microsoft DNS on Windows 2012"
+  - id: converted-dns-microsoft-dns-udp-dns-version-bind-3
+    service: dns
+    probe: udp-dns-version-bind
+    part: dns-txt
+    match: '(?m)^Microsoft DNS 6.2.9200(?: \(([^)]+)\))?$'
+    product: Microsoft DNS
+    version: 6.2.9200
+    os: Microsoft Windows Server 2012
+    source:
+      kind: third-party
+      entry: Recog
+      detail: dns_versionbind.xml, "Microsoft DNS on Windows 2012"
+  - id: converted-dns-microsoft-dns-7
+    service: dns
+    probe: dns-version-bind
+    part: dns-txt
+    match: '(?m)^Microsoft DNS 6.1.7601(?: \(([^)]+)\))?$'
+    product: Microsoft DNS
+    version: 6.1.7601
+    os: Microsoft Windows Server 2008 R2 Service Pack 1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: dns_versionbind.xml, "Microsoft DNS on Windows 2008 R2 Service Pack 1"
+  - id: converted-dns-microsoft-dns-udp-dns-version-bind-4
+    service: dns
+    probe: udp-dns-version-bind
+    part: dns-txt
+    match: '(?m)^Microsoft DNS 6.1.7601(?: \(([^)]+)\))?$'
+    product: Microsoft DNS
+    version: 6.1.7601
+    os: Microsoft Windows Server 2008 R2 Service Pack 1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: dns_versionbind.xml, "Microsoft DNS on Windows 2008 R2 Service Pack 1"
+  - id: converted-dns-microsoft-dns-9
+    service: dns
+    probe: dns-version-bind
+    part: dns-txt
+    match: '(?m)^Microsoft DNS 6.1.7600(?: \(([^)]+)\))?$'
+    product: Microsoft DNS
+    version: 6.1.7600
+    os: Microsoft Windows Server 2008 R2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: dns_versionbind.xml, "Microsoft DNS on Windows 2008 R2"
+  - id: converted-dns-microsoft-dns-udp-dns-version-bind-5
+    service: dns
+    probe: udp-dns-version-bind
+    part: dns-txt
+    match: '(?m)^Microsoft DNS 6.1.7600(?: \(([^)]+)\))?$'
+    product: Microsoft DNS
+    version: 6.1.7600
+    os: Microsoft Windows Server 2008 R2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: dns_versionbind.xml, "Microsoft DNS on Windows 2008 R2"
+  - id: converted-dns-microsoft-dns-11
+    service: dns
+    probe: dns-version-bind
+    part: dns-txt
+    match: '(?m)^Microsoft DNS 6.0.6003(?: \(([^)]+)\))?$'
+    product: Microsoft DNS
+    version: 6.0.6003
+    os: Microsoft Windows Server 2008 Service Pack 2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: dns_versionbind.xml, "Microsoft DNS on Windows 2008 Service Pack 2 - Preview Rollup KB4489887 and later"
+  - id: converted-dns-microsoft-dns-udp-dns-version-bind-6
+    service: dns
+    probe: udp-dns-version-bind
+    part: dns-txt
+    match: '(?m)^Microsoft DNS 6.0.6003(?: \(([^)]+)\))?$'
+    product: Microsoft DNS
+    version: 6.0.6003
+    os: Microsoft Windows Server 2008 Service Pack 2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: dns_versionbind.xml, "Microsoft DNS on Windows 2008 Service Pack 2 - Preview Rollup KB4489887 and later"
+  - id: converted-dns-microsoft-dns-13
+    service: dns
+    probe: dns-version-bind
+    part: dns-txt
+    match: '(?m)^Microsoft DNS 6.0.6002(?: \(([^)]+)\))?$'
+    product: Microsoft DNS
+    version: 6.0.6002
+    os: Microsoft Windows Server 2008 Service Pack 2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: dns_versionbind.xml, "Microsoft DNS on Windows 2008 Service Pack 2"
+  - id: converted-dns-microsoft-dns-udp-dns-version-bind-7
+    service: dns
+    probe: udp-dns-version-bind
+    part: dns-txt
+    match: '(?m)^Microsoft DNS 6.0.6002(?: \(([^)]+)\))?$'
+    product: Microsoft DNS
+    version: 6.0.6002
+    os: Microsoft Windows Server 2008 Service Pack 2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: dns_versionbind.xml, "Microsoft DNS on Windows 2008 Service Pack 2"
+  - id: converted-dns-microsoft-dns-15
+    service: dns
+    probe: dns-version-bind
+    part: dns-txt
+    match: '(?m)^Microsoft DNS 6.0.6001(?: \(([^)]+)\))?$'
+    product: Microsoft DNS
+    version: 6.0.6001
+    os: Microsoft Windows Server 2008 Service Pack 1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: dns_versionbind.xml, "Microsoft DNS on Windows 2008 Service Pack 1"
+  - id: converted-dns-microsoft-dns-udp-dns-version-bind-8
+    service: dns
+    probe: udp-dns-version-bind
+    part: dns-txt
+    match: '(?m)^Microsoft DNS 6.0.6001(?: \(([^)]+)\))?$'
+    product: Microsoft DNS
+    version: 6.0.6001
+    os: Microsoft Windows Server 2008 Service Pack 1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: dns_versionbind.xml, "Microsoft DNS on Windows 2008 Service Pack 1"
+  - id: converted-dns-microsoft-dns-17
+    service: dns
+    probe: dns-version-bind
+    part: dns-txt
+    match: '(?m)^Microsoft DNS 5.2.3790(?: \(([^)]+)\))?$'
+    product: Microsoft DNS
+    version: 5.2.3790
+    os: Microsoft Windows Server 2003
+    source:
+      kind: third-party
+      entry: Recog
+      detail: dns_versionbind.xml, "Microsoft DNS on Windows 2003"
+  - id: converted-dns-microsoft-dns-udp-dns-version-bind-9
+    service: dns
+    probe: udp-dns-version-bind
+    part: dns-txt
+    match: '(?m)^Microsoft DNS 5.2.3790(?: \(([^)]+)\))?$'
+    product: Microsoft DNS
+    version: 5.2.3790
+    os: Microsoft Windows Server 2003
+    source:
+      kind: third-party
+      entry: Recog
+      detail: dns_versionbind.xml, "Microsoft DNS on Windows 2003"
+  - id: converted-dns-synology-dns-server
+    service: dns
+    probe: dns-version-bind
+    part: dns-txt
+    match: (?m)^DNSServer$
+    product: Synology DNS Server
+    os: Synology DSM
+    details:
+      - match: (?m)^DNSServer$
+        text: device Synology NAS
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: dns_versionbind.xml, "Synology DNS service"
+  - id: converted-dns-synology-dns-server-udp-dns-version-bind
+    service: dns
+    probe: udp-dns-version-bind
+    part: dns-txt
+    match: (?m)^DNSServer$
+    product: Synology DNS Server
+    os: Synology DSM
+    details:
+      - match: (?m)^DNSServer$
+        text: device Synology NAS
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: dns_versionbind.xml, "Synology DNS service"
+  - id: converted-dns-incognito-dns
+    service: dns
+    probe: dns-version-bind
+    part: dns-txt
+    match: (?m)^Incognito DNS Service ([\d\.]+) \(built
+    product: Incognito DNS
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: dns_versionbind.xml, "Incognito DNS Service"
+  - id: converted-dns-incognito-dns-udp-dns-version-bind
+    service: dns
+    probe: udp-dns-version-bind
+    part: dns-txt
+    match: (?m)^Incognito DNS Service ([\d\.]+) \(built
+    product: Incognito DNS
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: dns_versionbind.xml, "Incognito DNS Service"
+  - id: converted-dns-djbdns
+    service: dns
+    probe: dns-version-bind
+    part: dns-txt
+    match: (?m)(?i)^djbdns[\s-](\d.\d+)$
+    product: djbdns
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: dns_versionbind.xml, "djbdns"
+  - id: converted-dns-djbdns-udp-dns-version-bind
+    service: dns
+    probe: udp-dns-version-bind
+    part: dns-txt
+    match: (?m)(?i)^djbdns[\s-](\d.\d+)$
+    product: djbdns
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: dns_versionbind.xml, "djbdns"
+  - id: converted-dns-djbdns-3
+    service: dns
+    probe: dns-version-bind
+    part: dns-txt
+    match: (?m)(?i)^djbdns$
+    product: djbdns
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'dns_versionbind.xml, "djbdns: no version"'
+  - id: converted-dns-djbdns-udp-dns-version-bind-2
+    service: dns
+    probe: udp-dns-version-bind
+    part: dns-txt
+    match: (?m)(?i)^djbdns$
+    product: djbdns
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'dns_versionbind.xml, "djbdns: no version"'
+  - id: converted-dns-michael-tokarev-rbldnsd
+    service: dns
+    probe: dns-version-bind
+    part: dns-txt
+    match: (?m)^rbldnsd (\d[\.\w/-]+) \(\d\d \w\w\w \d\d\d\d\)$
+    product: Michael Tokarev rbldnsd
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: dns_versionbind.xml, "rbldnsd"
+  - id: converted-dns-michael-tokarev-rbldnsd-udp-dns-version
+    service: dns
+    probe: udp-dns-version-bind
+    part: dns-txt
+    match: (?m)^rbldnsd (\d[\.\w/-]+) \(\d\d \w\w\w \d\d\d\d\)$
+    product: Michael Tokarev rbldnsd
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: dns_versionbind.xml, "rbldnsd"
+  - id: converted-dns-alu-dns
+    service: dns
+    probe: dns-version-bind
+    part: dns-txt
+    match: (?m)^ALU DNS ([\d\.]+) Build (\d+)$
+    product: ALU DNS
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: dns_versionbind.xml, "ALU (Alcatel Lucent?) DNS"
+  - id: converted-dns-alu-dns-udp-dns-version-bind
+    service: dns
+    probe: udp-dns-version-bind
+    part: dns-txt
+    match: (?m)^ALU DNS ([\d\.]+) Build (\d+)$
+    product: ALU DNS
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: dns_versionbind.xml, "ALU (Alcatel Lucent?) DNS"
+  - id: converted-dns-draytek-dns
+    service: dns
+    probe: dns-version-bind
+    part: dns-txt
+    match: (?m)^DraytekDNS-v([\d\.]+)$
+    product: DrayTek DNS
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: dns_versionbind.xml, "DrayTek DNS"
+  - id: converted-dns-draytek-dns-udp-dns-version-bind
+    service: dns
+    probe: udp-dns-version-bind
+    part: dns-txt
+    match: (?m)^DraytekDNS-v([\d\.]+)$
+    product: DrayTek DNS
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: dns_versionbind.xml, "DrayTek DNS"
+  - id: converted-dns-ripe-dns
+    service: dns
+    probe: dns-version-bind
+    part: dns-txt
+    match: (?m)^Atlas Anchor ([\d\.]+)$
+    product: RIPE DNS
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: dns_versionbind.xml, "Ripe ATLAS Anchor"
+  - id: converted-dns-ripe-dns-udp-dns-version-bind
+    service: dns
+    probe: udp-dns-version-bind
+    part: dns-txt
+    match: (?m)^Atlas Anchor ([\d\.]+)$
+    product: RIPE DNS
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: dns_versionbind.xml, "Ripe ATLAS Anchor"
+  - id: converted-dns-zyxel-dns
+    service: dns
+    probe: dns-version-bind
+    part: dns-txt
+    match: (?m)^ZyWALL DNS$
+    product: Zyxel DNS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: dns_versionbind.xml, "ZyWALL DNS"
+  - id: converted-dns-zyxel-dns-udp-dns-version-bind
+    service: dns
+    probe: udp-dns-version-bind
+    part: dns-txt
+    match: (?m)^ZyWALL DNS$
+    product: Zyxel DNS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: dns_versionbind.xml, "ZyWALL DNS"
+  - id: converted-dns-array-networks-smartdns
+    service: dns
+    probe: dns-version-bind
+    part: dns-txt
+    match: (?m)^Array SmartDNS$
+    product: Array Networks SmartDNS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: dns_versionbind.xml, "Array Networks SmartDNS"
+  - id: converted-dns-array-networks-smartdns-udp-dns-version
+    service: dns
+    probe: udp-dns-version-bind
+    part: dns-txt
+    match: (?m)^Array SmartDNS$
+    product: Array Networks SmartDNS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: dns_versionbind.xml, "Array Networks SmartDNS"
+  - id: converted-dns-gdnsd
+    service: dns
+    probe: dns-version-bind
+    part: dns-txt
+    match: (?m)^gdnsd$
+    product: gdnsd
+    source:
+      kind: third-party
+      entry: Recog
+      detail: dns_versionbind.xml, "gdnsd"
+  - id: converted-dns-gdnsd-udp-dns-version-bind
+    service: dns
+    probe: udp-dns-version-bind
+    part: dns-txt
+    match: (?m)^gdnsd$
+    product: gdnsd
+    source:
+      kind: third-party
+      entry: Recog
+      detail: dns_versionbind.xml, "gdnsd"
+  - id: converted-dns-dan-kaminsky-ozymandns
+    service: dns
+    probe: dns-version-bind
+    part: dns-txt
+    match: '(?m)^Hi: [\w\.: =]+\d{4}$'
+    product: Dan Kaminsky OzymanDNS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: dns_versionbind.xml, "OzymanDNS DNS tunnel"
+  - id: converted-dns-dan-kaminsky-ozymandns-udp-dns-version-b
+    service: dns
+    probe: udp-dns-version-bind
+    part: dns-txt
+    match: '(?m)^Hi: [\w\.: =]+\d{4}$'
+    product: Dan Kaminsky OzymanDNS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: dns_versionbind.xml, "OzymanDNS DNS tunnel"
+  - id: converted-dns-check-point-dns
+    service: dns
+    probe: dns-version-bind
+    part: dns-txt
+    match: (?m)^Meta IP[\s/]DNS (?:V[\d\.]+ )?- BIND V([\d\.]+(?:-REL)?) \(Build (\d+)\s?\)$
+    product: Check Point DNS
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: dns_versionbind.xml, "Check Point Meta IP"
+  - id: converted-dns-check-point-dns-udp-dns-version-bind
+    service: dns
+    probe: udp-dns-version-bind
+    part: dns-txt
+    match: (?m)^Meta IP[\s/]DNS (?:V[\d\.]+ )?- BIND V([\d\.]+(?:-REL)?) \(Build (\d+)\s?\)$
+    product: Check Point DNS
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: dns_versionbind.xml, "Check Point Meta IP"
+  - id: converted-dns-cleanbrowsing-dns
+    service: dns
+    probe: dns-version-bind
+    part: dns-txt
+    match: (?m)^CleanBrowsing v([^ ]+) - (.*)
+    product: CleanBrowsing DNS
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: dns_versionbind.xml, "CleanBrowsing DNS Server"
+  - id: converted-dns-cleanbrowsing-dns-udp-dns-version-bind
+    service: dns
+    probe: udp-dns-version-bind
+    part: dns-txt
+    match: (?m)^CleanBrowsing v([^ ]+) - (.*)
+    product: CleanBrowsing DNS
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: dns_versionbind.xml, "CleanBrowsing DNS Server"
+  - id: converted-dns-pi-hole
+    service: dns
+    probe: dns-version-bind
+    part: dns-txt
+    match: (?m)^dnsmasq-pi-hole-(.*)$
+    product: Pi-hole
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'dns_versionbind.xml, "dnsmasq: pi-hole"'
+  - id: converted-dns-pi-hole-udp-dns-version-bind
+    service: dns
+    probe: udp-dns-version-bind
+    part: dns-txt
+    match: (?m)^dnsmasq-pi-hole-(.*)$
+    product: Pi-hole
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: 'dns_versionbind.xml, "dnsmasq: pi-hole"'
+  - id: converted-dns-ibm-dns
+    service: dns
+    probe: dns-version-bind
+    part: dns-txt
+    match: (?m)^Q9-[^\-]-(.*)$
+    product: IBM DNS
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: dns_versionbind.xml, "Quad9 Resolver"
+  - id: converted-dns-ibm-dns-udp-dns-version-bind
+    service: dns
+    probe: udp-dns-version-bind
+    part: dns-txt
+    match: (?m)^Q9-[^\-]-(.*)$
+    product: IBM DNS
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: dns_versionbind.xml, "Quad9 Resolver"
+  - id: converted-dns-keweon-dns
+    service: dns
+    probe: dns-version-bind
+    part: dns-txt
+    match: (?m)^keweonDNS v\.(.*)$
+    product: Keweon DNS
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: dns_versionbind.xml, "Keweon DNS"
+  - id: converted-dns-keweon-dns-udp-dns-version-bind
+    service: dns
+    probe: udp-dns-version-bind
+    part: dns-txt
+    match: (?m)^keweonDNS v\.(.*)$
+    product: Keweon DNS
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: dns_versionbind.xml, "Keweon DNS"
+  - id: converted-dns-akamai-answerx
+    service: dns
+    probe: dns-version-bind
+    part: dns-txt
+    match: '(?m)^Version: recursive-main/(\d+)$'
+    product: Akamai AnswerX
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: dns_versionbind.xml, "Akamai AnswerX DNS server"
+  - id: converted-dns-akamai-answerx-udp-dns-version-bind
+    service: dns
+    probe: udp-dns-version-bind
+    part: dns-txt
+    match: '(?m)^Version: recursive-main/(\d+)$'
+    product: Akamai AnswerX
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: dns_versionbind.xml, "Akamai AnswerX DNS server"

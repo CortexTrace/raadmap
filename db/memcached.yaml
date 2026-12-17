@@ -1,6 +1,8 @@
 # memcached, identified with the text-protocol "version" command
-# (memcached doc/protocol.txt). Observed: 1.6.46 and 1.5.22
-# (see db/observations/memcached-*.yaml).
+# (memcached doc/protocol.txt) and, where "version" names nothing, with
+# the "stats" command, whose general-purpose statistics state the version,
+# the libevent release and the pointer size of the build. Observed: 1.6.46
+# and 1.5.22 (see db/observations/memcached-*.yaml).
 family: memcached
 observed:
   - image: memcached:1.6-alpine@sha256:9924dbe5afe16c70bec5e61ff080891a2d7717c4b8ff0326982d0c3639dfd673
@@ -9,6 +11,10 @@ observed:
   - image: memcached:1.5-alpine@sha256:6627e971255440a1bd789ca709d8c6c767b98ad4ba0b29d49c7949ba3275cbf9
     version: memcached 1.5.22
     date: "2026-12-14"
+  - image: memcached:1.6-alpine@sha256:b5b65e6bbe969e2325d6a86f2544f0845baba31ba91a50bdcc4ef1fc55a0b9c4
+    version: memcached 1.6.47
+    date: "2026-12-16"
+    notes: started with -U 11211, which switches on the UDP port that is off by default; asked over UDP
 fingerprints:
   - id: memcached-version
     service: memcached
@@ -20,3 +26,39 @@ fingerprints:
       kind: observed
       image: memcached:1.6-alpine@sha256:9924dbe5afe16c70bec5e61ff080891a2d7717c4b8ff0326982d0c3639dfd673
       detail: '"VERSION 1.6.46"; "VERSION 1.5.22" on memcached:1.5-alpine.'
+  # The answer to "stats" (probe memcached-stats), read through the
+  # decoder of internal/probe/fields: "STAT version" names the release,
+  # "STAT libevent" the event library it was built with and
+  # "STAT pointer_size" whether the build is 32-bit or 64-bit
+  # (protocol.txt, "General-purpose statistics").
+  - id: memcached-stats
+    service: memcached
+    probe: memcached-stats
+    part: decoded
+    match: '(?m)^memcached_version=([0-9][0-9.]*)$'
+    product: memcached
+    version: $1
+    details:
+      - match: '(?m)^memcached_libevent=(.+)$'
+        text: libevent $1
+        on_part: true
+      - match: '(?m)^memcached_pointer_size=(32|64)$'
+        text: $1-bit build
+        on_part: true
+    source:
+      kind: observed
+      image: memcached:1.6-alpine@sha256:9924dbe5afe16c70bec5e61ff080891a2d7717c4b8ff0326982d0c3639dfd673
+      detail: '"STAT version 1.6.46", "STAT libevent 2.1.13-stable" and "STAT pointer_size 64"; "STAT version 1.5.22" with libevent 2.1.11-stable on memcached:1.5-alpine.'
+  # Over UDP every datagram begins with a frame header of eight octets:
+  # the request ID RaadMap sent ("TM"), sequence number 0, one datagram in
+  # all and a reserved field (memcached doc/protocol.txt, "UDP protocol").
+  - id: memcached-version-udp
+    service: memcached
+    probe: udp-memcached-version
+    match: '^TM\x00\x00\x00\x01\x00\x00VERSION ([0-9][0-9.]*)\r\n'
+    product: memcached
+    version: $1
+    source:
+      kind: observed
+      image: memcached:1.6-alpine@sha256:b5b65e6bbe969e2325d6a86f2544f0845baba31ba91a50bdcc4ef1fc55a0b9c4
+      detail: '"VERSION 1.6.47" after the frame header, from memcached started with -U 11211 (db/observations/memcached-1.6-alpine-udp.yaml).'

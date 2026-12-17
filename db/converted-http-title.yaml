@@ -1,0 +1,5074 @@
+# converted-http-title: fingerprints converted from a permissively licensed collection
+# listed in THIRD_PARTY.md, as each entry's source records. tools/convert
+# makes this file; do not edit it by hand. RaadMap's own entries are tried
+# before these, so where both match an answer RaadMap's own wins.
+family: converted-http-title
+fingerprints:
+  - id: converted-http-title-amazon-cloudfront-load-balancer
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: '(?m)^ERROR: The request could not be satisfied$'
+    product: Amazon CloudFront Load Balancer
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Amazon CloudFront web load balancer endpoint"
+  - id: converted-http-title-microsoft-azure-app-service-on-azure-sta
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Microsoft Azure Web App - Error 404$
+    product: Microsoft Azure App Service on Azure Stack
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Microsoft Azure Web App - Error 404"
+  - id: converted-http-title-apache-httpd
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Index of /
+    product: Apache httpd
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Apache HTTPD indexes"
+  - id: converted-http-title-apache-httpd-2
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: '(?m)^Test Page for the Nginx HTTP Server on (?:the )?Amazon Linux(?: AMI)?$'
+    product: Apache httpd
+    os: Amazon Linux AMI
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Apache HTTPD default installation on Amazon Linux"
+  - id: converted-http-title-apache-httpd-3
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Apache HTTP Server Test Page powered by CentOS$
+    product: Apache httpd
+    os: CentOS Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Apache HTTPD default installation on CentOS"
+  - id: converted-http-title-apache-httpd-4
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: '(?m)^Apache2 Debian Default Page: It works$'
+    product: Apache httpd
+    os: Debian Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Apache HTTPD default installation on Debian"
+  - id: converted-http-title-apache-httpd-5
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: '(?m)^Apache2 Ubuntu Default Page: It works$'
+    product: Apache httpd
+    os: Ubuntu Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Apache HTTPD default installation on Ubuntu"
+  - id: converted-http-title-apache-httpd-6
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Sample Home Page for APACHEDFT Server$
+    product: Apache httpd
+    os: IBM OS/400
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "IBM iSeries Apache Default Page"
+  - id: converted-http-title-apache-tomcat
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Apache Tomcat$
+    product: Apache Tomcat
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Apache Tomcat with no version"
+  - id: converted-http-title-apache-tomcat-2
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: '(?m)^Apache Tomcat/(\S+)(?: - Error report)?$'
+    product: Apache Tomcat
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Apache tomcat with minimal version information"
+  - id: converted-http-title-apache-tomcat-3
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Apache Tomcat/(\S+) \(Ubuntu\) - Error report$
+    product: Apache Tomcat
+    version: $1
+    os: Ubuntu Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Apache Tomcat - Error report on Ubuntu"
+  - id: converted-http-title-apache-tomcat-4
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Apache Tomcat/(\S+) \(Debian\) - Error report$
+    product: Apache Tomcat
+    version: $1
+    os: Debian Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Apache Tomcat - Error report on Debian"
+  - id: converted-http-title-asus-wap-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^AiCloud
+    product: Asus WAP web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "ASUS AiCloud"
+  - id: converted-http-title-hisilicon-cross-web-server
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^DVR Components Download$
+    product: HiSilicon Cross Web Server
+    details:
+      - match: (?m)^DVR Components Download$
+        text: device DVR
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Web server found on DVR and webcam servers sourced from HiSilicon"
+  - id: converted-http-title-xiongmai-technology-uc-httpd
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^NETSurveillance WEB$
+    product: Xiongmai Technology uc-httpd
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "NetSurveillance web interface on DVR and IP Camera devices sourced from Xiongmai Technology"
+  - id: converted-http-title-avm-wap-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^FRITZ!Box$
+    product: AVM WAP web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "AVM FRITZ!Box"
+  - id: converted-http-title-avm-powerline-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^FRITZ!Powerline$
+    product: AVM Powerline web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "AVM FRITZ!Powerline"
+  - id: converted-http-title-avm-wlan-repeater-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^FRITZ!(?:WLAN )?Repeater$
+    product: AVM WLAN Repeater web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "FRITZ!WLAN Repeater"
+  - id: converted-http-title-cpanel
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^cPanel Login$
+    product: cPanel
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "cPanel"
+  - id: converted-http-title-cpanel-whm
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^WHM Login$
+    product: cPanel WHM
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "cPanel Web Host Manager"
+  - id: converted-http-title-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Windows CE$
+    product: Web application
+    os: Microsoft Windows CE
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Windows CE"
+  - id: converted-http-title-microsoft-iis
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^IIS7$
+    product: Microsoft IIS
+    version: "7"
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Default IIS 7"
+  - id: converted-http-title-microsoft-iis-2
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Microsoft Internet Information Services 8
+    product: Microsoft IIS
+    version: "8"
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Default IIS 8"
+  - id: converted-http-title-microsoft-iis-3
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^IIS (\d\.\d) Detailed Error
+    product: Microsoft IIS
+    version: $1
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "IIS Detailed Error"
+  - id: converted-http-title-microsoft-iis-4
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: '(?m)^IIS Windows(?: Server)?$'
+    product: Microsoft IIS
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Default IIS"
+  - id: converted-http-title-netia-spot-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^(?:NETIASPOT Management Console|Konsola zarzdzania NETIASPOT)$
+    product: Netia Spot web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Netia Spot wireless router"
+  - id: converted-http-title-philips-hue-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^hue personal wireless lighting$
+    product: Philips Hue web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Philips Hue Personal Wireless Lighting"
+  - id: converted-http-title-landesk-management-agent
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)LANDesk\(R\) Management Agent$
+    product: LANDesk Management Agent
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "LANDesk Management Agent"
+  - id: converted-http-title-parallels-plesk
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^(?:Parallels )?Plesk (?:(?:Onyx|Panel) )?([\d\.]+)$
+    product: Parallels Plesk
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Plesk web hosting platform with a version"
+  - id: converted-http-title-parallels-plesk-2
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^(?:Parallels )?Plesk (?:(?:Onyx|Panel) )?([\d\.]+) for Microsoft Windows$
+    product: Parallels Plesk
+    version: $1
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Plesk web hosting platform with a version on Windows"
+  - id: converted-http-title-parallels-plesk-3
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)(?i)^Default (?:Parallels )?Plesk (?:Panel )?Page$
+    product: Parallels Plesk
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Plesk web hosting platform with no version"
+  - id: converted-http-title-sage-x3-syracuse-web-server
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Sage X3$
+    product: Sage X3 Syracuse Web Server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Sage X3 Syracuse Web Server"
+  - id: converted-http-title-samsung-dvr-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Web Viewer for Samsung DVR$
+    product: Samsung DVR web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Samsung DVRs"
+  - id: converted-http-title-web-application-2
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)(?i)^(?:Dell )?Sonicwall - Authentication$
+    product: Web application
+    os: SonicWall SonicOS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Sonicwall firewalls"
+  - id: converted-http-title-sonicwall-universal-management-appliance
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^SonicWall Universal Management Suite v(\d+\.\d+)$
+    product: SonicWall Universal Management Appliance
+    version: $1
+    os: SonicWall SonicOS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "SonicWall Universal Management Appliance - with version"
+  - id: converted-http-title-watchguard-fireware-xtm
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Fireware XTM User Authentication$
+    product: WatchGuard Fireware XTM
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "WatchGuard Fireware XTM login page"
+  - id: converted-http-title-synology-nas-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^(.{0,512}).nbsp;-.nbsp;Synology.nbsp;DiskStation$
+    product: Synology NAS web application
+    os: Synology DSM
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Synology DiskStation"
+  - id: converted-http-title-synology-web-station
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)Synology Web Station!$
+    product: Synology Web Station
+    os: Synology DSM
+    details:
+      - match: (?m)Synology Web Station!$
+        text: device Synology NAS
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Synology with WebStation web hosting"
+  - id: converted-http-title-synology-router-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Synology.nbsp;Router.nbsp;-.nbsp;synology$
+    product: Synology Router web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Synology Router"
+  - id: converted-http-title-fortinet-firewall-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Web Filter Block Override$
+    product: Fortinet Firewall web application
+    os: Fortinet FortiOS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Fortinet FortiGate/Fortiguard Web Filter"
+  - id: converted-http-title-fortinet-firewall-web-application-2
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^FortiGate$
+    product: Fortinet Firewall web application
+    os: Fortinet FortiOS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Fortinet FortiGate Network Firewall"
+  - id: converted-http-title-ubiquiti-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Ubiquiti Networks$
+    product: Ubiquiti web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Generic products by Ubiquiti Networks"
+  - id: converted-http-title-ubiquiti-unifi-security-gateway-web-appl
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^UniFi Security Gateway$
+    product: Ubiquiti UniFi Security Gateway web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Ubiquiti Security Gateway"
+  - id: converted-http-title-ubiquiti-edgeswitch-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Ubiquiti EdgeSwitch$
+    product: Ubiquiti EdgeSwitch web application
+    os: Ubiquiti EdgeOS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Ubiquiti EdgeSwitch"
+  - id: converted-http-title-ubiquiti-web-application-2
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^EdgeOS$
+    product: Ubiquiti web application
+    os: Ubiquiti EdgeOS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Ubiquiti EdgeRouter/EdgeSwitch/etc"
+  - id: converted-http-title-ubiquiti-unifi-cloud-key-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Cloud\s*Key$
+    product: Ubiquiti UniFi Cloud Key web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Ubiquiti UniFi Cloud Key"
+  - id: converted-http-title-ubiquiti-aircube-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^airCube$
+    product: Ubiquiti airCube web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Ubiquiti airCube WAP"
+  - id: converted-http-title-ubiquiti-unifi-video
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^UniFi Video$
+    product: Ubiquiti UniFi Video
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Various UniFi Video web service"
+  - id: converted-http-title-ubiquiti-unifi-nvr-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: '(?m)^(?:UniFi NVR: Software Portal|airVision: \[NVR\] - Software Portal)$'
+    product: Ubiquiti UniFi NVR web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "UniFi NVR for recording from UniFi video cameras"
+  - id: converted-http-title-ubiquiti-amplifi-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Welcome to AmpliFi$
+    product: Ubiquiti AmpliFi web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Ubiquiti AmpliFi Router"
+  - id: converted-http-title-zyxel-usg60-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^USG60$
+    product: Zyxel USG60 web application
+    os: Zyxel USG60 firmware
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Zyxel USG60 Unified Security Gateway"
+  - id: converted-http-title-zyxel-usg40-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^USG40$
+    product: Zyxel USG40 web application
+    os: Zyxel USG40 firmware
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Zyxel USG40 Unified Security Gateway"
+  - id: converted-http-title-zyxel-usg20-vpn-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^USG20-VPN$
+    product: Zyxel USG20-VPN web application
+    os: Zyxel USG20-VPN firmware
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Zyxel USG20-VPN Unified Security Gateway"
+  - id: converted-http-title-allegro-software-rompager
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^RomPager Embedded Web Server Toolkit$
+    product: Allegro Software RomPager
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Embedded HTTP server used by many vendors and device\n      types, including APC, 3Com, Andover Controls, Cisco VoIP, D-Link,\n      Extreme Networks, Foundry Networks, Konica Minolta, Kronos\n      Timekeeper, McDATA, Netopia, Nortel Networks, Power Measurement Ltd,\n      and Xerox."
+  - id: converted-http-title-wowza-streaming-engine
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Wowza Streaming Engine 4 (Subscription|Perpetual Pro) Edition (\d\.[\w.]+) build(\d+)$
+    product: Wowza Streaming Engine
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Wowza Streaming Engine"
+  - id: converted-http-title-mikrotik-router-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^RouterOS router configuration page$
+    product: MikroTik Router web application
+    os: MikroTik RouterOS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "MikroTik RouterOS router configuration page"
+  - id: converted-http-title-mikrotik-switch-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^MikroTik SwOS$
+    product: MikroTik Switch web application
+    os: MikroTik SwOS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "MikroTik SwOS switch configuration page"
+  - id: converted-http-title-nginx
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^(?:Welcome to nginx!|Test Page for the Nginx HTTP Server)$
+    product: nginx
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Default OS-agnostic nginx"
+  - id: converted-http-title-nginx-2
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Test Page for the Nginx HTTP Server on (?:Fedora|EPEL)$
+    product: nginx
+    os: Fedora Core
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Default nginx on Fedora"
+  - id: converted-http-title-nginx-3
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Welcome to nginx on Debian!$
+    product: nginx
+    os: Debian Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Default nginx on Debian"
+  - id: converted-http-title-eagle-eye-networks-bridge-web-applicatio
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: '(?m)^Eagle Eye Networks '
+    product: Eagle Eye Networks Bridge web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Eagle Eye Networks to manage IoT cameras home webpage"
+  - id: converted-http-title-eagle-eye-networks-bridge-web-applicatio-2
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Web Local Display Unauthorized$
+    product: Eagle Eye Networks Bridge web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Eagle Eye Networks to manage IoT cameras unauthorized webpage"
+  - id: converted-http-title-netgear-readynas-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^NETGEAR ReadyNAS$
+    product: Netgear ReadyNAS web application
+    os: Netgear Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "NETGEAR ReadyNAS"
+  - id: converted-http-title-netgear-1-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^(?:NETGEAR|NetGear) ([a-zA-Z0-9\-\+]+)$
+    product: Netgear $1 web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Netgear Switches"
+  - id: converted-http-title-netgear-1-web-application-2
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^(?:NETGEAR|NetGear) Router ([a-zA-Z0-9\-\+]+)$
+    product: Netgear $1 web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Netgear Routers"
+  - id: converted-http-title-netgear-prosafe-plus-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)(?i)^Netgear Prosafe Plus Switch$
+    product: Netgear Prosafe Plus web application
+    os: Netgear Prosafe Firmware
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Netgear Prosafe Plus Switch"
+  - id: converted-http-title-digi-1-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^(.{0,256}).nbsp;Configuration and Management$
+    product: Digi $1 web application
+    os: Digi NET+OS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Digi Terminal Servers"
+  - id: converted-http-title-digi-1-web-application-2
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: '(?m)^(?:TransPort )?(WR\S+) \(SN: (\d+)\) Configuration and Management$'
+    product: Digi $1 web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Digi Cellular Routers"
+  - id: converted-http-title-digi-1-web-application-3
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Digi (\S+) - ([a-fA-F0-9]{12})
+    product: Digi $1 web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Digi TX Cellular Routers"
+  - id: converted-http-title-moxa-nport-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^NPort Web Console$
+    product: Moxa NPort web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Moxa NPort Terminal Servers"
+  - id: converted-http-title-lantronix-1-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Lantronix (SL[BC].*)$
+    product: Lantronix $1 web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Lantronix terminal server"
+  - id: converted-http-title-lantronix-uds-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Lantronix WEB-Manager$
+    product: Lantronix UDS web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Lantronix UDS terminal server"
+  - id: converted-http-title-aten-1-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^(KN\S+) - Cover$
+    product: ATEN $1 web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "ATEN KVM over IP"
+  - id: converted-http-title-avt-ethernet-relay-module-web-applicatio
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Ethernet Relay Module$
+    product: AVT Ethernet Relay Module web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "AVT.pl Ethernet Relay Module"
+  - id: converted-http-title-inveo-lantick-ethernet-relay-controller
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Inveo Lantick Ethernet Relay Controller$
+    product: Inveo Lantick Ethernet Relay Controller web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Inveo Lantick Ethernet Relay Controller"
+  - id: converted-http-title-xytronix-ethernet-relay-controller-web-a
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^XYTRONIX Relay$
+    product: Xytronix Ethernet Relay Controller web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Xytronix Relay"
+  - id: converted-http-title-seh-technology-1-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^(myUTN(?:-[a-zA-Z0-9]+)?) Control Center$
+    product: SEH Technology $1 web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "myUTN Device Server"
+  - id: converted-http-title-liebert-icom-control-panel-web-applicati
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^iCOM Control Board$
+    product: Liebert iCOM Control Panel web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Liebert iCOM Cooling Unit Control Board"
+  - id: converted-http-title-kaeser-compressors-sigma-control-2-web-a
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Sigma Control 2$
+    product: Kaeser Compressors Sigma Control 2 web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Sigma Control 2 Air Compressor Controls"
+  - id: converted-http-title-eltek-power-device-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^WebPower$
+    product: Eltek Power Device web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Eltek Power Controller"
+  - id: converted-http-title-gude-1-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)(Expert Power Control NET \d+x\d+) - (.*)$
+    product: Gude $1 web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Gude Expert Power Control"
+  - id: converted-http-title-server-technology-sentry-switched-cdu-we
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Sentry Switched CDU$
+    product: Server Technology Sentry Switched CDU web application
+    os: Server Technology Sentry Switched CDU Firmware
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Server Technology Sentry Switched CDU"
+  - id: converted-http-title-emerson-rack-pdu-card-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Emerson Network Power Rack PDU Card$
+    product: Emerson Rack PDU Card web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Emerson Network Power Rack PDU Card"
+  - id: converted-http-title-1-intellislot-web-card-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^(.{0,256}) IntelliSlot Web(?:/\d+)? Card?$
+    product: $1 IntelliSlot Web Card web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Emerson Network Power IntelliSlot Web Card and rebrands"
+  - id: converted-http-title-apc-connectups-web-card-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^ConnectUPS Web/SNMP Card$
+    product: APC ConnectUPS Web Card web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "ConnectUPS Web/SNMP Card"
+  - id: converted-http-title-calient-photonic-switch-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Calient Technologies Inc\.$
+    product: Calient Photonic Switch web application
+    os: Calient Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Calient Photonic Switch"
+  - id: converted-http-title-google-fiber-network-box-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Google Fiber Network Box Diagnostics$
+    product: Google Fiber Network Box web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Google Fiber Router"
+  - id: converted-http-title-fujitsu-1-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)ServerView.* (iRMC S\d+) Web Server
+    product: Fujitsu $1 web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Fujitsu iRMC BMC"
+  - id: converted-http-title-cisco-ucs-manager-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Cisco (?:UCS KVM Direct|KVM)$
+    product: Cisco UCS Manager web application
+    os: Cisco NX-OS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Cisco KVM"
+  - id: converted-http-title-cisco-ucs-manager-web-application-2
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Cisco UCS Manager$
+    product: Cisco UCS Manager web application
+    os: Cisco NX-OS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Cisco UCS Manager"
+  - id: converted-http-title-cisco-imc-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Cisco (?:IMC Login|Integrated Management Controller)
+    product: Cisco IMC web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Cisco Integrated Management Controller"
+  - id: converted-http-title-cisco-meeting-management-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Cisco Meeting Management$
+    product: Cisco Meeting Management web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Cisco Meeting Management Virtual Appliance"
+  - id: converted-http-title-cisco-crosswork-son-appliance-web-applic
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Cisco SON$
+    product: Cisco Crosswork SON Appliance web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Cisco Crosswork SON"
+  - id: converted-http-title-hpe-virtual-connect-manager-web-applicat
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^HPE Virtual Connect Manager$
+    product: HPE Virtual Connect Manager web application
+    os: HPE iLO
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "HPE Virtual Connect Manager"
+  - id: converted-http-title-hpe-bladesystem-onboard-administrator-we
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^HPE BladeSystem Onboard Administrator$
+    product: HPE BladeSystem Onboard Administrator web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "HPE BladeSystem Onboard Administrator"
+  - id: converted-http-title-hpe-system-management-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^HPE System Management Homepage$
+    product: HPE System Management web application
+    os: HPE iLO
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "HPE System Management Homepage"
+  - id: converted-http-title-hp-ilo-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^HP Integrated Lights-Out$
+    product: HP iLO web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "HP Integrated Lights-Out"
+  - id: converted-http-title-hp-ilo-web-application-2
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^HP Integrated Lights-Out 2$
+    product: HP iLO web application
+    os: HP iLO 2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "HP Integrated Lights-Out 2"
+  - id: converted-http-title-hp-ilo-3-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^iLO 3$
+    product: HP iLO 3 web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "HP Integrated Lights-Out 3"
+  - id: converted-http-title-hp-ilo-4-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^iLO 4$
+    product: HP iLO 4 web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "HP Integrated Lights-Out 4"
+  - id: converted-http-title-hpe-simplivity-omnistack-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^HPE SimpliVity OmniStack$
+    product: HPE SimpliVity OmniStack web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "HPE SimpliVity OmniStack"
+  - id: converted-http-title-hpe-1-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^HPE (StoreEver \S+)$
+    product: HPE $1 web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "HPE StoreEver"
+  - id: converted-http-title-dell-openmanage-switch-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Dell OpenManage Switch Administrator$
+    product: Dell OpenManage Switch web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Dell OpenManage Switch Administrator"
+  - id: converted-http-title-hpe-2-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^(\S{1,512})\s{1,8}-\s{1,8}ProCurve Switch (\S+) \((.*)\)$
+    product: HPE $2 web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "HPE ProCurve Switch w/Hostname"
+  - id: converted-http-title-hpe-1-web-application-2
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^ProCurve Switch (\S+) \((.*)\)$
+    product: HPE $1 web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "HPE ProCurve Switch w/o Hostname"
+  - id: converted-http-title-nokia-siemens-flexipacket-hub-web-applic
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^FlexiPacket Hub$
+    product: Nokia-Siemens FlexiPacket Hub web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Nokia Siemens FlexiPacket Hub"
+  - id: converted-http-title-rohde-schwarz-test-instrument-web-applic
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^R&S Instrument VNC desktop$
+    product: Rohde & Schwarz Test Instrument web application
+    os: Rohde & Schwarz Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Rohde and Schwarz Remote Instrument (vnc)"
+  - id: converted-http-title-rohde-schwarz-test-instrument-web-applic-2
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Rohde & Schwarz remote instrument$
+    product: Rohde & Schwarz Test Instrument web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Rohde and Schwarz Remote Instrument (web admin)"
+  - id: converted-http-title-keysight-exa-signal-analyzer-web-applica
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^EXA$
+    product: Keysight EXA Signal Analyzer web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Keysight EXA Signal Analyzer"
+  - id: converted-http-title-keysight-mxa-signal-analyzer-web-applica
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^MXA$
+    product: Keysight MXA Signal Analyzer web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Keysight MXA Signal Analyzer"
+  - id: converted-http-title-calnex-paragon-100g-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Paragon-100G$
+    product: Calnex Paragon-100G web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Calnex Paragon-100G"
+  - id: converted-http-title-keysight-33521a-waveform-generator-web-a
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^33521A$
+    product: Keysight 33521A Waveform Generator web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Keysight 33521A Waveform Generator"
+  - id: converted-http-title-keysight-34972a-data-logger-web-applicat
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^34972A$
+    product: Keysight 34972A Data Logger web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Keysight 34972A Data Logger"
+  - id: converted-http-title-agilent-53230a-frequency-counter-web-app
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^53230A$
+    product: Agilent 53230A Frequency Counter web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Agilent 53230A Frequency Counter"
+  - id: converted-http-title-agilent-33220a-waveform-generator-web-ap
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Agilent 33220A \((.*)\)$
+    product: Agilent 33220A Waveform Generator web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Agilent 33220A"
+  - id: converted-http-title-agilent-n5172b-signal-generator-web-appl
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Agilent N5172B (?:EXG )?(MY\S+)$
+    product: Agilent N5172B Signal Generator web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Agilent N5172B"
+  - id: converted-http-title-agilent-e5810-gateway-device-web-applica
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Agilent E5810 \(([a-fA-F0-9-]{17})\)$
+    product: Agilent E5810 Gateway Device web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Agilent E5810 Instrument Gateway Device"
+  - id: converted-http-title-polycom-voip-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Polycom - Configuration Utility$
+    product: Polycom VoIP web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Polycom IP Phone"
+  - id: converted-http-title-digium-voip-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Digium Phone Settings$
+    product: Digium VoIP web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Digium Phone Settings"
+  - id: converted-http-title-3cx-web-server
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^3CX Phone System Management Console$
+    product: 3CX Web Server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "3CX Phone System Management Console"
+  - id: converted-http-title-cisco-1-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^(SPA\S+) Configuration Utility$
+    product: Cisco $1 web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Cisco IP Phone - SPA504G Configuration Utility"
+  - id: converted-http-title-cisco-1-web-application-2
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^(SPA\S+) Device Information \(SEP(\S+)\)$
+    product: Cisco $1 web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Cisco IP Phone - SPA504G"
+  - id: converted-http-title-cisco-voip-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Cisco (?:SPA Configuration|IP Phone)$
+    product: Cisco VoIP web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Cisco IP Phone"
+  - id: converted-http-title-cisco-ip-camera-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Cisco IP Camera$
+    product: Cisco IP Camera web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Cisco IP Camera"
+  - id: converted-http-title-cisco-telepresence-mcu-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Cisco TelePresence MCU
+    product: Cisco TelePresence MCU web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Cisco TelePresence MCU - Home page"
+  - id: converted-http-title-cisco-1-web-application-3
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Cisco (Nexus \d+\S+)$
+    product: Cisco $1 web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Cisco Nexus Virtual Switch"
+  - id: converted-http-title-cisco-catalyst-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Cisco Catalyst Switch - Home$
+    product: Cisco Catalyst web application
+    os: Cisco CatOS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Cisco Catalyst Switch"
+  - id: converted-http-title-cisco-mds-9000-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: '(?m)^Cisco MDS 9000(?: and Nexus 5000)? Management Modules (\d+\.\d+\S+)$'
+    product: Cisco MDS 9000 web application
+    os: Cisco MDS 9000 $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Cisco MDS 9000/Nexus 5000"
+  - id: converted-http-title-cisco-stealthwatch-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Stealthwatch Management Console$
+    product: Cisco Stealthwatch web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Stealthwatch Management Console"
+  - id: converted-http-title-cisco-vmanage-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Cisco vManage$
+    product: Cisco vManage web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Cisco vManage SD-WAN"
+  - id: converted-http-title-cisco-dna-center-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Login - Cisco DNA Center$
+    product: Cisco DNA Center web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Cisco DNA Center Appliance"
+  - id: converted-http-title-cisco-nfvis-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Cisco (?:Enterprise )?NFVIS$
+    product: Cisco NFVIS web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Cisco NFVIS"
+  - id: converted-http-title-cisco-wireless-lan-controller-web-applic
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Cisco Systems Login$
+    product: Cisco Wireless LAN Controller web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Cisco WLC"
+  - id: converted-http-title-cisco-asdm
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Cisco ASDM (\S+)$
+    product: Cisco ASDM
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Cisco Adaptive Security Device Manager Application"
+  - id: converted-http-title-duo-access-gateway-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Duo Access Gateway$
+    product: Duo Access Gateway web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Duo Access Gateway"
+  - id: converted-http-title-duo-network-gateway-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Login - Duo Network Gateway$
+    product: Duo Network Gateway web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Duo Network Gateway"
+  - id: converted-http-title-cisco-vbrick-rev-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^VBrick Rev
+    product: Cisco VBrick Rev web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "VBrick Rev"
+  - id: converted-http-title-linx-1-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^(LinxVII-\S+) Remote Access$
+    product: LINX $1 web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "LinxVII-5S Data Terminal"
+  - id: converted-http-title-datalogic-mobile-handheld-scanner-web-ap
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Datalogic Mobile Portable$
+    product: Datalogic Mobile Handheld Scanner web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Datalogic Mobile Portable"
+  - id: converted-http-title-axis-ip-camera-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^AXIS$
+    product: AXIS IP Camera web application
+    os: AXIS Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Axis Communications Web Cam"
+  - id: converted-http-title-hanwha-techwin-ip-camera-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Hanwha Techwin$
+    product: Hanwha Techwin IP Camera web application
+    os: Hanwha Techwin Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Hanwha Techwin IP Camera"
+  - id: converted-http-title-panasonic-1-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^(WV-NS\S+) Network Camera$
+    product: Panasonic $1 web application
+    os: Panasonic Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "WV-NS202A Network Camera"
+  - id: converted-http-title-kace-support-appliance-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^KACE (?:Systems Management|Systems Deployment|Remote Site) Appliance
+    product: KACE Support Appliance web application
+    os: KACE FreeBSD
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "KACE Systems Management Appliances"
+  - id: converted-http-title-kace-k1000-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^K1000 Service Center$
+    product: KACE K1000 web application
+    os: KACE FreeBSD
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Dell K1000 Systems Management Appliances (KACE)"
+  - id: converted-http-title-bomgar-support-appliance-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)Portal.*Powered by BOMGAR$
+    product: Bomgar Support Appliance web application
+    os: Bomgar Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Bomgar Appliances"
+  - id: converted-http-title-xroads-sd-wan-appliance-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^XRoads Network Appliance Administration$
+    product: XRoads SD-WAN Appliance web application
+    os: XRoads Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "XRoads SD-WAN Network Appliance"
+  - id: converted-http-title-dell-powervault-124t-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^On Board Remote Management$
+    product: Dell PowerVault 124T web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "PowerVault 124T Tape Library"
+  - id: converted-http-title-crestron-1-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^(HD-RX-\S+)$
+    product: Crestron $1 web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Crestron Multiformat Receivers"
+  - id: converted-http-title-lencore-sound-manager-2-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Lencore Sound Manager 2$
+    product: Lencore Sound Manager 2 web application
+    os: i.LON SmartServer
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Lencore Sound Manager 2"
+  - id: converted-http-title-avocent-autoview-1-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Avocent AutoView ([^/$]+)
+    product: Avocent AutoView $1 web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Avocent AutoView KVM"
+  - id: converted-http-title-aerohive-wap-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Aerohive HiveUI$
+    product: Aerohive WAP web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Aerohive Access Point"
+  - id: converted-http-title-ruckus-wap-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Ruckus Wireless Admin$
+    product: Ruckus WAP web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Ruckus Wireless Access Point"
+  - id: converted-http-title-siemens-1-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^CTI (25\S+) Main Menu$
+    product: Siemens $1 web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Siemens 257x Ethernet Adapter (CTI Branded)"
+  - id: converted-http-title-siemens-1-web-application-2
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^(25\S+) Ethernet TCP/IP Module$
+    product: Siemens $1 web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Siemens 257x Ethernet Adapter"
+  - id: converted-http-title-directlogic-ecom100-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^ECOM100 Main$
+    product: DirectLOGIC ECOM100 web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "DirectLOGIC DL205 communication module"
+  - id: converted-http-title-allen-bradley-1-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^(1794-\S+) FLEX Ethernet Adapter$
+    product: Allen-Bradley $1 web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Allen-Bradley 1794-AENTR FLEX Ethernet Adapter"
+  - id: converted-http-title-anybus-cc-ethernet-ip-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Anybus-CC EtherNet/IP$
+    product: AnyBus CC EtherNet/IP web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Anybus-CC EtherNet/IP"
+  - id: converted-http-title-amag-technology-symmetry-en-2dbc-web-app
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Symmetry 2DBC
+    product: AMAG Technology Symmetry EN-2DBC web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "AMAG Technology Symmetry EN-2DBC Access Controller"
+  - id: converted-http-title-allen-bradley-1-web-application-2
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^(1747-\S+) Home Page$
+    product: Allen-Bradley $1 web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Allen-Bradley 1747-LXXX SLC 5/05 Controller"
+  - id: converted-http-title-allen-bradley-1-web-application-3
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^(1766-\S+) (B/\S+)$
+    product: Allen-Bradley $1 web application
+    os: Allen-Bradley $1 $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Allen-Bradley 1766-L32BXB PLC"
+  - id: converted-http-title-rockwell-automation-plc-5-web-applicatio
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^PLC-5 Ethernet Base Page$
+    product: Rockwell Automation PLC-5 web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "PLC-5 Ethernet Interface Module"
+  - id: converted-http-title-allen-bradley-1-web-application-4
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^(1761-NET-\S+)$
+    product: Allen-Bradley $1 web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Allen-Bradley Ethernet Module"
+  - id: converted-http-title-allen-bradley-1-web-application-5
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^(1785-\S+) Ethernet Base Page$
+    product: Allen-Bradley $1 web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Allen-Bradley 1785 Ethernet Module"
+  - id: converted-http-title-nft-s7-dali-gateway-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^NFT S7 - DALI-Gateway\(Ethernet\)$
+    product: NFT S7 DALI Gateway web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "NFT DALI S7 Ethernet Module"
+  - id: converted-http-title-ibhsofte-ibhlink-s7-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^IBHLink S7\+\+$
+    product: IBHsofte IBHLink S7++ web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "IBHsofte IBHLink S7++"
+  - id: converted-http-title-softing-s7-s5-opc-server
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^S7/S5 OPC Server$
+    product: Softing S7/S5 OPC Server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Softing Industrial S7/S5 OPC Server"
+  - id: converted-http-title-tenable-nessus
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Nessus$
+    product: Tenable Nessus
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Nessus"
+  - id: converted-http-title-tenable-appliance-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Tenable Appliance$
+    product: Tenable Appliance web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Tenable Appliance"
+  - id: converted-http-title-citrix-xenserver
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^(?:Welcome to Citrix )?XenServer ([0-9\.]+)$
+    product: Citrix XenServer
+    version: $1
+    details:
+      - match: (?m)^(?:Welcome to Citrix )?XenServer ([0-9\.]+)$
+        text: device Hypervisor
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "XenServer"
+  - id: converted-http-title-citrix-xenserver-2
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Welcome to Citrix Hypervisor ([0-9\.]+)$
+    product: Citrix XenServer
+    version: $1
+    details:
+      - match: (?m)^Welcome to Citrix Hypervisor ([0-9\.]+)$
+        text: device Hypervisor
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "XenServer - Hypervisor variant"
+  - id: converted-http-title-rabbitmq-management-server
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^RabbitMQ Management$
+    product: RabbitMQ Management Server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "RabbitMQ Management"
+  - id: converted-http-title-haproxy-stats-server
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Statistics Report for HAProxy$
+    product: HAProxy Stats Server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "HAProxy Stats Server"
+  - id: converted-http-title-dell-openmanage
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Open Manage&trade;$
+    product: Dell OpenManage
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Dell OpenManage Admin"
+  - id: converted-http-title-tightvnc-desktop
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^TightVNC desktop \[(.*)\]$
+    product: TightVNC Desktop
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "TightVNC Web Server"
+  - id: converted-http-title-novnc
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^noVNC$
+    product: noVNC
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "noVNC Web Server"
+  - id: converted-http-title-realvnc
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^VNC Viewer for Java$
+    product: RealVNC
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "RealVNC built-in webserver"
+  - id: converted-http-title-jenkins
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^.{0,1000} \[Jenkins\]$
+    product: Jenkins
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Jenkins Customized Dashboard"
+  - id: converted-http-title-shellinabox
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Shell In A Box$
+    product: ShellInABox
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Shell In A Box (OSS Project)"
+  - id: converted-http-title-agilent-license-manager
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^AgilentLicenseManagerService Service$
+    product: Agilent License Manager
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Agilent License Manager Service"
+  - id: converted-http-title-red-hat-open-stack-platform-director
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Red Hat(?:.reg;)? OpenStack (?:Platform )?Director$
+    product: Red Hat Open Stack Platform Director
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Red Hat OpenStack Platform Director"
+  - id: converted-http-title-openstack-horizon
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Login - OpenStack Dashboard$
+    product: OpenStack Horizon
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "OpenStack Horizon Dashboard"
+  - id: converted-http-title-splunk
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^splunkd$
+    product: Splunk
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Splunk HTTP server used in the web interface, forwarders, indexers and more"
+  - id: converted-http-title-vmware-horizon
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: '(?m)^VMware(?: Horizon(?: View)?|.nbsp;Horizon| View Portal)?$'
+    product: VMware Horizon
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "VMware Horizon"
+  - id: converted-http-title-vmware-site-recovery-manager
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Welcome to VMware Site Recovery Manager$
+    product: VMware Site Recovery Manager
+    os: VMware Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "VMware SRM"
+  - id: converted-http-title-vmware-vcenter
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^" \+ ID_VC_Welcome \+ "$
+    product: VMware vCenter
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "VMware vCenter"
+  - id: converted-http-title-vmware-hypervisor-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^" \+ ID_EESX_Welcome \+ "$
+    product: VMware Hypervisor web application
+    os: VMware ESXi Server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "VMware ESXi"
+  - id: converted-http-title-vmware-vcenter-converter
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^" \+ ID_Converter_Welcome \+ "$
+    product: VMware vCenter Converter
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "VMware Converter"
+  - id: converted-http-title-graylog
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Graylog Web Interface$
+    product: Graylog
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Graylog Web Interface"
+  - id: converted-http-title-elastic-kibana
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^(?:Elastic\s+)?Kibana$
+    product: Elastic Kibana
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Kibana Web Interface"
+  - id: converted-http-title-grafana
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Grafana$
+    product: Grafana
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Grafana Web Interface"
+  - id: converted-http-title-prometheus
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Prometheus Time Series Collection and Processing Server$
+    product: Prometheus
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Prometheus Web Interface"
+  - id: converted-http-title-symantec-endpoint-protection-manager
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Symantec Endpoint Protection Manager$
+    product: Symantec Endpoint Protection Manager
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Symantec Endpoint Protection Manager"
+  - id: converted-http-title-hadoop-web-admin
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Hadoop Administration$
+    product: Hadoop Web Admin
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Hadoop Administration Web Service"
+  - id: converted-http-title-manageengine-opmanager
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^ManageEngine OpManager$
+    product: ManageEngine OpManager
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "ManageEngine OpManager"
+  - id: converted-http-title-manageengine-desktop-central
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^ManageEngine Desktop Central 9$
+    product: ManageEngine Desktop Central
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "ManageEngine Desktop Central 9"
+  - id: converted-http-title-manageengine-adaudit-plus
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^ADAudit Plus$
+    product: ManageEngine ADAudit Plus
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "ManageEngine ADAudit Plus"
+  - id: converted-http-title-manageengine-admanager-plus
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^ManageEngine - ADManager Plus$
+    product: ManageEngine ADManager Plus
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "ManageEngine ADManager Plus"
+  - id: converted-http-title-manageengine-assetexplorer
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^ManageEngine AssetExplorer$
+    product: ManageEngine AssetExplorer
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "ManageEngine AssetExplorer"
+  - id: converted-http-title-manageengine-endpoint-central
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^ManageEngine Endpoint Central$
+    product: ManageEngine Endpoint Central
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "ManageEngine Endpoint Central (formerly Desktop Central)"
+  - id: converted-http-title-manageengine-pam360
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^ManageEngine PAM360$
+    product: ManageEngine PAM360
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "ManageEngine PAM360"
+  - id: converted-http-title-manageengine-password-manager-pro
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^ManageEngine PasswordManager Pro$
+    product: ManageEngine Password Manager Pro
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "ManageEngine Password Manager Pro"
+  - id: converted-http-title-manageengine-access-manager-plus
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^ManageEngine Access Manager Plus$
+    product: ManageEngine Access Manager Plus
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "ManageEngine Access Manager Plus"
+  - id: converted-http-title-manageengine-servicedesk-plus
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^ManageEngine ServiceDesk Plus$
+    product: ManageEngine ServiceDesk Plus
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "ManageEngine ServiceDesk Plus"
+  - id: converted-http-title-manageengine-servicedesk-plus-msp
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^ManageEngine ServiceDesk Plus - MSP$
+    product: ManageEngine ServiceDesk Plus MSP
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "ManageEngine ServiceDesk Plus MSP"
+  - id: converted-http-title-manageengine-supportcenter-plus
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^ManageEngine SupportCenter Plus$
+    product: ManageEngine SupportCenter Plus
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "ManageEngine SupportCenter Plus"
+  - id: converted-http-title-canon-1-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^(ScanFront \d.+)Web Menu$
+    product: Canon $1 web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Canon ScanFront"
+  - id: converted-http-title-cdvi-access-control-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^CDVI Update$
+    product: CDVI Access Control web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "CDVI Door Control System"
+  - id: converted-http-title-liebert-power-device-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Liebert OpenComms Network Interface Card$
+    product: Liebert Power Device web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Liebert UPS"
+  - id: converted-http-title-magtek-excella-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Excella Main Page$
+    product: MagTek Excella web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "MagTek Excella STX Check Scanner"
+  - id: converted-http-title-bosch-alarm-panel-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^B426$
+    product: Bosch Alarm Panel web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Bosch Security Systems Ethernet Module (Alarm Panel)"
+  - id: converted-http-title-citrix-netscaler
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Citrix Login$
+    product: Citrix NetScaler
+    details:
+      - match: (?m)^Citrix Login$
+        text: device Citrix NetScaler Gateway
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Citrix NetScaler"
+  - id: converted-http-title-citrix-netscaler-gateway
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Netscaler Gateway$
+    product: Citrix NetScaler Gateway
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Citrix Netscaler Gateway"
+  - id: converted-http-title-citrix-netscaler-sdx-gateway
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Citrix (?:NetScaler SDX|ADC SDX)$
+    product: Citrix NetScaler SDX Gateway
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Citrix NetScaler SDX Gateway"
+  - id: converted-http-title-citrix-netscaler-insight-center
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Citrix NetScaler Insight Center$
+    product: Citrix NetScaler Insight Center
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Citrix NetScaler Insight Center"
+  - id: converted-http-title-brother-1-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Brother ([^\s]+) series$
+    product: Brother $1 web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Brother Printers"
+  - id: converted-http-title-hp-1-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^HP (?:Color )?LaserJet ([^&]+)&
+    product: HP $1 web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "HP LaserJet"
+  - id: converted-http-title-jamf-pro
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Jamf Pro Login - Jamf Pro v(\S+)$
+    product: Jamf Pro
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Jamf Pro"
+  - id: converted-http-title-keyper-key-management-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Keyper Systems Administration - Login$
+    product: Keyper Key Management web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Keyper Systems Administration - Login"
+  - id: converted-http-title-fireeye-ia-appliance-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)FireEye:\s*$
+    product: FireEye IA Appliance web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "FireEye Investigation Analysis System Appliance"
+  - id: converted-http-title-gigamon-gigavue-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^GigaVUE-OS$
+    product: Gigamon GigaVUE web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Gigamon GigaVUE Appliance"
+  - id: converted-http-title-pure-storage-appliance-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Pure Storage Login$
+    product: Pure Storage Appliance web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Pure Storage Appliance"
+  - id: converted-http-title-axonius-asset-management-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Axonius Cybersecurity Asset Management Platform$
+    product: Axonius Asset Management web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Axonius Appliance"
+  - id: converted-http-title-crestron-video-conferencing-web-applicat
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^CRESTRON$
+    product: Crestron Video Conferencing web application
+    os: Crestron Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Crestron Video Conferencing"
+  - id: converted-http-title-elan-home-controller-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^ELAN Viewer Installation$
+    product: ELAN Home Controller web application
+    os: ELAN Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "ELAN Smart Home Controller"
+  - id: converted-http-title-itach-ip2ir-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^iTach IP2IR Setup and Configuration$
+    product: iTach IP2IR web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "iTach IP2IR"
+  - id: converted-http-title-avtech-device-manager
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^AVTECH Device ManageR$
+    product: AVTECH Device Manager
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "AVTECH Device ManageR Software"
+  - id: converted-http-title-avtech-room-alert-1-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^AVTECH Software, Inc\. - Room Alert(?:&reg;)?\s+([a-zA-Z0-9/]+) - Advanced
+    product: AVTECH Room Alert $1 web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "AVTECH RoomAlert"
+  - id: converted-http-title-avtech-tempager-1-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^AVTECH Software, Inc\. - TemPageR\s+([a-zA-Z0-9/]+) - Real-Time
+    product: AVTECH TemPageR $1 web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "AVTECH TepPageR"
+  - id: converted-http-title-cisco-appdynamics-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^AppDynamics$
+    product: Cisco AppDynamics web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Cisco AppDynamics Appliance"
+  - id: converted-http-title-indect-cardetector-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^INDECT - CarDetector Configurator$
+    product: INDECT CarDetector web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "INDECT Parking Management Console"
+  - id: converted-http-title-segger-j-link-pro-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^J-Link Pro Webserver$
+    product: Segger J-Link Pro web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Segger J-Link Pro"
+  - id: converted-http-title-emc-isilon-onefs-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^OneFS$
+    product: EMC Isilon OneFS web application
+    os: EMC Isilon OneFS OS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "EMC Isilon OneFS"
+  - id: converted-http-title-emc-isilon-insightiq-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Isilon InsightIQ$
+    product: EMC Isilon InsightIQ web application
+    os: EMC Isilon OneFS OS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "EMC Isilon InsightIQ"
+  - id: converted-http-title-attivio-active-intelligence-engine
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Active Intelligence Engine$
+    product: Attivio Active Intelligence Engine
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Attivio Active Intelligence Engine"
+  - id: converted-http-title-red-hat-wildfly
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: '(?m)^Welcome to WildFly(?: Application Server)?\s+(\d+)'
+    product: Red Hat WildFly
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "WildFly with version"
+  - id: converted-http-title-red-hat-wildfly-2
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Welcome to WildFly$
+    product: Red Hat WildFly
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "WildFly with no version"
+  - id: converted-http-title-red-hat-jboss-as
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Welcome to JBoss Application Server ([\d\.]+)$
+    product: Red Hat JBoss AS
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "JBoss Application Server w/ Version"
+  - id: converted-http-title-red-hat-jboss-as-2
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: '(?m)^Welcome to JBoss(?: AS|.trade;)$'
+    product: Red Hat JBoss AS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "JBoss Application Server w/o Version"
+  - id: converted-http-title-red-hat-jboss-eap
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^(?:JBoss )?EAP ([\d\.]+)$
+    product: Red Hat JBoss EAP
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "JBoss EAP w/ Version"
+  - id: converted-http-title-red-hat-jboss-eap-2
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Welcome to JBoss EAP$
+    product: Red Hat JBoss EAP
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "JBoss EAP w/o Version"
+  - id: converted-http-title-s2-network-node-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^S2 Network Node$
+    product: S2 Network Node web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "S2 Network Node Appliance"
+  - id: converted-http-title-s2-netbox-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^(?:S2 Netbox Login|Home - NetBox)$
+    product: S2 Netbox web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "S2 Netbox Appliance"
+  - id: converted-http-title-s2-netvr-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^S2 NetVR Login$
+    product: S2 NetVR web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "S2 NetVR Appliance"
+  - id: converted-http-title-ibm-httpd
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^IBM HTTP Server$
+    product: IBM HTTPD
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "IBM HTTP Server w/o Version"
+  - id: converted-http-title-ibm-httpd-2
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^IBM HTTP Server ([0-9\.]+)$
+    product: IBM HTTPD
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "IBM HTTP Server with Version"
+  - id: converted-http-title-ibm-tivoli-storage-manager
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^IBM Tivoli Storage Manager$
+    product: IBM Tivoli Storage Manager
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "IBM Tivoli Storage Manager"
+  - id: converted-http-title-ibm-tivoli-storage-flashcopy-manager
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^IBM FlashCopy Manager$
+    product: IBM Tivoli Storage FlashCopy Manager
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "IBM FlashCopy Manager"
+  - id: converted-http-title-jupyter-notebook
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^(?:Jupyter Notebook|JupyterLab|Home Page - Select or create a notebook)$
+    product: Jupyter Notebook
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Jupyter Notebook Server"
+  - id: converted-http-title-jupyter-server
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Jupyter Server$
+    product: Jupyter Server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Jupyter Server - backend to Jupyter web applications"
+  - id: converted-http-title-jupyterhub
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^JupyterHub$
+    product: JupyterHub
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "JupyterHub - Multi-user server for Jupyter notebooks"
+  - id: converted-http-title-mobotix-ip-camera-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: '(?m)^Redirect to userimage: /control/userimage\.html$'
+    product: Mobotix IP Camera web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Mobotix Network Camera"
+  - id: converted-http-title-apache-activemq
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Apache ActiveMQ$
+    product: Apache ActiveMQ
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Apache ActiveMQ"
+  - id: converted-http-title-google-onhub-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Google Wifi$
+    product: Google OnHub web application
+    os: Google Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Google OnHub Router"
+  - id: converted-http-title-prtg-network-monitor
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)PRTG Network Monitor
+    product: PRTG Network Monitor
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "PRTG Network Monitor (not anchored)"
+  - id: converted-http-title-brightsign-digital-signage-player-web-ap
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^(?:BrightSign&reg;|BrightSign Applications|Diagnostics Web Server)$
+    product: BrightSign Digital Signage Player web application
+    os: BrightSign Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "BrightSign Controller"
+  - id: converted-http-title-linksys-wap-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Linksys Smart Wi-Fi$
+    product: Linksys WAP web application
+    os: Linksys Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Linksys Smart Wi-Fi"
+  - id: converted-http-title-data-domain-dd-os-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^(?:DD System Manager|System Manager)$
+    product: Data Domain DD OS web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Data Domain System Manager"
+  - id: converted-http-title-sonarqube
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^SonarQube$
+    product: SonarQube
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "SonarQube"
+  - id: converted-http-title-opengear-management-console
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^(\S{1,512}) - Opengear Management Console$
+    product: Opengear Management Console
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Opengear Management Console"
+  - id: converted-http-title-brocade-virtual-traffic-manager-web-appl
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: '(?m)^Login \(Virtual Traffic Manager Appliance :: (\S+)\)$'
+    product: Brocade Virtual Traffic Manager web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Brocade Virtual Traffic Manager Appliance"
+  - id: converted-http-title-influxdata-chronograf
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Chronograf$
+    product: InfluxData Chronograf
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Chronograf Dashboard"
+  - id: converted-http-title-influxdb
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^InfluxDB 2.0$
+    product: InfluxDB
+    version: "2.0"
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "InfluxDB 2.0 Dashboard"
+  - id: converted-http-title-github-enterprise
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^(?:GitHub Enterprise|Setup GitHub Enterprise|GitHub Enterprise preflight check)$
+    product: GitHub Enterprise
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "GitHub Enterprise"
+  - id: converted-http-title-sap-netweaver-web-as
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^(?:SAP NetWeaver Application Server Java|SAP&#x20;NetWeaver&#x20;Portal|Loading Portal\.\.\.)$
+    product: SAP NetWeaver Web AS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "SAP NetWeaver Portal"
+  - id: converted-http-title-lansweeper
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Lansweeper (?:- Login|First Run Wizard)$
+    product: Lansweeper
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Lansweeper"
+  - id: converted-http-title-celery-flower
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^(?:Celery Flower|Flower)$
+    product: Celery Flower
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Celery Flower Dashboard"
+  - id: converted-http-title-rapid7-insightvm
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: '(?m)^(?:Insight)?VM Security Console :: Login$'
+    product: Rapid7 InsightVM
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Rapid7 InsightVM Console"
+  - id: converted-http-title-rapid7-nexpose
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: '(?m)^Nexpose Security Console :: Login$'
+    product: Rapid7 Nexpose
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Rapid7 Nexpose Console"
+  - id: converted-http-title-solarwinds-kiwi-syslog
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^(?:Login Gateway|Session Error) - Kiwi Syslog Web Access$
+    product: SolarWinds Kiwi Syslog
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Kiwi Syslog Web Access"
+  - id: converted-http-title-solarwinds-orion-platform
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^SolarWinds Orion$
+    product: SolarWinds Orion Platform
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "SolarWinds Orion"
+  - id: converted-http-title-barco-clickshare-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^ClickShare Configurator$
+    product: Barco ClickShare web application
+    os: Barco ClickShareOS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "ClickShare Wireless Presenter"
+  - id: converted-http-title-iqinvision-1-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: '(?m)^(IQ\S+) IQEYE\S+: Live Images$'
+    product: IQinVision $1 web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "IQinVision IQeye Network Camera"
+  - id: converted-http-title-oracle-fusion-middleware
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Welcome to Oracle Fusion Middleware$
+    product: Oracle Fusion Middleware
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Oracle Fusion Middleware"
+  - id: converted-http-title-oracle-secure-global-desktop
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: '(?m)^Oracle Secure Global Desktop(?: Redirect Page)?$'
+    product: Oracle Secure Global Desktop
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Oracle Secure Global Desktop"
+  - id: converted-http-title-oracle-transportation-management
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^OTM - Oracle Transportation Management$
+    product: Oracle Transportation Management
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Oracle Transportation Management"
+  - id: converted-http-title-oracle-access-manager
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Bad Oracle Access Manager Request$
+    product: Oracle Access Manager
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Oracle Access Manager - Bad Request"
+  - id: converted-http-title-oracle-access-manager-2
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Oracle Access Manager Operation Error$
+    product: Oracle Access Manager
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Oracle Access Manager - Operation Error"
+  - id: converted-http-title-oracle-ilom-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^(?:Oracle\(R\) )?Integrated Lights Out Manager$
+    product: Oracle ILOM web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Oracle iLOM"
+  - id: converted-http-title-genetec-autovu-sharpv-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Genetec - SHARPV\S+$
+    product: Genetec AutoVu SharpV web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Genetec AutoVu SharpV ALPR Camera"
+  - id: converted-http-title-apache-nexus-repository-manager
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Nexus Repository Manager$
+    product: Apache Nexus Repository Manager
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Nexus Repository Manager"
+  - id: converted-http-title-apache-flink
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Apache Flink Web Dashboard$
+    product: Apache Flink
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Apache Flink Web Dashboard"
+  - id: converted-http-title-lynx-technology-twonky-media-server
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^(?:Twonky|Twonky Server|TwonkyMedia|TwonkyMedia server media browser)$
+    product: Lynx Technology Twonky Media Server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Twonky Server"
+  - id: converted-http-title-spiceworks-help-desk-server
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: '(?m)^Spiceworks(?: Server Busy| Help Desk)?$'
+    product: Spiceworks Help Desk Server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Spiceworks"
+  - id: converted-http-title-spiceworks-network-monitor
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Network Monitor$
+    product: Spiceworks Network Monitor
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Spiceworks Network Monitor"
+  - id: converted-http-title-spirent-communications-testcenter-iq
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: '(?m)^Spirent TestCenter IQ(?: - (?:Free )?Preview)?$'
+    product: Spirent Communications TestCenter IQ
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Spirent TestCenter IQ"
+  - id: converted-http-title-sabnzbd
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: '(?m)^SABnzbd(?: - Log in)?$'
+    product: SABnzbd
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "SABnzbd Newsreader"
+  - id: converted-http-title-zabbix
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: '(?m)^(?:Zabbix|.*: Zabbix)$'
+    product: Zabbix
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Zabbix"
+  - id: converted-http-title-web-application-3
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^(\S{1,512}) \(build (\S+)\) - Info$
+    product: Web application
+    os: DD-WRT $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "DD-WRT"
+  - id: converted-http-title-apache-druid
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^(?:Apache Druid|Druid Console|Legacy Coordinator Console)$
+    product: Apache Druid
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Apache Druid"
+  - id: converted-http-title-google-gerrit
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Gerrit Code Review$
+    product: Google Gerrit
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Google's Gerrit Code Review"
+  - id: converted-http-title-inductive-automation-ignition-gateway
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m) - Ignition Gateway$
+    product: Inductive Automation Ignition Gateway
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Inductive Automation Ignition Gateway"
+  - id: converted-http-title-apache-airflow
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: '(?m)^Airflow(?: - (?:Login|DAGs))?$'
+    product: Apache Airflow
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Apache Airflow"
+  - id: converted-http-title-cockroachdb
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Cockroach Console$
+    product: CockroachDB
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "CockroachDB Console"
+  - id: converted-http-title-openmediavault
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^(?:openmediavault control panel|OpenMediaVault web administration interface) - (\S+)$
+    product: OpenMediaVault
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "OpenMediaVault"
+  - id: converted-http-title-jetbrains-teamcity
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Log in to TeamCity .mdash; TeamCity$
+    product: JetBrains TeamCity
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "TeamCity"
+  - id: converted-http-title-apple-cups
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Home - CUPS ([\d\.]+)$
+    product: Apple CUPS
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Apple CUPS"
+  - id: converted-http-title-rundeck-enterprise
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^RUNDECK ENTERPRISE - Login$
+    product: Rundeck Enterprise
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Rundeck Enterprise"
+  - id: converted-http-title-rundeck
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Rundeck - Login$
+    product: Rundeck
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Rundeck"
+  - id: converted-http-title-crushftp-web-interface
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^CrushFTP WebInterface$
+    product: CrushFTP Web Interface
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "CrushFTP Web"
+  - id: converted-http-title-progress-openedge-explorer
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^OpenEdge Explorer$
+    product: Progress OpenEdge Explorer
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Progress OpenEdge Explorer"
+  - id: converted-http-title-hashicorp-consul
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Consul by HashiCorp$
+    product: HashiCorp Consul
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "HashiCorp Consul"
+  - id: converted-http-title-redmine
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: '(?m)^Redmine(?: 500 error)?$'
+    product: Redmine
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Redmine"
+  - id: converted-http-title-nagios-log-server
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m); Nagios Log Server$
+    product: Nagios Log Server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Nagios Log Server"
+  - id: converted-http-title-nagios-network-analyzer
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m); Nagios Network Analyzer$
+    product: Nagios Network Analyzer
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Nagios Network Analyzer"
+  - id: converted-http-title-azul-systems-zing-vision
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Zing Vision$
+    product: Azul Systems Zing Vision
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Zing Vision"
+  - id: converted-http-title-swagger-ui
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Swagger (?:UI|Editor)$
+    product: Swagger UI
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Swagger UI"
+  - id: converted-http-title-emby-web-client
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Emby$
+    product: Emby Web Client
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Emby Media Server"
+  - id: converted-http-title-folding-home-work-server
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^WS - Folding@home Work Server$
+    product: Folding@home Work Server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Folding@home Work Server"
+  - id: converted-http-title-ibm-lotus-sametime
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Welcome to IBM Lotus Sametime$
+    product: IBM Lotus Sametime
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "IBM Lotus Sametime"
+  - id: converted-http-title-hpe-1-web-application-3
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^HPE OfficeConnect Switch (.*)\s+(J\S+)$
+    product: HPE $1 web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "HPE OfficeConnect Switch"
+  - id: converted-http-title-device42-discovery-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Device42$
+    product: Device42 Discovery web application
+    os: Device42 Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Device42 Virtual Appliance"
+  - id: converted-http-title-solarwinds-virtualization-manager
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^SolarWinds Virtualization Manager$
+    product: SolarWinds Virtualization Manager
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "SolarWinds Virtualization Manager"
+  - id: converted-http-title-gitea
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: '(?m)^(?:Gitea: .*|LocalRepo|TurnKey Gitea)$'
+    product: Gitea
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Gitea"
+  - id: converted-http-title-rapid7-metasploit
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Metasploit$
+    product: Rapid7 Metasploit
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Metasploit Pro (and Community Edition Web UI)"
+  - id: converted-http-title-haivision-makito-x-decoder-web-applicati
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Makito X Decoder$
+    product: Haivision Makito X Decoder web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Haivision Makito X Video Decoder"
+  - id: converted-http-title-ceph-dashboard
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: '(?m)^Ceph(?: Dashboard)?$'
+    product: Ceph Dashboard
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Ceph Dashboard"
+  - id: converted-http-title-plixer-scrutinizer-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Scrutinizer$
+    product: Plixer Scrutinizer web application
+    os: Plixer Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Plixer Scrutinizer"
+  - id: converted-http-title-cloudera-smartsense-tool
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Hortonworks SmartSense Tool is loading\.\.\.$
+    product: Cloudera SmartSense Tool
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Cloudera Hortonworks SmartSense Tool"
+  - id: converted-http-title-owncloud-server
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^[oO]wn[cC]loud$
+    product: ownCloud Server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "ownCloud"
+  - id: converted-http-title-octopus-deploy
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Octopus Deploy$
+    product: Octopus Deploy
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Octopus Deploy"
+  - id: converted-http-title-android-debug-database
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Android Debug Database$
+    product: Android Debug Database
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Android Debug Database"
+  - id: converted-http-title-rstudio-connect
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^RStudio Sign In$
+    product: RStudio Connect
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "RStudio"
+  - id: converted-http-title-moodle
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^(?:TurnKey Moodle|New Site)$
+    product: Moodle
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Moodle"
+  - id: converted-http-title-internet-archive-archiveteam-warrior-web
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^ArchiveTeam Warrior$
+    product: Internet Archive ArchiveTeam Warrior web application
+    os: Internet Archive Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Internet Archive Warrior Appliance"
+  - id: converted-http-title-atlassian-confluence
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^(?:Dashboard|Log In) - Confluence$
+    product: Atlassian Confluence
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Atlassian Confluence"
+  - id: converted-http-title-atlassian-jira
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: '(?m)^System Dashboard - '
+    product: Atlassian Jira
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Atlassian Jira"
+  - id: converted-http-title-atlassian-bitbucket
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Log in - Bitbucket$
+    product: Atlassian Bitbucket
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Atlassian Bitbucket"
+  - id: converted-http-title-xampp-server
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^(?:Welcome to XAMPP|XAMPP for Linux)
+    product: XAMPP Server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "XAMPP Server"
+  - id: converted-http-title-greenbone-security-scanner
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Greenbone Security (?:Assistant|Manager)
+    product: Greenbone Security Scanner
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Greenbone Security Scanner"
+  - id: converted-http-title-jellyseerr
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^(?:Sign In - )?Jellyseerr$
+    product: Jellyseerr
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Jellyseerr"
+  - id: converted-http-title-kodi-media-server
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: '(?m)^(?:Chorus 2 - )?Kodi(?: web interface)?$'
+    product: Kodi Media Server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Kodi Media Server"
+  - id: converted-http-title-drupal-cms
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^(?:Drupal|TurnKey Drupal\d+|Select an installation profile)$
+    product: Drupal CMS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Drupal CMS"
+  - id: converted-http-title-librenms
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^LibreNMS$
+    product: LibreNMS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "LibreNMS"
+  - id: converted-http-title-silicondust-hdhomerun-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^HDHomeRun Main Menu$
+    product: SiliconDust HDHomeRun web application
+    os: SiliconDust Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "HDHomeRun"
+  - id: converted-http-title-kubernetes-dashboard
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Kubernetes Dashboard$
+    product: Kubernetes Dashboard
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Kubernetes Dashboard"
+  - id: converted-http-title-bose-network-audio-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^SoundTouch Access Point Setup$
+    product: Bose Network Audio web application
+    os: Bose SoundTouch
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Bose SoundTouch"
+  - id: converted-http-title-dell-idrac-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^(?:embedded )?WS server test page$
+    product: Dell iDRAC web application
+    os: Dell iDRAC Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Dell iDRAC Websocket Endpoint"
+  - id: converted-http-title-pulse-connect-secure
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Pulse Connect Secure - SSL
+    product: Pulse Connect Secure
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Pulse Secure VPN"
+  - id: converted-http-title-jellyfin-media-server
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Jellyfin$
+    product: Jellyfin Media Server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Jellyfin media server"
+  - id: converted-http-title-proxmox-virtual-environment
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^.{1,256} - Proxmox Virtual Environment$
+    product: Proxmox Virtual Environment
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Proxmox open-source virtualization platform"
+  - id: converted-http-title-sony-network-camera-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Sony Network Camera$
+    product: Sony Network Camera web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Sony Network Camera"
+  - id: converted-http-title-lifesize-telepresence-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)Lifesize&reg;$
+    product: Lifesize TelePresence web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Lifesize TelePresence"
+  - id: converted-http-title-att-vpn-gateway-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^AT&amp;T VPN Gateway$
+    product: ATT VPN Gateway web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "ATT VPN Gateway"
+  - id: converted-http-title-att-vpn-gateway-web-application-2
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: '(?m)^AT&amp;T U\d+: ''([^'']+)''$'
+    product: ATT VPN Gateway web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "ATT VPN Gateway w Hostname"
+  - id: converted-http-title-symantec-key-management-server-web-appli
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^(?:Symantec Encryption Verified Directory|Symantec Encryption Server.*)$
+    product: Symantec Key Management Server web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Symantec PGP Key Management Server"
+  - id: converted-http-title-riverbed-steelhead-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Riverbed Technology, Inc\.$
+    product: Riverbed Steelhead web application
+    os: Riverbed RiOS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Riverbed Steelhead Appliance"
+  - id: converted-http-title-aruba-networks-clearpass-policy-manager
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^ClearPass - Aruba Networks$
+    product: Aruba Networks ClearPass Policy Manager
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "ClearPass Policy Manager Appliance"
+  - id: converted-http-title-microstrategy-collaboration-server
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^MSTR Collab Server$
+    product: MicroStrategy Collaboration Server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "MicroStrategy Collaboration Server"
+  - id: converted-http-title-ignite-realtime-openfire
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Openfire Admin Console$
+    product: Ignite Realtime OpenFire
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Openfire Admin Console"
+  - id: converted-http-title-piaf-virtual-appliance-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: '(?m)^:: PBX in a Flash'
+    product: PIAF Virtual Appliance web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "PBX in a Flash"
+  - id: converted-http-title-sangoma-switchvox
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)(?i)switchvox
+    product: Sangoma Switchvox
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Sangoma Switchvox web administration/user portal"
+  - id: converted-http-title-hak5-cloud-c2
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Hak5 Cloud C
+    product: Hak5 Cloud C2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Hak5 Cloud c2"
+  - id: converted-http-title-metabase
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Metabase$
+    product: Metabase
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Metabase"
+  - id: converted-http-title-nextcloud-server
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)Nextcloud
+    product: Nextcloud Server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Nextcloud"
+  - id: converted-http-title-observium
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Observium
+    product: Observium
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Observium"
+  - id: converted-http-title-webmin
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Login to Webmin$
+    product: Webmin
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Webmin"
+  - id: converted-http-title-webmin-usermin
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Login to Usermin$
+    product: Webmin Usermin
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Usermin"
+  - id: converted-http-title-moinmoin
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^MoinMoinWiki
+    product: MoinMoin
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Moinmoin wiki"
+  - id: converted-http-title-blackbox-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^(\w+) - BlackBox Management Console$
+    product: BlackBox web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "BlackBox Management Console"
+  - id: converted-http-title-shelly-color-bulb-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Shelly Color Bulb$
+    product: Shelly Color Bulb web application
+    os: Cesanta Mongoose OS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Shelly Smart Bulb"
+  - id: converted-http-title-shelly-1-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: '(?m)^Shelly (Plug|Dimmer(?: 2)?|Switch)$'
+    product: Shelly $1 web application
+    os: Cesanta Mongoose OS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Shelly Plug/Dimmer/Switch Devices"
+  - id: converted-http-title-shelly-1-web-application-2
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Shelly[ ]?(RGBW2|1L)$
+    product: Shelly $1 web application
+    os: Cesanta Mongoose OS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Shelly Lighting Controller"
+  - id: converted-http-title-tinygs
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^TinyGS Configuration$
+    product: TinyGS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "TinyGS LoRa Ground Station Software"
+  - id: converted-http-title-aircookie-wled
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^WLED$
+    product: Aircookie WLED
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "WLED Controlled Device"
+  - id: converted-http-title-freebox-device-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Freebox OS
+    product: Freebox Device web application
+    os: Freebox OS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Freebox OS on Freebox Set-top Box Devices"
+  - id: converted-http-title-hp-ups-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^HP UPS Network Module$
+    product: HP UPS web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "HP RT3000 G2 UPS"
+  - id: converted-http-title-ubiquiti-unifi
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^UniFi Network$
+    product: Ubiquiti UniFi
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Ubiquiti UniFi Network Application"
+  - id: converted-http-title-admindroid-office-365-reporter
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Login to AdminDroid Office 365 Reporter$
+    product: AdminDroid Office 365 Reporter
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "AdminDroid Office 365 Reporter Application"
+  - id: converted-http-title-nanoleaf-device-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Nanoleaf Firmware Upload$
+    product: Nanoleaf Device web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Nanoleaf LED Lighting"
+  - id: converted-http-title-gogogate-device-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^GoGogate - LAN$
+    product: GoGogate Device web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "GoGogate Garage Door Opener"
+  - id: converted-http-title-asus-device-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^ASUS Login$
+    product: Asus Device web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "ASUS Router/Network Device"
+  - id: converted-http-title-gigablue-quad-plus-receiver-web-applicat
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^GigaBlue Quad Plus - OpenWebif$
+    product: GigaBlue Quad Plus Receiver web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "GigaBlue Quad Plus Satellite TV Receiver"
+  - id: converted-http-title-barix-instreamer-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Barix Instreamer Instreamer$
+    product: Barix Instreamer web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Barix Instreamer"
+  - id: converted-http-title-spotterrf-drone-detector-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Tracker Display$
+    product: SpotterRF Drone Detector web application
+    os: SpotterRF Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "SpotterRF"
+  - id: converted-http-title-polycom-1-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Polycom (DMA \d+)$
+    product: Polycom $1 web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Polycom DMA 7000"
+  - id: converted-http-title-polycom-vvx-1-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^VVX(\d{3})$
+    product: Polycom VVX $1 web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Polycom VVX VoIP Phones"
+  - id: converted-http-title-poly-1-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^(OBi[23]\d{2})
+    product: Poly $1 web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Poly OBI Analog Telephone Adapter"
+  - id: converted-http-title-alpha-technologies-novus-ups-web-applica
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Alpha Technologies$
+    product: Alpha Technologies Novus UPS web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Alpha Technologies Novus UPS"
+  - id: converted-http-title-eaton-ups-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Network Management Card$
+    product: Eaton UPS web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Eaton UPS Network Card"
+  - id: converted-http-title-apc-ups-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^UPS Properties$
+    product: APC UPS web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "APC UPS Network Card"
+  - id: converted-http-title-hp-1-web-application-2
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^HP ([\w ]+) PostScript
+    product: HP $1 web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "HP Printer"
+  - id: converted-http-title-prosoft-technology-radiolinx-web-applica
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Radio Configuration/Diagnostic Utility$
+    product: ProSoft Technology RadioLinx web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "ProSoft RadioLinx"
+  - id: converted-http-title-ntopng
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Welcome to ntopng$
+    product: ntopng
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "ntopng Network Analysis Application"
+  - id: converted-http-title-ixsystems-freenas
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^FreeNAS$
+    product: iXsystems FreeNAS
+    os: iXsystems FreeNAS Firmware
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "iXsystems FreeNAS"
+  - id: converted-http-title-xerox-1-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Xerox (.{1,1000}) - \d+\.\d+\.\d+\.\d+$
+    product: Xerox $1 web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Xerox Color Printer"
+  - id: converted-http-title-3com-switch-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Web Smart Switch$
+    product: 3Com Switch web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "3Com Switch"
+  - id: converted-http-title-1-2-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^(Quantum) - (Scalar i\d+) Login Screen$
+    product: $1 $2 web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Quantum Scalar Tape Library"
+  - id: converted-http-title-sharp-1-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Machine Identification - (MX-\S+)$
+    product: Sharp $1 web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Sharp MX Printer"
+  - id: converted-http-title-canon-1-web-application-2
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: '(?m)^Remote UI: Login: (MF\S+):'
+    product: Canon $1 web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Canon MF Printer"
+  - id: converted-http-title-nuuo-dvr-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Network Video Recorder Login$
+    product: Nuuo DVR web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Nuuo NVR"
+  - id: converted-http-title-evolis-printer-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Evolis Printer$
+    product: Evolis Printer web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Evolis Printer"
+  - id: converted-http-title-wyze-plug-outdoor-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: '(?m)^WyzeOutdoorPlug - '
+    product: Wyze Plug Outdoor web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Wyze Plug Outdoor"
+  - id: converted-http-title-aptinex-1-relay-controller-web-applicati
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Aptinex IOT Relay Module - (\d+ Channel) (Rev\S+)?
+    product: Aptinex $1 Relay Controller web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Aptinex Relay Controller"
+  - id: converted-http-title-bobcat-helium-miner-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Diagnoser - Bobcatminer Diagnostic Dashboard$
+    product: Bobcat Helium Miner web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Bobcat Helium Miner"
+  - id: converted-http-title-wifx-lorix-one-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^LORIX Manager$
+    product: Wifx LORIX ONE web application
+    os: Wifx LORIX OS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Wifx LORIX One"
+  - id: converted-http-title-fujitsu-eternus-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^ETERNUS$
+    product: Fujitsu Eternus web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Fujitsu ETERNUS Storage Appliance"
+  - id: converted-http-title-covenant
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Covenant - Login$
+    product: Covenant
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Covenant .NET C2 framework"
+  - id: converted-http-title-mitre-caldera
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Login \| CALDERA$
+    product: MITRE CALDERA
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "MITRE CALDERA C2 framework"
+  - id: converted-http-title-phpmyadmin
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: '(?m)(?:(\S{1,512}):\d{1,5} / \S{1,512} \| )?phpMyAdmin(?: ([\d.]+(?:-[a-zA-Z0-9]+)?(?:\+\d{8}\.[a-f0-9]{4,40})?))?'
+    product: phpMyAdmin
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "phpMyAdmin web interface for MySQL and MariaDB"
+  - id: converted-http-title-adminer
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Login - Adminer$
+    product: Adminer
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Adminer database management tool"
+  - id: converted-http-title-mongo-express
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Home - Mongo Express$
+    product: mongo-express
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "mongo-express web-based MongoDB admin interface"
+  - id: converted-http-title-apache-solr
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Solr Admin$
+    product: Apache Solr
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Apache Solr"
+  - id: converted-http-title-apache-spark
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Spark (?:Master|Worker) at (?:spark://)?(\S{1,512}):\d{1,5}$
+    product: Apache Spark
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Apache Spark"
+  - id: converted-http-title-apache-superset
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Superset$
+    product: Apache Superset
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Apache Superset"
+  - id: converted-http-title-pfsense
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^pfSense - Login$
+    product: pfSense
+    os: pfSense FreeBSD
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "pfSense Firewall"
+  - id: converted-http-title-netgate-pfsense
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Netgate pfSense Plus - Login$
+    product: Netgate pfSense
+    os: pfSense FreeBSD
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "pfSense Plus Firewall"
+  - id: converted-http-title-opnsense
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Login \| OPNsense$
+    product: OPNSense
+    os: FreeBSD
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "OPNSense Firewall"
+  - id: converted-http-title-draytek-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Vigor Login Page$
+    product: DrayTek web application
+    os: DrayTek Vigor
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "DrayTek Vigor network equipment - without model or version"
+  - id: converted-http-title-wso2-api-manager
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^(?:WSO2 API Manager|\[Publisher Portal\]WSO2 APIM)$
+    product: WSO2 API Manager
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "WSO2 API Manager"
+  - id: converted-http-title-wso2-identity-server
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^WSO2 Management Console$
+    product: WSO2 Identity Server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "WSO2 Identity Server"
+  - id: converted-http-title-wso2-enterprise-integrator
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^WSO2 Enterprise Integrator \(WSO2 EI\)$
+    product: WSO2 Enterprise Integrator
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "WSO2 Enterprise Integrator"
+  - id: converted-http-title-dotcms
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^dotCMS Content Management Platform$
+    product: dotCMS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "dotCMS Content Management Platform"
+  - id: converted-http-title-zimbra-collaboration
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Zimbra (?:Web Client Sign In|Administration)$
+    product: Zimbra Collaboration
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Zimbra Collaboration"
+  - id: converted-http-title-openkm
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^OpenKM$
+    product: OpenKM
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "OpenKM - Open Source Document Management System"
+  - id: converted-http-title-mayan-edms-mayan-edms
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^\s*(?:\S)*\s*::\s*Mayan EDMS\s*$
+    product: Mayan-EDMS Mayan EDMS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Mayan EDMS - open-source document management system"
+  - id: converted-http-title-papermerge
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Papermerge \| Log in$
+    product: Papermerge
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Papermerge - open-source document management system"
+  - id: converted-http-title-paperless-ng
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Paperless-ng sign in$
+    product: Paperless-ng
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Paperless-ng - document management system"
+  - id: converted-http-title-paperless-ngx
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Paperless-ngx sign in$
+    product: Paperless-ngx
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Paperless-ngx - document management system"
+  - id: converted-http-title-filerun
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: '(?m)^(?:FileRun :: (?:Login|Installation))|(?:(?:\S)* :: Login \(powered by FileRun\))$'
+    product: FileRun
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "FileRun - self-hosted Google Drive alternative"
+  - id: converted-http-title-salesagility-suitecrm
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^SuiteCRM$
+    product: SalesAgility SuiteCRM
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "SuiteCRM"
+  - id: converted-http-title-amazon-opensearch
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^OpenSearch Dashboards$
+    product: Amazon OpenSearch
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "OpenSearch Dashboards"
+  - id: converted-http-title-supervisord-supervisor
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Supervisor Status$
+    product: Supervisord Supervisor
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Supervisor - web interface"
+  - id: converted-http-title-qdpm
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: '(?m)^qdPM (?:\| Login|(\d+(?:\.\d+)*)(?: BETA)? Installation)$'
+    product: qdPM
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "qdPM - project management tool"
+  - id: converted-http-title-owasp-zed-attack-proxy
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^ZAP API UI$
+    product: OWASP Zed Attack Proxy
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "OWASP Zed Attack Proxy (ZAP) - API Web UI"
+  - id: converted-http-title-mgt-commerce-gmbh-cloudpanel
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^CloudPanel \| Log In$
+    product: MGT-COMMERCE GmbH CloudPanel
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "CloudPanel - server control panel"
+  - id: converted-http-title-control-web-panel
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^(?:Login \| Control WebPanel|CWP \| User)$
+    product: Control Web Panel
+    os: Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Control Web Panel (CWP) (formerly CentOS Web Panel) - web hosting control panel"
+  - id: converted-http-title-darkstat
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Graphs \(darkstat [^)]+\)$
+    product: darkstat
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "darkstat - network statistics gatherer"
+  - id: converted-http-title-radarr
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Login - Radarr$
+    product: Radarr
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Radarr"
+  - id: converted-http-title-sonarr
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Login - Sonarr$
+    product: Sonarr
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Sonarr"
+  - id: converted-http-title-cacti
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Login to Cacti$
+    product: Cacti
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Cacti - network graphing solution"
+  - id: converted-http-title-bitwarden-server
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Bitwarden Web Vault$
+    product: Bitwarden Server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Bitwarden Server"
+  - id: converted-http-title-vaultwarden
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Vaultwarden Web Vault$
+    product: Vaultwarden
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Vaultwarden - unofficial Bitwarden compatible server"
+  - id: converted-http-title-fortra-goanywhere-mft
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: '(?m)^(?:GoAnywhere (\d+(?:\.\d+)*)(?: - \S{1,512})?|GoAnywhere Web Client - Login)$'
+    product: Fortra GoAnywhere MFT
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Fortra GoAnywhere MFT - managed file transfer"
+  - id: converted-http-title-connectwise-r1soft-server-backup-manager
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Server Backup Manager SE\s*(?:- .{1,512})?$
+    product: ConnectWise R1Soft Server Backup Manager
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "ConnectWise R1Soft Server Backup Manager (SBM)"
+  - id: converted-http-title-papercut-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^PaperCut Login for (?:.{1,512})$
+    product: PaperCut web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "PaperCut MF and PaperCut NG - print management system"
+  - id: converted-http-title-transmissionbt-transmission
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Transmission Web Interface$
+    product: TransmissionBT Transmission
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Transmission"
+  - id: converted-http-title-metersphere
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^MeterSphere$
+    product: MeterSphere
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "MeterSphere - Open-source Continuous Testing Platform"
+  - id: converted-http-title-frp
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^(?:frps dashboard|frp client admin UI)$
+    product: frp
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "frp - fast reverse proxy"
+  - id: converted-http-title-roundcube-webmail
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: '(?m)^Roundcube Webmail :: Welcome to Roundcube Webmail$'
+    product: Roundcube Webmail
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Roundcube Webmail"
+  - id: converted-http-title-eltex-ntp-rg-1402g-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Eltex - NTP-RG-1402G$
+    product: Eltex NTP-RG-1402G web application
+    os: Eltex NTP-RG-1402G Firmware
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Eltex - NTP-RG-1402G broadband router"
+  - id: converted-http-title-eltex-ntp-2-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Eltex - NTP-2$
+    product: Eltex NTP-2 web application
+    os: Eltex NTP-2 Firmware
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Eltex - NTP-2 broadband router"
+  - id: converted-http-title-eltex-1-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Eltex - (NT[PU]-RG-\d[\w-]+):?(:?rev\.\w\w?)?$
+    product: Eltex $1 web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Eltex RG model ONT class broadband router"
+  - id: converted-http-title-eltex-1-web-application-2
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Eltex - (NT[PU]-2\w\w?)$
+    product: Eltex $1 web application
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Eltex - NTP / NTU model broadband router"
+  - id: converted-http-title-fatpipe-networks-mpvpn-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^FatPipe MPVPN(?:.nbsp;\| Log in| Remote Configuration)$
+    product: FatPipe Networks MPVPN web application
+    os: FatPipe Networks MPVPN Firmware
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "FatPipe Networks MPVPN"
+  - id: converted-http-title-fatpipe-networks-ipvpn-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^FatPipe IPVPN(?:.nbsp;\| Log in| Remote Configuration)$
+    product: FatPipe Networks IPVPN web application
+    os: FatPipe Networks IPVPN Firmware
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "FatPipe Networks IPVPN"
+  - id: converted-http-title-fatpipe-networks-warp-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^FatPipe WARP(?:.nbsp;\| Log in| Remote Configuration)$
+    product: FatPipe Networks WARP web application
+    os: FatPipe Networks WARP Firmware
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "FatPipe Networks WARP"
+  - id: converted-http-title-fatpipe-networks-sdwan-web-application
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^FatPipe SDWAN.nbsp;\| Log in$
+    product: FatPipe Networks SDWAN web application
+    os: FatPipe Networks SDWAN Firmware
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "FatPipe Networks SDWAN"
+  - id: converted-http-title-miniflux
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^Sign In - Miniflux$
+    product: Miniflux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "Miniflux"
+  - id: converted-http-title-n-able-n-central
+    service: http
+    probe: http-get
+    part: title
+    layer: application
+    match: (?m)^N-central Login Redirect$
+    product: N-able N-central
+    source:
+      kind: third-party
+      entry: Recog
+      detail: html_title.xml, "N-able N-central"

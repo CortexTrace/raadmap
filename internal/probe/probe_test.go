@@ -216,6 +216,12 @@ func TestSMBNegotiateLayout(t *testing.T) {
 
 func TestEveryProbeIsReachable(t *testing.T) {
 	for _, id := range IDs() {
+		if d, isUDP := DatagramByID(id); isUDP {
+			if d.Spec == "" {
+				t.Errorf("UDP request %s has no specification", id)
+			}
+			continue
+		}
 		p, ok := ByID(id)
 		if !ok || p.Spec == "" {
 			t.Errorf("probe %s has no entry or no specification", id)

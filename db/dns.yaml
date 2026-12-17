@@ -7,6 +7,12 @@
 # (tools/observe/recipes/coredns), CoreDNS 1.12.0 with its default
 # configuration, and BIND 9.20.31 (an amd64-only image run under
 # emulation) (see db/observations/coredns-*.yaml and bind9-*.yaml).
+#
+# The same query is sent over UDP, in one datagram and without the length
+# prefix (RFC 1035 s4.2.1), by the probe udp-dns-version-bind; the entries
+# for it follow those for TCP. Observed over UDP: CoreDNS 1.12.0 with the
+# chaos plugin, BIND 9.20.32 and dnsmasq 2.90, which answers
+# "dnsmasq-<version>" (see db/observations/*-udp.yaml).
 family: dns
 observed:
   - image: coredns/coredns:1.12.0@sha256:40384aa1f5ea6bfdc77997d243aec73da05f27aed0c5e9d65bfa98933c519d97
@@ -21,6 +27,14 @@ observed:
     version: BIND 9.20.31 (Stable Release)
     date: "2026-12-14"
     notes: linux/amd64 image run under emulation; default configuration
+  - image: internetsystemsconsortium/bind9:9.20@sha256:1b79cac9c1f83c459a0171dd62130f2b195807afa192e9b4287cb67f07b84aed
+    version: BIND 9.20.32 (Stable Release)
+    date: "2026-12-16"
+    notes: linux/amd64 image run under emulation; default configuration; asked over UDP
+  - image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+    version: Dnsmasq version 2.90
+    date: "2026-12-16"
+    notes: the dnsmasq package of Alpine 3.20, run with no upstream server; asked over UDP
 fingerprints:
   - id: coredns-version-bind
     service: dns
@@ -55,3 +69,45 @@ fingerprints:
       kind: rfc
       rfc: 1035
       detail: Section 4.1.1 (header, QR bit) and section 4.2.2 (TCP length prefix); observed as REFUSED from CoreDNS 1.12.0 without the chaos plugin.
+  # The entries below are for the query sent in one UDP datagram: the same
+  # message as over TCP without the two-octet length in front.
+  - id: coredns-version-bind-udp
+    service: dns
+    probe: udp-dns-version-bind
+    match: '(?s)^TM[\x80-\xff].{9}\x07version\x04bind\x00\x00\x10\x00\x03.*?CoreDNS-([0-9][0-9.]*)'
+    product: CoreDNS
+    version: $1
+    source:
+      kind: observed
+      image: coredns/coredns:1.12.0@sha256:40384aa1f5ea6bfdc77997d243aec73da05f27aed0c5e9d65bfa98933c519d97
+      detail: 'TXT "CoreDNS-1.12.0" from the chaos plugin, over UDP (db/observations/coredns-1.12.0-udp.yaml).'
+  - id: dnsmasq-version-bind-udp
+    service: dns
+    probe: udp-dns-version-bind
+    match: '(?s)^TM[\x80-\xff].{9}\x07version\x04bind\x00\x00\x10\x00\x03(?:\xc0\x0c|\x07version\x04bind\x00)\x00\x10\x00\x03.{6}.dnsmasq-([0-9]+\.[0-9]+[0-9A-Za-z.]*)'
+    product: dnsmasq
+    version: $1
+    source:
+      kind: observed
+      image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+      detail: 'TXT "dnsmasq-2.90" for version.bind CH, from the dnsmasq package of Alpine 3.20 (db/observations/dnsmasq-alpine-3.20-udp.yaml).'
+  - id: bind-version-bind-udp
+    service: dns
+    probe: udp-dns-version-bind
+    match: '(?s)^TM[\x80-\xff].{9}\x07version\x04bind\x00\x00\x10\x00\x03(?:\xc0\x0c|\x07version\x04bind\x00)\x00\x10\x00\x03.{6}.([0-9]+\.[0-9]+\.[0-9]+)(?:[-.][0-9A-Za-z.+~-]*)?'
+    product: ISC BIND
+    version: $1
+    source:
+      kind: observed
+      image: internetsystemsconsortium/bind9:9.20@sha256:1b79cac9c1f83c459a0171dd62130f2b195807afa192e9b4287cb67f07b84aed
+      detail: 'TXT "9.20.32" for version.bind CH over UDP, authoritative answer with an NS record in the authority section (db/observations/bind9-9.20-udp.yaml).'
+  - id: dns-response-udp
+    service: dns
+    probe: udp-dns-version-bind
+    match: '(?s)^TM[\x80-\xff]'
+    product: DNS server
+    generic: true
+    source:
+      kind: rfc
+      rfc: 1035
+      detail: Section 4.1.1 (header, the query ID echoed and the QR bit set) and section 4.2.1 (messages over UDP).

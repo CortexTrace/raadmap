@@ -1,0 +1,80 @@
+# Siemens S7 controllers, named from their answers to RaadMap's S7 probe:
+# the ISO on TCP connection, the S7 communication set-up and the reads of
+# the component and module identification lists. The entries read the
+# "key=value" lines package internal/probe/fields decodes from the answers
+# (part: decoded).
+family: s7
+fingerprints:
+  - id: s7-firmware
+    service: s7
+    probe: s7-identify
+    part: decoded
+    match: '(?m)^s7_firmware_version=V([0-9]+\.[0-9]+\.[0-9]+)$'
+    product: Siemens S7 controller
+    version: $1
+    details: &s7details
+      - match: '(?m)^s7_order_number=(.+)$'
+        text: order number $1
+        on_part: true
+      - match: '(?m)^s7_module_type=(.+)$'
+        text: module type $1
+        on_part: true
+      - match: '(?m)^s7_module_name=(.+)$'
+        text: module $1
+        on_part: true
+      - match: '(?m)^s7_serial=(.+)$'
+        text: serial $1
+        on_part: true
+      - match: '(?m)^s7_system_name=(.+)$'
+        text: system $1
+        on_part: true
+      - match: '(?m)^s7_plant=(.+)$'
+        text: plant $1
+        on_part: true
+    source:
+      kind: vendor-docs
+      url: https://support.industry.siemens.com/cs/attachments/44240604/s7sfc_en-EN.pdf
+      detail: 'System Software for S7-300/400 System and Standard Functions, s34.5: the module identification list (SSL-ID W#16#xy11) gives the order number and, at index W#16#0007, the firmware version as "V" and three numbers; s34.10: the component identification list (W#16#xy1C) names the system, the module, its type, plant and serial number.'
+  - id: s7-communication
+    service: s7
+    probe: s7-identify
+    part: decoded
+    match: '(?m)^s7=communication$'
+    product: Siemens S7 controller
+    details: *s7details
+    source:
+      kind: vendor-docs
+      url: https://support.industry.siemens.com/cs/attachments/44240604/s7sfc_en-EN.pdf
+      detail: 'An endpoint that acknowledges the S7 communication set-up speaks S7; the component identification list (s34.10) names the module where the device allowed the read.'
+  - id: s7-refused
+    service: s7
+    probe: s7-identify
+    part: decoded
+    match: '(?m)^s7=refused$'
+    product: Siemens S7 controller
+    details:
+      - match: '(?m)^s7_error=(0x[0-9a-f]+)$'
+        text: S7 communication refused (error $1)
+        on_part: true
+    source:
+      kind: vendor-docs
+      url: https://support.industry.siemens.com/cs/attachments/44240604/s7sfc_en-EN.pdf
+      detail: 'An S7 acknowledgement with an error class and code is still an S7 answer: the device speaks S7 and refused the set-up.'
+  - id: iso-tsap-transport
+    service: iso-tsap
+    probe: s7-identify
+    part: decoded
+    match: '(?m)^s7_transport=(accepted|refused|error)$'
+    product: ISO transport service (ISO on TCP)
+    generic: true
+    details:
+      - match: '(?m)^s7_transport=refused$'
+        text: refused the connection asked for (rack 0, slot 2)
+        on_part: true
+      - match: '(?m)^s7_transport_reason=(.+)$'
+        text: reason $1
+        on_part: true
+    source:
+      kind: rfc
+      rfc: 1006
+      detail: 's6: ISO transport units travel in packets of version 3 with a 16-bit length; the answer to a connection request is a connection confirm or a disconnect request (ITU-T X.224 s13.4 and s13.5).'

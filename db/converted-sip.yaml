@@ -1,0 +1,2476 @@
+# converted-sip: fingerprints converted from a permissively licensed collection
+# listed in THIRD_PARTY.md, as each entry's source records. tools/convert
+# makes this file; do not edit it by hand. RaadMap's own entries are tried
+# before these, so where both match an answer RaadMap's own wins.
+family: converted-sip
+fingerprints:
+  - id: converted-sip-cisco-ios
+    service: sip
+    probe: sip-options
+    part: header:Server
+    match: (?m)^Cisco-SIPGateway/IOS-(\S+)\.x$
+    product: Cisco IOS
+    os: Cisco IOS $1
+    details:
+      - match: (?m)^Cisco-SIPGateway/IOS-(\S+)\.x$
+        text: device Cisco Router
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Cisco IOS SIP Gateway w/ Vague Version"
+  - id: converted-sip-cisco-ios-udp-sip-options
+    service: sip
+    probe: udp-sip-options
+    part: header:Server
+    match: (?m)^Cisco-SIPGateway/IOS-(\S+)\.x$
+    product: Cisco IOS
+    os: Cisco IOS $1
+    details:
+      - match: (?m)^Cisco-SIPGateway/IOS-(\S+)\.x$
+        text: device Cisco Router
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Cisco IOS SIP Gateway w/ Vague Version"
+  - id: converted-sip-cisco-ios-3
+    service: sip
+    probe: sip-options
+    part: header:Server
+    match: (?m)^Cisco-SIPGateway/IOS-(\S+)$
+    product: Cisco IOS
+    os: Cisco IOS $1
+    details:
+      - match: (?m)^Cisco-SIPGateway/IOS-(\S+)$
+        text: device Cisco Router
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Cisco IOS SIP Gateway w/ Full Version"
+  - id: converted-sip-cisco-ios-udp-sip-options-2
+    service: sip
+    probe: udp-sip-options
+    part: header:Server
+    match: (?m)^Cisco-SIPGateway/IOS-(\S+)$
+    product: Cisco IOS
+    os: Cisco IOS $1
+    details:
+      - match: (?m)^Cisco-SIPGateway/IOS-(\S+)$
+        text: device Cisco Router
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Cisco IOS SIP Gateway w/ Full Version"
+  - id: converted-sip-cisco-cp-sip-server
+    service: sip
+    probe: sip-options
+    part: header:Server
+    match: (?m)^Cisco-CP-?(\d+G?)(?:-\S+)?/([\d\.]+)
+    product: Cisco CP SIP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Cisco CP VoIP Phone"
+  - id: converted-sip-cisco-cp-sip-server-udp-sip-options
+    service: sip
+    probe: udp-sip-options
+    part: header:Server
+    match: (?m)^Cisco-CP-?(\d+G?)(?:-\S+)?/([\d\.]+)
+    product: Cisco CP SIP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Cisco CP VoIP Phone"
+  - id: converted-sip-linksys-rt31p2-sip-server
+    service: sip
+    probe: sip-options
+    part: header:Server
+    match: (?m)^(?:[\dA-F]{1,64} )?Linksys/RT31P2-([\d.]+)\(\w+\)$
+    product: Linksys RT31P2 SIP server
+    os: Linksys RT31P2 Firmware $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Linksys RT31P2"
+  - id: converted-sip-linksys-rt31p2-sip-server-udp-sip-option
+    service: sip
+    probe: udp-sip-options
+    part: header:Server
+    match: (?m)^(?:[\dA-F]{1,64} )?Linksys/RT31P2-([\d.]+)\(\w+\)$
+    product: Linksys RT31P2 SIP server
+    os: Linksys RT31P2 Firmware $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Linksys RT31P2"
+  - id: converted-sip-cisco-spa122-sip-server
+    service: sip
+    probe: sip-options
+    part: header:Server
+    match: (?m)^Cisco/SPA122-([\d.]+)\(\w+\)[\w-]*$
+    product: Cisco SPA122 SIP server
+    os: Cisco SPA122 Firmware $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Cisco SPA122"
+  - id: converted-sip-cisco-spa122-sip-server-udp-sip-options
+    service: sip
+    probe: udp-sip-options
+    part: header:Server
+    match: (?m)^Cisco/SPA122-([\d.]+)\(\w+\)[\w-]*$
+    product: Cisco SPA122 SIP server
+    os: Cisco SPA122 Firmware $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Cisco SPA122"
+  - id: converted-sip-cisco-spa112-sip-server
+    service: sip
+    probe: sip-options
+    part: header:Server
+    match: (?m)^Cisco/SPA112-([\d.SR]+)\(\w+\)[\w-]*$
+    product: Cisco SPA112 SIP server
+    os: Cisco SPA112 Firmware $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Cisco SPA112"
+  - id: converted-sip-cisco-spa112-sip-server-udp-sip-options
+    service: sip
+    probe: udp-sip-options
+    part: header:Server
+    match: (?m)^Cisco/SPA112-([\d.SR]+)\(\w+\)[\w-]*$
+    product: Cisco SPA112 SIP server
+    os: Cisco SPA112 Firmware $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Cisco SPA112"
+  - id: converted-sip-cisco-spa-sip-server
+    service: sip
+    probe: sip-options
+    part: header:Server
+    match: (?m)(?:Cisco|Linksys)/(SPA\d+[DG]?\d?)-([\d\.a-zA-Z]+)
+    product: Cisco SPA SIP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Cisco/Linksys SPA VoIP Phone"
+  - id: converted-sip-cisco-spa-sip-server-udp-sip-options
+    service: sip
+    probe: udp-sip-options
+    part: header:Server
+    match: (?m)(?:Cisco|Linksys)/(SPA\d+[DG]?\d?)-([\d\.a-zA-Z]+)
+    product: Cisco SPA SIP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Cisco/Linksys SPA VoIP Phone"
+  - id: converted-sip-cisco-internet-phone-adapter-sip-server
+    service: sip
+    probe: sip-options
+    part: header:Server
+    match: '(?m)(?:Cisco|Linksys)(?: |/)(PAP2T?)(?:-|/)(\S+)$'
+    product: Cisco Internet Phone Adapter SIP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Cisco/Linksys VoIP / Internet Phone adapter"
+  - id: converted-sip-cisco-internet-phone-adapter-sip-server-3
+    service: sip
+    probe: udp-sip-options
+    part: header:Server
+    match: '(?m)(?:Cisco|Linksys)(?: |/)(PAP2T?)(?:-|/)(\S+)$'
+    product: Cisco Internet Phone Adapter SIP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Cisco/Linksys VoIP / Internet Phone adapter"
+  - id: converted-sip-cisco-srp-sip-server
+    service: sip
+    probe: sip-options
+    part: header:Server
+    match: (?m)^Cisco/(SRP\d+)-([\d\.]+)
+    product: Cisco SRP SIP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Cisco Services Ready Platforms (SRP) Router"
+  - id: converted-sip-cisco-srp-sip-server-udp-sip-options
+    service: sip
+    probe: udp-sip-options
+    part: header:Server
+    match: (?m)^Cisco/(SRP\d+)-([\d\.]+)
+    product: Cisco SRP SIP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Cisco Services Ready Platforms (SRP) Router"
+  - id: converted-sip-cisco-wireless-router-sip-server
+    service: sip
+    probe: sip-options
+    part: header:Server
+    match: (?m)(?:Cisco|Linksys)/(WRP\d+)-(\S+)$
+    product: Cisco Wireless Router SIP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Cisco/Linksys WRP Wireless Router"
+  - id: converted-sip-cisco-wireless-router-sip-server-udp-sip
+    service: sip
+    probe: udp-sip-options
+    part: header:Server
+    match: (?m)(?:Cisco|Linksys)/(WRP\d+)-(\S+)$
+    product: Cisco Wireless Router SIP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Cisco/Linksys WRP Wireless Router"
+  - id: converted-sip-sip-server
+    service: sip
+    probe: sip-options
+    part: header:Server
+    match: (?m)^TANDBERG/(\d+) \((X\d+\S*).*\) ?(.*)$
+    product: SIP server
+    os: Cisco Expressway $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Cisco TelePresence Expressway"
+  - id: converted-sip-sip-server-udp-sip-options
+    service: sip
+    probe: udp-sip-options
+    part: header:Server
+    match: (?m)^TANDBERG/(\d+) \((X\d+\S*).*\) ?(.*)$
+    product: SIP server
+    os: Cisco Expressway $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Cisco TelePresence Expressway"
+  - id: converted-sip-sip-server-3
+    service: sip
+    probe: sip-options
+    part: header:Server
+    match: (?m)^TANDBERG/(\d+) \((ce\d+\S*).*\) ?(.*)$
+    product: SIP server
+    os: Cisco Collaboration Endpoint $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Cisco TelePresence Collaboration Endpoint (RoomOS)"
+  - id: converted-sip-sip-server-udp-sip-options-2
+    service: sip
+    probe: udp-sip-options
+    part: header:Server
+    match: (?m)^TANDBERG/(\d+) \((ce\d+\S*).*\) ?(.*)$
+    product: SIP server
+    os: Cisco Collaboration Endpoint $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Cisco TelePresence Collaboration Endpoint (RoomOS)"
+  - id: converted-sip-cisco-1-sip-server
+    service: sip
+    probe: sip-options
+    part: header:Server
+    match: (?m)^(TANDBERG/(\d+)) \(((?:[abd-zA-WZ]|XC)*\d+\S*).*\) ?(?:Cisco-)?(.*)$
+    product: Cisco $1 SIP server
+    os: Tandberg Linux $3
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Cisco/Tandberg TelePresence"
+  - id: converted-sip-cisco-1-sip-server-udp-sip-options
+    service: sip
+    probe: udp-sip-options
+    part: header:Server
+    match: (?m)^(TANDBERG/(\d+)) \(((?:[abd-zA-WZ]|XC)*\d+\S*).*\) ?(?:Cisco-)?(.*)$
+    product: Cisco $1 SIP server
+    os: Tandberg Linux $3
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Cisco/Tandberg TelePresence"
+  - id: converted-sip-nec-sl2100-sip-server
+    service: sip
+    probe: sip-options
+    part: header:Server
+    match: (?m)^NEC SL2100/([\d.]+)$
+    product: NEC SL2100 SIP server
+    os: NEC SL2100 Firmware $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "NEC SL2100 Communications Server"
+  - id: converted-sip-nec-sl2100-sip-server-udp-sip-options
+    service: sip
+    probe: udp-sip-options
+    part: header:Server
+    match: (?m)^NEC SL2100/([\d.]+)$
+    product: NEC SL2100 SIP server
+    os: NEC SL2100 Firmware $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "NEC SL2100 Communications Server"
+  - id: converted-sip-nec-1-sip-server
+    service: sip
+    probe: sip-options
+    part: header:Server
+    match: (?m)^NEC (Aspire [WU]X) ([\d.]+)(?:/\d\.\d)?$
+    product: NEC $1 SIP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "NEC UNIVERGE Aspire WX or UX SIP Gateway"
+  - id: converted-sip-nec-1-sip-server-udp-sip-options
+    service: sip
+    probe: udp-sip-options
+    part: header:Server
+    match: (?m)^NEC (Aspire [WU]X) ([\d.]+)(?:/\d\.\d)?$
+    product: NEC $1 SIP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "NEC UNIVERGE Aspire WX or UX SIP Gateway"
+  - id: converted-sip-nec-sv9100-sip-server
+    service: sip
+    probe: sip-options
+    part: header:Server
+    match: (?m)^NEC(?:-i)? SV9100-(?:NA|GE) ([\d.]+)(?:/\d\.\d)?$
+    product: NEC SV9100 SIP server
+    os: NEC SV9100 Firmware $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "NEC UNIVERGE 9100 SIP Gateway"
+  - id: converted-sip-nec-sv9100-sip-server-udp-sip-options
+    service: sip
+    probe: udp-sip-options
+    part: header:Server
+    match: (?m)^NEC(?:-i)? SV9100-(?:NA|GE) ([\d.]+)(?:/\d\.\d)?$
+    product: NEC SV9100 SIP server
+    os: NEC SV9100 Firmware $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "NEC UNIVERGE 9100 SIP Gateway"
+  - id: converted-sip-nec-sv8100-sip-server
+    service: sip
+    probe: sip-options
+    part: header:Server
+    match: (?m)^NEC(?:-i)? SV8100-(?:NA|GE) ([\d.]+)(?:/\d\.\d)?$
+    product: NEC SV8100 SIP server
+    os: NEC SV8100 Firmware $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "NEC UNIVERGE 8100 SIP Gateway"
+  - id: converted-sip-nec-sv8100-sip-server-udp-sip-options
+    service: sip
+    probe: udp-sip-options
+    part: header:Server
+    match: (?m)^NEC(?:-i)? SV8100-(?:NA|GE) ([\d.]+)(?:/\d\.\d)?$
+    product: NEC SV8100 SIP server
+    os: NEC SV8100 Firmware $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "NEC UNIVERGE 8100 SIP Gateway"
+  - id: converted-sip-grandstream-ucm6208-sip-server
+    service: sip
+    probe: sip-options
+    part: header:Server
+    match: (?m)^Grandstream UCM6208V(\d\.\d\w) ([\d.]+)$
+    product: Grandstream UCM6208 SIP server
+    os: Grandstream UCM6208 Firmware $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Grandstream UCM 6208"
+  - id: converted-sip-grandstream-ucm6208-sip-server-udp-sip-o
+    service: sip
+    probe: udp-sip-options
+    part: header:Server
+    match: (?m)^Grandstream UCM6208V(\d\.\d\w) ([\d.]+)$
+    product: Grandstream UCM6208 SIP server
+    os: Grandstream UCM6208 Firmware $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Grandstream UCM 6208"
+  - id: converted-sip-grandstream-ucm6204-sip-server
+    service: sip
+    probe: sip-options
+    part: header:Server
+    match: (?m)^Grandstream UCM6204V(\d\.\d\w) ([\d.]+)$
+    product: Grandstream UCM6204 SIP server
+    os: Grandstream UCM6204 Firmware $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Grandstream UCM 6204"
+  - id: converted-sip-grandstream-ucm6204-sip-server-udp-sip-o
+    service: sip
+    probe: udp-sip-options
+    part: header:Server
+    match: (?m)^Grandstream UCM6204V(\d\.\d\w) ([\d.]+)$
+    product: Grandstream UCM6204 SIP server
+    os: Grandstream UCM6204 Firmware $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Grandstream UCM 6204"
+  - id: converted-sip-grandstream-ucm6202-sip-server
+    service: sip
+    probe: sip-options
+    part: header:Server
+    match: (?m)^Grandstream UCM6202V(\d\.\d\w) ([\d.]+)$
+    product: Grandstream UCM6202 SIP server
+    os: Grandstream UCM6202 Firmware $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Grandstream UCM 6202"
+  - id: converted-sip-grandstream-ucm6202-sip-server-udp-sip-o
+    service: sip
+    probe: udp-sip-options
+    part: header:Server
+    match: (?m)^Grandstream UCM6202V(\d\.\d\w) ([\d.]+)$
+    product: Grandstream UCM6202 SIP server
+    os: Grandstream UCM6202 Firmware $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Grandstream UCM 6202"
+  - id: converted-sip-grandstream-1-sip-server
+    service: sip
+    probe: sip-options
+    part: header:Server
+    match: (?m)^Grandstream (UCM6\d\d\d)V(\d\.\d\w) ([\d.]+)$
+    product: Grandstream $1 SIP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Grandstream UCM 6xxx series generic"
+  - id: converted-sip-grandstream-1-sip-server-udp-sip-options
+    service: sip
+    probe: udp-sip-options
+    part: header:Server
+    match: (?m)^Grandstream (UCM6\d\d\d)V(\d\.\d\w) ([\d.]+)$
+    product: Grandstream $1 SIP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Grandstream UCM 6xxx series generic"
+  - id: converted-sip-engenius-durafon-sip-server
+    service: sip
+    probe: sip-options
+    part: header:Server
+    match: (?m)EnGenius_Router$
+    product: enGenius DuraFon SIP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "EnGenius DuraFon IP Phone"
+  - id: converted-sip-engenius-durafon-sip-server-udp-sip-opti
+    service: sip
+    probe: udp-sip-options
+    part: header:Server
+    match: (?m)EnGenius_Router$
+    product: enGenius DuraFon SIP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "EnGenius DuraFon IP Phone"
+  - id: converted-sip-huawei-softswitch-sip-server
+    service: sip
+    probe: sip-options
+    part: header:Server
+    match: (?m)(?i)^Huawei (SoftX\d+) (?:V\d.*)$
+    product: Huawei Softswitch SIP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Huawei Softswitch"
+  - id: converted-sip-huawei-softswitch-sip-server-udp-sip-opt
+    service: sip
+    probe: udp-sip-options
+    part: header:Server
+    match: (?m)(?i)^Huawei (SoftX\d+) (?:V\d.*)$
+    product: Huawei Softswitch SIP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Huawei Softswitch"
+  - id: converted-sip-huawei-sip-server
+    service: sip
+    probe: sip-options
+    part: header:Server
+    match: (?m)(?i)^SIP/1.0 \(Huawei\)$
+    product: Huawei SIP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Huawei generic"
+  - id: converted-sip-huawei-sip-server-udp-sip-options
+    service: sip
+    probe: udp-sip-options
+    part: header:Server
+    match: (?m)(?i)^SIP/1.0 \(Huawei\)$
+    product: Huawei SIP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Huawei generic"
+  - id: converted-sip-media5-corporation-sip-stack
+    service: sip
+    probe: sip-options
+    part: header:Server
+    match: '(?m)^M5T SIP(?: Stack|-UA SAFE)/v?([\d\.]+)'
+    product: Media5 Corporation SIP Stack
+    version: $1
+    details:
+      - match: '(?m)^M5T SIP(?: Stack|-UA SAFE)/v?([\d\.]+)'
+        text: device VoIP
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Media5 Corporation SIP Stack"
+  - id: converted-sip-media5-corporation-sip-stack-udp-sip-opt
+    service: sip
+    probe: udp-sip-options
+    part: header:Server
+    match: '(?m)^M5T SIP(?: Stack|-UA SAFE)/v?([\d\.]+)'
+    product: Media5 Corporation SIP Stack
+    version: $1
+    details:
+      - match: '(?m)^M5T SIP(?: Stack|-UA SAFE)/v?([\d\.]+)'
+        text: device VoIP
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Media5 Corporation SIP Stack"
+  - id: converted-sip-tilgin-vood-sip-server
+    service: sip
+    probe: sip-options
+    part: header:Server
+    match: (?m)^Tilgin Vood ([^_\s]+)
+    product: Tilgin Vood SIP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Tilgin Vood"
+  - id: converted-sip-tilgin-vood-sip-server-udp-sip-options
+    service: sip
+    probe: udp-sip-options
+    part: header:Server
+    match: (?m)^Tilgin Vood ([^_\s]+)
+    product: Tilgin Vood SIP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Tilgin Vood"
+  - id: converted-sip-zte-1-sip-server
+    service: sip
+    probe: sip-options
+    part: header:Server
+    match: (?m)^(F\d{3})/VT?(\d(?:[\d\.A-Z]+))$
+    product: ZTE $1 SIP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "ZTE GPON Router"
+  - id: converted-sip-zte-1-sip-server-udp-sip-options
+    service: sip
+    probe: udp-sip-options
+    part: header:Server
+    match: (?m)^(F\d{3})/VT?(\d(?:[\d\.A-Z]+))$
+    product: ZTE $1 SIP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "ZTE GPON Router"
+  - id: converted-sip-zte-1-sip-server-3
+    service: sip
+    probe: sip-options
+    part: header:Server
+    match: (?m)^ZXDSL (\S+)/V?(\d(?:[\d\.A-Z_]+))$
+    product: ZTE $1 SIP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "ZTE ZXDSL router"
+  - id: converted-sip-zte-1-sip-server-udp-sip-options-2
+    service: sip
+    probe: udp-sip-options
+    part: header:Server
+    match: (?m)^ZXDSL (\S+)/V?(\d(?:[\d\.A-Z_]+))$
+    product: ZTE $1 SIP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "ZTE ZXDSL router"
+  - id: converted-sip-zte-1-sip-server-5
+    service: sip
+    probe: sip-options
+    part: header:Server
+    match: (?m)^(?:ZXHN )?(H\d{3}N)/V?(\d(?:[\d\.A-Z_]+))$
+    product: ZTE $1 SIP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "ZTE ZXHN router"
+  - id: converted-sip-zte-1-sip-server-udp-sip-options-3
+    service: sip
+    probe: udp-sip-options
+    part: header:Server
+    match: (?m)^(?:ZXHN )?(H\d{3}N)/V?(\d(?:[\d\.A-Z_]+))$
+    product: ZTE $1 SIP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "ZTE ZXHN router"
+  - id: converted-sip-aastra-1-sip-server
+    service: sip
+    probe: sip-options
+    part: header:Server
+    match: (?m)^Aastra ([^/]+)/([a-zA-Z0-9\.\-]+)$
+    product: Aastra $1 SIP server
+    os: Aastra VoIP $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Aastra IP Phone"
+  - id: converted-sip-aastra-1-sip-server-udp-sip-options
+    service: sip
+    probe: udp-sip-options
+    part: header:Server
+    match: (?m)^Aastra ([^/]+)/([a-zA-Z0-9\.\-]+)$
+    product: Aastra $1 SIP server
+    os: Aastra VoIP $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Aastra IP Phone"
+  - id: converted-sip-audiocodes-1-sip-server
+    service: sip
+    probe: sip-options
+    part: header:Server
+    match: (?m)^(?:Audiocodes-Sip-Gateway-)?(\S{1,64}) FX[A-Z_]+/v.(\S+)$
+    product: AudioCodes $1 SIP server
+    os: AudioCodes SIP Gateway $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Audiocodes-Sip-Gateway"
+  - id: converted-sip-audiocodes-1-sip-server-udp-sip-options
+    service: sip
+    probe: udp-sip-options
+    part: header:Server
+    match: (?m)^(?:Audiocodes-Sip-Gateway-)?(\S{1,64}) FX[A-Z_]+/v.(\S+)$
+    product: AudioCodes $1 SIP server
+    os: AudioCodes SIP Gateway $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Audiocodes-Sip-Gateway"
+  - id: converted-sip-wildix-sip-gateway-sip-server
+    service: sip
+    probe: sip-options
+    part: header:Server
+    match: (?m)^Wildix GW-(\S+)$
+    product: Wildix SIP Gateway SIP server
+    os: Wildix SIP Gateway $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Wildix SIP Gateway"
+  - id: converted-sip-wildix-sip-gateway-sip-server-udp-sip-op
+    service: sip
+    probe: udp-sip-options
+    part: header:Server
+    match: (?m)^Wildix GW-(\S+)$
+    product: Wildix SIP Gateway SIP server
+    os: Wildix SIP Gateway $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Wildix SIP Gateway"
+  - id: converted-sip-wildix-sip-gateway-sip-server-3
+    service: sip
+    probe: sip-options
+    part: header:Server
+    match: (?m)^Wildix GW ([\d.~a-h]+)$
+    product: Wildix SIP Gateway SIP server
+    os: Wildix SIP Gateway $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Wildix SIP Gateway - timestamp/build variant"
+  - id: converted-sip-wildix-sip-gateway-sip-server-udp-sip-op-2
+    service: sip
+    probe: udp-sip-options
+    part: header:Server
+    match: (?m)^Wildix GW ([\d.~a-h]+)$
+    product: Wildix SIP Gateway SIP server
+    os: Wildix SIP Gateway $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Wildix SIP Gateway - timestamp/build variant"
+  - id: converted-sip-wildix-sip-gateway-sip-server-5
+    service: sip
+    probe: sip-options
+    part: header:Server
+    match: (?m)^Wildix GW$
+    product: Wildix SIP Gateway SIP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Wildix SIP Gateway w/o Version"
+  - id: converted-sip-wildix-sip-gateway-sip-server-udp-sip-op-3
+    service: sip
+    probe: udp-sip-options
+    part: header:Server
+    match: (?m)^Wildix GW$
+    product: Wildix SIP Gateway SIP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Wildix SIP Gateway w/o Version"
+  - id: converted-sip-dialogic-media-gateway-sip-server
+    service: sip
+    probe: sip-options
+    part: header:Server
+    match: (?m)^PBX-IP Media Gateway/([\d.]+)$
+    product: Dialogic Media Gateway SIP server
+    os: Dialogic SIP Gateway $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Dialogic Media Gateway w Version"
+  - id: converted-sip-dialogic-media-gateway-sip-server-udp-si
+    service: sip
+    probe: udp-sip-options
+    part: header:Server
+    match: (?m)^PBX-IP Media Gateway/([\d.]+)$
+    product: Dialogic Media Gateway SIP server
+    os: Dialogic SIP Gateway $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Dialogic Media Gateway w Version"
+  - id: converted-sip-asterisk-pbx
+    service: sip
+    probe: sip-options
+    part: header:Server
+    match: (?m)^Asterisk PBX (\S+)$
+    product: Asterisk PBX
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Asterisk PBX w/ Version"
+  - id: converted-sip-asterisk-pbx-udp-sip-options
+    service: sip
+    probe: udp-sip-options
+    part: header:Server
+    match: (?m)^Asterisk PBX (\S+)$
+    product: Asterisk PBX
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Asterisk PBX w/ Version"
+  - id: converted-sip-asterisk-pbx-3
+    service: sip
+    probe: sip-options
+    part: header:Server
+    match: (?m)^Asterisk PBX$
+    product: Asterisk PBX
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Asterisk PBX w/o Version"
+  - id: converted-sip-asterisk-pbx-udp-sip-options-2
+    service: sip
+    probe: udp-sip-options
+    part: header:Server
+    match: (?m)^Asterisk PBX$
+    product: Asterisk PBX
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Asterisk PBX w/o Version"
+  - id: converted-sip-freepbx-pbx
+    service: sip
+    probe: sip-options
+    part: header:Server
+    match: (?m)^FPBX-(\S+)$
+    product: FreePBX PBX
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "FreePBX"
+  - id: converted-sip-freepbx-pbx-udp-sip-options
+    service: sip
+    probe: udp-sip-options
+    part: header:Server
+    match: (?m)^FPBX-(\S+)$
+    product: FreePBX PBX
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "FreePBX"
+  - id: converted-sip-kamailio
+    service: sip
+    probe: sip-options
+    part: header:Server
+    match: (?m)^[Kk]amailio \(([\d.]+)(?:-tls|-notls)? \(x86_64/linux\)\)$
+    product: Kamailio
+    version: $1
+    os: Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Kamailio Kamailio - Linux on x86_64"
+  - id: converted-sip-kamailio-udp-sip-options
+    service: sip
+    probe: udp-sip-options
+    part: header:Server
+    match: (?m)^[Kk]amailio \(([\d.]+)(?:-tls|-notls)? \(x86_64/linux\)\)$
+    product: Kamailio
+    version: $1
+    os: Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Kamailio Kamailio - Linux on x86_64"
+  - id: converted-sip-kamailio-3
+    service: sip
+    probe: sip-options
+    part: header:Server
+    match: (?m)^[Kk]amailio \(([\d.]+)(?:-tls|-notls)? \(i386/linux\)\)$
+    product: Kamailio
+    version: $1
+    os: Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Kamailio Kamailio - Linux on x86"
+  - id: converted-sip-kamailio-udp-sip-options-2
+    service: sip
+    probe: udp-sip-options
+    part: header:Server
+    match: (?m)^[Kk]amailio \(([\d.]+)(?:-tls|-notls)? \(i386/linux\)\)$
+    product: Kamailio
+    version: $1
+    os: Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Kamailio Kamailio - Linux on x86"
+  - id: converted-sip-opensips
+    service: sip
+    probe: sip-options
+    part: header:Server
+    match: (?m)^OpenSIPS \(([\d.]+)(?:-tls|-notls)? \(x86_64/linux\)\)$
+    product: OpenSIPS
+    version: $1
+    os: Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "OpenSIPS OpenSIPS - Linux on x86_64"
+  - id: converted-sip-opensips-udp-sip-options
+    service: sip
+    probe: udp-sip-options
+    part: header:Server
+    match: (?m)^OpenSIPS \(([\d.]+)(?:-tls|-notls)? \(x86_64/linux\)\)$
+    product: OpenSIPS
+    version: $1
+    os: Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "OpenSIPS OpenSIPS - Linux on x86_64"
+  - id: converted-sip-opensips-3
+    service: sip
+    probe: sip-options
+    part: header:Server
+    match: (?m)^OpenSIPS \(([\d.]+)(?:-tls|-notls)? \(i386/linux\)\)$
+    product: OpenSIPS
+    version: $1
+    os: Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "OpenSIPS OpenSIPS - Linux on x86"
+  - id: converted-sip-opensips-udp-sip-options-2
+    service: sip
+    probe: udp-sip-options
+    part: header:Server
+    match: (?m)^OpenSIPS \(([\d.]+)(?:-tls|-notls)? \(i386/linux\)\)$
+    product: OpenSIPS
+    version: $1
+    os: Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "OpenSIPS OpenSIPS - Linux on x86"
+  - id: converted-sip-opensips-5
+    service: sip
+    probe: sip-options
+    part: header:Server
+    match: (?m)^OpenSIPS \(([\d.]+)(?:-tls|-notls)? \(arm(?:v4tl|v7l)?/linux\)\)$
+    product: OpenSIPS
+    version: $1
+    os: Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "OpenSIPS OpenSIPS - Linux on ARM"
+  - id: converted-sip-opensips-udp-sip-options-3
+    service: sip
+    probe: udp-sip-options
+    part: header:Server
+    match: (?m)^OpenSIPS \(([\d.]+)(?:-tls|-notls)? \(arm(?:v4tl|v7l)?/linux\)\)$
+    product: OpenSIPS
+    version: $1
+    os: Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "OpenSIPS OpenSIPS - Linux on ARM"
+  - id: converted-sip-openser
+    service: sip
+    probe: sip-options
+    part: header:Server
+    match: (?m)(?i)^OpenSER \(([\d.]+)(?:-tls|-notls)? \(sh4/linux\)\)$
+    product: OpenSER
+    version: $1
+    os: Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "OpenSER OpenSER - Linux on Renesas SH4"
+  - id: converted-sip-openser-udp-sip-options
+    service: sip
+    probe: udp-sip-options
+    part: header:Server
+    match: (?m)(?i)^OpenSER \(([\d.]+)(?:-tls|-notls)? \(sh4/linux\)\)$
+    product: OpenSER
+    version: $1
+    os: Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "OpenSER OpenSER - Linux on Renesas SH4"
+  - id: converted-sip-openser-3
+    service: sip
+    probe: sip-options
+    part: header:Server
+    match: (?m)(?i)^OpenSER \(([\d.]+)(?:-tls|-notls)? \(x86_64/linux\)\)$
+    product: OpenSER
+    version: $1
+    os: Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "OpenSER OpenSER - Linux on x86_64"
+  - id: converted-sip-openser-udp-sip-options-2
+    service: sip
+    probe: udp-sip-options
+    part: header:Server
+    match: (?m)(?i)^OpenSER \(([\d.]+)(?:-tls|-notls)? \(x86_64/linux\)\)$
+    product: OpenSER
+    version: $1
+    os: Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "OpenSER OpenSER - Linux on x86_64"
+  - id: converted-sip-openser-5
+    service: sip
+    probe: sip-options
+    part: header:Server
+    match: (?m)(?i)^OpenSER \(([\d.]+)(?:-tls|-notls)? \(i386/linux\)\)$
+    product: OpenSER
+    version: $1
+    os: Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "OpenSER OpenSER - Linux on x86"
+  - id: converted-sip-openser-udp-sip-options-3
+    service: sip
+    probe: udp-sip-options
+    part: header:Server
+    match: (?m)(?i)^OpenSER \(([\d.]+)(?:-tls|-notls)? \(i386/linux\)\)$
+    product: OpenSER
+    version: $1
+    os: Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "OpenSER OpenSER - Linux on x86"
+  - id: converted-sip-openser-7
+    service: sip
+    probe: sip-options
+    part: header:Server
+    match: (?m)(?i)^OpenSER \(([\d.]+)(?:-tls|-notls)? \(arm/linux\)\)$
+    product: OpenSER
+    version: $1
+    os: Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "OpenSER OpenSER - Linux on ARM"
+  - id: converted-sip-openser-udp-sip-options-4
+    service: sip
+    probe: udp-sip-options
+    part: header:Server
+    match: (?m)(?i)^OpenSER \(([\d.]+)(?:-tls|-notls)? \(arm/linux\)\)$
+    product: OpenSER
+    version: $1
+    os: Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "OpenSER OpenSER - Linux on ARM"
+  - id: converted-sip-algo-1-sip-server
+    service: sip
+    probe: sip-options
+    part: header:Server
+    match: (?m)^Algo-([^/]+)/(.*)$
+    product: Algo $1 SIP server
+    os: Algo SIP Device $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Algo SIP Device"
+  - id: converted-sip-algo-1-sip-server-udp-sip-options
+    service: sip
+    probe: udp-sip-options
+    part: header:Server
+    match: (?m)^Algo-([^/]+)/(.*)$
+    product: Algo $1 SIP server
+    os: Algo SIP Device $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Algo SIP Device"
+  - id: converted-sip-ingate-siparator-firewall-sip-server
+    service: sip
+    probe: sip-options
+    part: header:Server
+    match: (?m)^(?:SIParator|Ingate-Firewall)/(\S+)$
+    product: Ingate SIParator Firewall SIP server
+    os: Ingate SIP Gateway $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Ingate SIParator Firewall"
+  - id: converted-sip-ingate-siparator-firewall-sip-server-udp
+    service: sip
+    probe: udp-sip-options
+    part: header:Server
+    match: (?m)^(?:SIParator|Ingate-Firewall)/(\S+)$
+    product: Ingate SIParator Firewall SIP server
+    os: Ingate SIP Gateway $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Ingate SIParator Firewall"
+  - id: converted-sip-communigate-pro
+    service: sip
+    probe: sip-options
+    part: header:Server
+    match: (?m)^CommuniGatePro/(\d\.[\w.]+)$
+    product: Communigate Pro
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Communigate Pro"
+  - id: converted-sip-communigate-pro-udp-sip-options
+    service: sip
+    probe: udp-sip-options
+    part: header:Server
+    match: (?m)^CommuniGatePro/(\d\.[\w.]+)$
+    product: Communigate Pro
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Communigate Pro"
+  - id: converted-sip-starface-pbx
+    service: sip
+    probe: sip-options
+    part: header:Server
+    match: (?m)^STARFACE PBX$
+    product: STARFACE PBX
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "STARFACE GmhH STARFACE PBX"
+  - id: converted-sip-starface-pbx-udp-sip-options
+    service: sip
+    probe: udp-sip-options
+    part: header:Server
+    match: (?m)^STARFACE PBX$
+    product: STARFACE PBX
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "STARFACE GmhH STARFACE PBX"
+  - id: converted-sip-fortinet-fortivoice
+    service: sip
+    probe: sip-options
+    part: header:Server
+    match: (?m)^FortiVoice-([\w-]+)$
+    product: Fortinet FortiVoice
+    details:
+      - match: (?m)^FortiVoice-([\w-]+)$
+        text: device Fortinet $1
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Fortinet FortiVoice"
+  - id: converted-sip-fortinet-fortivoice-udp-sip-options
+    service: sip
+    probe: udp-sip-options
+    part: header:Server
+    match: (?m)^FortiVoice-([\w-]+)$
+    product: Fortinet FortiVoice
+    details:
+      - match: (?m)^FortiVoice-([\w-]+)$
+        text: device Fortinet $1
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Fortinet FortiVoice"
+  - id: converted-sip-freeswitch
+    service: sip
+    probe: sip-options
+    part: header:Server
+    match: (?m)^Freeswitch ([\d.]+)$
+    product: FreeSWITCH
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "FreeSWITCH FreeSWITCH"
+  - id: converted-sip-freeswitch-udp-sip-options
+    service: sip
+    probe: udp-sip-options
+    part: header:Server
+    match: (?m)^Freeswitch ([\d.]+)$
+    product: FreeSWITCH
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "FreeSWITCH FreeSWITCH"
+  - id: converted-sip-unify-1-2-sip-server
+    service: sip
+    probe: sip-options
+    part: header:Server
+    match: '(?m)^(OpenStage|OpenScape)_(\d+)_(V\d \S+) '
+    product: Unify $1 $2 SIP server
+    os: Unify $1 $2 Firmware $3
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Unify OpenStage VoIP Phone 1"
+  - id: converted-sip-unify-1-2-sip-server-udp-sip-options
+    service: sip
+    probe: udp-sip-options
+    part: header:Server
+    match: '(?m)^(OpenStage|OpenScape)_(\d+)_(V\d \S+) '
+    product: Unify $1 $2 SIP server
+    os: Unify $1 $2 Firmware $3
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Unify OpenStage VoIP Phone 1"
+  - id: converted-sip-unify-openscape-desk-phone-1-sip-server
+    service: sip
+    probe: sip-options
+    part: header:Server
+    match: '(?m)^Desk_Phone_IP_(CP\d+[EXT]?)_(V\d \S+) '
+    product: Unify OpenScape Desk Phone $1 SIP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Unify OpenStage VoIP Phone 2"
+  - id: converted-sip-unify-openscape-desk-phone-1-sip-server-3
+    service: sip
+    probe: udp-sip-options
+    part: header:Server
+    match: '(?m)^Desk_Phone_IP_(CP\d+[EXT]?)_(V\d \S+) '
+    product: Unify OpenScape Desk Phone $1 SIP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Unify OpenStage VoIP Phone 2"
+  - id: converted-sip-eltex-1-sip-server
+    service: sip
+    probe: sip-options
+    part: header:Server
+    match: (?m)^Eltex (ESR-\d\w{1,4})$
+    product: Eltex $1 SIP server
+    os: Eltex $1 Firmware
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Eltex ESR model service gateway"
+  - id: converted-sip-eltex-1-sip-server-udp-sip-options
+    service: sip
+    probe: udp-sip-options
+    part: header:Server
+    match: (?m)^Eltex (ESR-\d\w{1,4})$
+    product: Eltex $1 SIP server
+    os: Eltex $1 Firmware
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Eltex ESR model service gateway"
+  - id: converted-sip-polycom-1-2-sip-server
+    service: sip
+    probe: sip-options
+    part: header:Server
+    match: (?m)^(?:Polycom/[\d\.]+ )?Polycom(SoundPoint|VVX|SoundStation)\S+_(\d+)-UA/([\d\.]+)(?:_(.{12}))?$
+    product: Polycom $1 $2 SIP server
+    os: Polycom $1 $2 $3
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Polycom SoundPoint, SountdStation, VVX VoIP phones"
+  - id: converted-sip-polycom-1-2-sip-server-udp-sip-options
+    service: sip
+    probe: udp-sip-options
+    part: header:Server
+    match: (?m)^(?:Polycom/[\d\.]+ )?Polycom(SoundPoint|VVX|SoundStation)\S+_(\d+)-UA/([\d\.]+)(?:_(.{12}))?$
+    product: Polycom $1 $2 SIP server
+    os: Polycom $1 $2 $3
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Polycom SoundPoint, SountdStation, VVX VoIP phones"
+  - id: converted-sip-polycom-realpresence-trio-1-sip-server
+    service: sip
+    probe: sip-options
+    part: header:Server
+    match: (?m)^(?:Polycom/[\d\.]+ )?Polycom(?:RealPresenceTrio)-Trio_(\S+)-UA/([\d\.]+)(?:_(.{12}))?$
+    product: Polycom RealPresence Trio $1 SIP server
+    os: Polycom RealPresence Trio $1 $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Polycom RealPresence Trio Phones"
+  - id: converted-sip-polycom-realpresence-trio-1-sip-server-u
+    service: sip
+    probe: udp-sip-options
+    part: header:Server
+    match: (?m)^(?:Polycom/[\d\.]+ )?Polycom(?:RealPresenceTrio)-Trio_(\S+)-UA/([\d\.]+)(?:_(.{12}))?$
+    product: Polycom RealPresence Trio $1 SIP server
+    os: Polycom RealPresence Trio $1 $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_banners.xml, "Polycom RealPresence Trio Phones"
+  - id: converted-sip-tp-link-sip-server
+    service: sip
+    probe: sip-options
+    part: header:User-Agent
+    match: (?m)^TP-Link SIP Stack V1.0.0$
+    product: TP-LINK SIP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "TP-Link SIP enabled device"
+  - id: converted-sip-tp-link-sip-server-udp-sip-options
+    service: sip
+    probe: udp-sip-options
+    part: header:User-Agent
+    match: (?m)^TP-Link SIP Stack V1.0.0$
+    product: TP-LINK SIP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "TP-Link SIP enabled device"
+  - id: converted-sip-d-link-sip-server
+    service: sip
+    probe: sip-options
+    part: header:User-Agent
+    match: (?m)^DLink VoIP Stack$
+    product: D-Link SIP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "DLink SIP enabled device"
+  - id: converted-sip-d-link-sip-server-udp-sip-options
+    service: sip
+    probe: udp-sip-options
+    part: header:User-Agent
+    match: (?m)^DLink VoIP Stack$
+    product: D-Link SIP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "DLink SIP enabled device"
+  - id: converted-sip-zyxel-router-sip-server
+    service: sip
+    probe: sip-options
+    part: header:User-Agent
+    match: (?m)^Home&Life HUB/([\d.]+)$
+    product: Zyxel Router SIP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Zyxel home routers"
+  - id: converted-sip-zyxel-router-sip-server-udp-sip-options
+    service: sip
+    probe: udp-sip-options
+    part: header:User-Agent
+    match: (?m)^Home&Life HUB/([\d.]+)$
+    product: Zyxel Router SIP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Zyxel home routers"
+  - id: converted-sip-technicolor-tg789vac-sip-server
+    service: sip
+    probe: sip-options
+    part: header:User-Agent
+    match: (?m)^Technicolor / VANT-6 / AGTOT_([\d.]+) / AGTOT_[\d.]+$
+    product: Technicolor TG789vac SIP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Technicolor TG789vac Router"
+  - id: converted-sip-technicolor-tg789vac-sip-server-udp-sip
+    service: sip
+    probe: udp-sip-options
+    part: header:User-Agent
+    match: (?m)^Technicolor / VANT-6 / AGTOT_([\d.]+) / AGTOT_[\d.]+$
+    product: Technicolor TG789vac SIP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Technicolor TG789vac Router"
+  - id: converted-sip-technicolor-tg789vac-sip-server-3
+    service: sip
+    probe: sip-options
+    part: header:User-Agent
+    match: (?m)^Technicolor / VANT-6$
+    product: Technicolor TG789vac SIP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Technicolor TG789vac Router w/o version string"
+  - id: converted-sip-technicolor-tg789vac-sip-server-udp-sip-2
+    service: sip
+    probe: udp-sip-options
+    part: header:User-Agent
+    match: (?m)^Technicolor / VANT-6$
+    product: Technicolor TG789vac SIP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Technicolor TG789vac Router w/o version string"
+  - id: converted-sip-technicolor-1-sip-server
+    service: sip
+    probe: sip-options
+    part: header:User-Agent
+    match: '(?m)^(?:Technicolor|MediaAccess) (TG[\w]+) (?:v\d )?Build (\d+\.[\w.-]+)(?: CP\w+)?$'
+    product: Technicolor $1 SIP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Technicolor TGxxx Router with build info"
+  - id: converted-sip-technicolor-1-sip-server-udp-sip-options
+    service: sip
+    probe: udp-sip-options
+    part: header:User-Agent
+    match: '(?m)^(?:Technicolor|MediaAccess) (TG[\w]+) (?:v\d )?Build (\d+\.[\w.-]+)(?: CP\w+)?$'
+    product: Technicolor $1 SIP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Technicolor TGxxx Router with build info"
+  - id: converted-sip-thomson-1-sip-server
+    service: sip
+    probe: sip-options
+    part: header:User-Agent
+    match: '(?m)^Thomson (TG[\w]+) (?:v\d )?Build (\d+\.[\w.-]+)(?: CP\w+)?$'
+    product: Thomson $1 SIP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Thomson TGxxx Router with build info"
+  - id: converted-sip-thomson-1-sip-server-udp-sip-options
+    service: sip
+    probe: udp-sip-options
+    part: header:User-Agent
+    match: '(?m)^Thomson (TG[\w]+) (?:v\d )?Build (\d+\.[\w.-]+)(?: CP\w+)?$'
+    product: Thomson $1 SIP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Thomson TGxxx Router with build info"
+  - id: converted-sip-axis-1-sip-server
+    service: sip
+    probe: sip-options
+    part: header:User-Agent
+    match: (?m)(?i)^AXIS (\S+) Network Video Door Station$
+    product: Axis $1 SIP server
+    os: AXIS Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Axis Network Video Door stations, which have voice"
+  - id: converted-sip-axis-1-sip-server-udp-sip-options
+    service: sip
+    probe: udp-sip-options
+    part: header:User-Agent
+    match: (?m)(?i)^AXIS (\S+) Network Video Door Station$
+    product: Axis $1 SIP server
+    os: AXIS Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Axis Network Video Door stations, which have voice"
+  - id: converted-sip-axis-1-sip-server-3
+    service: sip
+    probe: sip-options
+    part: header:User-Agent
+    match: (?m)(?i)^AXIS (\S+) Network (?:Audio Bridge|(?:Cabinet|Horn) Speaker)$
+    product: Axis $1 SIP server
+    os: AXIS Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Axis Network audio devices"
+  - id: converted-sip-axis-1-sip-server-udp-sip-options-2
+    service: sip
+    probe: udp-sip-options
+    part: header:User-Agent
+    match: (?m)(?i)^AXIS (\S+) Network (?:Audio Bridge|(?:Cabinet|Horn) Speaker)$
+    product: Axis $1 SIP server
+    os: AXIS Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Axis Network audio devices"
+  - id: converted-sip-sip-server-5
+    service: sip
+    probe: sip-options
+    part: header:User-Agent
+    match: (?m)^Cisco-SIPGateway/IOS-([\d\.x]+)$
+    product: SIP server
+    os: Cisco IOS $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Cisco SIPGateway"
+  - id: converted-sip-sip-server-udp-sip-options-3
+    service: sip
+    probe: udp-sip-options
+    part: header:User-Agent
+    match: (?m)^Cisco-SIPGateway/IOS-([\d\.x]+)$
+    product: SIP server
+    os: Cisco IOS $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Cisco SIPGateway"
+  - id: converted-sip-cisco-unified-sip-phone-1-sip-server
+    service: sip
+    probe: sip-options
+    part: header:User-Agent
+    match: (?m)^Cisco-CP(39\d{2})/([\d.]+)$
+    product: Cisco Unified SIP Phone $1 SIP server
+    os: Cisco Unified SIP Phone 3900 Firmware $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Cisco Unified SIP Phone 3900 Series"
+  - id: converted-sip-cisco-unified-sip-phone-1-sip-server-udp
+    service: sip
+    probe: udp-sip-options
+    part: header:User-Agent
+    match: (?m)^Cisco-CP(39\d{2})/([\d.]+)$
+    product: Cisco Unified SIP Phone $1 SIP server
+    os: Cisco Unified SIP Phone 3900 Firmware $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Cisco Unified SIP Phone 3900 Series"
+  - id: converted-sip-cisco-ata-1-sip-server
+    service: sip
+    probe: sip-options
+    part: header:User-Agent
+    match: (?m)^Cisco-ATA(\d{3})/([\d.]+)$
+    product: Cisco ATA $1 SIP server
+    os: Cisco ATA $1 Firmware $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Cisco Analog Telephone Adapters (ATA)"
+  - id: converted-sip-cisco-ata-1-sip-server-udp-sip-options
+    service: sip
+    probe: udp-sip-options
+    part: header:User-Agent
+    match: (?m)^Cisco-ATA(\d{3})/([\d.]+)$
+    product: Cisco ATA $1 SIP server
+    os: Cisco ATA $1 Firmware $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Cisco Analog Telephone Adapters (ATA)"
+  - id: converted-sip-avm-sip-server
+    service: sip
+    probe: sip-options
+    part: header:User-Agent
+    match: (?m)^FRITZ!OS$
+    product: AVM SIP server
+    os: AVM FRITZ!OS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "AVM Fritz!OS Device"
+  - id: converted-sip-avm-sip-server-udp-sip-options
+    service: sip
+    probe: udp-sip-options
+    part: header:User-Agent
+    match: (?m)^FRITZ!OS$
+    product: AVM SIP server
+    os: AVM FRITZ!OS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "AVM Fritz!OS Device"
+  - id: converted-sip-avm-sip-server-3
+    service: sip
+    probe: sip-options
+    part: header:User-Agent
+    match: (?m)^(?:AVM )?(FRITZ!Box .*) +(\d+\.\d+\.\d+)
+    product: AVM SIP server
+    os: AVM $1 $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "AVM FritzBox"
+  - id: converted-sip-avm-sip-server-udp-sip-options-2
+    service: sip
+    probe: udp-sip-options
+    part: header:User-Agent
+    match: (?m)^(?:AVM )?(FRITZ!Box .*) +(\d+\.\d+\.\d+)
+    product: AVM SIP server
+    os: AVM $1 $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "AVM FritzBox"
+  - id: converted-sip-avm-sip-server-5
+    service: sip
+    probe: sip-options
+    part: header:User-Agent
+    match: (?m)^(?:AVM )?(FRITZ!Fon .*) +(\d+\.\d+\.\d+)
+    product: AVM SIP server
+    os: AVM $1 $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "AVM FritzFon"
+  - id: converted-sip-avm-sip-server-udp-sip-options-3
+    service: sip
+    probe: udp-sip-options
+    part: header:User-Agent
+    match: (?m)^(?:AVM )?(FRITZ!Fon .*) +(\d+\.\d+\.\d+)
+    product: AVM SIP server
+    os: AVM $1 $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "AVM FritzFon"
+  - id: converted-sip-avm-1-sip-server
+    service: sip
+    probe: sip-options
+    part: header:User-Agent
+    match: (?m)^(?:AVM )?(Multibox .*) +(\d+\.\d+\.\d+)
+    product: AVM $1 SIP server
+    os: AVM $1 $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "AVM Multibox - Generic"
+  - id: converted-sip-avm-1-sip-server-udp-sip-options
+    service: sip
+    probe: udp-sip-options
+    part: header:User-Agent
+    match: (?m)^(?:AVM )?(Multibox .*) +(\d+\.\d+\.\d+)
+    product: AVM $1 SIP server
+    os: AVM $1 $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "AVM Multibox - Generic"
+  - id: converted-sip-huawei-sip-server-3
+    service: sip
+    probe: sip-options
+    part: header:User-Agent
+    match: (?m)(?i)^Huawei$
+    product: Huawei SIP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Huawei generic"
+  - id: converted-sip-huawei-sip-server-udp-sip-options-2
+    service: sip
+    probe: udp-sip-options
+    part: header:User-Agent
+    match: (?m)(?i)^Huawei$
+    product: Huawei SIP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Huawei generic"
+  - id: converted-sip-huawei-home-gateway-sip-server
+    service: sip
+    probe: sip-options
+    part: header:User-Agent
+    match: (?m)(?i)^Huawei-HomeGateway/V(?:\d.*)$
+    product: Huawei Home Gateway SIP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Huawei Home Gateway"
+  - id: converted-sip-huawei-home-gateway-sip-server-udp-sip-o
+    service: sip
+    probe: udp-sip-options
+    part: header:User-Agent
+    match: (?m)(?i)^Huawei-HomeGateway/V(?:\d.*)$
+    product: Huawei Home Gateway SIP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Huawei Home Gateway"
+  - id: converted-sip-huawei-echolife-home-gateway-sip-server
+    service: sip
+    probe: sip-options
+    part: header:User-Agent
+    match: (?m)(?i)^Huawei-EchoLife (HG.*)/V(?:\d.*)$
+    product: Huawei EchoLife Home Gateway SIP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Huawei EchoLife Home Gateway"
+  - id: converted-sip-huawei-echolife-home-gateway-sip-server-3
+    service: sip
+    probe: udp-sip-options
+    part: header:User-Agent
+    match: (?m)(?i)^Huawei-EchoLife (HG.*)/V(?:\d.*)$
+    product: Huawei EchoLife Home Gateway SIP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Huawei EchoLife Home Gateway"
+  - id: converted-sip-huawei-softswitch-sip-server-3
+    service: sip
+    probe: sip-options
+    part: header:User-Agent
+    match: (?m)(?i)^Huawei (SoftX\d+) (?:V\d.*)$
+    product: Huawei Softswitch SIP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Huawei Softswitch"
+  - id: converted-sip-huawei-softswitch-sip-server-udp-sip-opt-2
+    service: sip
+    probe: udp-sip-options
+    part: header:User-Agent
+    match: (?m)(?i)^Huawei (SoftX\d+) (?:V\d.*)$
+    product: Huawei Softswitch SIP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Huawei Softswitch"
+  - id: converted-sip-mitel-1-sip-server
+    service: sip
+    probe: sip-options
+    part: header:User-Agent
+    match: (?m)^Mitel-(\S+)-SIP-Phone ([\d\.]+) (.{12})$
+    product: Mitel $1 SIP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Mitel SIP Phones"
+  - id: converted-sip-mitel-1-sip-server-udp-sip-options
+    service: sip
+    probe: udp-sip-options
+    part: header:User-Agent
+    match: (?m)^Mitel-(\S+)-SIP-Phone ([\d\.]+) (.{12})$
+    product: Mitel $1 SIP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Mitel SIP Phones"
+  - id: converted-sip-mitel-border-gw-sip-server
+    service: sip
+    probe: sip-options
+    part: header:User-Agent
+    match: (?m)^Mitel Border GW/(\S+)$
+    product: Mitel Border GW SIP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Mitel SIP Gateway"
+  - id: converted-sip-mitel-border-gw-sip-server-udp-sip-optio
+    service: sip
+    probe: udp-sip-options
+    part: header:User-Agent
+    match: (?m)^Mitel Border GW/(\S+)$
+    product: Mitel Border GW SIP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Mitel SIP Gateway"
+  - id: converted-sip-polycom-1-2-sip-server-3
+    service: sip
+    probe: sip-options
+    part: header:User-Agent
+    match: (?m)^(?:Polycom/[\d\.]+ )?Polycom(SoundPoint|VVX|SoundStation)\S+_(\d+)-UA/([\d\.]+)(?:_(.{12}))?$
+    product: Polycom $1 $2 SIP server
+    os: Polycom $1 $2 $3
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Polycom SoundPoint, SountdStation, VVX VoIP phones"
+  - id: converted-sip-polycom-1-2-sip-server-udp-sip-options-2
+    service: sip
+    probe: udp-sip-options
+    part: header:User-Agent
+    match: (?m)^(?:Polycom/[\d\.]+ )?Polycom(SoundPoint|VVX|SoundStation)\S+_(\d+)-UA/([\d\.]+)(?:_(.{12}))?$
+    product: Polycom $1 $2 SIP server
+    os: Polycom $1 $2 $3
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Polycom SoundPoint, SountdStation, VVX VoIP phones"
+  - id: converted-sip-polycom-realpresence-trio-1-sip-server-3
+    service: sip
+    probe: sip-options
+    part: header:User-Agent
+    match: (?m)^(?:Polycom/[\d\.]+ )?Polycom(?:RealPresenceTrio)-Trio_(\S+)-UA/([\d\.]+)(?:_(.{12}))?$
+    product: Polycom RealPresence Trio $1 SIP server
+    os: Polycom RealPresence Trio $1 $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Polycom RealPresence Trio Phones"
+  - id: converted-sip-polycom-realpresence-trio-1-sip-server-u-2
+    service: sip
+    probe: udp-sip-options
+    part: header:User-Agent
+    match: (?m)^(?:Polycom/[\d\.]+ )?Polycom(?:RealPresenceTrio)-Trio_(\S+)-UA/([\d\.]+)(?:_(.{12}))?$
+    product: Polycom RealPresence Trio $1 SIP server
+    os: Polycom RealPresence Trio $1 $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Polycom RealPresence Trio Phones"
+  - id: converted-sip-polycom-hdx-1-sip-server
+    service: sip
+    probe: sip-options
+    part: header:User-Agent
+    match: '(?m)^Polycom ?HDX ?(\d+)(?: ?HD)?(?:/| \(Release - )([^\)]+)\)?'
+    product: Polycom HDX $1 SIP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Polycom HDX Video Conferencing"
+  - id: converted-sip-polycom-hdx-1-sip-server-udp-sip-options
+    service: sip
+    probe: udp-sip-options
+    part: header:User-Agent
+    match: '(?m)^Polycom ?HDX ?(\d+)(?: ?HD)?(?:/| \(Release - )([^\)]+)\)?'
+    product: Polycom HDX $1 SIP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Polycom HDX Video Conferencing"
+  - id: converted-sip-polycom-realpresence-group-1-sip-server
+    service: sip
+    probe: sip-options
+    part: header:User-Agent
+    match: (?m)^PolycomRealPresenceGroup(\d+)/([\d\._]+)$
+    product: Polycom RealPresence Group $1 SIP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Polycom RealPresence Group Video Conferencing"
+  - id: converted-sip-polycom-realpresence-group-1-sip-server-3
+    service: sip
+    probe: udp-sip-options
+    part: header:User-Agent
+    match: (?m)^PolycomRealPresenceGroup(\d+)/([\d\._]+)$
+    product: Polycom RealPresence Group $1 SIP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Polycom RealPresence Group Video Conferencing"
+  - id: converted-sip-nero-sipps-ip-phone
+    service: sip
+    probe: sip-options
+    part: header:User-Agent
+    match: (?m)^Nero SIPPS IP Phone Version ([\d\.]+)$
+    product: Nero SIPPS IP Phone
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Nero SIPPS IP Phone"
+  - id: converted-sip-nero-sipps-ip-phone-udp-sip-options
+    service: sip
+    probe: udp-sip-options
+    part: header:User-Agent
+    match: (?m)^Nero SIPPS IP Phone Version ([\d\.]+)$
+    product: Nero SIPPS IP Phone
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Nero SIPPS IP Phone"
+  - id: converted-sip-shoretel-voip-switch-sip-server
+    service: sip
+    probe: sip-options
+    part: header:User-Agent
+    match: (?m)^ShoreGear/([\d\.]+)\s+\(ShoreTel [\d\.]+\)$
+    product: ShoreTel VoIP Switch SIP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "ShoreTel VoIP Switch"
+  - id: converted-sip-shoretel-voip-switch-sip-server-udp-sip
+    service: sip
+    probe: udp-sip-options
+    part: header:User-Agent
+    match: (?m)^ShoreGear/([\d\.]+)\s+\(ShoreTel [\d\.]+\)$
+    product: ShoreTel VoIP Switch SIP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "ShoreTel VoIP Switch"
+  - id: converted-sip-crestron-mercury-sip-server
+    service: sip
+    probe: sip-options
+    part: header:User-Agent
+    match: (?m)^MERCURY-([a-fA-F0-9]{12})$
+    product: Crestron Mercury SIP server
+    os: Crestron Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Crestron Mercury"
+  - id: converted-sip-crestron-mercury-sip-server-udp-sip-opti
+    service: sip
+    probe: udp-sip-options
+    part: header:User-Agent
+    match: (?m)^MERCURY-([a-fA-F0-9]{12})$
+    product: Crestron Mercury SIP server
+    os: Crestron Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Crestron Mercury"
+  - id: converted-sip-konftel-voip-sip-server
+    service: sip
+    probe: sip-options
+    part: header:User-Agent
+    match: (?m)^IPDECT/([\d\.]+)\s+\(MAC=([a-fA-F0-9]{12}); SER=
+    product: Konftel VoIP SIP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Konftel IP Phone"
+  - id: converted-sip-konftel-voip-sip-server-udp-sip-options
+    service: sip
+    probe: udp-sip-options
+    part: header:User-Agent
+    match: (?m)^IPDECT/([\d\.]+)\s+\(MAC=([a-fA-F0-9]{12}); SER=
+    product: Konftel VoIP SIP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Konftel IP Phone"
+  - id: converted-sip-sangoma-1-sip-server
+    service: sip
+    probe: sip-options
+    part: header:User-Agent
+    match: (?m)^Sangoma ([^\s]+) V([a-zA-Z0-9\.]+)=?
+    product: Sangoma $1 SIP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Sangoma IP Phone"
+  - id: converted-sip-sangoma-1-sip-server-udp-sip-options
+    service: sip
+    probe: udp-sip-options
+    part: header:User-Agent
+    match: (?m)^Sangoma ([^\s]+) V([a-zA-Z0-9\.]+)=?
+    product: Sangoma $1 SIP server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Sangoma IP Phone"
+  - id: converted-sip-grandstream-ht818-sip-server
+    service: sip
+    probe: sip-options
+    part: header:User-Agent
+    match: (?m)^Grandstream HT818 ([\d.]+)$
+    product: Grandstream HT818 SIP server
+    os: Grandstream HT818 Firmware $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Grandstream Handy Tone HT818"
+  - id: converted-sip-grandstream-ht818-sip-server-udp-sip-opt
+    service: sip
+    probe: udp-sip-options
+    part: header:User-Agent
+    match: (?m)^Grandstream HT818 ([\d.]+)$
+    product: Grandstream HT818 SIP server
+    os: Grandstream HT818 Firmware $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Grandstream Handy Tone HT818"
+  - id: converted-sip-grandstream-ht814-sip-server
+    service: sip
+    probe: sip-options
+    part: header:User-Agent
+    match: (?m)^Grandstream HT814 ([\d.]+)$
+    product: Grandstream HT814 SIP server
+    os: Grandstream HT814 Firmware $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Grandstream Handy Tone HT814"
+  - id: converted-sip-grandstream-ht814-sip-server-udp-sip-opt
+    service: sip
+    probe: udp-sip-options
+    part: header:User-Agent
+    match: (?m)^Grandstream HT814 ([\d.]+)$
+    product: Grandstream HT814 SIP server
+    os: Grandstream HT814 Firmware $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Grandstream Handy Tone HT814"
+  - id: converted-sip-grandstream-ht813-sip-server
+    service: sip
+    probe: sip-options
+    part: header:User-Agent
+    match: (?m)^Grandstream HT813 ([\d.]+)$
+    product: Grandstream HT813 SIP server
+    os: Grandstream HT813 Firmware $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Grandstream Handy Tone HT813"
+  - id: converted-sip-grandstream-ht813-sip-server-udp-sip-opt
+    service: sip
+    probe: udp-sip-options
+    part: header:User-Agent
+    match: (?m)^Grandstream HT813 ([\d.]+)$
+    product: Grandstream HT813 SIP server
+    os: Grandstream HT813 Firmware $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Grandstream Handy Tone HT813"
+  - id: converted-sip-grandstream-ht812-sip-server
+    service: sip
+    probe: sip-options
+    part: header:User-Agent
+    match: (?m)^Grandstream HT812 ([\d.]+)$
+    product: Grandstream HT812 SIP server
+    os: Grandstream HT812 Firmware $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Grandstream Handy Tone HT812"
+  - id: converted-sip-grandstream-ht812-sip-server-udp-sip-opt
+    service: sip
+    probe: udp-sip-options
+    part: header:User-Agent
+    match: (?m)^Grandstream HT812 ([\d.]+)$
+    product: Grandstream HT812 SIP server
+    os: Grandstream HT812 Firmware $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Grandstream Handy Tone HT812"
+  - id: converted-sip-grandstream-ht802-sip-server
+    service: sip
+    probe: sip-options
+    part: header:User-Agent
+    match: (?m)^Grandstream HT802 ([\d.]+)$
+    product: Grandstream HT802 SIP server
+    os: Grandstream HT802 Firmware $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Grandstream Handy Tone HT802"
+  - id: converted-sip-grandstream-ht802-sip-server-udp-sip-opt
+    service: sip
+    probe: udp-sip-options
+    part: header:User-Agent
+    match: (?m)^Grandstream HT802 ([\d.]+)$
+    product: Grandstream HT802 SIP server
+    os: Grandstream HT802 Firmware $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Grandstream Handy Tone HT802"
+  - id: converted-sip-grandstream-ht801-sip-server
+    service: sip
+    probe: sip-options
+    part: header:User-Agent
+    match: (?m)^Grandstream HT801 ([\d.]+)$
+    product: Grandstream HT801 SIP server
+    os: Grandstream HT801 Firmware $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Grandstream Handy Tone HT801"
+  - id: converted-sip-grandstream-ht801-sip-server-udp-sip-opt
+    service: sip
+    probe: udp-sip-options
+    part: header:User-Agent
+    match: (?m)^Grandstream HT801 ([\d.]+)$
+    product: Grandstream HT801 SIP server
+    os: Grandstream HT801 Firmware $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Grandstream Handy Tone HT801"
+  - id: converted-sip-grandstream-1-sip-server-3
+    service: sip
+    probe: sip-options
+    part: header:User-Agent
+    match: (?m)^Grandstream (HT7\d\d) ([\d.]+)$
+    product: Grandstream $1 SIP server
+    os: Grandstream $1 Firmware $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Grandstream Handy Tone HT7xx"
+  - id: converted-sip-grandstream-1-sip-server-udp-sip-options-2
+    service: sip
+    probe: udp-sip-options
+    part: header:User-Agent
+    match: (?m)^Grandstream (HT7\d\d) ([\d.]+)$
+    product: Grandstream $1 SIP server
+    os: Grandstream $1 Firmware $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Grandstream Handy Tone HT7xx"
+  - id: converted-sip-grandstream-gxp2200-sip-server
+    service: sip
+    probe: sip-options
+    part: header:User-Agent
+    match: (?m)^Grandstream GXP2200 ([\d.]+)$
+    product: Grandstream GXP2200 SIP server
+    os: Grandstream GXP2200 Firmware $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Grandstream GXP SIP Phone GXP2200"
+  - id: converted-sip-grandstream-gxp2200-sip-server-udp-sip-o
+    service: sip
+    probe: udp-sip-options
+    part: header:User-Agent
+    match: (?m)^Grandstream GXP2200 ([\d.]+)$
+    product: Grandstream GXP2200 SIP server
+    os: Grandstream GXP2200 Firmware $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Grandstream GXP SIP Phone GXP2200"
+  - id: converted-sip-grandstream-gxp1628-sip-server
+    service: sip
+    probe: sip-options
+    part: header:User-Agent
+    match: (?m)^Grandstream GXP1628 ([\d.]+)$
+    product: Grandstream GXP1628 SIP server
+    os: Grandstream GXP1628 Firmware $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Grandstream GXP SIP Phone GXP1628"
+  - id: converted-sip-grandstream-gxp1628-sip-server-udp-sip-o
+    service: sip
+    probe: udp-sip-options
+    part: header:User-Agent
+    match: (?m)^Grandstream GXP1628 ([\d.]+)$
+    product: Grandstream GXP1628 SIP server
+    os: Grandstream GXP1628 Firmware $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Grandstream GXP SIP Phone GXP1628"
+  - id: converted-sip-grandstream-gxp1625-sip-server
+    service: sip
+    probe: sip-options
+    part: header:User-Agent
+    match: (?m)^Grandstream GXP1625 ([\d.]+)$
+    product: Grandstream GXP1625 SIP server
+    os: Grandstream GXP1625 Firmware $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Grandstream GXP SIP Phone GXP1625"
+  - id: converted-sip-grandstream-gxp1625-sip-server-udp-sip-o
+    service: sip
+    probe: udp-sip-options
+    part: header:User-Agent
+    match: (?m)^Grandstream GXP1625 ([\d.]+)$
+    product: Grandstream GXP1625 SIP server
+    os: Grandstream GXP1625 Firmware $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Grandstream GXP SIP Phone GXP1625"
+  - id: converted-sip-grandstream-gxp1615-sip-server
+    service: sip
+    probe: sip-options
+    part: header:User-Agent
+    match: (?m)^Grandstream GXP1615 ([\d.]+)$
+    product: Grandstream GXP1615 SIP server
+    os: Grandstream GXP1615 Firmware $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Grandstream GXP SIP Phone GXP1615"
+  - id: converted-sip-grandstream-gxp1615-sip-server-udp-sip-o
+    service: sip
+    probe: udp-sip-options
+    part: header:User-Agent
+    match: (?m)^Grandstream GXP1615 ([\d.]+)$
+    product: Grandstream GXP1615 SIP server
+    os: Grandstream GXP1615 Firmware $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Grandstream GXP SIP Phone GXP1615"
+  - id: converted-sip-grandstream-gxp1610-sip-server
+    service: sip
+    probe: sip-options
+    part: header:User-Agent
+    match: (?m)^Grandstream GXP1610 ([\d.]+)$
+    product: Grandstream GXP1610 SIP server
+    os: Grandstream GXP1610 Firmware $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Grandstream GXP SIP Phone GXP1610"
+  - id: converted-sip-grandstream-gxp1610-sip-server-udp-sip-o
+    service: sip
+    probe: udp-sip-options
+    part: header:User-Agent
+    match: (?m)^Grandstream GXP1610 ([\d.]+)$
+    product: Grandstream GXP1610 SIP server
+    os: Grandstream GXP1610 Firmware $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Grandstream GXP SIP Phone GXP1610"
+  - id: converted-sip-grandstream-1-sip-server-5
+    service: sip
+    probe: sip-options
+    part: header:User-Agent
+    match: (?m)^Grandstream (GXP\d\d\d\d) ([\d.]+)$
+    product: Grandstream $1 SIP server
+    os: Grandstream $1 Firmware $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Grandstream GXP SIP Phone"
+  - id: converted-sip-grandstream-1-sip-server-udp-sip-options-3
+    service: sip
+    probe: udp-sip-options
+    part: header:User-Agent
+    match: (?m)^Grandstream (GXP\d\d\d\d) ([\d.]+)$
+    product: Grandstream $1 SIP server
+    os: Grandstream $1 Firmware $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Grandstream GXP SIP Phone"
+  - id: converted-sip-fortinet-fortivoice-3
+    service: sip
+    probe: sip-options
+    part: header:User-Agent
+    match: (?m)^FortiVoice/([\w.-]+)$
+    product: Fortinet FortiVoice
+    version: $1
+    details:
+      - match: (?m)^FortiVoice/([\w.-]+)$
+        text: device Fortinet SIP Gateway
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Fortinet FortiVoice"
+  - id: converted-sip-fortinet-fortivoice-udp-sip-options-2
+    service: sip
+    probe: udp-sip-options
+    part: header:User-Agent
+    match: (?m)^FortiVoice/([\w.-]+)$
+    product: Fortinet FortiVoice
+    version: $1
+    details:
+      - match: (?m)^FortiVoice/([\w.-]+)$
+        text: device Fortinet SIP Gateway
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Fortinet FortiVoice"
+  - id: converted-sip-freeswitch-3
+    service: sip
+    probe: sip-options
+    part: header:User-Agent
+    match: (?m)^FreeSWITCH$
+    product: FreeSWITCH
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "FreeSWITCH FreeSWITCH without version"
+  - id: converted-sip-freeswitch-udp-sip-options-2
+    service: sip
+    probe: udp-sip-options
+    part: header:User-Agent
+    match: (?m)^FreeSWITCH$
+    product: FreeSWITCH
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "FreeSWITCH FreeSWITCH without version"
+  - id: converted-sip-freeswitch-5
+    service: sip
+    probe: sip-options
+    part: header:User-Agent
+    match: (?m)^FreeSWITCH-mod_sofia/([\d.]+)
+    product: FreeSWITCH
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "FreeSWITCH FreeSWITCH with version, mod_sofia"
+  - id: converted-sip-freeswitch-udp-sip-options-3
+    service: sip
+    probe: udp-sip-options
+    part: header:User-Agent
+    match: (?m)^FreeSWITCH-mod_sofia/([\d.]+)
+    product: FreeSWITCH
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "FreeSWITCH FreeSWITCH with version, mod_sofia"
+  - id: converted-sip-valcom-1-sip-server
+    service: sip
+    probe: sip-options
+    part: header:User-Agent
+    match: (?m)^Valcom (VIP-\w+) sw([\d.]+)
+    product: Valcom $1 SIP server
+    os: Valcom $1 Firmware $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Valcom SIP device with version"
+  - id: converted-sip-valcom-1-sip-server-udp-sip-options
+    service: sip
+    probe: udp-sip-options
+    part: header:User-Agent
+    match: (?m)^Valcom (VIP-\w+) sw([\d.]+)
+    product: Valcom $1 SIP server
+    os: Valcom $1 Firmware $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Valcom SIP device with version"
+  - id: converted-sip-gigaset-dx800a-sip-server
+    service: sip
+    probe: sip-options
+    part: header:User-Agent
+    match: (?m)^DX800A/([\d.]+)$
+    product: Gigaset DX800A SIP server
+    os: Gigaset DX800A Firmware $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Gigaset SIP Phones"
+  - id: converted-sip-gigaset-dx800a-sip-server-udp-sip-option
+    service: sip
+    probe: udp-sip-options
+    part: header:User-Agent
+    match: (?m)^DX800A/([\d.]+)$
+    product: Gigaset DX800A SIP server
+    os: Gigaset DX800A Firmware $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Gigaset SIP Phones"
+  - id: converted-sip-eltex-1-sip-server-3
+    service: sip
+    probe: sip-options
+    part: header:User-Agent
+    match: (?m)^(TAU-\d+[A-Z]*(?:\.IP)?)/([\d.]+) SN/(VI[0-9A-Z]+)$
+    product: Eltex $1 SIP server
+    os: Eltex $1 Firmware $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Eltex TAU model VoIP gateway - with serial number"
+  - id: converted-sip-eltex-1-sip-server-udp-sip-options-2
+    service: sip
+    probe: udp-sip-options
+    part: header:User-Agent
+    match: (?m)^(TAU-\d+[A-Z]*(?:\.IP)?)/([\d.]+) SN/(VI[0-9A-Z]+)$
+    product: Eltex $1 SIP server
+    os: Eltex $1 Firmware $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Eltex TAU model VoIP gateway - with serial number"
+  - id: converted-sip-freeswitch-7
+    service: sip
+    probe: sip-options
+    part: header:User-Agent
+    match: (?m)^(TAU-\d+[A-Z]*(?:\.IP)?)/([\d.]+) SN/(VI[0-9A-Z]+) (?:SHA/[0-9a-f]+ )?sofia-sip/([\d.]+)$
+    product: FreeSWITCH
+    os: Eltex $1 Firmware $2
+    details:
+      - match: (?m)^(TAU-\d+[A-Z]*(?:\.IP)?)/([\d.]+) SN/(VI[0-9A-Z]+) (?:SHA/[0-9a-f]+ )?sofia-sip/([\d.]+)$
+        text: device Eltex $1
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Eltex TAU model VoIP gateway - with serial number and sofia version"
+  - id: converted-sip-freeswitch-udp-sip-options-4
+    service: sip
+    probe: udp-sip-options
+    part: header:User-Agent
+    match: (?m)^(TAU-\d+[A-Z]*(?:\.IP)?)/([\d.]+) SN/(VI[0-9A-Z]+) (?:SHA/[0-9a-f]+ )?sofia-sip/([\d.]+)$
+    product: FreeSWITCH
+    os: Eltex $1 Firmware $2
+    details:
+      - match: (?m)^(TAU-\d+[A-Z]*(?:\.IP)?)/([\d.]+) SN/(VI[0-9A-Z]+) (?:SHA/[0-9a-f]+ )?sofia-sip/([\d.]+)$
+        text: device Eltex $1
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Eltex TAU model VoIP gateway - with serial number and sofia version"
+  - id: converted-sip-freeswitch-9
+    service: sip
+    probe: sip-options
+    part: header:User-Agent
+    match: (?m)^(TAU-\d{1,2}) (?:build |v)([\d.]+) (?:with )?sofia-sip/([\d.]+)$
+    product: FreeSWITCH
+    os: Eltex $1 Firmware $2
+    details:
+      - match: (?m)^(TAU-\d{1,2}) (?:build |v)([\d.]+) (?:with )?sofia-sip/([\d.]+)$
+        text: device Eltex $1
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Eltex TAU model VoIP gateway - build variant with sofia version"
+  - id: converted-sip-freeswitch-udp-sip-options-5
+    service: sip
+    probe: udp-sip-options
+    part: header:User-Agent
+    match: (?m)^(TAU-\d{1,2}) (?:build |v)([\d.]+) (?:with )?sofia-sip/([\d.]+)$
+    product: FreeSWITCH
+    os: Eltex $1 Firmware $2
+    details:
+      - match: (?m)^(TAU-\d{1,2}) (?:build |v)([\d.]+) (?:with )?sofia-sip/([\d.]+)$
+        text: device Eltex $1
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Eltex TAU model VoIP gateway - build variant with sofia version"
+  - id: converted-sip-eltex-voip-gateway-sip-server
+    service: sip
+    probe: sip-options
+    part: header:User-Agent
+    match: (?m)^(?:Eltex )?(?:smg_pa_sip[ -]){1,2}([\d.]+)$
+    product: Eltex VoIP Gateway SIP server
+    os: Eltex SMG Firmware $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Eltex SMG model VoIP gateway - no model number"
+  - id: converted-sip-eltex-voip-gateway-sip-server-udp-sip-op
+    service: sip
+    probe: udp-sip-options
+    part: header:User-Agent
+    match: (?m)^(?:Eltex )?(?:smg_pa_sip[ -]){1,2}([\d.]+)$
+    product: Eltex VoIP Gateway SIP server
+    os: Eltex SMG Firmware $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Eltex SMG model VoIP gateway - no model number"
+  - id: converted-sip-freeswitch-11
+    service: sip
+    probe: sip-options
+    part: header:User-Agent
+    match: (?m)^(RG-\d[\w-]+)/([\d.]+) SN/(VI\w+) (?:SHA/[0-9a-f]+ )?sofia-sip/([\d.]+)$
+    product: FreeSWITCH
+    os: Eltex $1 Firmware $2
+    details:
+      - match: (?m)^(RG-\d[\w-]+)/([\d.]+) SN/(VI\w+) (?:SHA/[0-9a-f]+ )?sofia-sip/([\d.]+)$
+        text: device Eltex $1
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Eltex - NTP / NTU model broadband router - with serial number and sofia version"
+  - id: converted-sip-freeswitch-udp-sip-options-6
+    service: sip
+    probe: udp-sip-options
+    part: header:User-Agent
+    match: (?m)^(RG-\d[\w-]+)/([\d.]+) SN/(VI\w+) (?:SHA/[0-9a-f]+ )?sofia-sip/([\d.]+)$
+    product: FreeSWITCH
+    os: Eltex $1 Firmware $2
+    details:
+      - match: (?m)^(RG-\d[\w-]+)/([\d.]+) SN/(VI\w+) (?:SHA/[0-9a-f]+ )?sofia-sip/([\d.]+)$
+        text: device Eltex $1
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: sip_user_agents.xml, "Eltex - NTP / NTU model broadband router - with serial number and sofia version"

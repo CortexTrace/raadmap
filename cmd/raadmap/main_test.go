@@ -61,11 +61,23 @@ func portRecords(t *testing.T, lines string) []map[string]any {
 // addresses.
 func noNames(*cli.Plan) discover.NameLookup { return nil }
 
+// asProgramEnv is set in the environment of a copy of the tests that is
+// started to run as the program, for a test that must signal a process of
+// its own (see startProgram).
+const asProgramEnv = "RAADMAP_TEST_RUNS_AS_PROGRAM"
+
 // TestMain points the vulnerability index and the registry of hardware
 // address blocks at empty folders, so no test reads an index or a registry
 // the person running the tests happens to have downloaded, and switches the
 // lookup of names off (see noNames).
 func TestMain(m *testing.M) {
+	if os.Getenv(asProgramEnv) != "" {
+		// This copy of the tests was started to be the program itself
+		// (see startProgram): it runs the command line it was given and
+		// nothing else, in the folders its parent set.
+		namesFor = noNames
+		os.Exit(run(os.Args[1:], os.Stdin, os.Stdout, os.Stderr))
+	}
 	namesFor = noNames
 	dir, err := os.MkdirTemp("", "raadmap-no-index-")
 	if err != nil {
@@ -184,7 +196,7 @@ func TestMistakesAreUsageErrors(t *testing.T) {
 
 func TestRefusedOptionsSayWhy(t *testing.T) {
 	cases := map[string]string{
-		"-sS": "not implemented yet", "-sU": "not implemented yet", "-O": "not implemented yet",
+		"-O":       "not implemented yet",
 		"--script": "not implemented yet", "-D": "out of scope", "-f": "out of scope", "--spoof-mac": "out of scope",
 	}
 	for flag, phrase := range cases {
@@ -201,7 +213,7 @@ func TestScanPrintsTheReadableReportByDefault(t *testing.T) {
 	if got.code != exitOK {
 		t.Fatalf("exit %d: %s", got.code, got.stderr)
 	}
-	wantAll(t, "the report on standard output", got.stdout,
+	wantAll(t, "the report on standard output", flat(got.stdout),
 		"RaadMap "+probe.Version+" scan report",
 		"Scan report for 127.0.0.1",
 		"Host is up",

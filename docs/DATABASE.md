@@ -21,11 +21,17 @@ version](#what-a-record-states-beyond-product-and-version).
 | `db/cpe.yaml` | Not a family: the table of product identifiers ([VULNERABILITIES.md](VULNERABILITIES.md), "Adding a product") |
 | `db/components.yaml` | Not a family: the table of each product's programs and modules ([VULNERABILITIES.md](VULNERABILITIES.md), "Listing a product's parts") |
 | `db/observations/*.yaml` | The collector's record of what each observed build actually said. A record is kept as it was received and never edited. Those made while the project was called TraceMap therefore still show that name where an answer repeats it: in the host names the observed containers were given (`mail.tracemap.test`, `dc=tracemap,dc=test`) and where a service repeats what the probes then sent (a role, a client name). A fingerprint's `source` that quotes a recorded answer quotes it as recorded, former name included (the greeting in `db/postfix.yaml`). No fingerprint matches on those words |
+| `db/converted-*.yaml` | Families converted from permissively licensed collections ([Converted fingerprints](#converted-fingerprints)) |
+| `db/cpe-converted.yaml` | Not a family: the product identifiers of the converted families |
+| `db/testdata/converted-examples.yaml` | The example texts every converted entry is checked against |
 | `db/db.go` | Embeds the YAML files and loads them |
 | `db/db_test.go`, `db/observations_test.go` | Schema and source checks, and the replay of every observation |
+| `db/honeypot_observations_test.go` | The check that each observed honeypot signature matches the recorded answers of the program it was observed in |
 | `internal/probe/` | The probes, and the parsers for SSH (`sshmsg`) and HTTP (`httpmsg`) answers |
 | `internal/probe/registered*.go` | The registry of the service expected on a port, used for the guess an unidentified port carries |
+| `internal/probe/fields/` | The readers of the parts of non-web answers (a banner, an SSH software field, a MySQL version) |
 | `tools/observe/` | The collector, and under `recipes/` the configurations and minimal applications some observations need |
+| `tools/convert/` | The converter of the collections `THIRD_PARTY.md` lists |
 
 The recorded answers in `db/observations/` are short network replies captured from
 programs run on our own machines, kept so that the tests can check that each is still
@@ -91,7 +97,26 @@ fingerprints:
   and `header:<Name>` (each value of that response header in turn, for
   example `header:X-Jenkins`). A part is read the way a report shows it:
   character references decoded, white space folded, comments ignored. It
-  is allowed only on a probe that speaks HTTP.
+  is allowed only on a probe that speaks HTTP, or RTSP or SIP, whose
+  answers share HTTP's format.
+
+  The answers of other protocols have parts of their own, each one field
+  the service states, read by `internal/probe/fields`. An entry for one of
+  them can be anchored at the start and end of the field:
+
+  | Part | The field | Probes |
+  |---|---|---|
+  | `banner` | The first line of a greeting with its reply code (`220 `, `+OK `, `* OK ` and an IMAP response code) taken off | `greeting` |
+  | `ssh-software` | What follows `SSH-2.0-` in the identification string: the software version and the comment | `greeting` |
+  | `telnet-text` | A telnet server's first answer with its option negotiation taken out | `greeting` |
+  | `mysql-version` | The server version a MySQL or MariaDB handshake states | `greeting` |
+  | `mysql-error` | The message of the error a MySQL server sends instead of its handshake | `greeting` |
+  | `snmp-sysdescr` | The agent's `sysDescr.0` | `udp-snmp-v2c-get`, `udp-snmp-v1-get` |
+  | `snmp-system` | The agent's `sysObjectID.0` in dotted form, a space and its `sysDescr.0` | `udp-snmp-v2c-get`, `udp-snmp-v1-get` |
+  | `dns-txt` | The text of the TXT record a name server returns for `version.bind` | `dns-version-bind`, `udp-dns-version-bind` |
+  | `x509-subject`, `x509-issuer` | The subject or the issuer of the certificate a TLS server presents, as a distinguished name (`CN=...,O=...,C=GB`) | `tls-certificate` |
+  | `hassh-server` | The server HASSH of an SSH server: the MD5 digest, in lower-case hex, of the key exchange methods and the encryption, integrity and compression algorithms it offers for data it sends, each list joined by commas and the four by semicolons. It names the SSH library and its settings | `ssh-kexinit` |
+  | `decoded` | A binary answer decoded into `key=value` lines, one fact to a line, each key starting with the protocol's name: `mssql_version=15.0.2000`, `ntlm_dns_domain=lab.example`, `kerberos_realm=LAB.EXAMPLE`, `ad_domain_level=...`. A key appears only when the answer states it, so an entry anchors on a line with `(?m)^key=...$` | The probes of the domain services, databases, Java services and devices in the table below that answer in binary: `rdp-negotiate`, `smb-ntlm`, `smb1-negotiate`, `kerberos-as-req`, `kpasswd`, `msrpc-epm`, `http-wsman-ntlm`, `ldap-rootdse`, `mssql-prelogin`, `oracle-tns`, `jdwp-handshake`, `java-rmi`, `rpcbind-dump`, `modbus-device-id`, `cassandra-options`, `db2-excsat`, `pptp-start-control`, `s7-identify`, `enip-list-identity`, `udp-ipmi-auth-caps`, `udp-openvpn-reset`, `udp-kerberos-as-req`, `udp-kpasswd`, `udp-ldap-ping` (the `ad_` keys of the Netlogon answer: `ad_forest`, `ad_domain`, `ad_dc_name`, `ad_dc_site`, `ad_dc_roles`), `udp-ldap-rootdse`; `memcached-stats`, whose text answer is reduced to the statistics that describe the build (`memcached_version=1.6.46`, `memcached_libevent=...`, `memcached_pointer_size=64`, `memcached_limit_maxbytes=...`), leaving out the counters and times that change from one asking to the next |
 - **`layer`**: leave it out for an entry that names server software, or
   set `application` for one that names the application the server
   carries (a shop, a wiki, a monitoring console). One answer can name
@@ -106,7 +131,14 @@ fingerprints:
   states by leaving something out. Each statement is bounded like a
   version, and the whole is bounded to 200 characters. Use details for
   what the service says about its own configuration: the sign-in it asks
-  for, whether it offers TLS, the cluster it belongs to.
+  for, whether it offers TLS, the cluster it belongs to. A detail with
+  `on_part: true` reads the part its entry matched instead of the whole
+  answer.
+- **`honeypot`**, **`weight`**: set both to make the entry a honeypot
+  signature instead of an identification ([Honeypot
+  signatures](#honeypot-signatures)). `honeypot` names the program whose
+  default answer the entry matches, and `weight`, above 0 and at most 1,
+  is what one match lends to the assessment that the host is a honeypot.
 
 ### Probes
 
@@ -119,6 +151,7 @@ sends a credential, and none changes data on the server.
 | `http-get` | `GET / HTTP/1.1` with a `User-Agent` naming RaadMap | RFC 9110 s9.3.1, RFC 9112 |
 | `redis-info` | The inline command `INFO server` | redis.io INFO command docs |
 | `memcached-version` | The text command `version` | memcached `doc/protocol.txt` |
+| `memcached-stats` | On port 11211 only, and only when `memcached-version` did not name the port: the text command `stats`, which reads the general-purpose statistics (the version, the libevent release, the pointer size, the memory limit) and changes nothing | memcached `doc/protocol.txt`, "General-purpose statistics" |
 | `postgres-startup` | A protocol 3.0 StartupMessage; RaadMap disconnects at the authentication request | PostgreSQL protocol message formats |
 | `mqtt-connect` | MQTT 3.1.1 CONNECT; if accepted, SUBSCRIBE to `$SYS/broker/version`, then DISCONNECT | OASIS MQTT 3.1.1; mosquitto(8) |
 | `mongodb-hello` | OP_MSG `hello`, then OP_MSG `buildInfo`, both on `admin` | MongoDB wire protocol; `hello` and `buildInfo` command reference |
@@ -143,6 +176,99 @@ sends a credential, and none changes data on the server.
 | `http-options` | `OPTIONS / HTTP/1.1` | RFC 9110 s9.3.7 and s10.2.1 |
 | `http-get-redirect` | One `GET` for the place `GET /` redirected to, only when it is on the same host, port and scheme | RFC 9110 s15.4 and s10.2.2; RFC 6454 s4 |
 | `http-error-page` | Nothing: see below | RFC 9110 s15.5 and s15.6 |
+| `rtsp-options` | `OPTIONS rtsp://<host>/ RTSP/1.0`, the first request of every RTSP client; no stream is opened | RFC 2326 s10.1, RFC 7826 s13.1 |
+| `sip-options` | A SIP `OPTIONS` request that names RaadMap under `raadmap.invalid`; no call is placed | RFC 3261 s11 and s8.1.1 |
+| `tls-certificate` | Nothing: the leaf certificate of a TLS handshake, recorded under this name in DER form | RFC 8446 s4.4.2 |
+| `tls-jarm` | Nothing: the JARM fingerprint of a TLS server (see [TLS](#tls)), recorded under this name as its 62 characters | The JARM method (THIRD_PARTY.md) |
+| `rdp-negotiate` | An X.224 connection request asking for TLS and the network-level sign-in; when the server agrees, a TLS session and the first message of that sign-in, an NTLM NEGOTIATE that carries no user and no password. The server's NTLM CHALLENGE names the computer, its domain and the build of Windows, and RaadMap closes there | [MS-RDPBCGR] 2.2.1.1 and 2.2.1.2; [MS-CSSP] 2.2.1; [MS-NLMP] 2.2.1.1 |
+| `smb1-negotiate` | On port 445 only, after `smb-negotiate`: the SMB1 NEGOTIATE request offering `NT LM 0.12`, for a server that speaks SMB1 alone; RaadMap disconnects at the answer | [MS-CIFS] 2.1.1.2, 2.2.3.1 and 2.2.4.52.1 |
+| `netbios-session` | On port 139 only: a NetBIOS session request to the name `*SMBSERVER`; when the server grants the session, the SMB2 NEGOTIATE in it and, when that is answered in SMB2, the SESSION_SETUP of `smb-ntlm` with no user and no password. RaadMap closes at the server's NTLM CHALLENGE, before any sign-in. An entry matches the whole answer; the detail stage then reads its NEGOTIATE response and its challenge with the entries for `smb-negotiate` and `smb-ntlm`, so port 139 is reported with the same dialect, signing and names as port 445 | RFC 1002 s4.3.2 to s4.3.4 and s4.3.6; RFC 1001 s14.1; [MS-SMB2] 2.2.3 and 2.2.5; RFC 4178 s4.2.1; [MS-NLMP] 2.2.1.1 |
+| `smb-ntlm` | A detail probe, sent only to a port `smb-negotiate` has shown to be SMB: NEGOTIATE, then a SESSION_SETUP carrying an NTLM NEGOTIATE with no user and no password. The server's CHALLENGE names the computer, its domain and its build, and RaadMap closes before any sign-in | [MS-SMB2] 2.2.3 and 2.2.5; RFC 4178 s4.2.1; [MS-NLMP] 2.2.1.1 |
+| `kerberos-as-req` | On port 88 only: an AS-REQ for the user `raadmap` in the realm `RAADMAP.INVALID`. A key distribution centre answers with a KRB-ERROR that shows the service; no ticket is issued | RFC 4120 s5.4.1, s5.9.1 and s7.2.2 |
+| `kpasswd` | On port 464 only: a password-change request whose two parts are empty, so it carries no ticket, no user and no password. The server answers with an error reply that names its realm; nothing is changed | RFC 3244 s2 and s3; RFC 4120 s7.2.2 |
+| `msrpc-epm` | On port 135 only: a DCE/RPC bind to the endpoint mapper interface. The server's bind acknowledgement shows the service; no call is made | C706 s12.6.4.3 and s12.6.4.4; [MS-RPCE] 2.2.1.2.3 |
+| `http-wsman-ntlm` | On ports 5985 and 5986 only: `POST /wsman` with an NTLM NEGOTIATE in its `Authorization` header and no body. The server's NTLM CHALLENGE names the computer, its domain and its build; no command is run | [MS-WSMV] 2.2.9.1; RFC 4559 s4; [MS-NLMP] 2.2.1.1 |
+| `mssql-prelogin` | A TDS PRELOGIN message, the first message of every client; the answer states the server's version, and RaadMap closes before any sign-in | [MS-TDS] 2.2.6.5 and 2.2.3.1 |
+| `oracle-tns` | A TNS Connect for a service name that does not exist. The listener refuses it, and its refusal carries the listener's version number | Oracle Net TNS Connect and Refuse packets (no public specification; the layout is that of every client) |
+| `jdwp-handshake` | The fourteen bytes `JDWP-Handshake`, which a Java debug agent echoes, then the command that asks the virtual machine its version; nothing else is asked | Java Debug Wire Protocol: Handshake, and VirtualMachine.Version (command set 1, command 1) |
+| `java-rmi` | The RMI stream header and the stream protocol; a registry or other RMI server acknowledges with the address it saw, and RaadMap closes | Java RMI specification s10.2.1 and s10.2.2 |
+| `rpcbind-dump` | On port 111 only: the port mapper's DUMP call with no credential, which lists the programs registered with it | RFC 5531 s9; RFC 1833 s3 |
+| `modbus-device-id` | On port 502 only: Read Device Identification for the basic objects (vendor, product code, revision); a device that does not implement it answers with an exception, which still shows the service. Nothing is written | Modbus Application Protocol v1.1b3 s6.21 and s7; Modbus Messaging on TCP/IP s3.1.3 |
+| `cassandra-options` | A CQL OPTIONS frame; the server answers with the versions it supports, before any sign-in | CQL binary protocol v4 s2 and s4.1.3 |
+| `db2-excsat` | On port 50000 only: the DRDA EXCSAT message every client opens with; the server's reply shows the service | Open Group DRDA Volume 3, EXCSAT and EXCSATRD |
+| `pptp-start-control` | On port 1723 only: a Start-Control-Connection-Request naming RaadMap. The server's reply states its protocol version, host name, vendor and firmware revision; when it accepted, RaadMap closes the control connection with a Stop-Control-Connection-Request. No call is placed and no tunnel is set up | RFC 2637 s1.4, s2.1, s2.2 and s2.3 |
+| `s7-identify` | First on port 102, last on any other port nothing has identified (at full depth, on every open port that is not fragile): an ISO transport connection request (22 bytes). Only when the device confirms it, the S7 communication set-up; only when that is acknowledged, a read of the component identification list; only when that read is answered, a read of the module identification list. Both reads are of the system status list, the diagnostic data every S7 CPU keeps; nothing is written, started, stopped, uploaded or downloaded, and no password is sent | RFC 1006 s5 and s6; ITU-T X.224 s13.3, s13.4 and s13.7; S7 set-up and user data as Apache PLC4X's protocol description lays them out; Siemens "System Software for S7-300/400 System and Standard Functions", s34.5 and s34.10 |
+| `enip-list-identity` | On port 44818 only: the encapsulation command ListIdentity, which a device answers with its identity object (vendor, device type, product code, revision, serial number, product name) before any session; no session is registered and no CIP request is sent | ODVA CIP Networks Library Volume 2, Chapter 2 (s2-3, s2-4.2, Tables 2-4.3 and 2-4.4) |
+
+A probe whose row says **on port N only** is sent only to the ports its
+protocol is registered for, never to every port that is still unknown:
+its request means something to that one service alone, and a port that
+carries the service elsewhere is reached by the other probes first. The
+Kerberos, password-change, endpoint mapper, WinRM, port mapper, Modbus,
+DB2, SMB1, NetBIOS session, PPTP and EtherNet/IP probes are of that kind.
+
+The S7 probe is the exception among the industrial probes. A Siemens
+controller listens on 102, but an S7 stack can be found elsewhere (a
+honeypot that may not bind a port below 1024 is one), and only a port
+that confirms the 22-byte ISO transport connection request is ever sent
+anything more. It is therefore also tried on ports nothing has
+identified, last of all the probes, so on a port that stays silent the
+per-port budget (`--port-budget`) is usually spent before it is reached;
+`--port-budget 0` lets it run there. Ports 102 and 44818 are fragile
+ports ([RESPONSIBLE_USE.md](RESPONSIBLE_USE.md)): only the greeting wait
+and their own probe reach them.
+
+**Requests to UDP ports** (`-sU`) are in the same table of IDs, each
+beginning with `udp-`. A UDP port is sent the request written for its
+number, in one datagram, and the answer that shows the port open is the
+answer a fingerprint is matched against
+([REFERENCE.md](REFERENCE.md), "UDP scanning").
+
+| ID | Port | What RaadMap sends | Specification |
+|---|---|---|---|
+| `udp-dns-version-bind` | 53, and off-port (below) | The DNS query for `version.bind` TXT in class CH, without the length prefix of DNS over TCP | RFC 1035 s4.1 and s4.2.1; RFC 4892 s2 |
+| `udp-tftp-read` | 69 | A read request for a file that cannot exist; the server answers with an error packet, from a port of its own choosing | RFC 1350 s4 and s5 |
+| `udp-ntp-client` | 123 | A client request, version 4, with the present time as its transmit timestamp | RFC 5905 s7.3 |
+| `udp-nbns-node-status` | 137 | A node status request for the wildcard name | RFC 1002 s4.2.17; RFC 1001 s14.1 |
+| `udp-snmp-v2c-get` | 161 | An SNMPv2c GetRequest for `sysDescr.0` and `sysObjectID.0` with the community `public` | RFC 1901 s3; RFC 3416 s4.2.1; RFC 3418 s2 |
+| `udp-snmp-v3-discovery` | 161, and off-port (below) | The SNMPv3 message that learns the engine ID of an agent: no user, no authentication | RFC 3412 s6; RFC 3414 s4; RFC 5343 s3 |
+| `udp-snmp-v1-get` | 161 | The same read as SNMPv1 | RFC 1157 s4 |
+| `udp-ike-sa-init` | 500 | An IKEv2 IKE_SA_INIT request with one proposal; no second message is ever sent | RFC 7296 s3.1 to s3.4 and s3.9 |
+| `udp-ike-sa-init-nat-t` | 4500 | The same message behind the four zero octets port 4500 requires | RFC 7296 s3.1 |
+| `udp-ssdp-search` | 1900 | A search for `upnp:rootdevice`, sent to the device and not to the multicast group | UPnP Device Architecture 2.0 s1.3.2 |
+| `udp-stun-binding` | 3478, and off-port (below) | A Binding request with no attributes | RFC 8489 s5 and s7 |
+| `udp-mdns-services` | 5353 | The question for `_services._dns-sd._udp.local`, sent to the responder alone | RFC 6762 s5.5 and s6.7; RFC 6763 s9 |
+| `udp-sip-options` | 5060 | The SIP `OPTIONS` request above in one datagram, with the `rport` parameter so the answer comes back to the port it was sent from | RFC 3261 s11 and s18.1.1; RFC 3581 |
+| `udp-ipmi-auth-caps` | 623 | Get Channel Authentication Capabilities over RMCP, which a baseboard management controller answers before any session | IPMI v2.0 s13.1.1, s13.6 and s22.13 |
+| `udp-openvpn-reset` | 1194 | A client hard reset, the first packet of every OpenVPN client; the server answers with its own reset and RaadMap goes no further | OpenVPN control channel, P_CONTROL_HARD_RESET_CLIENT_V2 |
+| `udp-kerberos-as-req` | 88 | The AS-REQ of `kerberos-as-req` in one datagram, without the length TCP puts before it. The key distribution centre answers with a KRB-ERROR; no ticket is issued | RFC 4120 s5.4.1, s5.9.1 and s7.2.1 |
+| `udp-ldap-ping` | 389 | The LDAP ping: a search of the root DSE for the attribute `Netlogon` whose filter names only the answer format wanted (`NtVer`), so it names no domain, host or account. A domain controller answers with the forest, domain, its own names, its site and the roles it holds | [MS-ADTS] 6.3.3, 6.3.1.1 and 6.3.1.9; RFC 4511 s4.5.1 |
+| `udp-ldap-rootdse` | 389 | The root DSE read of `ldap-rootdse` in one datagram, asking for the identifying attributes by name (the naming contexts, the host name, the vendor, the functional levels, the capabilities) so that the answer fits one datagram; no bind | RFC 4511 s4.5.1; RFC 4512 s5.1; [MS-ADTS] 6.3.3 |
+| `udp-kpasswd` | 464 | The empty password-change request of `kpasswd` in one datagram, without the record mark of TCP; the server's error reply names its realm and nothing is changed | RFC 3244 s2 and s3 |
+| `udp-memcached-version` | 11211 | The command `version` behind memcached's UDP frame header | memcached `doc/protocol.txt`, "UDP protocol" |
+| `udp-empty` | every other port | A datagram with nothing in it | RFC 768 |
+
+**Off-port requests.** When services are identified, a UDP port with no
+request of its own that stays silent to the empty datagram, or answers only
+that, is then asked with three of the requests above, one at a time and in
+this order: `udp-snmp-v3-discovery`, `udp-dns-version-bind` and
+`udp-stun-binding` (`probe.OffPortDatagrams`). Each speaks a protocol that is
+often found away from its registered port, carries no credential, and draws
+an answer no other protocol gives. Once one draws an answer that a
+fingerprint of its protocol matches, the port is sent the other requests of
+that protocol (an SNMP agent then the two community reads) and nothing else.
+A fragile UDP port (`probe.FragileUDP`, listed in
+[RESPONSIBLE_USE.md](RESPONSIBLE_USE.md)) is never asked this way unless
+`--probe-fragile-ports` is given, and a host with more than 25 silent UDP
+ports is not asked at all, since a filter is the likelier cause. Because a
+service that answers anything (the echo service sends every datagram back)
+is asked as well, no fingerprint may match a copy of a RaadMap request: a
+test sends every UDP request back as its own answer and fails on a match.
+
+No fingerprint is written for `udp-empty`: an answer to an empty datagram
+is kept and shown, and the service stays unknown. A fingerprint for a UDP
+service names one of the other IDs as its `probe`, and its ID ends in
+`-udp` by convention.
 
 The `http-get-*` probes from `http-get-version` to
 `http-get-portainer-status` are **HTTP follow-ups**: each asks for a path
@@ -235,8 +361,11 @@ same file (for example Valkey above Redis, because Valkey also reports a
 
 Between answers the better match is kept: any match beats none, a specific
 match beats a generic one, an application beats the server that carries
-it, and for the same product a match with a version beats one without.
-Otherwise the earlier match stands.
+it, and for the same product a match with a version beats one without,
+and then one that names the operating system beats one that does not (an
+SNMP agent named first by its engine ID and then by a system description
+that states Linux is reported with Linux). Otherwise the earlier match
+stands.
 
 **The server in front.** A record keeps the front server under `via`, with
 its version when it states one, in two cases:
@@ -256,11 +385,16 @@ server in front".
 
 Everything below is read from answers to the probes above; nothing here
 signs in, and nothing is asked that an ordinary client would not ask.
-Every value comes from an untrusted service, so each is made safe before
-it is reported (`internal/probe/safetext`): control characters, terminal
-escape sequences, format characters such as the bidirectional overrides
-and invalid UTF-8 are removed, white space is folded, and every value and
-every list has a fixed bound. A value that was cut ends in `...`.
+Every value comes from an untrusted service. Each is bounded as it is read
+(`internal/probe/safetext`): white space is folded, every value and every
+list has a fixed bound, and a value that was cut ends in `...`. Every
+other character, a control character, a terminal escape sequence, a format
+character such as a bidirectional override or a byte that is not UTF-8, is
+kept as the service sent it, and each output format writes it as a visible
+escape
+([OUTPUT.md, section 1](OUTPUT.md#1-text-from-a-service-is-untrusted)).
+So a report shows that a service sent such a character, and where, and a
+reader of the JSON lines gets the value back.
 
 ### SSH (`ssh` in the record)
 
@@ -310,6 +444,15 @@ makes one more handshake that offers HTTP/2 and HTTP/1.1 through ALPN
 is a handshake of its own, closed as soon as it ends, because the offer
 changes how a server behaves afterwards: one that selects HTTP/2 would not
 understand the HTTP/1.1 probes.
+
+Every port that completes a TLS handshake also gets a **JARM**
+fingerprint: RaadMap sends ten TLS client hellos that differ in version,
+cipher list and order and extensions, reads the server hello each draws,
+and sums up the ten choices in 62 characters, reported as `tls.jarm`.
+Servers built from the same TLS software and settings choose the same way,
+so the fingerprint groups them; an entry written for the `tls-jarm` probe
+names the software from it. Each of the ten connections ends at the server
+hello: no key is agreed and nothing is sent inside the session.
 
 ### Extra information (`info`)
 
@@ -390,10 +533,98 @@ binding. Every entry has a `source` with one of four kinds:
 | `vendor-docs` | `url`: an `https` link | The product's own manual, or a standards body's published specification (for example OASIS for MQTT) |
 | `third-party` | `entry`: the entry's name in `THIRD_PARTY.md` | It comes from a permissively licensed fingerprint collection whose licence is recorded in `THIRD_PARTY.md` |
 
-Never write a fingerprint from another scanner's probe or signature files,
-from a page that quotes them, or from memory of them. When another tool
-names a service RaadMap missed, that tells you what to observe next, not
-how to match it.
+Never write a fingerprint from Nmap's data or from the probe or signature
+files of any tool whose licence is not permissive, from a page that quotes
+them, or from memory of them. When another tool names a service RaadMap
+missed, that tells you what to observe next, not how to match it.
+
+### Converted fingerprints
+
+The `db/converted-*.yaml` families are converted from the permissively
+licensed collections [THIRD_PARTY.md](../THIRD_PARTY.md) lists, by
+`tools/convert`, at the commit pinned in it; they are never edited by
+hand. Each converted entry cites its row of `THIRD_PARTY.md` as a
+`third-party` source and names the source file and pattern in `detail`.
+The converter keeps an entry only when its pattern runs in Go's regular
+expression syntax and RaadMap's own matcher finds it, through the same
+part of the same probe's answer a scan reads, in every example text its
+source gives, with the version the example expects
+(`internal/fingerprint/sample` builds those answers). An entry its source
+rates below 0.5 certain is left out, since RaadMap reports a name without
+a certainty and would state the source's guess as a fact. A honeypot
+signature, or a set of a honeypot program's default ports, is left out
+when the collection took its value from the program's own files (its
+source, its shipped configuration or its templates) rather than recording
+it from the program running: many honeypot programs are under licences
+that are not permissive, and RaadMap records their answers by running them
+instead ([Honeypot signatures](#honeypot-signatures)). The converter
+decides this from each row's own note, never from a list of rows. Both
+collections are collections of the defaults of honeypot programs, so a row
+that names a program is left out unless its note says the value was
+recorded from a running program ("measured", "captured", "observed"); a
+row that names no program, such as a pattern for a greeting that names a
+honeypot, is kept. The JSON collection's note is the row's `note` field;
+the Python collection's is the comments its module attaches to the value
+and to the tables above it. A product RaadMap's
+own database already names keeps the own name, and the product
+identifiers the collections give for the rest are in
+`db/cpe-converted.yaml`, read beside `db/cpe.yaml`. The examples are kept
+in `db/testdata/converted-examples.yaml`, and `db/converted_test.go` runs
+them again against the database as compiled.
+
+RaadMap's own entries always come first. Every own specific entry is tried
+before every converted one, and every own generic entry before every
+converted generic one, so where both match one answer the own entry wins;
+and across the answers of one port a converted match never replaces an own
+one, and gives way to an own one that comes later.
+
+To convert again, check out each collection at its pinned commit and run,
+from the top of the repository:
+
+```sh
+go run ./tools/convert -xml <checkout>/xml -ssh <checkout> -templates <checkout> \
+    -honeypot-json <checkout> -honeypot-py <checkout> -out db
+```
+
+Every collection must be named, because the converted files are removed
+and written afresh from all of them together. The converter refuses a
+checkout at any other commit, and prints what it read, what it converted
+and every entry it left out with the reason.
+
+### Honeypot signatures
+
+An entry with `honeypot` and `weight` set is a **honeypot signature**: the
+default answer of a known honeypot program, such as the SSH greeting it
+sends unless its owner changes it, or the `hassh-server` digest of its SSH
+library. A signature never identifies a service and is never reported as a
+port's product; the honeypot assessment reads it
+([HONEYPOTS.md](HONEYPOTS.md)), and the port keeps the identification its
+other entries give. The signatures converted from the collections
+THIRD_PARTY.md lists are in `db/converted-honeypots.yaml`; where two
+collections state the same default, the entry keeps the lower weight. A
+program's default is converted only when a collection recorded it from the
+program running ([Converted fingerprints](#converted-fingerprints)): at the
+pinned commits that leaves the algorithm digest of Cowrie's SSH library,
+the two answers of Dionaea the detection templates match, and a pattern
+for a greeting that names a honeypot, which is no program's default.
+Every other default of a honeypot program is in `db/honeypots.yaml`,
+recorded by running the program's published image on an isolated test
+network and scanning it; each entry names the image by its digest and says
+what was observed. The converter still writes the default ports a
+collection recorded into `internal/honeypot/converted_ports.go`, and the
+ports RaadMap saw each program listen on are in
+`internal/honeypot/observed_ports.go`, with the image they were seen in.
+The answers each observed signature was written from are kept in
+`db/observations/` like any other observation, and
+`db/honeypot_observations_test.go` requires every observed signature to
+match them.
+
+Weigh a signature by how often a real service sends the same answer: a
+greeting a current release of a real product also sends weighs 0.2 or
+less, a greeting only an out-of-support release ever sent about 0.45, and
+a value no real service sends 0.6 or more. Only a value that names the
+honeypot itself weighs 0.8 or more, the weight at which one match alone
+reports the host.
 
 `db/db_test.go` loads the whole database and fails on any entry with a
 missing or malformed source, a regex that does not compile, a template that
@@ -464,6 +695,43 @@ that has no registry digest (a local build cannot be cited).
    these services need live in `tools/observe/recipes/<product>/` and are
    mounted read-only. This keeps every observation reproducible without
    building and storing a local image.
+
+   **UDP services.** `-udp` observes a UDP service: the collector
+   publishes the port for UDP and sends the requests written for it
+   (`-port` is the service's own port, which chooses them).
+
+   ```sh
+   go run ./tools/observe -udp \
+     -image memcached:1.6-alpine -name memcached-udp -port 11211 \
+     -family memcached -version-cmd "memcached -V" \
+     -out db/observations/memcached-1.6-alpine-udp.yaml -- memcached -U 11211
+   ```
+
+   Two more flags serve UDP services. `-cap NAME` (repeatable) gives the
+   container a Linux capability a daemon needs, for example `NET_ADMIN`
+   for an IKE daemon; the observation records it. `-network NAME` attaches
+   the container to a Docker network of your own as well; the service is
+   still observed through its loopback port. One service cannot be
+   observed through a published port at all: a TFTP server answers from a
+   port of its own choosing, and the answer never comes back through the
+   published one. For that case start the service yourself on a Docker
+   network of your own, run the collector in a container on the same
+   network, and pass `-address ADDRESS:PORT` with the image as you
+   started it, pinned by its digest, the command after the flags and
+   `-version` for the product's own version line. The collector then
+   starts nothing and records what the service at that address answers.
+   `-address` works without `-udp` as well, for a TCP service that must
+   not reach any other network: start it on a Docker network created with
+   `--internal`, which publishes no port and has no route out, run the
+   collector's Linux build in a container on the same network, and pass
+   `-address` with `-port` set to the port that chooses the probes. The
+   Samba observations of port 139 and the honeypot observations of PPTP,
+   S7 and EtherNet/IP were taken this way; where a program needed
+   packages, they were installed beforehand in a container on Docker's
+   default network. An observation taken so may quote the service's
+   address in binary form (an EtherNet/IP device states its own); the
+   masking described above covers addresses written as text only, so use
+   a documentation or private test range for that network.
 
    A distribution's OpenSSH build is observed this way: the base image of
    the release, with `openssh-server` installed and started in the
@@ -563,6 +831,17 @@ itself states and no more.
   console, container image registries (the API states its own version,
   not the product's), and HashiCorp Consul before `/v1/agent/version`
   existed (1.15.10 observed).
+- **UDP services that name no software.** An NTP server's answer carries
+  its clock and nothing about the program (chrony 4.5 and NTPsec 1.2.3
+  observed), and neither the daemons' own query protocols nor anything
+  else an ordinary client sends first made either name itself, so both
+  are reported as "NTP server". A NetBIOS name service, a multicast DNS
+  responder, an IKEv2 responder and a TFTP server are likewise reported
+  by protocol: Samba's `nmbd`, Avahi, strongSwan and tftp-hpa were
+  observed, and none states its name or version in its first answer.
+  Net-SNMP is named from its enterprise number, without a version. A
+  RADIUS server is sent only the empty datagram and answers only a client
+  it shares a secret with, so it is never identified.
 - **Hidden behind a backend.** HAProxy adds no header of its own; it is
   recognised only by its built-in 503 page when no backend server is up.
 - **Indistinguishable answers.** Traefik's ordinary entry points, etcd's

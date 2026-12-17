@@ -10,7 +10,8 @@ Found by: echo, neighbour-table (interface en0)
 
 Scan report for 192.0.2.2
 Host is up.
-Hardware address: 02:00:5e:00:53:2a (set locally or randomised, so it names no maker)
+Hardware address: 02:00:5e:00:53:2a (set locally or randomised, so it names no
+                  maker)
 Found by: neighbour-table (interface en0)
 
 Scan report for 192.0.2.3
@@ -23,8 +24,8 @@ Services announced: _ipp._tcp, _http._tcp
 Workgroup: LAB
 
 Scan report for 192.0.2.4
-Host did not answer. Its hardware address was in this system's neighbour table from before the scan,
-so the device was on the network recently.
+Host did not answer. Its hardware address was in this system's neighbour table
+from before the scan, so the device was on the network recently.
 Hardware address: 00:00:5e:00:53:04 (Example Networks)
 Found by: neighbour-cache (interface en0)
 
@@ -37,8 +38,8 @@ ADDRESS    HARDWARE ADDRESS   VENDOR            INTERFACE  LATENCY  FOUND BY    
 192.0.2.2  02:00:5e:00:53:2a  (set locally)     en0                 neighbour-table
 192.0.2.3  00:00:5e:00:53:03  Example Networks  en0        3.2 ms   datagram, neighbour-table  lab-printer.local, LABPRINTER
 192.0.2.4  00:00:5e:00:53:04  Example Networks  en0                 neighbour-cache
-4 devices listed; 3 answered during the scan, 1 did not and is known only from this system's
-neighbour table.
+4 devices listed; 3 answered during the scan, 1 did not and is known only from
+this system's neighbour table.
 
 RaadMap done: 5 addresses scanned (3 up), no port scanned.
 Finished: 2026-12-15 07:20:12 UTC

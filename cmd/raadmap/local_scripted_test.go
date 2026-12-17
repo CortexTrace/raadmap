@@ -10,6 +10,7 @@ import (
 	"testing"
 
 	"github.com/cortextrace/raadmap/internal/cli"
+	"github.com/cortextrace/raadmap/internal/colour"
 	"github.com/cortextrace/raadmap/internal/discover"
 )
 
@@ -104,7 +105,7 @@ func prepare(t *testing.T, networks []discover.Network, script discover.Script, 
 	if run.plan, run.err = cli.Build(context.Background(), opts, env); run.err != nil {
 		return run
 	}
-	scr := newScreen(&bytes.Buffer{}, run.plan)
+	scr := newScreen(&bytes.Buffer{}, colour.Off(), run.plan)
 	finder, err := prepareLocal(context.Background(), run.plan, scr, makerOf(run, script))
 	if err != nil {
 		run.err = err

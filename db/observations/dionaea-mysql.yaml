@@ -1,0 +1,295 @@
+# Observation by RaadMap's collector. Answers are quoted from the service
+# itself (untrusted). A contributor checks each draft before it moves into
+# db/honeypots.yaml with source {kind: observed, image: dinotools/dionaea:latest@sha256:6f06d0a6035c865cb60ef51bd96ff3b1f25ee4bfcd852dad3f551bc2d93464ca}.
+image: dinotools/dionaea:latest@sha256:6f06d0a6035c865cb60ef51bd96ff3b1f25ee4bfcd852dad3f551bc2d93464ca
+date: "2026-12-17"
+collector: tools/observe 0.1.0-dev
+family: honeypots
+setup:
+  port: 3306
+  platform: linux/amd64
+detail:
+  info: protocol 10; TLS not offered
+answers:
+  - probe: greeting
+    bytes: 56
+    data: 4\x00\x00\x00\n5.7.16\x00\x00\x00\x12gaaaaaaaa\x00,\xa2!\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00            \x00
+  - probe: http-get
+    bytes: 56
+    data: 4\x00\x00\x00\n5.7.16\x00\x00\x00\x12gaaaaaaaa\x00,\xa2!\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00            \x00
+  - probe: redis-info
+    bytes: 56
+    data: 4\x00\x00\x00\n5.7.16\x00\x00\x00\x12gaaaaaaaa\x00,\xa2!\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00            \x00
+  - probe: memcached-version
+    bytes: 56
+    data: 4\x00\x00\x00\n5.7.16\x00\x00\x00\x12gaaaaaaaa\x00,\xa2!\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00            \x00
+  - probe: postgres-startup
+    bytes: 67
+    data: 4\x00\x00\x00\n5.7.16\x00\x00\x00\x12gaaaaaaaa\x00,\xa2!\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00            \x00\x07\x00\x00A\x00\x00\x00\x02\x00\x00\x00
+  - probe: mqtt-connect
+    bytes: 56
+    data: 4\x00\x00\x00\n5.7.16\x00\x00\x00\x12gaaaaaaaa\x00,\xa2!\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00            \x00
+  - probe: mongodb-hello
+    bytes: 67
+    data: 4\x00\x00\x00\n5.7.16\x00\x00\x00\x12gaaaaaaaa\x00,\xa2!\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00            \x00\x07\x00\x00\x01\x00\x00\x00\x02\x00\x00\x00
+  - probe: amqp-header
+    bytes: 56
+    data: 4\x00\x00\x00\n5.7.16\x00\x00\x00\x12gaaaaaaaa\x00,\xa2!\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00            \x00
+  - probe: bolt-handshake
+    bytes: 56
+    data: 4\x00\x00\x00\n5.7.16\x00\x00\x00\x12gaaaaaaaa\x00,\xa2!\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00            \x00
+  - probe: kafka-apiversions
+    bytes: 67
+    data: 4\x00\x00\x00\n5.7.16\x00\x00\x00\x12gaaaaaaaa\x00,\xa2!\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00            \x00\x07\x00\x00\x12\x00\x00\x00\x02\x00\x00\x00
+  - probe: zookeeper-srvr
+    bytes: 56
+    data: 4\x00\x00\x00\n5.7.16\x00\x00\x00\x12gaaaaaaaa\x00,\xa2!\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00            \x00
+  - probe: ldap-rootdse
+    bytes: 56
+    data: 4\x00\x00\x00\n5.7.16\x00\x00\x00\x12gaaaaaaaa\x00,\xa2!\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00            \x00
+  - probe: dns-version-bind
+    bytes: 56
+    data: 4\x00\x00\x00\n5.7.16\x00\x00\x00\x12gaaaaaaaa\x00,\xa2!\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00            \x00
+  - probe: smb-negotiate
+    bytes: 67
+    data: 4\x00\x00\x00\n5.7.16\x00\x00\x00\x12gaaaaaaaa\x00,\xa2!\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00            \x00\x07\x00\x00\xaf\x00\x00\x00\x02\x00\x00\x00
+  - probe: rtsp-options
+    bytes: 56
+    data: 4\x00\x00\x00\n5.7.16\x00\x00\x00\x12gaaaaaaaa\x00,\xa2!\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00            \x00
+  - probe: sip-options
+    bytes: 56
+    data: 4\x00\x00\x00\n5.7.16\x00\x00\x00\x12gaaaaaaaa\x00,\xa2!\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00            \x00
+  - probe: rdp-negotiate
+    bytes: 56
+    data: 4\x00\x00\x00\n5.7.16\x00\x00\x00\x12gaaaaaaaa\x00,\xa2!\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00            \x00
+  - probe: mssql-prelogin
+    bytes: 56
+    data: 4\x00\x00\x00\n5.7.16\x00\x00\x00\x12gaaaaaaaa\x00,\xa2!\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00            \x00
+  - probe: oracle-tns
+    bytes: 56
+    data: 4\x00\x00\x00\n5.7.16\x00\x00\x00\x12gaaaaaaaa\x00,\xa2!\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00            \x00
+  - probe: jdwp-handshake
+    bytes: 56
+    data: 4\x00\x00\x00\n5.7.16\x00\x00\x00\x12gaaaaaaaa\x00,\xa2!\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00            \x00
+  - probe: java-rmi
+    bytes: 56
+    data: 4\x00\x00\x00\n5.7.16\x00\x00\x00\x12gaaaaaaaa\x00,\xa2!\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00            \x00
+  - probe: cassandra-options
+    bytes: 67
+    data: 4\x00\x00\x00\n5.7.16\x00\x00\x00\x12gaaaaaaaa\x00,\xa2!\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00            \x00\x07\x00\x00\x02\x00\x00\x00\x02\x00\x00\x00
+matches:
+  - probe: greeting
+    fingerprint_id: mysql-handshake
+    product: MySQL
+    version: 5.7.16
+drafts:
+  - id: honeypots-draft-1
+    service: http
+    probe: http-get
+    match: (\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: dinotools/dionaea:latest@sha256:6f06d0a6035c865cb60ef51bd96ff3b1f25ee4bfcd852dad3f551bc2d93464ca
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-2
+    service: redis
+    probe: redis-info
+    match: (\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: dinotools/dionaea:latest@sha256:6f06d0a6035c865cb60ef51bd96ff3b1f25ee4bfcd852dad3f551bc2d93464ca
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-3
+    service: memcached
+    probe: memcached-version
+    match: (\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: dinotools/dionaea:latest@sha256:6f06d0a6035c865cb60ef51bd96ff3b1f25ee4bfcd852dad3f551bc2d93464ca
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-4
+    service: postgresql
+    probe: postgres-startup
+    match: (\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: dinotools/dionaea:latest@sha256:6f06d0a6035c865cb60ef51bd96ff3b1f25ee4bfcd852dad3f551bc2d93464ca
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-5
+    service: mqtt
+    probe: mqtt-connect
+    match: (\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: dinotools/dionaea:latest@sha256:6f06d0a6035c865cb60ef51bd96ff3b1f25ee4bfcd852dad3f551bc2d93464ca
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-6
+    service: mongodb
+    probe: mongodb-hello
+    match: (\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: dinotools/dionaea:latest@sha256:6f06d0a6035c865cb60ef51bd96ff3b1f25ee4bfcd852dad3f551bc2d93464ca
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-7
+    service: amqp
+    probe: amqp-header
+    match: (\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: dinotools/dionaea:latest@sha256:6f06d0a6035c865cb60ef51bd96ff3b1f25ee4bfcd852dad3f551bc2d93464ca
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-8
+    service: bolt
+    probe: bolt-handshake
+    match: (\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: dinotools/dionaea:latest@sha256:6f06d0a6035c865cb60ef51bd96ff3b1f25ee4bfcd852dad3f551bc2d93464ca
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-9
+    service: kafka
+    probe: kafka-apiversions
+    match: (\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: dinotools/dionaea:latest@sha256:6f06d0a6035c865cb60ef51bd96ff3b1f25ee4bfcd852dad3f551bc2d93464ca
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-10
+    service: zookeeper
+    probe: zookeeper-srvr
+    match: (\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: dinotools/dionaea:latest@sha256:6f06d0a6035c865cb60ef51bd96ff3b1f25ee4bfcd852dad3f551bc2d93464ca
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-11
+    service: ldap
+    probe: ldap-rootdse
+    match: (\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: dinotools/dionaea:latest@sha256:6f06d0a6035c865cb60ef51bd96ff3b1f25ee4bfcd852dad3f551bc2d93464ca
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-12
+    service: dns
+    probe: dns-version-bind
+    match: (\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: dinotools/dionaea:latest@sha256:6f06d0a6035c865cb60ef51bd96ff3b1f25ee4bfcd852dad3f551bc2d93464ca
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-13
+    service: smb
+    probe: smb-negotiate
+    match: (\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: dinotools/dionaea:latest@sha256:6f06d0a6035c865cb60ef51bd96ff3b1f25ee4bfcd852dad3f551bc2d93464ca
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-14
+    service: rtsp
+    probe: rtsp-options
+    match: (\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: dinotools/dionaea:latest@sha256:6f06d0a6035c865cb60ef51bd96ff3b1f25ee4bfcd852dad3f551bc2d93464ca
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-15
+    service: sip
+    probe: sip-options
+    match: (\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: dinotools/dionaea:latest@sha256:6f06d0a6035c865cb60ef51bd96ff3b1f25ee4bfcd852dad3f551bc2d93464ca
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-16
+    service: ms-wbt-server
+    probe: rdp-negotiate
+    match: (\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: dinotools/dionaea:latest@sha256:6f06d0a6035c865cb60ef51bd96ff3b1f25ee4bfcd852dad3f551bc2d93464ca
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-17
+    service: ms-sql-s
+    probe: mssql-prelogin
+    match: (\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: dinotools/dionaea:latest@sha256:6f06d0a6035c865cb60ef51bd96ff3b1f25ee4bfcd852dad3f551bc2d93464ca
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-18
+    service: oracle-tns
+    probe: oracle-tns
+    match: (\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: dinotools/dionaea:latest@sha256:6f06d0a6035c865cb60ef51bd96ff3b1f25ee4bfcd852dad3f551bc2d93464ca
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-19
+    service: jdwp
+    probe: jdwp-handshake
+    match: (\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: dinotools/dionaea:latest@sha256:6f06d0a6035c865cb60ef51bd96ff3b1f25ee4bfcd852dad3f551bc2d93464ca
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-20
+    service: java-rmi
+    probe: java-rmi
+    match: (\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: dinotools/dionaea:latest@sha256:6f06d0a6035c865cb60ef51bd96ff3b1f25ee4bfcd852dad3f551bc2d93464ca
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-21
+    service: cassandra
+    probe: cassandra-options
+    match: (\d+(?:\.\d+)+)
+    product: REVIEW
+    version: $1
+    source:
+      kind: observed
+      image: dinotools/dionaea:latest@sha256:6f06d0a6035c865cb60ef51bd96ff3b1f25ee4bfcd852dad3f551bc2d93464ca
+      detail: draft from tools/observe; review before merging

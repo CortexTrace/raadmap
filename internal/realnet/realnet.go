@@ -1,7 +1,7 @@
 // Package realnet keeps the tests off the real network.
 //
 // RaadMap leaves this machine in a handful of places: a connection of the
-// scan, an echo request or a datagram of local network discovery, a
+// scan, a segment of the half-open scan, an echo request or a datagram of local network discovery, a
 // datagram or an HTTP request of the lookup of names, a question to the
 // system's resolver, about an address or about a name, and a download of
 // the two update commands. Most tests run on a scripted machine whose

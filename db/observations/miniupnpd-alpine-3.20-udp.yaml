@@ -1,0 +1,27 @@
+# Observation by RaadMap's collector. Answers are quoted from the service
+# itself (untrusted). A contributor checks each draft before it moves into
+# db/ssdp.yaml with source {kind: observed, image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc}.
+image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+version: miniupnpd 2.3.3 Feb 18 2023
+date: "2026-12-16"
+collector: tools/observe 0.1.0-dev
+family: ssdp
+setup:
+  port: 1900
+  udp: true
+  capabilities:
+    - NET_ADMIN
+  command:
+    - sh
+    - -c
+    - apk add --no-cache -q miniupnpd iptables && exec miniupnpd -d -i eth0 -a eth0 -N
+answers:
+  - probe: udp-ssdp-search
+    bytes: 368
+    data: 'HTTP/1.1 200 OK\r\nCACHE-CONTROL: max-age=120\r\nST: upnp:rootdevice\r\nUSN: uuid:00000000-0000-0000-0000-000000000000::upnp:rootdevice\r\nEXT:\r\nSERVER: Linux/6.12.67-linuxkit UPnP/1.1 MiniUPnPd/2.3.3\r\nLOCATION: http://00.000.00.0:38909/rootDesc.xml\r\nOPT: "http://schemas.upnp.org/upnp/1/0/"; ns=01\r\n01-NLS: 1797434997\r\nBOOTID.UPNP.ORG: 1797434997\r\nCONFIGID.UPNP.ORG: 1337\r\n\r\n'
+matches:
+  - probe: udp-ssdp-search
+    fingerprint_id: miniupnpd-server-header-udp
+    product: MiniUPnPd
+    version: 2.3.3
+drafts: []

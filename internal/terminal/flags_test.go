@@ -56,7 +56,7 @@ func TestParseFlagsReadsACommandLineAsTheFlagPackageDoes(t *testing.T) {
 	} {
 		ours, oursValues := testFlags(io.Discard)
 		theirs, theirValues := testFlags(io.Discard)
-		if err := ParseFlags(ours, args); err != nil {
+		if err := ParseFlags(ours, args, nil); err != nil {
 			t.Errorf("%q: ParseFlags failed: %v", args, err)
 			continue
 		}
@@ -102,7 +102,7 @@ func TestAMistakeInAFlagEchoesTheWordAsEveryCommandDoes(t *testing.T) {
 	} {
 		var out bytes.Buffer
 		fs, _ := testFlags(&out)
-		if err := ParseFlags(fs, c.args); !errors.Is(err, ErrUsage) {
+		if err := ParseFlags(fs, c.args, nil); !errors.Is(err, ErrUsage) {
 			t.Errorf("%s: ParseFlags returned %v, want ErrUsage", what, err)
 		}
 		if want := "raadmap test lookup: " + c.want + "\n" + usage; out.String() != want {
@@ -121,7 +121,7 @@ func TestAskingForHelpPrintsTheUsage(t *testing.T) {
 	for _, args := range [][]string{{"-h"}, {"--help"}, {"-q", "-help", "-" + hostileWord}} {
 		var out bytes.Buffer
 		fs, _ := testFlags(&out)
-		if err := ParseFlags(fs, args); !errors.Is(err, flag.ErrHelp) {
+		if err := ParseFlags(fs, args, nil); !errors.Is(err, flag.ErrHelp) {
 			t.Errorf("%q: ParseFlags returned %v, want flag.ErrHelp", args, err)
 		}
 		if want := "Usage: raadmap test lookup [flags] <word>\n"; out.String() != want {
@@ -135,7 +135,7 @@ func TestAskingForHelpPrintsTheUsage(t *testing.T) {
 func TestACommandMayDeclareAFlagNamedH(t *testing.T) {
 	fs, _ := testFlags(io.Discard)
 	human := fs.Bool("h", false, "a flag of the command's own")
-	if err := ParseFlags(fs, []string{"-h"}); err != nil || !*human {
+	if err := ParseFlags(fs, []string{"-h"}, nil); err != nil || !*human {
 		t.Errorf("the command's own -h was not set (value %t, error %v)", *human, err)
 	}
 }

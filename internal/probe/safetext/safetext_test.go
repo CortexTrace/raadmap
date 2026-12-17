@@ -6,6 +6,9 @@ import (
 	"unicode/utf8"
 )
 
+// TestCleanRemovesControlAndEscapeSequences holds Clean to its rule: white
+// space folds to one space and is trimmed, and every other character that
+// does not print, and every byte that is not UTF-8, is removed.
 func TestCleanRemovesControlAndEscapeSequences(t *testing.T) {
 	cases := map[string]string{
 		"plain":                   "plain",
@@ -24,6 +27,58 @@ func TestCleanRemovesControlAndEscapeSequences(t *testing.T) {
 	for in, want := range cases {
 		if got := Clean(in, 80); got != want {
 			t.Errorf("Clean(%q) = %q, want %q", in, got, want)
+		}
+	}
+}
+
+// TestFieldKeepsWhatTheServiceSent holds Field to its rule: ASCII white
+// space folds to one space and is trimmed, and every other character is
+// kept exactly as the service sent it, an escape character, a character
+// that does not print and a byte that is not UTF-8 included. The four
+// characters a service types to look like an escape stay four characters,
+// so a format that escapes the value can tell the two apart.
+func TestFieldKeepsWhatTheServiceSent(t *testing.T) {
+	cases := map[string]string{
+		"plain":                   "plain",
+		"  two   words\r\n":       "two words",
+		"\x1b[31mred\x1b[0m":      "\x1b[31mred\x1b[0m",
+		`typed \x1b[31m`:          `typed \x1b[31m`,
+		"bell\a and\x00 nul":      "bell\a and\x00 nul",
+		"tab\tseparated\vtext":    "tab separated text",
+		"caf\xc3\xa9":             "caf\u00e9",
+		"bad\xff\xfeutf8":         "bad\xff\xfeutf8",
+		"rtl\u202eoverride":       "rtl\u202eoverride",
+		"c1\u009bcontrol":         "c1\u009bcontrol",
+		"next\u0085line":          "next\u0085line",
+		"non\u00a0breaking space": "non\u00a0breaking space",
+		`back\slash`:              `back\slash`,
+		"":                        "",
+		"\r\n\t ":                 "",
+	}
+	for in, want := range cases {
+		if got := Field(in, 80); got != want {
+			t.Errorf("Field(%q) = %q, want %q", in, got, want)
+		}
+	}
+}
+
+// TestFieldNeverCutsACharacterInTwo cuts values whose characters of more
+// than one byte, and bytes that are not UTF-8, fall at the bound: the
+// value keeps whole characters only, each counted once, and stays within
+// the bound.
+func TestFieldNeverCutsACharacterInTwo(t *testing.T) {
+	const value = "ab\u00e9\xff\x1b\u202e cd"
+	for bound := 1; bound <= 12; bound++ {
+		got := Field(value, bound)
+		if n := len([]rune(got)); n > bound {
+			t.Errorf("bound %d: %q holds %d characters", bound, got, n)
+		}
+		rest := strings.TrimSuffix(got, truncationMark)
+		if !strings.HasPrefix(value, rest) {
+			t.Errorf("bound %d: %q is not the start of the value", bound, got)
+		}
+		if got != value && bound > len(truncationMark) && !strings.HasSuffix(got, truncationMark) {
+			t.Errorf("bound %d: %q was cut without the mark", bound, got)
 		}
 	}
 }

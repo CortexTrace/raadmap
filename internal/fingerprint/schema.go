@@ -81,6 +81,14 @@ type Entry struct {
 	// the identification, for example the authentication method a
 	// database asks for.
 	Details []Detail `yaml:"details,omitempty"`
+	// Honeypot names the honeypot program whose default answer the entry
+	// matches. An entry with Honeypot set is a signature, not an
+	// identification: it is never reported as the service's product, and
+	// is read only by the honeypot assessment (DB.Signatures), with
+	// Weight, between 0 and 1, the weight one match lends to the
+	// assessment that the host is a honeypot.
+	Honeypot string  `yaml:"honeypot,omitempty"`
+	Weight   float64 `yaml:"weight,omitempty"`
 	// Source records where the knowledge came from.
 	Source Source `yaml:"source"`
 
@@ -123,6 +131,19 @@ const httpProbePrefix = "http-"
 // covers GET /, each HTTP follow-up and OPTIONS alike.
 const ProbeErrorPage = "http-error-page"
 
+// ProbeJARM is the name an entry uses to be matched against the JARM
+// fingerprint of a TLS server: 62 characters that sum up how the server
+// answered ten crafted TLS client hellos (internal/jarm). No single request
+// carries it; the scanner records the fingerprint under this name.
+const ProbeJARM = "tls-jarm"
+
+// recordedOnly reports whether probeID names something the scanner records
+// rather than a request it sends: the error page, the certificate and the
+// JARM fingerprint of a TLS server.
+func recordedOnly(probeID string) bool {
+	return probeID == ProbeErrorPage || probeID == ProbeCertificate || probeID == ProbeJARM
+}
+
 // Bounds on an entry's details.
 const (
 	// maxDetails is how many details one entry may carry.
@@ -145,6 +166,11 @@ type Detail struct {
 	// for no sign-in says so by not asking). It is literal text: there is
 	// no match for it to take a capture group from.
 	Otherwise string `yaml:"otherwise,omitempty"`
+	// OnPart applies Match to the part of the answer the entry matched
+	// (see Entry.Part) instead of the whole answer, so that a detail can
+	// read the same field the entry was written for. It needs an entry
+	// with a part.
+	OnPart bool `yaml:"on_part,omitempty"`
 
 	re *regexp.Regexp
 }
@@ -177,7 +203,7 @@ func (e *Entry) Validate(knownProbes []string) error {
 			errs = append(errs, fmt.Errorf("missing %s", field))
 		}
 	}
-	if e.Probe != "" && e.Probe != ProbeErrorPage && !slices.Contains(knownProbes, e.Probe) {
+	if e.Probe != "" && !recordedOnly(e.Probe) && !slices.Contains(knownProbes, e.Probe) {
 		errs = append(errs, fmt.Errorf("unknown probe %q", e.Probe))
 	}
 	re, err := regexp.Compile(e.Match)
@@ -192,6 +218,12 @@ func (e *Entry) Validate(knownProbes []string) error {
 		}
 	}
 	errs = append(errs, e.validatePartAndLayer()...)
+	switch {
+	case e.Honeypot == "" && e.Weight != 0:
+		errs = append(errs, errors.New("weight is for a honeypot signature, which names its honeypot"))
+	case e.Honeypot != "" && (e.Weight <= 0 || e.Weight > 1):
+		errs = append(errs, fmt.Errorf("a honeypot signature needs a weight above 0 and at most 1, not %v", e.Weight))
+	}
 	errs = append(errs, e.validateDetails()...)
 	if err := e.Source.Validate(); err != nil {
 		errs = append(errs, err)
@@ -205,9 +237,14 @@ func (e *Entry) Validate(knownProbes []string) error {
 // validatePartAndLayer checks the part an entry matches on and its layer.
 func (e *Entry) validatePartAndLayer() []error {
 	var errs []error
+	field, isField := fieldParts[e.Part]
 	switch {
 	case e.Part == "":
-	case !strings.HasPrefix(e.Probe, httpProbePrefix):
+	case isField:
+		if !slices.Contains(field.probes, e.Probe) {
+			errs = append(errs, fmt.Errorf("part %q is read only from the answers to %s, not %q", e.Part, strings.Join(field.probes, ", "), e.Probe))
+		}
+	case !speaksHTTPFormat(e.Probe):
 		errs = append(errs, fmt.Errorf("part %q needs an HTTP probe, not %q", e.Part, e.Probe))
 	case e.Part == PartTitle, e.Part == PartGenerator:
 	case strings.HasPrefix(e.Part, PartHeaderPrefix):
@@ -240,6 +277,9 @@ func (e *Entry) validateDetails() []error {
 		}
 		if utf8.RuneCountInString(d.Text) > maxFieldRunes || utf8.RuneCountInString(d.Otherwise) > maxFieldRunes {
 			errs = append(errs, fmt.Errorf("detail %d: text is longer than the %d characters reported", i+1, maxFieldRunes))
+		}
+		if d.OnPart && e.Part == "" {
+			errs = append(errs, fmt.Errorf("detail %d: on_part needs an entry with a part", i+1))
 		}
 		if templateRef.MatchString(d.Otherwise) {
 			errs = append(errs, fmt.Errorf("detail %d: otherwise is literal text and cannot reference a capture group", i+1))

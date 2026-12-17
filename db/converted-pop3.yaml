@@ -1,0 +1,331 @@
+# converted-pop3: fingerprints converted from a permissively licensed collection
+# listed in THIRD_PARTY.md, as each entry's source records. tools/convert
+# makes this file; do not edit it by hand. RaadMap's own entries are tried
+# before these, so where both match an answer RaadMap's own wins.
+family: converted-pop3
+fingerprints:
+  - id: converted-pop3-carnegie-mellon-university-cyrus-pop
+    service: pop3
+    probe: greeting
+    part: banner
+    match: '(?m)^([^ ]{1,512}) +Cyrus POP3 v(\d+\.\d+.*)-OS X(?: Server)? ([\d\.]+).* server ready'
+    product: Carnegie Mellon University Cyrus POP
+    version: $2
+    os: Apple Mac OS X $3
+    source:
+      kind: third-party
+      entry: Recog
+      detail: pop_banners.xml, "OSX Cyrus POP"
+  - id: converted-pop3-carnegie-mellon-university-cyrus-pop-2
+    service: pop3
+    probe: greeting
+    part: banner
+    match: (?m)^([^ ]{1,512}) +Cyrus POP3 v([\d\.]+)
+    product: Carnegie Mellon University Cyrus POP
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: pop_banners.xml, "CMU Cyrus POP"
+  - id: converted-pop3-ibm-lotus-domino
+    service: pop3
+    probe: greeting
+    part: banner
+    match: (?m)^Lotus Notes POP3 server version X[^ ]+ ready on
+    product: IBM Lotus Domino
+    source:
+      kind: third-party
+      entry: Recog
+      detail: pop_banners.xml, "IBM Lotus Notes/Domino"
+  - id: converted-pop3-ibm-lotus-domino-2
+    service: pop3
+    probe: greeting
+    part: banner
+    match: (?m)^Lotus Notes POP3 server version Release ([^ ]+) ready on
+    product: IBM Lotus Domino
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: pop_banners.xml, "IBM Lotus Notes/Domino - Release variant"
+  - id: converted-pop3-sphera-qpopper
+    service: pop3
+    probe: greeting
+    part: banner
+    match: (?m)^Qpopper \(version (\d+\.\d+\.\d+), modified by Sphera Technologies\) at (.+) starting\.
+    product: Sphera Qpopper
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: pop_banners.xml, "Qpopper with Sphera mods"
+  - id: converted-pop3-qualcomm-qpopper
+    service: pop3
+    probe: greeting
+    part: banner
+    match: (?m)^Qpopper \(version (\d+\.\d+\.\d+)-mysql-(.+)\) at (.+) starting\.
+    product: Qualcomm Qpopper
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: pop_banners.xml, "Qpopper with MySQL auth module"
+  - id: converted-pop3-qualcomm-qpopper-2
+    service: pop3
+    probe: greeting
+    part: banner
+    match: '(?m)(?i)^Qpop(?:per)? \(version ([\d\.]+)\) at (\S{1,512})(?: starting\.)?'
+    product: Qualcomm Qpopper
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: pop_banners.xml, "Qpopper missing version info"
+  - id: converted-pop3-qualcomm-qpopper-3
+    service: pop3
+    probe: greeting
+    part: banner
+    match: (?m)^QPOP \(version (.*)\) at (.+) starting\.
+    product: Qualcomm Qpopper
+    source:
+      kind: third-party
+      entry: Recog
+      detail: pop_banners.xml, "Qpopper with missing version info"
+  - id: converted-pop3-microsoft-exchange-2003-server
+    service: pop3
+    probe: greeting
+    part: banner
+    match: (?m)^Microsoft Exchange Server 2003 POP3 server version (\d+\.\d+\.\d+\.\d+) (.+) ready.$
+    product: Microsoft Exchange 2003 Server
+    version: $1
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: pop_banners.xml, "Microsoft Exchange Server 2003"
+  - id: converted-pop3-microsoft-exchange-2000-server
+    service: pop3
+    probe: greeting
+    part: banner
+    match: (?m)^Microsoft Exchange 2000 POP3 server version (\d+\.\d+\.\d+\.\d+) \((\S{1,512})\) ready\.$
+    product: Microsoft Exchange 2000 Server
+    version: $1
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: pop_banners.xml, "Microsoft Exchange Server 2000"
+  - id: converted-pop3-microsoft-exchange-server
+    service: pop3
+    probe: greeting
+    part: banner
+    match: (?m)^Microsoft Exchange POP3 server version (\d+\.\d+\.\d+\.\d+) ready$
+    product: Microsoft Exchange Server
+    version: $1
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: pop_banners.xml, "Microsoft Exchange Server"
+  - id: converted-pop3-microsoft-e-mail-services
+    service: pop3
+    probe: greeting
+    part: banner
+    match: (?m)^Microsoft Windows POP3 Service Version 1.0 <.+@(.+)> ready.$
+    product: Microsoft E-mail Services
+    os: Microsoft Windows Server 2003
+    source:
+      kind: third-party
+      entry: Recog
+      detail: pop_banners.xml, "Microsoft POP3 Services on Windows 2003"
+  - id: converted-pop3-microsoft-exchange-2007-server
+    service: pop3
+    probe: greeting
+    part: banner
+    match: (?m)^Microsoft Exchange Server 2007 POP3 service ready\.?$
+    product: Microsoft Exchange 2007 Server
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: pop_banners.xml, "Microsoft Exchange Server 2007"
+  - id: converted-pop3-microsoft-exchange-server-2
+    service: pop3
+    probe: greeting
+    part: banner
+    match: (?m)^The? Microsoft Exchange POP3 service is ready\.?$
+    product: Microsoft Exchange Server
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: pop_banners.xml, "Microsoft Exchange Server, generic"
+  - id: converted-pop3-dovecot
+    service: pop3
+    probe: greeting
+    part: banner
+    match: '(?m)^[dD]ovecot (?:DA )?ready\.(?: <.+@(.+)>)?$'
+    product: Dovecot
+    source:
+      kind: third-party
+      entry: Recog
+      detail: pop_banners.xml, "Dovecot Secure POP Server"
+  - id: converted-pop3-dovecot-2
+    service: pop3
+    probe: greeting
+    part: banner
+    match: (?m)^Dovecot \(Ubuntu\) ready\.$
+    product: Dovecot
+    os: Ubuntu Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: pop_banners.xml, "Dovecot Secure POP Server - Ubuntu variant"
+  - id: converted-pop3-dovecot-3
+    service: pop3
+    probe: greeting
+    part: banner
+    match: (?m)^Dovecot \(Debian\) ready\.$
+    product: Dovecot
+    os: Debian Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: pop_banners.xml, "Dovecot Secure POP Server - Debian variant"
+  - id: converted-pop3-dovecot-4
+    service: pop3
+    probe: greeting
+    part: banner
+    match: (?m)^Dovecot \(Raspbian\) ready\.$
+    product: Dovecot
+    os: Raspbian Linux
+    details:
+      - match: (?m)^Dovecot \(Raspbian\) ready\.$
+        text: device Raspberry Pi
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: pop_banners.xml, "Dovecot Secure POP Server - Raspbian variant"
+  - id: converted-pop3-zimbra-collaboration
+    service: pop3
+    probe: greeting
+    part: banner
+    match: (?m)^(\S{1,512}) Zimbra POP3 server ready\.?$
+    product: Zimbra Collaboration
+    source:
+      kind: third-party
+      entry: Recog
+      detail: pop_banners.xml, "Zimbra Collaboration POP"
+  - id: converted-pop3-zimbra-collaboration-2
+    service: pop3
+    probe: greeting
+    part: banner
+    match: (?m)^(\S{1,512}) Zimbra (\S+) POP3 server ready\.?$
+    product: Zimbra Collaboration
+    version: $2
+    source:
+      kind: third-party
+      entry: Recog
+      detail: pop_banners.xml, "Zimbra Collaboration POP with version"
+  - id: converted-pop3-apple-open-directory
+    service: pop3
+    probe: greeting
+    part: banner
+    match: (?m)^ApplePasswordServer ([\d\.]+) password
+    product: Apple Open Directory
+    os: Apple Mac OS X $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: pop_banners.xml, "Apple Open Directory"
+  - id: converted-pop3-hp-tcpip-pop-server
+    service: pop3
+    probe: greeting
+    part: banner
+    match: (?m)^TCPIP POP server V\d\.\d\S-\S{3}, OpenVMS V(\d\.\d-\d)(?:\s+\S+)?\s+at\s+(\S+),
+    product: HP TCPIP POP server
+    os: HP OpenVMS $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: pop_banners.xml, "TCP/IP Services for OpenVMS POP server"
+  - id: converted-pop3-double-precision-courier-pop
+    service: pop3
+    probe: greeting
+    part: banner
+    match: (?m)^Hello there\.$
+    product: Double Precision Courier POP
+    source:
+      kind: third-party
+      entry: Recog
+      detail: pop_banners.xml, "Courier MTA POP"
+  - id: converted-pop3-youngzsoft-cmailserver
+    service: pop3
+    probe: greeting
+    part: banner
+    match: (?m)^CMailServer ([\d\.]+) POP3 Service Ready$
+    product: Youngzsoft CMailServer
+    version: $1
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: pop_banners.xml, "CMailServer"
+  - id: converted-pop3-bigfoot-email-tools
+    service: pop3
+    probe: greeting
+    part: banner
+    match: (?m)^POP3 Bigfoot v(\d\.\d) server ready$
+    product: Bigfoot Email Tools
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: pop_banners.xml, "POP3 Bigfoot server"
+  - id: converted-pop3-youngzsoft-ccproxy
+    service: pop3
+    probe: greeting
+    part: banner
+    match: (?m)^CCProxy ([\d.]+) POP3 Service Ready$
+    product: Youngzsoft CCProxy
+    version: $1
+    source:
+      kind: third-party
+      entry: Recog
+      detail: pop_banners.xml, "CCProxy POP3 server"
+  - id: converted-pop3-winwebmail
+    service: pop3
+    probe: greeting
+    part: banner
+    match: (?m)^POP3 on WinWebMail \[([\d.]+)\] ready\.$
+    product: WinWebMail
+    version: $1
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: pop_banners.xml, "WinWebmail POP3"
+  - id: converted-pop3-sapporoworks-blackjumbodog
+    service: pop3
+    probe: greeting
+    part: banner
+    match: (?m)^BlackJumboDog \(Version ([\d\.]+)\) ready$
+    product: SapporoWorks BlackJumboDog
+    version: $1
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: pop_banners.xml, "BlackJumboDog"
+  - id: converted-pop3-mailenable
+    service: pop3
+    probe: greeting
+    part: banner
+    match: (?m)^Welcome to MailEnable POP3 Server$
+    product: MailEnable
+    os: Microsoft Windows
+    source:
+      kind: third-party
+      entry: Recog
+      detail: pop_banners.xml, "MailEnable POP3"

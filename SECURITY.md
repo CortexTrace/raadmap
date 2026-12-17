@@ -172,7 +172,7 @@ keep at most the first 256 bytes of an answer, with every byte that is not print
 ASCII written as a visible escape, and at most 20 answers for a port.
 
 **Every report format cleans again on the way out.** Nothing but printable characters
-leaves RaadMap ([docs/OUTPUT.md](docs/OUTPUT.md), section 1). In the readable report no
+leaves RaadMap ([docs/OUTPUT.md, section 1](docs/OUTPUT.md#1-text-from-a-service-is-untrusted)). In the readable report no
 control character or escape sequence reaches the terminal and no text from a service can
 start a line of its own; the XML is always well formed; in the line form a
 service cannot forge a field, a port or a second line; the JSON lines carry the exact

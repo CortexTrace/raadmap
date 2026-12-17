@@ -1,0 +1,17 @@
+# Telnet, from the option negotiation a telnet server opens with (RFC 854):
+# the byte IAC (255) and a command DO, DONT, WILL or WONT (253, 254, 251,
+# 252) naming an option. It names a telnet server and not which; the
+# converted telnet family and the telnet-text part name the software when
+# its greeting says more.
+family: telnet
+fingerprints:
+  - id: telnet-negotiation
+    service: telnet
+    probe: greeting
+    match: '^\xff[\xfb-\xfe]'
+    product: Telnet server
+    generic: true
+    source:
+      kind: rfc
+      rfc: 854
+      detail: 'Page 14, "TELNET COMMAND STRUCTURE": IAC (255) followed by WILL (251), WONT (252), DO (253) or DONT (254) and the option code.'

@@ -87,7 +87,13 @@ func repository(image string) string {
 func (d docker) start(ctx context.Context, name string, c config) error {
 	args := []string{"run", "-d", "--name", name,
 		"--label", "raadmap.observe=1",
-		"-p", fmt.Sprintf("%s::%d/tcp", loopback, c.port)}
+		"-p", fmt.Sprintf("%s::%d/%s", loopback, c.port, c.transport())}
+	if c.network != "" {
+		args = append(args, "--network", c.network)
+	}
+	for _, capability := range c.caps {
+		args = append(args, "--cap-add", capability)
+	}
 	if c.platform != "" {
 		args = append(args, "--platform", c.platform)
 	}
@@ -119,8 +125,8 @@ func (d docker) remove(name string) {
 
 // publishedAddress returns the loopback address Docker mapped the port to,
 // refusing anything that is not 127.0.0.1.
-func (d docker) publishedAddress(ctx context.Context, name string, port int) (string, error) {
-	out, err := d.run(ctx, "port", name, fmt.Sprintf("%d/tcp", port))
+func (d docker) publishedAddress(ctx context.Context, name string, port int, transport string) (string, error) {
+	out, err := d.run(ctx, "port", name, fmt.Sprintf("%d/%s", port, transport))
 	if err != nil {
 		return "", err
 	}

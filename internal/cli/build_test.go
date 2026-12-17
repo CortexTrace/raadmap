@@ -355,3 +355,96 @@ func TestScreenSettingsReachThePlan(t *testing.T) {
 		t.Errorf("scan settings = %+v", p.Scan)
 	}
 }
+
+// TestUDPScanIsAccepted checks the spellings of the UDP scan and what each
+// combination with the TCP scan plans: UDP alone scans no TCP port, the two
+// together scan both, and a scan with neither named scans TCP ports as it
+// always has.
+func TestUDPScanIsAccepted(t *testing.T) {
+	cases := []struct {
+		args     []string
+		tcp, udp int
+	}{
+		{[]string{"127.0.0.1"}, 1000, 0},
+		{[]string{"-sT", "127.0.0.1"}, 1000, 0},
+		{[]string{"-sU", "127.0.0.1"}, 0, ports.DefaultUDPCount},
+		{[]string{"--udp", "127.0.0.1"}, 0, ports.DefaultUDPCount},
+		{[]string{"-sU", "-sT", "127.0.0.1"}, 1000, ports.DefaultUDPCount},
+		{[]string{"-sUT", "127.0.0.1"}, 1000, ports.DefaultUDPCount},
+		{[]string{"-sUV", "-p", "53,161", "127.0.0.1"}, 0, 2},
+		{[]string{"-sU", "-sT", "-p", "53", "127.0.0.1"}, 1, 1},
+		{[]string{"-sU", "-sT", "-p", "U:53,161,T:22", "127.0.0.1"}, 1, 2},
+		{[]string{"-sU", "-p", "U:53", "127.0.0.1"}, 0, 1},
+		{[]string{"-sU", "-F", "127.0.0.1"}, 0, 100},
+		{[]string{"-sU", "-sT", "--top-ports", "10", "127.0.0.1"}, 10, 10},
+		{[]string{"-sU", "-sT", "-p", "53,80", "--exclude-ports", "U:53", "127.0.0.1"}, 2, 1},
+		{[]string{"-sU", "-sT", "-p", "53,80", "--exclude-ports", "53", "127.0.0.1"}, 1, 1},
+	}
+	for _, c := range cases {
+		p := build(t, testEnv(nil, ""), c.args...)
+		if len(p.Ports) != c.tcp || len(p.UDPPorts) != c.udp {
+			t.Errorf("%v: %d TCP and %d UDP port(s), want %d and %d", c.args, len(p.Ports), len(p.UDPPorts), c.tcp, c.udp)
+		}
+	}
+	if p := build(t, testEnv(nil, ""), "-sU", "127.0.0.1"); !slices.Equal(p.UDPPorts, ports.TopUDP(ports.DefaultUDPCount)) {
+		t.Error("a UDP scan with no port named does not scan RaadMap's hundred most common UDP ports")
+	}
+	if p := build(t, testEnv(nil, ""), "-sU", "--open", "127.0.0.1"); !p.Scan.OpenOnly {
+		t.Error("--open did not reach the scan, which would list silent UDP ports all the same")
+	}
+	if p := build(t, testEnv(nil, ""), "-sU", "127.0.0.1"); p.Scan.OpenOnly {
+		t.Error("a scan not given --open leaves out the silent UDP ports worth listing")
+	}
+}
+
+// TestAPortOfATransportNotScannedIsRefused checks that a port marked for a
+// transport the run does not scan stops the run with a message that names
+// the item and the option that would scan it. Neither scanning it unasked
+// nor dropping it silently would do.
+func TestAPortOfATransportNotScannedIsRefused(t *testing.T) {
+	cases := []struct {
+		args []string
+		want []string
+	}{
+		{[]string{"-p", "U:53", "127.0.0.1"}, []string{`"U:53"`, "-sU"}},
+		{[]string{"-p", "22,U:53", "127.0.0.1"}, []string{`"U:53"`, "-sU"}},
+		{[]string{"-sU", "-p", "T:22,U:53", "127.0.0.1"}, []string{`"T:22"`, "-sT"}},
+		{[]string{"-sU", "-sn", "127.0.0.1"}, []string{"-sn", "-sU", "scans no port"}},
+		{[]string{"-sU", "--local-network"}, []string{"--local-network", "-sU"}},
+		{[]string{"-sU", "-p", "53", "--exclude-ports", "53", "127.0.0.1"}, []string{"--exclude-ports leaves no port"}},
+	}
+	for _, c := range cases {
+		o, err := Parse(c.args)
+		if err == nil {
+			_, err = Build(context.Background(), o, testEnv(nil, ""))
+		}
+		var usage *UsageError
+		if !errors.As(err, &usage) {
+			t.Errorf("%v gave %v, want a usage error", c.args, err)
+			continue
+		}
+		for _, word := range c.want {
+			if !strings.Contains(usage.Msg, word) {
+				t.Errorf("%v was refused with %q, which does not say %q", c.args, usage.Msg, word)
+			}
+		}
+	}
+}
+
+// TestTheSCTPCookieScanStaysRefused checks that the SCTP INIT scan and the
+// mark for SCTP ports are accepted, while the other SCTP scan (-sZ), which
+// RaadMap does not do, is still refused with a reason that names SCTP.
+func TestTheSCTPCookieScanStaysRefused(t *testing.T) {
+	if _, err := Parse([]string{"-sZ"}); err == nil || !strings.Contains(err.Error(), "SCTP") {
+		t.Errorf("-sZ gave %v, want a refusal that names SCTP", err)
+	}
+	for _, args := range [][]string{{"-sY", "127.0.0.1"}, {"-sY", "-p", "S:9", "127.0.0.1"}, {"-sU", "-sY", "-p", "U:53,S:9", "127.0.0.1"}} {
+		o, err := Parse(args)
+		if err == nil {
+			_, err = Build(context.Background(), o, testEnv(nil, ""))
+		}
+		if err != nil {
+			t.Errorf("%v: %v, want it accepted", args, err)
+		}
+	}
+}

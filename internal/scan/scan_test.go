@@ -340,6 +340,11 @@ func TestBetterPrefersSpecificThenVersioned(t *testing.T) {
 		{&bare, versioned, true},
 		{&versioned, bare, false},
 		{&versioned, fingerprint.Result{ID: "v2", Version: "2.0"}, false},
+		// The same product, the same version: the match that names the
+		// operating system wins, and never gives way to one that does not.
+		{&fingerprint.Result{ID: "engine", Product: "Net-SNMP"}, fingerprint.Result{ID: "descr", Product: "Net-SNMP", OS: "Linux"}, true},
+		{&fingerprint.Result{ID: "descr", Product: "Net-SNMP", OS: "Linux"}, fingerprint.Result{ID: "engine", Product: "Net-SNMP"}, false},
+		{&fingerprint.Result{ID: "a", Product: "A"}, fingerprint.Result{ID: "b", Product: "B", OS: "Linux"}, false},
 	}
 	for i, c := range cases {
 		if got := Better(c.current, c.candidate); got != c.want {

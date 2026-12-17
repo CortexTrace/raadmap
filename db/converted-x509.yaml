@@ -1,0 +1,1976 @@
+# converted-x509: fingerprints converted from a permissively licensed collection
+# listed in THIRD_PARTY.md, as each entry's source records. tools/convert
+# makes this file; do not edit it by hand. RaadMap's own entries are tried
+# before these, so where both match an answer RaadMap's own wins.
+family: converted-x509
+fingerprints:
+  - id: converted-x509-google-chromecast-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-issuer
+    match: (?m)^CN=Eureka Gen1 ICA,OU=Google TV,O=Google Inc,L=Mountain View,ST=California,C=US$
+    product: Google Chromecast TLS server
+    os: Google Chrome OS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_issuers.xml, "Google Chromecast Gen 1"
+  - id: converted-x509-google-chromecast-tls-server-2
+    service: tls
+    probe: tls-certificate
+    part: x509-issuer
+    match: (?m)^CN=Chromecast ICA (\d+)\s*\(?([^,\)]*)\)?,OU=Cast,O=Google Inc,L=Mountain View,ST=California,C=US$
+    product: Google Chromecast TLS server
+    os: Google Chrome OS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_issuers.xml, "Google Chromecast"
+  - id: converted-x509-google-chromecast-tls-server-3
+    service: tls
+    probe: tls-certificate
+    part: x509-issuer
+    match: (?m)^CN=atvremote/[a-z_]+/([a-z]+)/Chromecast/
+    product: Google Chromecast TLS server
+    os: Google Chrome OS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_issuers.xml, "Google Chromecast - mDNS"
+  - id: converted-x509-asus-nexus-player-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-issuer
+    match: (?m)^CN=Asus fugu Cast ICA,OU=Widevine,O=Google Inc,L=Kirkland,ST=Washington,C=US$
+    product: ASUS Nexus Player TLS server
+    os: Google Android
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_issuers.xml, "ASUS Nexus Player (Android) with Google Cast"
+  - id: converted-x509-sony-smart-tv-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-issuer
+    match: (?m)^CN=Sony amai Cast ICA,OU=Widevine,O=Google Inc,L=Kirkland,ST=Washington,C=US$
+    product: Sony Smart TV TLS server
+    os: Google Android
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_issuers.xml, "Sony SmartTV (Android) with Google Cast"
+  - id: converted-x509-vizio-smart-tv-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-issuer
+    match: (?m)^CN=Cast TV ICA \(Vizio\),OU=Cast,O=Google Inc,L=Mountain View,ST=California,C=US$
+    product: Vizio Smart TV TLS server
+    os: Google Android
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_issuers.xml, "Vizio SmartTV (Android) with Google Cast"
+  - id: converted-x509-nvidia-shield-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-issuer
+    match: (?m)^CN=NVidia Shield Cast ICA,OU=Widevine,O=Google Inc,L=Kirkland,ST=Washington,C=US$
+    product: NVIDIA SHIELD TLS server
+    os: Google Android
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_issuers.xml, "NVIDIA SHIELD (Android) with Google Cast"
+  - id: converted-x509-nvidia-shield-tls-server-2
+    service: tls
+    probe: tls-certificate
+    part: x509-issuer
+    match: (?m)^CN=NVidia Darcy NVidia Tegra K1-Denver Cast ICA,OU=Widevine,O=Google Inc,L=Kirkland,ST=Washington,C=US$
+    product: NVIDIA SHIELD TLS server
+    os: Google Android
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_issuers.xml, "NVIDIA SHIELD (Android) with Google Cast (Darcy)"
+  - id: converted-x509-yealink-voip-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-issuer
+    match: (?m)^CN=Yealink Equipment Issuing CA,OU=yealink\.com,O=Yealink Network Technology Co\.\\,Ltd.,L=Xiamen,ST=Fujian,C=CN$
+    product: Yealink VoIP TLS server
+    os: Yealink Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_issuers.xml, "Yealink VoIP Phone"
+  - id: converted-x509-apc-power-device-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-issuer
+    match: (?m)^CN=[a-zA-Z0-9]+,OU=Internally Generated Certificate,O=American Power Conversion Corp,L=Default Locality,ST=Default State,C=US$
+    product: APC Power Device TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_issuers.xml, "APC UPS"
+  - id: converted-x509-cisco-adaptive-security-appliance-tls-se
+    service: tls
+    probe: tls-certificate
+    part: x509-issuer
+    match: (?m)^CN=ASA Temporary Self Signed Certificate$
+    product: Cisco Adaptive Security Appliance TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_issuers.xml, "Cisco ASA Temp Cert"
+  - id: converted-x509-cisco-telepresence-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-issuer
+    match: (?m)^CN=Temporary CA [a-fA-F0-9]{8}\-[a-fA-F0-9]{4}\-[a-fA-F0-9]{4}\-[a-fA-F0-9]{4}\-[a-fA-F0-9]{12},OU=Temporary CA
+    product: Cisco TelePresence TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_issuers.xml, "Cisco Video Communication Server"
+  - id: converted-x509-hypervisor-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-issuer
+    match: (?m)^O=VMware Installer$
+    product: Hypervisor TLS server
+    os: VMware ESXi Server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_issuers.xml, "VMware ESXi w/Installer"
+  - id: converted-x509-vmware-vcenter
+    service: tls
+    probe: tls-certificate
+    part: x509-issuer
+    match: (?m)^CN=CA,OU=VMware Engineering,O=vCenter,ST=California,C=US$
+    product: VMware vCenter
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_issuers.xml, "VMware vCenter"
+  - id: converted-x509-hp-ilo-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-issuer
+    match: (?m)^CN=Default Issuer \(Do not trust\),OU=ISS,O=Hewlett Packard Enterprise,L=Houston,ST=Texas,C=US$
+    product: HP iLO TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_issuers.xml, "HP iLO"
+  - id: converted-x509-synology-nas-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-issuer
+    match: (?m)^CN=synology.com,O=Synology Inc.,L=Taipei,C=TW$
+    product: Synology NAS TLS server
+    os: Synology DSM
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_issuers.xml, "Synology"
+  - id: converted-x509-citrix-netscaler
+    service: tls
+    probe: tls-certificate
+    part: x509-issuer
+    match: '(?m)^CN=default(?: [A-Z]+)?,OU=NS Internal,O=Citrix ANG,L=San Jose,ST=California,C=US$'
+    product: Citrix NetScaler
+    os: Citrix Netscaler Gateway Firmware
+    details:
+      - match: '(?m)^CN=default(?: [A-Z]+)?,OU=NS Internal,O=Citrix ANG,L=San Jose,ST=California,C=US$'
+        text: device Citrix Netscaler Gateway
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_issuers.xml, "Citrix Netscaler (later renamed to Citrix ADC)"
+  - id: converted-x509-technicolor-router-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-issuer
+    match: (?m)^O=Technicolor,L=Edegem,ST=Antwerp,C=BE$
+    product: Technicolor Router TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_issuers.xml, "Technicolor Router - without model or version"
+  - id: converted-x509-draytek-router-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-issuer
+    match: (?m)^CN=Vigor Router,OU=DrayTek Support,O=DrayTek Corp.,L=HuKou,ST=HsinChu,C=TW$
+    product: DrayTek Router TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_issuers.xml, "DrayTek Vigor Router - without model or version"
+  - id: converted-x509-kubernetes-nginx-ingress-controller
+    service: tls
+    probe: tls-certificate
+    part: x509-issuer
+    match: (?m)^CN=Kubernetes Ingress Controller Fake Certificate,O=Acme Co$
+    product: Kubernetes NGINX Ingress Controller
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_issuers.xml, "Kubernetes NGINX Ingress Controller with default cert"
+  - id: converted-x509-traefik
+    service: tls
+    probe: tls-certificate
+    part: x509-issuer
+    match: (?m)^CN=TRAEFIK DEFAULT CERT$
+    product: Traefik
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_issuers.xml, "Traefik Proxy default certificate"
+  - id: converted-x509-watchguard-fireware-xtm
+    service: tls
+    probe: tls-certificate
+    part: x509-issuer
+    match: '(?m)(?i)^CN=Fireware web CA,OU=Fireware,O=WatchGuard(?: CA)?$'
+    product: WatchGuard Fireware XTM
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_issuers.xml, "WatchGuard Fireware"
+  - id: converted-x509-caddy
+    service: tls
+    probe: tls-certificate
+    part: x509-issuer
+    match: (?m)^O=Caddy Self-Signed$
+    product: Caddy
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_issuers.xml, "CaddyServer Caddy - golang based httpd"
+  - id: converted-x509-avaya-cu360-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-issuer
+    match: (?m)^CN=Avaya cu360 (\S+)$
+    product: Avaya CU360 TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_issuers.xml, "Avaya Video Conferencing Device - CU360"
+  - id: converted-x509-irobot-roomba-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-issuer
+    match: (?m)^CN=Roomba CA,OU=\S+,O=iRobot,L=Bedford,ST=MA,C=US$
+    product: iRobot Roomba TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_issuers.xml, "Roomba Device"
+  - id: converted-x509-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-issuer
+    match: (?m)(?i)^CN=\S+,OU=FreshTomato Team,O=FreshTomato,L=Columbus,ST=Ohio,C=US(?:.*)$
+    product: TLS server
+    os: FreshTomato
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_issuers.xml, "FreshTomato Router Firmware"
+  - id: converted-x509-bosch-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-issuer
+    match: (?m)(?i)^SERIALNUMBER=(\d+),CN=(\S+),OU=ST-VS,O=Bosch Sicherheitssysteme GmbH,L=Grasbrunn,C=DE
+    product: Bosch TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_issuers.xml, "Bosch Device"
+  - id: converted-x509-proxmox-virtual-environment
+    service: tls
+    probe: tls-certificate
+    part: x509-issuer
+    match: (?m)^CN=Proxmox Virtual Environment,OU=[a-f0-9-]+,O=PVE Cluster Manager CA$
+    product: Proxmox Virtual Environment
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_issuers.xml, "Proxmox open-source virtualization platform"
+  - id: converted-x509-kubernetes-minikube
+    service: tls
+    probe: tls-certificate
+    part: x509-issuer
+    match: (?m)^CN=minikubeCA$
+    product: Kubernetes minikube
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_issuers.xml, "Kubernetes minikube"
+  - id: converted-x509-araknis-networks-2-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=([0-9a-fA-F]{2}:[0-9a-fA-F]{2}:[0-9a-fA-F]{2}:[0-9a-fA-F]{2}:[0-9a-fA-F]{2}:[0-9a-fA-F]{2}),OU=([^,]+),O=Araknis Networks \(TM\),L=Charlotte,C=US$
+    product: Araknis Networks $2 TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Araknis Networks Router"
+  - id: converted-x509-cisco-2-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=([a-fA-F0-9:]+),OU=([^,]+),O=Cisco-Linksys\\, LLC
+    product: Cisco $2 TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Cisco / Linksys Router"
+  - id: converted-x509-cisco-2-tls-server-2
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=([a-fA-F0-9:]+),OU=([^,]+),O=Cisco Systems\\, Inc\.
+    product: Cisco $2 TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Cisco Post-Linksys Router"
+  - id: converted-x509-cisco-1-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^SERIALNUMBER=PID:([^ ]+) SN:([^,]+),CN=(?:[a-zA-Z0-9\-]+)-SEP([a-fA-F0-9]{12}),OU=[CV]TG,O=Cisco Systems Inc\.$
+    product: Cisco $1 TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Cisco IP phone with serial number"
+  - id: converted-x509-cisco-voip-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=SEP([a-fA-F0-9]{12}),O=TemporaryDefaultCertificate$
+    product: Cisco VoIP TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Cisco IP Phone without serial number"
+  - id: converted-x509-cambium-networks-wlan-ap-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=Cambium WLAN AP,OU=Products,O=Cambium Networks Inc,L=San Jose,ST=CA,C=US$
+    product: Cambium Networks WLAN AP TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Cambium Networks WAP"
+  - id: converted-x509-cambium-networks-1-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=([^,]+),OU=Products,O=Cambium Networks Inc,L=San Jose,ST=CA,C=US$
+    product: Cambium Networks $1 TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Cambium Networks Router"
+  - id: converted-x509-technicolor-router-tls-server-2
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^O=Technicolor,L=Edegem,ST=Antwerp,C=BE$
+    product: Technicolor Router TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Technicolor Router - without model or version"
+  - id: converted-x509-draytek-router-tls-server-2
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=Vigor Router,OU=DrayTek Support,O=DrayTek Corp.,L=HuKou,ST=HsinChu,C=TW$
+    product: DrayTek Router TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "DrayTek Vigor Router - without model or version"
+  - id: converted-x509-nepenthes
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=Nepenthes Development Team,OU=anv,O=dionaea\.carnivore\.it,C=DE$
+    product: Nepenthes
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Nepenthes honeypot"
+  - id: converted-x509-super-micro-ipmi-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=IPMI,OU=Software,O=Super Micro Computer,ST=California,C=US$
+    product: Super Micro IPMI TLS server
+    os: Super Micro ATEN Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Super Micro IPMI Controller"
+  - id: converted-x509-dell-idrac-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=iDRACdefault([a-fA-F0-9]{12}),OU=iDRAC Group,O=Dell Inc.,L=Round Rock,C=US$
+    product: Dell iDRAC TLS server
+    os: Dell iDRAC Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Dell iDRAC Remote Access Controller w/MAC"
+  - id: converted-x509-dell-idrac-tls-server-2
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=idrac-([A-Z0-9]{7}),OU=Remote Access Group,O=Dell Inc\.,L=Round Rock,ST=Texas,C=US$
+    product: Dell iDRAC TLS server
+    os: Dell iDRAC Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Dell iDRAC Remote Access Controller w/Service Tag"
+  - id: converted-x509-dell-idrac-tls-server-3
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=idrac.*,OU=Remote Access Group,O=Dell Inc\.,L=Round Rock,ST=Texas,C=US$
+    product: Dell iDRAC TLS server
+    os: Dell iDRAC Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Dell iDRAC Remote Access Controller w/o Service Tag"
+  - id: converted-x509-dell-1-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=(i?DRAC\d+) default certificate,OU=Remote Access Group,O=Dell Inc\.,L=Round Rock,ST=Texas,C=US$
+    product: Dell $1 TLS server
+    os: Dell iDRAC Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Dell iDRAC Remote Access Controller w/Version"
+  - id: converted-x509-dell-idrac-tls-server-4
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=iDRAC default certificate,OU=Server Firmware Group,O=Dell Inc\.,L=Round Rock,ST=Texas,C=US$
+    product: Dell iDRAC TLS server
+    os: Dell iDRAC Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Dell iDRAC Remote Access Controller Default Certificate"
+  - id: converted-x509-lenovo-xcc-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=XCC-([a-zA-Z0-9]+)-([a-zA-Z0-9]+),O=System X,L=RTP,ST=NC,C=US$
+    product: Lenovo XCC TLS server
+    os: Lenovo XCC Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Lenovo XCC"
+  - id: converted-x509-hp-ilo-tls-server-2
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=([A-Za-z0-9\_\-\.]+),OU=ISS,O=Hewlett-Packard Company,L=Houston,ST=Texas,C=US$
+    product: HP iLO TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "HP iLO"
+  - id: converted-x509-hp-ilo-tls-server-3
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=HP Service Processor,OU=UDU Service Tools,O=Hewlett-Packard Development Company\\, L\.P\.\\ ,L=Fremont,ST=California,C=US$
+    product: HP iLO TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "HP iLO - HP Service Processor"
+  - id: converted-x509-hp-ilo-tls-server-4
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=OA\-([a-fA-F0-9]+),OU=Onboard Administrator,
+    product: HP iLO TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "HP iLO (Onboard Administrator)"
+  - id: converted-x509-hp-ilo-tls-server-5
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=([A-Za-z0-9\_\-\.]+),OU=Hewlett Packard Enterprise Network Management Software \(SMH\),O=Hewlett Packard Enterprise,L=Houston,ST=Texas,C=US$
+    product: HP iLO TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "HP iLO - Enterprise Mgmt variant"
+  - id: converted-x509-oracle-ilom-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=Oracle Integrated Lights Out Manager,O=Oracle America\\, Inc\.,L=Redwood Shores,ST=California,C=US$
+    product: Oracle ILOM TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Oracle iLO"
+  - id: converted-x509-ami-megarac-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=AMI,OU=Service Processors,O=American Megatrends Inc
+    product: AMI MegaRAC TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "AMI MegaRAC LOM"
+  - id: converted-x509-cisco-imc-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=C-series CIMC,OU=PID:([^ ]+) SERIAL:([^,]+),O=Cisco
+    product: Cisco IMC TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Cisco Integrated Management Controller"
+  - id: converted-x509-cisco-imc-tls-server-2
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=C220-(FCH[^,]+),OU=null,O=Cisco Systems Inc
+    product: Cisco IMC TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Cisco Integrated Management Controller C220"
+  - id: converted-x509-avocent-kvm-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=avocent.com,OU=AESS,O=Avocent,L=Sunrise,ST=FL,C=US$
+    product: Avocent KVM TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Avocent KVM"
+  - id: converted-x509-avocent-mergepoint-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=Avocent Mergepoint Unity,O=Avocent Mergepoint Unity,L=Huntsville,ST=Alabama,C=US$
+    product: Avocent Mergepoint TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Avocent Mergepoint KVM"
+  - id: converted-x509-hp-printer-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=([a-zA-Z0-9\.\-\_]+),OU=HP-IPG,O=HP,L=Vancouver,ST=Washington,C=US$
+    product: HP Printer TLS server
+    os: HP JetDirect
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "HP Jet Direct"
+  - id: converted-x509-cisco-firepower-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=(?:Sourcefire3D|firepower|ciscoasa),OU=Intrusion Management System,O=(?:Sourcefire\\, Inc.|Cisco Systems\\, Inc),C=US$
+    product: Cisco Firepower TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Cisco Firepower"
+  - id: converted-x509-cisco-adaptive-security-appliance-tls-se-2
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=ASA Temporary Self Signed Certificate$
+    product: Cisco Adaptive Security Appliance TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Cisco ASA Temp Cert"
+  - id: converted-x509-tls-server-2
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^SERIALNUMBER=([a-zA-Z0-9]+),CN=DEVICE-vWLC,O=Cisco Virtual WLC$
+    product: TLS server
+    os: Cisco Wireless LAN Controller
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Cisco vWLC"
+  - id: converted-x509-cisco-wireless-lan-controller-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=[a-zA-Z0-9\.\-\_]+,OU=DeviceSSL \(WebAdmin\),O=Cisco Systems Inc\.,C=US$
+    product: Cisco Wireless LAN Controller TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Cisco WLC"
+  - id: converted-x509-cisco-prime-collaboration-manager-tls-se
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=pca,OU=Cisco Prime Collaboration Manager,O=Cisco,L=San Jose,ST=California,C=US$
+    product: Cisco Prime Collaboration Manager TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Cisco Primary Collaboration Manager"
+  - id: converted-x509-synology-storage-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=synology\.com.*,O=Synology Inc\.,L=Taipei.*,C=TW$
+    product: Synology Storage TLS server
+    os: Synology DSM
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Synology NAS"
+  - id: converted-x509-seagate-storage-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=Seagate Technology LLC,O=Seagate Technology LLC,L=Cupertino,ST=California,C=US$
+    product: Seagate Storage TLS server
+    os: Seagate Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Seagate NAS"
+  - id: converted-x509-seagate-storage-tls-server-2
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=[\d\.]+,OU=Q-Series,O=Quantum,ST=CO,C=US$
+    product: Seagate Storage TLS server
+    os: Seagate Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Seagate Q-Series NAS (previously Quantum)"
+  - id: converted-x509-qnap-systems-storage-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=QNAP NAS,OU=QTS,O=QNAP Systems\\, Inc\.,L=Taipei,ST=Taipei,C=TW$
+    product: QNAP Systems Storage TLS server
+    os: QNAP Systems Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "QNAP NAS"
+  - id: converted-x509-vmware-vmauthd
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=VMware,OU=VMware,L=Palo Alto,C=US$
+    product: VMware vmauthd
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "VMware Authentication Daemon"
+  - id: converted-x509-vmware-hypervisor-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=([a-zA-Z0-9\.\-\_]+),OU=VMware ESX Server Default Certificate,O=VMware\\, Inc,L=Palo Alto,ST=California,C=US$
+    product: VMware Hypervisor TLS server
+    os: VMware ESX Server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "VMware ESX"
+  - id: converted-x509-vmware-site-recovery-manager
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN.*,OU=SRM,O=VMware\\, Inc\.,L=Palo Alto,ST=California,C=US$
+    product: VMware Site Recovery Manager
+    os: VMware Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "VMware SRM"
+  - id: converted-x509-vmware-horizon
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=([^,=]{1,256}),OU=VMware Horizon View default certificate,O=VMware\\, Inc.$
+    product: VMware Horizon
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "VMware Horizon (formerly View)"
+  - id: converted-x509-vmware-view
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=([^,=]{1,256}),OU=VMware View default certificate,O=VMware\\, Inc.$
+    product: VMware View
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "VMware View"
+  - id: converted-x509-cisco-router-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=IOS-Self-Signed-Certificate-
+    product: Cisco Router TLS server
+    os: Cisco IOS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Cisco IOS Default Certificate"
+  - id: converted-x509-kubernetes
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=kube-apiserver$
+    product: Kubernetes
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Kubernetes api-server default certificate"
+  - id: converted-x509-kubernetes-2
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=kubernetes-master$
+    product: Kubernetes
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Kubernetes Control Plane (formerly master) default certificate"
+  - id: converted-x509-kubernetes-nginx-ingress-controller-2
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=Kubernetes Ingress Controller Fake Certificate,O=Acme Co$
+    product: Kubernetes NGINX Ingress Controller
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Kubernetes NGINX Ingress Controller with default cert"
+  - id: converted-x509-traefik-2
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=TRAEFIK DEFAULT CERT$
+    product: Traefik
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Traefik Proxy default certificate"
+  - id: converted-x509-citrix-netscaler-2
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: '(?m)^CN=default(?: [A-Z]+)?,OU=NS Internal,O=Citrix ANG,L=San Jose,ST=California,C=US$'
+    product: Citrix NetScaler
+    os: Citrix Netscaler Gateway Firmware
+    details:
+      - match: '(?m)^CN=default(?: [A-Z]+)?,OU=NS Internal,O=Citrix ANG,L=San Jose,ST=California,C=US$'
+        text: device Citrix Netscaler Gateway
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Citrix Netscaler (later renamed to Citrix ADC)"
+  - id: converted-x509-google-chromecast-tls-server-4
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=([a-zA-Z0-9]{5,12}) ([a-zA-Z0-9]{12}),OU=(?:Cast|Google TV),O=Google Inc,L=Mountain View,ST=California,C=US$
+    product: Google Chromecast TLS server
+    os: Google Chrome OS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Google Chromecast"
+  - id: converted-x509-vizio-smart-tv-tls-server-2
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=([a-zA-Z0-9]{5,12}) ([a-zA-Z0-9]{12}),OU=Cast TV \(Vizio\),O=Google Inc,L=Mountain View,ST=California,C=US$
+    product: Vizio Smart TV TLS server
+    os: Google Android
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Vizio SmartTV (Android) with Google Cast"
+  - id: converted-x509-cisco-telepresence-tls-server-2
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=TANDBERG,OU=R&D,O=TANDBERG ASA,L=Lysaker,ST=Askerhus,C=NO$
+    product: Cisco TelePresence TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Cisco (TANDBERG) TelePresence"
+  - id: converted-x509-lifesize-telepresence-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=lifesize.com,C=US$
+    product: Lifesize TelePresence TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Lifesize TelePresence"
+  - id: converted-x509-lifesize-telepresence-tls-server-2
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=a_lifesize_system,OU=lifesize,O=lifesize,L=Austin,ST=Texas,C=US$
+    product: Lifesize TelePresence TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Lifesize TelePresence (a_lifesize variant 1)"
+  - id: converted-x509-lifesize-telepresence-tls-server-3
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=A_LifeSize_System,OU=IT,O=LifeSize Communications\\, Inc\.,ST=Texas,C=US$
+    product: Lifesize TelePresence TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Lifesize TelePresence (a_lifesize variant 2)"
+  - id: converted-x509-crestron-mercury-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=MERCURY-([a-fA-F0-9]{12}),OU=Engineering,O=Crestron
+    product: Crestron Mercury TLS server
+    os: Crestron Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Crestron Mercury"
+  - id: converted-x509-crestron-1-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=(AM-\d+)-([a-fA-F0-9]{12}),OU=Engineering,O=Crestron
+    product: Crestron $1 TLS server
+    os: Crestron Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Crestron AirMedia"
+  - id: converted-x509-crestron-video-conferencing-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=Crestron,OU=Engineering,O=Crestron Electronics\\, Inc\.,L=Rockleigh,ST=NJ,C=US$
+    product: Crestron Video Conferencing TLS server
+    os: Crestron Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Crestron Video Conferencing"
+  - id: converted-x509-barco-clickshare-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=ClickShare-\d+$
+    product: Barco ClickShare TLS server
+    os: Barco ClickShareOS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "ClickShare Wireless Presenter"
+  - id: converted-x509-mersive-solsticepod-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=Solstice,OU=Solstice,O=Mersive Technologies Inc,L=Denver,ST=CO,C=US$
+    product: Mersive SolsticePod TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "SolsticePod"
+  - id: converted-x509-extron-medialink-controller-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=Controller,OU=FW,O=ExtronElectronics,ST=CA,C=US$
+    product: Extron MediaLink Controller TLS server
+    os: Extron Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Extron MediaLink Controller"
+  - id: converted-x509-extron-ip-link-control-processor-tls-ser
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=IPLP,OU=ControlSystems,O=ExtronElectronics,L=Anaheim,ST=CA,C=US$
+    product: Extron IP Link Control Processor TLS server
+    os: Extron Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Extron IPLP"
+  - id: converted-x509-extron-touchlink-control-panel-tls-serve
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=TLP,OU=ControlSystems,O=ExtronElectronics,L=Anaheim,ST=CA,C=US$
+    product: Extron TouchLink Control Panel TLS server
+    os: Extron Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Extron TLP"
+  - id: converted-x509-extron-sharelink-pro-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=ShareLink-Pro-.*,OU=AVSystems,O=ExtronElectronics
+    product: Extron ShareLink Pro TLS server
+    os: Extron Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Extron ShareLink Pro"
+  - id: converted-x509-cisco-apic
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=VMM APIC,OU=VMM\d+,O=Cisco,L=San Jose,ST=CA,C=US$
+    product: Cisco APIC
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Cisco APIC"
+  - id: converted-x509-cisco-apic-2
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=APIC$
+    product: Cisco APIC
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Cisco APIC - bare CN"
+  - id: converted-x509-samsung-1-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=(iPX\d+),OU=I Project,O=Samsung Electronics,L=Suwon,ST=Gyeonggi-do,C=KR$
+    product: Samsung $1 TLS server
+    os: Samsung Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Samsung Communication Manager"
+  - id: converted-x509-hikvision-dvr-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=www.hikvision.com,OU=DVRNVR,O=HIKVISION,L=HangZhou,ST=ZheJiang,C=CN$
+    product: Hikvision DVR TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "HIKVISION DVR"
+  - id: converted-x509-polatis-2-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=([a-zA-Z0-9\.\-\_]+),OU=Polatis Switch ([a-zA-Z0-9]+),O=Polatis Inc\.,ST=N/A,C=UK$
+    product: Polatis $2 TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Polatis Switch"
+  - id: converted-x509-fidelis-commandpost-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=([a-zA-Z0-9\.\-\_]+),O=Fidelis Cybersecurity$
+    product: Fidelis CommandPost TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Fidelis CommandPost"
+  - id: converted-x509-ibm-1-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=([a-zA-Z0-9]+\-[a-zA-Z0-9]+)\-([a-zA-Z0-9]+),O=IBM,L=Endicott,ST=New York,C=IN$
+    product: IBM $1 TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "IBM POWER System"
+  - id: converted-x509-polycom-eagle-eye-director-ii-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=EagleEyeDirectorII.polycom.com,OU=Video Division,O=Polycom Inc.,L=San Jose,ST=California,C=US$
+    product: Polycom Eagle Eye Director II TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Polycom Eagle Eye Director"
+  - id: converted-x509-q-sys-licensing-manager
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=([a-zA-Z0-9]+),OU=RD,O=QSC\\, LLC,ST=Colorado,C=US$
+    product: Q-SYS Licensing Manager
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Q-SYS Licensing Manager"
+  - id: converted-x509-fortinet-firewall-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=([A-Za-z0-9]+),OU=FortiGate,O=Fortinet,L=Sunnyvale,ST=California,C=US$
+    product: Fortinet Firewall TLS server
+    os: Fortinet FortiOS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Fortinet Gateway"
+  - id: converted-x509-fortinet-firewall-tls-server-2
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=([A-Za-z0-9]+),O=Fortinet Ltd\.$
+    product: Fortinet Firewall TLS server
+    os: Fortinet FortiOS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Fortinet Gateway (Older)"
+  - id: converted-x509-fortinet-fortimail-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=FortiMail,OU=FortiMail,O=Fortinet,L=Sunnyvale,ST=California,C=US$
+    product: Fortinet FortiMail TLS server
+    os: Fortinet FortiOS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Fortinet FortiMail Appliance"
+  - id: converted-x509-fortinet-fortimanager-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=.*,OU=FortiManager,O=Fortinet,L=Sunnyvale,ST=California,C=US$
+    product: Fortinet FortiManager TLS server
+    os: Fortinet FortiOS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Fortinet FortiManager Appliance"
+  - id: converted-x509-cyberoam-appliance-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=CyberoamApplianceCertificate
+    product: Cyberoam Appliance TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Cyberoam SSL VPN"
+  - id: converted-x509-ubiquiti-wap-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=UBNT\-([0-9a-fA-F]{2}:[0-9a-fA-F]{2}:[0-9a-fA-F]{2}:[0-9a-fA-F]{2}:[0-9a-fA-F]{2}:[0-9a-fA-F]{2}),OU=Technical Support,O=Ubiquiti Networks Inc.,L=San Jose,ST=CA,C=US$
+    product: Ubiquiti WAP TLS server
+    os: Ubiquiti Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Ubiquiti Wireless AP"
+  - id: converted-x509-ubiquiti-wireless-controller-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=unifi$
+    product: Ubiquiti Wireless Controller TLS server
+    os: Ubiquiti Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Ubiquiti Controller - unifi bare"
+  - id: converted-x509-ubiquiti-wireless-controller-tls-server-2
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=UniFi,OU=UniFi,O=ubnt\.com,L=San Jose,ST=CA,C=US$
+    product: Ubiquiti Wireless Controller TLS server
+    os: Ubiquiti Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Ubiquiti Controller - unifi"
+  - id: converted-x509-ubiquiti-ip-camera-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=unifivideo-app$
+    product: Ubiquiti IP Camera TLS server
+    os: Ubiquiti Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "UniFi Video App"
+  - id: converted-x509-ubiquiti-camera-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=camera\.ubnt\.dev,
+    product: Ubiquiti Camera TLS server
+    os: Ubiquiti Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "UniFi Video Camera"
+  - id: converted-x509-ubiquiti-wireless-controller-tls-server-3
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=UBNT,OU=Technical Support,O=Ubiquiti Networks Inc\.,L=San Jose,ST=CA,C=US$
+    product: Ubiquiti Wireless Controller TLS server
+    os: Ubiquiti Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Ubiquiti Controller"
+  - id: converted-x509-ubiquiti-cloudkey-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=CloudKey,O=Ubiquiti Networks,L=San Jose,ST=CA,C=US$
+    product: Ubiquiti CloudKey TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Ubiquiti CloudKey Controller"
+  - id: converted-x509-ubiquiti-router-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=UBNT Router UI,O=Ubiquiti Networks,L=San Jose,ST=CA,C=US$
+    product: Ubiquiti Router TLS server
+    os: Ubiquiti Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Ubiquiti Router"
+  - id: converted-x509-ubiquiti-router-tls-server-2
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=UbiquitiRouterUI,O=Ubiquiti Inc.,L=New York,ST=New York,C=US
+    product: Ubiquiti Router TLS server
+    os: Ubiquiti Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Ubiquiti Router UI"
+  - id: converted-x509-ubiquiti-video-controller-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=UniFi-Video Controller,OU=R&D,O=Ubiquiti Networks,L=New York,ST=NY,C=US$
+    product: Ubiquiti Video Controller TLS server
+    os: Ubiquiti Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Ubiquiti Video Controller"
+  - id: converted-x509-greenwave-systems-verizon-fios-router-tl
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=GreenWave Systems,OU=PKI,O=GreenWave Systems,L=Irvine,ST=California,C=US$
+    product: Greenwave Systems Verizon FiOS Router TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Verizon / Greenwave FIOS Router"
+  - id: converted-x509-bandura-labs-poliwall-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=PoliWall,OU=Bandura Labs,O=Bandura\\, LLC\.,L=Lake Saint Louis,ST=Missouri,C=US$
+    product: Bandura Labs PoliWall TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "PoliWall Firewall Original"
+  - id: converted-x509-bandura-labs-poliwall-tls-server-2
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=poliwall,OU=IT,O=Bandura,L=St\. Louis,ST=Missouri,C=US$
+    product: Bandura Labs PoliWall TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "PoliWall Firewall Newer Cert"
+  - id: converted-x509-pfsense-firewall-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=pfSense-[a-zA-Z0-9]+,O=pfSense webConfigurator Self-Signed Certificate
+    product: pfSense Firewall TLS server
+    os: pfSense FreeBSD
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "pfSense Firewall"
+  - id: converted-x509-pfsense-firewall-tls-server-2
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=Common Name \(eg\\, YOUR name\),OU=Organizational Unit Name \(eg\\, section\),O=CompanyName,L=Somecity,ST=Somewhere,C=US$
+    product: pfSense Firewall TLS server
+    os: pfSense FreeBSD
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "pfSense Firewall Default Certificate"
+  - id: converted-x509-opnsense-firewall-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^O=OPNsense(?:[.]localdomain)?,L=Middelharnis,ST=Zuid-Holland,C=NL$
+    product: OPNsense Firewall TLS server
+    os: OPNsense FreeBSD
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "OPNsense Firewall"
+  - id: converted-x509-adtran-router-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=NetVanta,O=ADTRAN\\, Inc\.,L=Huntsville,ST=AL,C=US$
+    product: ADTRAN Router TLS server
+    os: ADTRAN NetVanta
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "ADTRAN Netvanta Router"
+  - id: converted-x509-sophos-appliance-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=SophosApplianceCertificate
+    product: Sophos Appliance TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Sophos Appliance"
+  - id: converted-x509-hubitat-elevation-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=Hubitat Elevation,OU=Hub,O=Hubitat\\, Inc\.,L=Scottsdale,ST=Arizona,C=US$
+    product: Hubitat Elevation TLS server
+    os: Hubitat Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Hubitat Device Hub"
+  - id: converted-x509-mercury-security-ep-series-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=Mercury Security EP-series,O=Mercury Security Corp\.,L=Long Beach,ST=CA,C=US$
+    product: Mercury Security EP-series TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Mercury Security (now HID Global) No MAC"
+  - id: converted-x509-aruba-networks-captive-portal-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=securelogin.arubanetworks.com,
+    product: Aruba Networks Captive Portal TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Aruba Wireless Controller"
+  - id: converted-x509-watchguard-firewall-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=Fireware web CA,OU=Fireware,O=WatchGuard$
+    product: WatchGuard Firewall TLS server
+    os: WatchGuard Fireware
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "WatchGuard Firewall"
+  - id: converted-x509-sonicwall-ssl-vpn
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=[0-9\.]+,OU=SSL-VPN,O=SonicWALL\\, Inc\.,L=Sunnyvale,ST=CA,C=US$
+    product: SonicWall SSL-VPN
+    os: SonicWall SonicOS
+    details:
+      - match: (?m)^CN=[0-9\.]+,OU=SSL-VPN,O=SonicWALL\\, Inc\.,L=Sunnyvale,ST=CA,C=US$
+        text: device SonicWall VPN
+        on_part: true
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "SonicWALL SSL-VPN"
+  - id: converted-x509-sonicwall-network-security-appliance-tls
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=[0-9\.]+,OU=HTTPS Management Certificate for SonicWALL \(self-signed\),O=HTTPS Management Certificate for SonicWALL \(self-signed\),L=Sunnyvale,ST=California,C=US$
+    product: SonicWall Network Security Appliance TLS server
+    os: SonicWall SonicOS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "SonicWALL Network Security Appliance firewall"
+  - id: converted-x509-akamai-ghost
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=.*\.akamai\.net,O=Akamai Technologies\\, Inc\.,L=Cambridge,ST=Massachusetts,C=US$
+    product: Akamai GHost
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Akamai Global Host"
+  - id: converted-x509-caddy-2
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^O=Caddy Self-Signed$
+    product: Caddy
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "CaddyServer Caddy - golang based httpd"
+  - id: converted-x509-hp-3par-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=HP_3PAR_
+    product: HP 3PAR TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "HP 3PAR"
+  - id: converted-x509-tls-server-3
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=(?:alienvault|VirtualUSMAllInOne)$
+    product: TLS server
+    os: AlienVault OSSIM
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Alienvault OSSIM"
+  - id: converted-x509-canon-1-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=Canon (iR-[a-zA-Z0-9\.\-\_]+)$
+    product: Canon $1 TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Canon iR-ADV Printer with product info"
+  - id: converted-x509-canon-printer-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=Canon Imaging Product$
+    product: Canon Printer TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Canon iR-ADV Printer"
+  - id: converted-x509-canon-scanfront-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=ScanFront$
+    product: Canon ScanFront TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Canon ScanFront Simple"
+  - id: converted-x509-canon-scanfront-tls-server-2
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=ScanFront,OU=IMS,O=CANON ELECTRONICS INC\.,L=Minato-ku,ST=Tokyo,C=JP$
+    product: Canon ScanFront TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Canon ScanFront Full"
+  - id: converted-x509-tenable-core-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=tnsappliance.*,O=Tenable Network Security\\, Inc\.,L=Columbia,ST=Maryland,C=US$
+    product: Tenable Core TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Tenable Appliance"
+  - id: converted-x509-extrahop-discover-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=extrahop,OU=extrahop\.com,O=ExtraHop,C=US$
+    product: ExtraHop Discover TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "ExtraHop Appliance"
+  - id: converted-x509-ruckus-zone-director-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=Ruckus Wireless ZoneDirector SN-(\d+),O=Ruckus Wireless\\, Inc\.,ST=CA,C=US$
+    product: Ruckus Zone Director TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Ruckus Zone Director"
+  - id: converted-x509-ruckus-access-point-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=SN-(\d+),O=Ruckus Wireless Inc.,L=Sunnyvale,ST=California,C=US$
+    product: Ruckus Access Point TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Ruckus Wireless Access Point"
+  - id: converted-x509-nec-1-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=DT([^\s]+) Series,O=NEC Corporation,ST=Tokyo,C=JP$
+    product: NEC $1 TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "NEC DT Series IP Phone"
+  - id: converted-x509-polycom-soundpoint-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=([a-fA-F0-9]{12}),O=Polycom Inc\.$
+    product: Polycom SoundPoint TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Polycom SoundPoint IP Phone"
+  - id: converted-x509-siemens-voip-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=EN Software Production & Release,OU=Enterprise Networks,O=Siemens AG,L=Munich,ST=Germany,C=DE$
+    product: Siemens VoIP TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Siemens EN Software"
+  - id: converted-x509-secureconnect-vpn-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=SecureConnect server,O=Quest,ST=CA,C=US$
+    product: SecureConnect VPN TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "SecureConnect SSL VPN"
+  - id: converted-x509-emc-recoverpoint-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=RecoverPoint,OU=Data Protection and Availability Division,O=EMC Corporation,L=Hopkinton,ST=Massachusetts,C=US$
+    product: EMC RecoverPoint TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "RecoverPoint Appliance"
+  - id: converted-x509-palo-alto-networks-firewall-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=[a-fA-F0-9]+,O=Palo Alto Networks,L=Santa Clara,ST=CA,C=US$
+    product: Palo Alto Networks Firewall TLS server
+    os: Palo Alto Networks PAN-OS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Palo Alto Firewall"
+  - id: converted-x509-symplified-iam-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=selfappliance,OU=Engineering,O=Symplified,L=Boulder,ST=Colorado,C=US$
+    product: Symplified IAM TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Symplified IAM Appliance (now RSA)"
+  - id: converted-x509-tls-server-4
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=OpenWrt,L=Leipzig,ST=Saxony,C=DE$
+    product: TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "OpenWRT WAP"
+  - id: converted-x509-axis-ip-camera-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=axis-([a-fA-F0-9]{12}),O=Axis Communications AB$
+    product: AXIS IP Camera TLS server
+    os: AXIS Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Axis Communications Web Cam"
+  - id: converted-x509-elan-hdipcam-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=([^,]+),OU=Nortek,O=ELAN,L=StuddardMD,ST=[^,]+,C=US$
+    product: ELAN HDIPCam TLS server
+    os: ELAN Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "ELAN Web Cam"
+  - id: converted-x509-dell-openmanage-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=Dell_OpenManage.*,OU=PG,O=Dell Inc\.,ST=Texas,C=US$
+    product: Dell OpenManage TLS server
+    os: Dell Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Dell OpenManage"
+  - id: converted-x509-dell-equallogic-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=Equallogic PS Array,OU=Dell Equallogic,O=Dell Inc\.,L=Nashua,ST=New Hampshire,C=US$
+    product: Dell EqualLogic TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Dell EqualLogic PS Array"
+  - id: converted-x509-opennac-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=opennac\.test,L=Madrid,ST=Madrid,C=ES$
+    product: OpenNAC TLS server
+    os: OpenNAC Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "OpenNAC Appliance"
+  - id: converted-x509-airmagnet-smartedge-sensor-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=SmartEdge Sensor,O=AirMagnet,L=Sunnyvale,ST=California,C=US$
+    product: AirMagnet SmartEdge Sensor TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "AirMagnet SmartEdge Sensor"
+  - id: converted-x509-airdefense-sensor-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=Sensor WebUI,O=AirDefense Inc.,L=Alpharetta,ST=GA,C=US$
+    product: AirDefense Sensor TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "AirDefense Inc Sensor"
+  - id: converted-x509-aerohive-access-point-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=HiveAP,OU=Default,O=Aerohive,(?:L=Sunnyvale,)?ST=California,C=US$
+    product: Aerohive Access Point TLS server
+    os: Aerohive Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Aerohive Access Point"
+  - id: converted-x509-zyxel-1-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=(usg[^_]+)_([a-fA-F0-9]{12})$
+    product: Zyxel $1 TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "ZyWall Router"
+  - id: converted-x509-philips-hue-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=([a-fA-F0-9]{16}),O=Philips Hue,C=NL$
+    product: Philips Hue TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Philips Hue Personal Wireless Lighting"
+  - id: converted-x509-tls-server-5
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=www\.ibm\.com,OU=IBM i Service,L=Rochester,ST=Minnesota,C=US$
+    product: TLS server
+    os: IBM OS/400
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "IBM iSeries Service Console"
+  - id: converted-x509-fireeye-appliance-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=.*,OU=Network Security Management,O=FireEye\\, Inc\.,L=Milpitas,ST=California,C=US$
+    product: FireEye Appliance TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "FireEye Appliance"
+  - id: converted-x509-fireeye-ia-appliance-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=.*,OU=IA,O=FireEye,L=Charlottesville,ST=Virginia,C=US$
+    product: FireEye IA Appliance TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "FireEye Investigation Analysis System Appliance"
+  - id: converted-x509-gigamon-gigavue-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=.*,OU=Gigamon Network Visibility Systems,O=Gigamon Inc\.,L=Santa Clara,ST=California,C=US$
+    product: Gigamon GigaVUE TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Gigamon GigaVUE Appliance"
+  - id: converted-x509-telliris-ivr-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=.*,OU=Telliris,O=DAC Systems,L=Shelton,ST=Connecticut,C=US$
+    product: Telliris IVR TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Telliris IVR"
+  - id: converted-x509-lantronix-sls-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=SLS,O=Lantronix,L=Irvine,ST=California,C=US$
+    product: Lantronix SLS TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Lantronix SLS terminal server"
+  - id: converted-x509-tintro-storage-appliance-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=Tintri Default Certificate,OU=Tintri Server Certificate,O=Tintri\\, Inc\.,L=Mountain View,ST=CA,C=US$
+    product: Tintro Storage Appliance TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Tintri Storage Appliance"
+  - id: converted-x509-axonius-asset-management-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=axonius,O=Axonius\\, Inc,L=New York City,ST=New York,C=US$
+    product: Axonius Asset Management TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Axonius Appliance"
+  - id: converted-x509-avigilon-1-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=AVIGILON-CAMERA-([a-zA-Z0-9\.\-]+)-\d+,OU=Certification Manager,O=Avigilon Corporation,L=Vancouver,ST=British Columbia,C=CA$
+    product: Avigilon $1 TLS server
+    os: Avigilon Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Avigilon IP Camera"
+  - id: converted-x509-truen-ip-camera-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=TCAM,OU=Security,O=Truen,L=Seoul,ST=Seoul,C=KR$
+    product: Truen IP Camera TLS server
+    os: Truen Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Truen IP Camera (Often Rebranded)"
+  - id: converted-x509-ligowave-wap-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=device.wilibox.com,OU=R&D,O=WILIBOX UAB,L=Kaunas,ST=-,C=LT$
+    product: LigoWave WAP TLS server
+    os: LigoWave Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "LigoWave Outdoor AP"
+  - id: converted-x509-motorola-1-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=(RFS\d+)-([0-9a-fA-F]{2}-[0-9a-fA-F]{2}-[0-9a-fA-F]{2}-[0-9a-fA-F]{2}-[0-9a-fA-F]{2}-[0-9a-fA-F]{2})$
+    product: Motorola $1 TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Motorola RFS Wireless Controllers"
+  - id: converted-x509-motorola-1-tls-server-2
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=(AP\d+)-([0-9a-fA-F]{2}-[0-9a-fA-F]{2}-[0-9a-fA-F]{2}-[0-9a-fA-F]{2}-[0-9a-fA-F]{2}-[0-9a-fA-F]{2})$
+    product: Motorola $1 TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Motorola Wireless Access Points"
+  - id: converted-x509-att-vpn-gateway-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=attvpngateway\.att\.com,O=AT&T,L=Tampa,ST=FL,C=US$
+    product: ATT VPN Gateway TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "ATT VPN Gateway"
+  - id: converted-x509-silver-peak-sd-wan-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=silver-peak,OU=Networking Appliance
+    product: Silver Peak SD-WAN TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Silver Peak Appliance"
+  - id: converted-x509-microsoft-windows-media-player
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=Windows Media Player Network Sharing Service \(([A-Z-]{1,15})\)$
+    product: Microsoft Windows Media Player
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Windows Media Player Network Sharing Service"
+  - id: converted-x509-freebox-device-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=Freebox Intermediate CA,O=Freebox,ST=France,C=FR$
+    product: Freebox Device TLS server
+    os: Freebox OS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Freebox Device - Intermediate CA"
+  - id: converted-x509-freebox-device-tls-server-2
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=[0-9a-z]+[.]fbxos[.]fr,C=FR$
+    product: Freebox Device TLS server
+    os: Freebox OS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Freebox Device"
+  - id: converted-x509-bird-home-automation-device-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=BHA-([0-9a-fA-F]{12}),O=Bird Home Automation$
+    product: Bird Home Automation Device TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Bird Home Automation"
+  - id: converted-x509-tls-server-6
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=\S+,OU=Media Server,O=Avaya Inc\.,C=US
+    product: TLS server
+    os: Avaya Media Server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Avaya Media Server"
+  - id: converted-x509-software-house-istar-ultra-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=iSTAR Ultra
+    product: Software House iSTAR Ultra TLS server
+    os: Software House iSTAR Ultra Firmware
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "iSTAR Ultra"
+  - id: converted-x509-spotterrf-drone-detector-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^O=SpotteRF - NetworkedIO$
+    product: SpotterRF Drone Detector TLS server
+    os: SpotterRF Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "SpotterRF"
+  - id: converted-x509-bosch-autodome-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)(?i)^CN=.{0,1000}myboschcam.net,O=Bosch Sicherheitssysteme
+    product: Bosch AutoDome TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Bosch AutoDome IP Camera"
+  - id: converted-x509-redline-1-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)(?i)CN=(\w+),OU=BWI,O=Redline Communications Inc
+    product: Redline $1 TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Redline Communication Radios"
+  - id: converted-x509-vaddio-doccam-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)(?i)CN=Vaddio Device,O=Vaddio,L=Minnetonka,ST=MN,C=US
+    product: Vaddio DocCam TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Vadio DocCom"
+  - id: converted-x509-2n-telekomunikace-ip-camera-tls-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)(?i)CN=.{0,1000},OU=2N IP Intercoms,O=2N Telekomunikace a.s.,L=Prague,ST=Czech Republic,C=CZ
+    product: 2N Telekomunikace IP Camera TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "2N IP Intercoms"
+  - id: converted-x509-proxmox-virtual-environment-2
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=(.{1,256}),OU=PVE Cluster Node,O=Proxmox Virtual Environment$
+    product: Proxmox Virtual Environment
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Proxmox open-source virtualization platform"
+  - id: converted-x509-zimbra-collaboration-server
+    service: tls
+    probe: tls-certificate
+    part: x509-subject
+    match: (?m)^CN=(\S{1,512}),OU=Zimbra Collaboration Server$
+    product: Zimbra Collaboration Server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: x509_subjects.xml, "Zimbra Collaboration Server"

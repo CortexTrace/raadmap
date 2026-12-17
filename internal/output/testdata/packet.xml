@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<!-- RaadMap 0.1.0-dev scan report, started Tue Dec 15 07:20:00 2026 -->
+<nmaprun scanner="raadmap" args="raadmap -sA -sY -sO --traceroute --show-all -p T:22,80,443,S:2905,3868 127.0.0.1 127.0.0.2" start="1797319200" startstr="Tue Dec 15 07:20:00 2026" version="0.1.0-dev" xmloutputversion="1.05" xmlns:raad="https://github.com/CortexTrace/raadmap/xmlns/1">
+  <scaninfo type="ack" protocol="tcp" numservices="3" services="22,80,443"></scaninfo>
+  <scaninfo type="sctpinit" protocol="sctp" numservices="2" services="2905,3868"></scaninfo>
+  <scaninfo type="ipproto" protocol="ip" numservices="256" services="0-255"></scaninfo>
+  <verbose level="0"></verbose>
+  <debugging level="0"></debugging>
+  <host starttime="1797319200" endtime="1797319212">
+    <status state="up" reason="reset" reason_ttl="0"></status>
+    <address addr="127.0.0.1" addrtype="ipv4"></address>
+    <hostnames></hostnames>
+    <ports>
+      <extraports state="unfiltered" count="1">
+        <extrareasons reason="reset" count="1" proto="tcp" ports="80"></extrareasons>
+      </extraports>
+      <extraports state="closed" count="249">
+        <extrareasons reason="proto-unreach" count="249" proto="ip"></extrareasons>
+      </extraports>
+      <extraports state="open|filtered" count="2">
+        <extrareasons reason="no-response" count="2" proto="ip"></extrareasons>
+      </extraports>
+      <port protocol="tcp" portid="22">
+        <state state="unfiltered" reason="reset" reason_ttl="0"></state>
+        <service name="ssh" method="table" conf="3"></service>
+        <raad:portdetail service="unknown" service_guess="ssh" reason="reset"></raad:portdetail>
+      </port>
+      <port protocol="tcp" portid="443">
+        <state state="filtered" reason="no-response" reason_ttl="0"></state>
+        <service name="https" method="table" conf="3"></service>
+        <raad:portdetail service="unknown" service_guess="https" reason="no-answer"></raad:portdetail>
+      </port>
+      <port protocol="sctp" portid="2905">
+        <state state="closed" reason="abort" reason_ttl="0"></state>
+        <service name="m3ua" method="table" conf="3"></service>
+        <raad:portdetail service="unknown" service_guess="m3ua" reason="abort"></raad:portdetail>
+      </port>
+      <port protocol="sctp" portid="3868">
+        <state state="open" reason="init-ack" reason_ttl="0"></state>
+        <service name="diameter" method="table" conf="3"></service>
+        <raad:portdetail service="unknown" service_guess="diameter" reason="init-ack"></raad:portdetail>
+      </port>
+      <port protocol="ip" portid="1">
+        <state state="open" reason="proto-response" reason_ttl="0"></state>
+        <service name="icmp" method="probed" conf="10"></service>
+        <raad:portdetail service="icmp" reason="protocol-response"></raad:portdetail>
+      </port>
+      <port protocol="ip" portid="6">
+        <state state="open" reason="proto-response" reason_ttl="0"></state>
+        <service name="tcp" method="probed" conf="10"></service>
+        <raad:portdetail service="tcp" reason="protocol-response"></raad:portdetail>
+      </port>
+      <port protocol="ip" portid="17">
+        <state state="open" reason="port-unreach" reason_ttl="0"></state>
+        <service name="udp" method="probed" conf="10"></service>
+        <raad:portdetail service="udp" reason="port-unreachable"></raad:portdetail>
+      </port>
+      <port protocol="ip" portid="47">
+        <state state="closed" reason="proto-unreach" reason_ttl="0"></state>
+        <service name="gre" method="probed" conf="10"></service>
+        <raad:portdetail service="gre" reason="protocol-unreachable"></raad:portdetail>
+      </port>
+      <port protocol="ip" portid="50">
+        <state state="open|filtered" reason="no-response" reason_ttl="0"></state>
+        <service name="esp" method="probed" conf="10"></service>
+        <raad:portdetail service="esp" reason="no-answer"></raad:portdetail>
+      </port>
+    </ports>
+    <trace port="22" proto="tcp" raad:probe="ack">
+      <hop ttl="1" ipaddr="127.0.0.254" rtt="0.21" host="gateway.lab.test"></hop>
+      <hop ttl="3" ipaddr="127.0.0.1" rtt="0.40"></hop>
+    </trace>
+    <times srtt="80" rttvar="0" to="0"></times>
+    <raad:hostdetail up="true" latency_ms="0.08" open="0" closed="0" filtered="1" unfiltered="2" found_by="ack" found_reason="reset">
+      <raad:sctp ports="2" open="1" closed="1" filtered="0" open_filtered="0"></raad:sctp>
+      <raad:ip_protocols ports="256" open="3" closed="250" filtered="0" open_filtered="3"></raad:ip_protocols>
+    </raad:hostdetail>
+  </host>
+  <host starttime="1797319200" endtime="1797319212">
+    <status state="down" reason="no-response" reason_ttl="0"></status>
+    <address addr="127.0.0.2" addrtype="ipv4"></address>
+    <hostnames></hostnames>
+    <ports>
+      <extraports state="filtered" count="3">
+        <extrareasons reason="admin-prohibited" count="2" proto="tcp"></extrareasons>
+        <extrareasons reason="no-response" count="1" proto="tcp"></extrareasons>
+      </extraports>
+      <extraports state="filtered" count="2">
+        <extrareasons reason="no-response" count="2" proto="sctp" ports="2905,3868"></extrareasons>
+      </extraports>
+      <extraports state="open|filtered" count="256">
+        <extrareasons reason="no-response" count="256" proto="ip" ports="0-255"></extrareasons>
+      </extraports>
+    </ports>
+    <raad:hostdetail up="false" open="0" closed="0" filtered="3">
+      <raad:sctp ports="2" open="0" closed="0" filtered="2" open_filtered="0"></raad:sctp>
+      <raad:ip_protocols ports="256" open="0" closed="0" filtered="0" open_filtered="256"></raad:ip_protocols>
+    </raad:hostdetail>
+  </host>
+  <runstats>
+    <finished time="1797319212" timestr="Tue Dec 15 07:20:12 2026" summary="RaadMap done at Tue Dec 15 07:20:12 2026; 2 addresses (1 up) scanned in 12.34 seconds" elapsed="12.34" exit="success"></finished>
+    <hosts up="1" down="1" total="2"></hosts>
+    <raad:totals hosts="2" ports="3" open="0" closed="0" filtered="4" unfiltered="2">
+      <raad:sctp ports="2" open="1" closed="1" filtered="2" open_filtered="0"></raad:sctp>
+      <raad:ip_protocols ports="256" open="3" closed="250" filtered="0" open_filtered="259"></raad:ip_protocols>
+    </raad:totals>
+  </runstats>
+</nmaprun>

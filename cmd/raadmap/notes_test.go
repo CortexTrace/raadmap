@@ -7,6 +7,7 @@ import (
 	"testing"
 
 	"github.com/cortextrace/raadmap/internal/cli"
+	"github.com/cortextrace/raadmap/internal/colour"
 	"github.com/cortextrace/raadmap/internal/discover"
 	"github.com/cortextrace/raadmap/internal/notetest"
 )
@@ -100,7 +101,7 @@ const (
 // screenOf returns what the screen prints for the notes of a plan.
 func screenOf(plan *cli.Plan) string {
 	var buf bytes.Buffer
-	newScreen(&buf, plan).notes(plan)
+	newScreen(&buf, colour.Off(), plan).notes(plan)
 	return buf.String()
 }
 

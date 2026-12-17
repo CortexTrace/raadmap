@@ -15,7 +15,7 @@ import (
 
 // DefaultUserAgent identifies the update to the IEEE's server, honestly
 // and with an address to find out more.
-const DefaultUserAgent = "RaadMap vendor registry update (+https://github.com/cortextrace/raadmap)"
+const DefaultUserAgent = "RaadMap vendor registry update (+https://github.com/CortexTrace/raadmap)"
 
 // Limits on one download, so a wrong or hostile server cannot fill memory
 // or hold the update for ever.

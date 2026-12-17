@@ -50,13 +50,13 @@ ADDRESS    HARDWARE ADDRESS   VENDOR            INTERFACE  LATENCY  FOUND BY    
 192.0.2.2  02:00:5e:00:53:2a  (set locally)     en0                 neighbour-table
 192.0.2.3  00:00:5e:00:53:03  Example Networks  en0        1 ms     echo, neighbour-table  lab-printer.local, LABPRINTER
 192.0.2.4  00:00:5e:00:53:04  Example Networks  en0                 neighbour-cache
-4 devices listed; 3 answered during the scan, 1 did not and is known only from this system's
-neighbour table.
+4 devices listed; 3 answered during the scan, 1 did not and is known only from
+this system's neighbour table.
 ```
 <!-- /run -->
 
 [REFERENCE.md](REFERENCE.md) describes the options (`--local-network`, `-e`, `-PR`,
-`-PE`, `--discovery-passes`), and [OUTPUT.md](OUTPUT.md), section 6, every field in
+`-PE`, `--discovery-passes`), and [OUTPUT.md, section 6](OUTPUT.md#6-devices-on-the-local-network), every field in
 every format.
 
 ## Why it works
@@ -319,13 +319,20 @@ network, host discovery reads the neighbour table after its connection attempts 
 sends one echo request where allowed. A device that filters the discovery ports, which
 a scan would otherwise take to be down, is then found and scanned, and its hardware
 address is in the report. The device is not asked for its names; `-sn` and
-`--local-network` do that. Targets elsewhere are found by connection, as before.
+`--local-network` do that. Targets elsewhere are found by connection, as before, or,
+in a run that has the right to send packets of RaadMap's own making and named no
+method of discovery, by a SYN to ports 22, 80, 443 and 445, an echo request, an ACK
+to port 80 and a timestamp request ([REFERENCE.md](REFERENCE.md#discovery-by-packets-raadmap-builds)).
 
-Name `-PR` or `-PE` beside `-PS` and a target elsewhere is still accepted, because the
-connections reach it. The neighbour method sends such a target nothing, and an option
+Name `-PR` beside `-PS` and a target elsewhere is still accepted, because the
+connections reach it. The neighbour table says nothing of such a target, and an option
 is never dropped in silence: a note names the targets it does not apply to (the first
 few, and how many more), and says the same of this machine's own addresses. On a
 machine attached to no network the note says that the option applies to no target.
+`-PE` reaches a target elsewhere in another way: it sends it an echo request of
+RaadMap's own making, which needs the right to send such packets
+([REFERENCE.md](REFERENCE.md#discovery-by-packets-raadmap-builds)). On an attached
+network it keeps to the unprivileged echo request described on this page.
 [REFERENCE.md](REFERENCE.md), "Host discovery and names", has the table of what each
 option changes.
 
@@ -370,7 +377,7 @@ option changes.
   the system gave. The first gives its number as "at least": a run reads the table many
   times, the note is printed at the first reading that passed rows over, and it is said
   again only if a later reading passes over more, with the larger number. The example
-  of [OUTPUT.md](OUTPUT.md), section 6, closes with the first, as its report states it:
+  of [OUTPUT.md, section 6](OUTPUT.md#6-devices-on-the-local-network), closes with the first, as its report states it:
   `Note: At least 2 row(s) of the neighbour table are in a form RaadMap could not read`.
   The second says that the neighbour table could not be read, so devices are found by
   their answers alone and a device that answers nothing RaadMap sends can be missed.
@@ -384,7 +391,7 @@ option changes.
   the same words. The JSON lines and the XML document carry it as a caveat of the run:
   `neighbour-table-partial` with the number of rows, `neighbour-table-unread` with the
   reason a sweep could not read the table, or `ipv6-search-table-unread` with the
-  reason the search for IPv6 devices could not ([OUTPUT.md](OUTPUT.md), section 3).
+  reason the search for IPv6 devices could not ([OUTPUT.md, section 3](OUTPUT.md#3-json-lines)).
 
   The reason is the system's own text, and so is the name of an interface, which a
   note can carry and which every link-local address carries as its zone. On the

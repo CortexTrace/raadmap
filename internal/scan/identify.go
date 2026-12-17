@@ -2,7 +2,9 @@ package scan
 
 import (
 	"context"
+	"crypto/tls"
 	"net"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -11,6 +13,7 @@ import (
 	"github.com/cortextrace/raadmap/internal/output"
 	"github.com/cortextrace/raadmap/internal/probe"
 	"github.com/cortextrace/raadmap/internal/probe/httpmsg"
+	"github.com/cortextrace/raadmap/internal/probe/sshmsg"
 	"github.com/cortextrace/raadmap/internal/tlsinfo"
 )
 
@@ -36,6 +39,10 @@ type Identification struct {
 	// probe that could still have helped had run, so a missing or partial
 	// identification may be the budget's doing rather than the service's.
 	StoppedOnBudget bool
+	// KeptToOwnProtocol reports that the port is fragile (probe.Fragile) and
+	// was left unidentified after its own protocol's probes, because the
+	// probes written for other protocols were not sent to it.
+	KeptToOwnProtocol bool
 	// Responses holds every answer in the order received; the collector
 	// stores them as observations.
 	Responses []probe.Response
@@ -49,6 +56,16 @@ type Identification struct {
 	// Info is a short extra detail for the version column, for example
 	// "protocol 2.0".
 	Info string
+	// SSHContradictions lists the algorithms an SSH server offers that the
+	// release it names could not offer (sshmsg.KexInit.Contradictions),
+	// and SSHNoKeyExchange reports a server that sent its identification
+	// string but no key exchange message after RaadMap's. Both are read by
+	// the honeypot assessment.
+	SSHContradictions []sshmsg.Contradiction
+	SSHNoKeyExchange  bool
+	// Signatures are the honeypot signatures the port's answers matched
+	// (fingerprint.DB.Signatures), each signature once.
+	Signatures []fingerprint.Signature
 }
 
 // Identifier runs the probe sequence for one port.
@@ -60,6 +77,10 @@ type Identifier struct {
 	// Exhaustive runs every probe even after a specific match. The collector
 	// uses it to record a service's full set of answers.
 	Exhaustive bool
+	// ProbeFragilePorts sends every probe to a fragile port (probe.Fragile).
+	// When false, which is the default, such a port gets only the greeting
+	// wait and the probes written for it.
+	ProbeFragilePorts bool
 	// Budget caps the time one port's identification may take, counted from
 	// its first probe. The greeting wait and every probe hinted for the port
 	// number (for example the Redis probe on 6379, or GET / on 80) always
@@ -104,6 +125,10 @@ func ProbeTarget(ip string, port int, name string) probe.Target {
 // follow-up probes may still sharpen it. See Identifier.Budget for how the
 // time spent on one port is capped.
 //
+// A fragile port (probe.Fragile) stops after the greeting and its hinted
+// probes unless ProbeFragilePorts is set: no TLS handshake, no GET and no
+// probe written for another protocol is sent to it.
+//
 // Once the protocol is known, the detail probes ask what else the service
 // states about itself: an SSH server's algorithm lists, a web server's
 // methods, the application protocol a TLS server prefers. See
@@ -121,6 +146,14 @@ func (id *Identifier) Identify(ctx context.Context, t probe.Target) Identificati
 	for _, p := range hinted {
 		a.run(t, p)
 	}
+	if probe.Fragile(t.Port) && !id.ProbeFragilePorts {
+		// A controller may stop, and a printer prints, on a request written
+		// for another protocol, so nothing else is sent (see probe.Fragile).
+		out.KeptToOwnProtocol = out.Match == nil
+		a.detail(t)
+		id.pickEvidence(&out)
+		return out
+	}
 	if !id.done(&out) && a.live() {
 		if res, err := id.Runner.RunTLS(a.budget, t); err == nil {
 			info := tlsinfo.FromState(res.State, time.Now())
@@ -129,6 +162,9 @@ func (id *Identifier) Identify(ctx context.Context, t probe.Target) Identificati
 			inner := t
 			inner.TLS = true
 			a.sequence(inner, hinted, rest)
+			// The certificate is weighed last, so that it names the port
+			// only where no answer inside the session did better.
+			id.recordCertificate(&out, res.State)
 		} else {
 			// A handshake the budget cut short leaves the port unexplored.
 			a.noteBudget()
@@ -138,15 +174,21 @@ func (id *Identifier) Identify(ctx context.Context, t probe.Target) Identificati
 		a.sequence(t, nil, rest)
 	}
 	a.detail(t)
-	if out.Evidence == nil {
-		for i := range out.Responses {
-			if len(out.Responses[i].Data) > 0 {
-				out.Evidence = &out.Responses[i]
-				break
-			}
+	id.pickEvidence(&out)
+	return out
+}
+
+// pickEvidence quotes the first non-empty answer when no match chose one.
+func (id *Identifier) pickEvidence(out *Identification) {
+	if out.Evidence != nil {
+		return
+	}
+	for i := range out.Responses {
+		if len(out.Responses[i].Data) > 0 {
+			out.Evidence = &out.Responses[i]
+			return
 		}
 	}
-	return out
 }
 
 // attempt is one port's identification in progress. It holds the two
@@ -288,6 +330,11 @@ func (id *Identifier) record(out *Identification, resp probe.Response) {
 	if id.DB == nil {
 		return
 	}
+	for _, sig := range id.DB.Signatures(resp.Probe, resp.Data) {
+		if !slices.ContainsFunc(out.Signatures, func(have fingerprint.Signature) bool { return have.ID == sig.ID }) {
+			out.Signatures = append(out.Signatures, sig)
+		}
+	}
 	matches := id.DB.MatchAll(resp.Probe, resp.Data)
 	if len(matches) == 0 || !Better(out.Match, matches[0]) {
 		return
@@ -299,6 +346,26 @@ func (id *Identifier) record(out *Identification, resp probe.Response) {
 	out.Match = &best
 	r := resp
 	out.Evidence = &r
+}
+
+// recordCertificate matches the leaf certificate of a TLS handshake against
+// the entries written for fingerprint.ProbeCertificate, which name a device
+// or a product from the subject or the issuer it carries. The certificate
+// is not kept among the answers: when it identifies the port, the evidence
+// is its subject and issuer as text, which is what the entry read.
+func (id *Identifier) recordCertificate(out *Identification, state tls.ConnectionState) {
+	if id.DB == nil || len(state.PeerCertificates) == 0 {
+		return
+	}
+	cert := state.PeerCertificates[0]
+	matches := id.DB.MatchAll(fingerprint.ProbeCertificate, cert.Raw)
+	if len(matches) == 0 || !Better(out.Match, matches[0]) {
+		return
+	}
+	best := matches[0]
+	out.Match = &best
+	out.Evidence = &probe.Response{Probe: fingerprint.ProbeCertificate, TLS: true,
+		Data: []byte("subject " + cert.Subject.String() + "; issuer " + cert.Issuer.String())}
 }
 
 // frontOf returns the server that stands in front of the application the
@@ -338,11 +405,15 @@ func frontOf(out *Identification, probeID string, matches []fingerprint.Result) 
 }
 
 // Better reports whether candidate should replace current: any match beats
-// none and a specific match beats a generic one. Between two specific
-// matches of the same product, one with a version beats one without.
-// Between different products, the application beats the server that
-// carries it; otherwise one with a version beats one without, and the
-// earlier match stands.
+// none and a specific match beats a generic one. A match of RaadMap's own
+// entries beats one converted from a third-party collection, whichever
+// came first. Between two specific matches of the same product, one with a
+// version beats one without, and, when neither or both have the same
+// version, one that names the operating system beats one that does not
+// (an SNMP agent's engine ID names its maker, its system description the
+// system it runs on). Between different products, the application beats
+// the server that carries it; otherwise one with a version beats one
+// without, and the earlier match stands.
 func Better(current *fingerprint.Result, candidate fingerprint.Result) bool {
 	switch {
 	case current == nil:
@@ -351,10 +422,15 @@ func Better(current *fingerprint.Result, candidate fingerprint.Result) bool {
 		return false
 	case current.Generic:
 		return true
+	case current.Converted != candidate.Converted:
+		return current.Converted
 	case candidate.Application != current.Application && !strings.EqualFold(current.Product, candidate.Product):
 		return candidate.Application
+	case current.Version == "" && candidate.Version != "":
+		return true
 	default:
-		return current.Version == "" && candidate.Version != ""
+		return strings.EqualFold(current.Product, candidate.Product) && current.Version == candidate.Version &&
+			current.OS == "" && candidate.OS != ""
 	}
 }
 
@@ -365,13 +441,31 @@ func complete(m *fingerprint.Result) bool {
 }
 
 // splitByHint separates the probes whose usual port is port from the rest.
+// A probe kept to its own ports (probe.Probe.HintOnly) is left out of the
+// rest.
 func splitByHint(probes []probe.Probe, port int) (hinted, rest []probe.Probe) {
 	for _, p := range probes {
-		if p.HintsPort(port) {
+		switch {
+		case p.HintsPort(port):
 			hinted = append(hinted, p)
-		} else {
+		case !p.HintOnly:
 			rest = append(rest, p)
 		}
 	}
 	return hinted, rest
+}
+
+// answersIn reports whether an answer matched a fingerprint of the given
+// protocol: whether the service answered in the protocol its request
+// speaks, and not with something it says to every datagram.
+func (id *Identifier) answersIn(resp probe.Response, service string) bool {
+	if id.DB == nil || service == "" {
+		return false
+	}
+	for _, m := range id.DB.MatchAll(resp.Probe, resp.Data) {
+		if m.Service == service {
+			return true
+		}
+	}
+	return false
 }

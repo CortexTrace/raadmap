@@ -76,11 +76,10 @@ func TestScanSaysAProductMatchIsNotAVersionMatch(t *testing.T) {
 	text, lines, document := scanOutputs(t, port)
 
 	wantAll(t, "the report", text,
-		noReleaseRecord+"  high  9.0  KNOWN EXPLOITED  product match, version not compared\n"+
-			"          Condition: "+notComparedCondition+".\n",
 		ordinaryRecord+"  high  5.0  version match, not confirmed\n",
 	)
 	wantAll(t, "the report", flat(text),
+		noReleaseRecord+" high 9.0 KNOWN EXPLOITED product match, version not compared Condition: "+notComparedCondition+". ",
 		"Vulnerabilities: 2 may apply, 1 known to be exploited; 2 not confirmed by a test.")
 	if got := strings.Count(text, "version match, not confirmed"); got != 1 {
 		t.Errorf("the report says %q on %d lines, want only the line of %s:\n%s", "version match, not confirmed", got, ordinaryRecord, text)

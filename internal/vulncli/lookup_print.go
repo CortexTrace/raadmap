@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"strings"
 
+	"github.com/cortextrace/raadmap/internal/colour"
 	"github.com/cortextrace/raadmap/internal/output"
 	"github.com/cortextrace/raadmap/internal/terminal"
 	"github.com/cortextrace/raadmap/internal/vuln"
@@ -15,7 +16,7 @@ import (
 func (e env) printLookup(r lookupReport, stale bool) {
 	// The product and the version are the user's own words, repeated as
 	// every command repeats a word that was typed.
-	terminal.WriteLines(e.stdout, strings.TrimSpace(output.Echo(r.Product)+" "+output.Echo(r.Version)))
+	terminal.WriteStyled(e.stdout, e.colours.PaletteFor(e.stdout), colour.Heading, strings.TrimSpace(output.Echo(r.Product)+" "+output.Echo(r.Version)))
 	for _, name := range r.CPE {
 		terminal.WriteLinef(e.stdout, "  %s", vuln.Clipped(name, maxDetailLen))
 	}
@@ -96,11 +97,11 @@ func (e env) printMatches(list []output.Vulnerability) {
 			if i > 0 {
 				terminal.WriteLines(e.stdout, "")
 			}
-			terminal.WriteLines(e.stdout, output.ScopeHeading(section))
+			terminal.WriteStyled(e.stdout, e.colours.PaletteFor(e.stdout), colour.Label, output.ScopeHeading(section))
 		}
-		terminal.WriteLinef(e.stdout, "%s", headline(v))
+		e.writeHeadline(v)
 		if v.Condition != "" {
-			terminal.WriteLinef(e.stdout, "    %s%s.", conditionLabel, vuln.Clipped(v.Condition, maxSummaryLen))
+			e.writeCondition(v.Condition)
 		}
 		if v.Summary != "" {
 			terminal.WriteLinef(e.stdout, "    %s", vuln.Clipped(v.Summary, maxSummaryLen))
@@ -120,10 +121,10 @@ func (e env) printRuledOut(list []output.RuledOut, afterMatches bool) {
 	if afterMatches {
 		terminal.WriteLines(e.stdout, "")
 	}
-	terminal.WriteLines(e.stdout, output.RuledOutHeading)
+	terminal.WriteStyled(e.stdout, e.colours.PaletteFor(e.stdout), colour.Label, output.RuledOutHeading)
 	for _, r := range list {
-		terminal.WriteLinef(e.stdout, "%s", headline(r.Figures()))
-		terminal.WriteLinef(e.stdout, "    %s%s.", conditionLabel, vuln.Clipped(r.ConditionLine(), maxSummaryLen))
+		e.writeHeadline(r.Figures())
+		e.writeCondition(r.ConditionLine())
 		if r.Summary != "" {
 			terminal.WriteLinef(e.stdout, "    %s", vuln.Clipped(r.Summary, maxSummaryLen))
 		}
@@ -138,31 +139,77 @@ const maxSummaryLen = 300
 // (output.Vulnerability.Condition).
 const conditionLabel = "Condition: "
 
-// headline prints one vulnerability's identifier and figures on a line.
+// headline is the first line of a listed vulnerability, as text: its
+// pieces (headlineParts) joined.
 func headline(v output.Vulnerability) string {
-	parts := []string{vuln.Clipped(v.ID, maxEchoLen)}
+	var words []string
+	for _, part := range headlineParts(v) {
+		words = append(words, part.Text)
+	}
+	return strings.Join(words, headlineGap)
+}
+
+// headlineGap stands between two pieces of a headline.
+const headlineGap = "  "
+
+// headlineParts are the pieces of the first line of a listed
+// vulnerability: its identifier, its severity and score, whether it is
+// known to be exploited, the likelihood of exploitation, when it was
+// published and the scope its description gives it. The identifier and the
+// severity are in the colour of the severity band, and the mark of one
+// known to be exploited in its own, as in the scan's report.
+func headlineParts(v output.Vulnerability) []terminal.Part {
+	band := colour.Severity(v.Severity)
+	parts := []terminal.Part{{Style: band, Text: vuln.Clipped(v.ID, maxEchoLen)}}
 	if v.Severity != "" || v.Score > 0 {
-		parts = append(parts, strings.TrimSpace(fmt.Sprintf("%s %.1f", vuln.Clipped(v.Severity, maxEchoLen), v.Score)))
+		parts = append(parts, terminal.Part{Style: band, Text: strings.TrimSpace(fmt.Sprintf("%s %.1f", vuln.Clipped(v.Severity, maxEchoLen), v.Score))})
 	}
 	if v.KnownExploited {
-		parts = append(parts, "known exploited")
+		parts = append(parts, terminal.Part{Style: colour.Exploited, Text: "known exploited"})
 	}
+	var rest []string
 	switch {
 	case v.Likelihood >= smallestShown:
-		parts = append(parts, fmt.Sprintf("likelihood %.1f%%", v.Likelihood*percent))
+		rest = append(rest, fmt.Sprintf("likelihood %.1f%%", v.Likelihood*percent))
 	case v.Likelihood > 0:
-		parts = append(parts, fmt.Sprintf("likelihood under %.1f%%", smallestShown*percent))
+		rest = append(rest, fmt.Sprintf("likelihood under %.1f%%", smallestShown*percent))
 	}
 	if v.Published != "" {
-		parts = append(parts, "published "+vuln.Clipped(v.Published, maxEchoLen))
+		rest = append(rest, "published "+vuln.Clipped(v.Published, maxEchoLen))
 	}
 	switch output.ScopeKind(v.Scope) {
 	case output.ScopeKindModule:
-		parts = append(parts, output.ScopeModuleWord+vuln.Clipped(strings.Join(output.ScopeModules(v.Scope), ", "), maxDetailLen))
+		rest = append(rest, output.ScopeModuleWord+vuln.Clipped(strings.Join(output.ScopeModules(v.Scope), ", "), maxDetailLen))
 	case output.ScopeKindClient:
-		parts = append(parts, output.ScopeClientWord)
+		rest = append(rest, output.ScopeClientWord)
 	case output.ScopeKindOther:
-		parts = append(parts, output.ScopeOtherWord+vuln.Clipped(v.Scope, maxEchoLen))
+		rest = append(rest, output.ScopeOtherWord+vuln.Clipped(v.Scope, maxEchoLen))
 	}
-	return strings.Join(parts, "  ")
+	for _, word := range rest {
+		parts = append(parts, terminal.Part{Text: word})
+	}
+	return parts
+}
+
+// writeHeadline prints the first line of a listed vulnerability, its
+// pieces in their colours where stdout is coloured.
+func (e env) writeHeadline(v output.Vulnerability) {
+	parts := headlineParts(v)
+	line := make([]terminal.Part, 0, 2*len(parts))
+	for i, part := range parts {
+		if i > 0 {
+			line = append(line, terminal.Part{Text: headlineGap})
+		}
+		line = append(line, part)
+	}
+	terminal.WriteParts(e.stdout, e.colours.PaletteFor(e.stdout), line...)
+}
+
+// writeCondition prints the line that states the condition a listed match
+// or a ruled-out record is published under, its label in the colour of a
+// label where stdout is coloured.
+func (e env) writeCondition(condition string) {
+	terminal.WriteParts(e.stdout, e.colours.PaletteFor(e.stdout), terminal.Part{Text: "    "},
+		terminal.Part{Style: colour.Label, Text: strings.TrimSpace(conditionLabel)},
+		terminal.Part{Text: " " + vuln.Clipped(condition, maxSummaryLen) + "."})
 }

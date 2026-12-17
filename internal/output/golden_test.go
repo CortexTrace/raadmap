@@ -24,12 +24,16 @@ var goldenFormats = map[string]string{
 	FormatJSONLines: "jsonl",
 	FormatXML:       "xml",
 	FormatGrep:      "grep",
+	FormatHTML:      "html",
 }
 
 // goldenReports are the reports rendered to golden files, by file name.
 var goldenReports = map[string]func() Report{
 	"full":    fullReport,
 	"devices": devicesReport,
+	"udp":     udpReport,
+	"packet":  packetReport,
+	"finack":  finAckReport,
 }
 
 // goldenPath is where the golden file of a report in a format lives.

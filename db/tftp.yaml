@@ -1,0 +1,27 @@
+# TFTP servers, recognised from the answer to a read request for a file
+# that does not exist (RFC 1350 s5): an error packet, opcode 5, with an
+# error code and a message. The message is the server's own wording and
+# differs between servers, but names none, so the entry names the protocol.
+# Observed: tftp-hpa 5.2 from the tftp-hpa package of Alpine 3.20, which
+# answers error 1 "File not found" (see
+# db/observations/tftp-hpa-alpine-3.20-udp.yaml).
+family: tftp
+observed:
+  - image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+    version: tftp-hpa 5.2
+    date: "2026-12-16"
+    notes: the tftp-hpa package, started as "in.tftpd -L -s /srv/tftp"; observed from another container on the same network, because the answer comes from a port of the server's choosing
+fingerprints:
+  - id: tftp-error-udp
+    service: tftp
+    probe: udp-tftp-read
+    match: '(?s)^\x00\x05\x00[\x00-\x08]'
+    product: TFTP server
+    generic: true
+    details:
+      - match: '(?s)^\x00\x05\x00\x01'
+        text: answered "file not found" to a read of a file that does not exist
+    source:
+      kind: rfc
+      rfc: 1350
+      detail: 'Section 5 (ERROR packet, opcode 5) and the appendix (error codes 0 to 7); RFC 2347 adds code 8. Observed as error 1 "File not found" from tftp-hpa 5.2.'

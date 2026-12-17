@@ -1,0 +1,173 @@
+# converted-jarm: fingerprints converted from a permissively licensed collection
+# listed in THIRD_PARTY.md, as each entry's source records. tools/convert
+# makes this file; do not edit it by hand. RaadMap's own entries are tried
+# before these, so where both match an answer RaadMap's own wins.
+family: converted-jarm
+fingerprints:
+  - id: converted-jarm-tor
+    service: tls
+    probe: tls-jarm
+    match: (?m)^(?:2ad2ad16d2ad2ad00042d42d000000332dc9cd7d90589195193c8bb05d84fa|2ad2ad16d2ad2ad22c2ad2ad2ad2adce2e4c8c53174ecbf5529ce7584d5518|2ad2ad16d2ad2ad22c42d42d000000d342d5966a57139eeaff9f8bc4841b25)$
+    product: Tor
+    source:
+      kind: third-party
+      entry: Recog
+      detail: tls_jarm.xml, "Tor relay"
+  - id: converted-jarm-synology-nas-tls-server
+    service: tls
+    probe: tls-jarm
+    match: (?m)^(?:2ad2ad0002ad2ad0002ad2ad2ad2ada9e96d3ba9f7903758a731e0fa01453d|29d29d15d29d29d21c29d29d29d29d10d7a07cb776562eccb97246005feba5|2ad2ad0002ad2ad0002ad2ad2ad2ad5bf44aec534289dfa8e33148b66cd6c3|29d29d15d29d29d21c29d29d29d29de857600fcd9f89735d87c3704c4e141b)$
+    product: Synology NAS TLS server
+    os: Synology DSM 6
+    source:
+      kind: third-party
+      entry: Recog
+      detail: tls_jarm.xml, "Synology NAS DSM 6"
+  - id: converted-jarm-synology-nas-tls-server-2
+    service: tls
+    probe: tls-jarm
+    match: (?m)^(?:00000000000000000042d42d0000009535d5979f591ae8e547c5e5743e5b64|29d29d15d29d29d00042d42d00000068f5dc63852f94da932cd6b61b1cd9e3|29d29d15d29d29d21c42d42d000000bf85d79ff39d9f5079675604a74fc04b|29d29d15d29d29d00042d42d000000038eaaf490bec8dc33757f165ce01762|29d29d15d29d29d21c42d42d000000790cb01ea78cc2a73fe8428d61afc0c8)$
+    product: Synology NAS TLS server
+    os: Synology DSM 7
+    source:
+      kind: third-party
+      entry: Recog
+      detail: tls_jarm.xml, "Synology NAS DSM 7"
+  - id: converted-jarm-ubiquiti-edgerouter-x-tls-server
+    service: tls
+    probe: tls-jarm
+    match: (?m)^2ad2ad16d2ad2ad22c2ad2ad2ad2ad7e5e7dc6f569c9c16238278a408347ef$
+    product: Ubiquiti EdgeRouter X TLS server
+    os: Ubiquiti Linux
+    source:
+      kind: third-party
+      entry: Recog
+      detail: tls_jarm.xml, "Ubiquiti EdgeRouter"
+  - id: converted-jarm-rapid7-metasploit
+    service: tls
+    probe: tls-jarm
+    match: (?m)^(?:07d14d16d21d21d00042d43d000000aa99ce74e2c6d013c745aa52b5cc042d|07d14d16d21d21d07c42d43d000000f50d155305214cf247147c43c0f1a823|07b08b09b21b21b07b07b08b07b21b23aeefb38b723c523befb314af6e95ac|07c08c09c21c21c07c07c08c07c21c23aeefb38b723c523befb314af6e95ac|07d14d16d21d21d00007d14d07d21d0ae59125bcd90b8876b50928af8f6cd4)$
+    product: Rapid7 Metasploit
+    source:
+      kind: third-party
+      entry: Recog
+      detail: tls_jarm.xml, "Metasploit listener"
+  - id: converted-jarm-ligowave-infinity-controler-tls-server
+    service: tls
+    probe: tls-jarm
+    match: (?m)^04b02b00004b04b04b04b02b04b04b9674c6b4e623ae36cc2d998e99e2262e$
+    product: Ligowave Infinity Controler TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: tls_jarm.xml, "Ligowave WiFi access point"
+  - id: converted-jarm-d-link-dcs-825l-tls-server
+    service: tls
+    probe: tls-jarm
+    match: (?m)^06d06d07d06d06d06c06d06d06d06d7991b0b1ad2cbf06082e3b1a9dcaaa8d$
+    product: D-Link DCS-825L TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: tls_jarm.xml, "D-Link DCS-825L WiFi baby camera"
+  - id: converted-jarm-lancom-systems-883-voip-tls-server
+    service: tls
+    probe: tls-jarm
+    match: (?m)^0ed3dd16d25d00000042d43d000000e9435856b7ee99e87c06831602602f2d$
+    product: LANCOM Systems 883 VoIP TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: tls_jarm.xml, "LANCOM Systems - 883 VoIP"
+  - id: converted-jarm-apple-cups
+    service: tls
+    probe: tls-jarm
+    match: (?m)^21d14d00021d21d21c42d43d00041d320c989d4ed06a7e9d3133ba36bb2752$
+    product: Apple CUPS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: tls_jarm.xml, "Apple CUPS - web interface"
+  - id: converted-jarm-netgear-r-series-tls-server
+    service: tls
+    probe: tls-jarm
+    match: (?m)^0bd14d0000bd0bd0000bd14d0bd0bd6b64279c20472e17718ddea38ab610fa$
+    product: Netgear R Series TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: tls_jarm.xml, "Netgear R Series"
+  - id: converted-jarm-netgear-orbi-micro-tls-server
+    service: tls
+    probe: tls-jarm
+    match: (?m)^2ad2ad16d2ad2ad07c2ad2ad2ad2ad4271ee10d978b0aecbc22f1de60ab611$
+    product: Netgear Orbi micro TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: tls_jarm.xml, "Netgear Orbi-micro"
+  - id: converted-jarm-netgear-d-series-tls-server
+    service: tls
+    probe: tls-jarm
+    match: (?m)^04d02d00004d04d04c04d02d04d04d9674c6b4e623ae36cc2d998e99e2262e$
+    product: Netgear D Series TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: tls_jarm.xml, "Netgear D Series"
+  - id: converted-jarm-google-chromecast-tls-server
+    service: tls
+    probe: tls-jarm
+    match: (?m)^21d3fd00021d21d21c21d3fd21d21d89188428dae58757cf803176e9701156$
+    product: Google Chromecast TLS server
+    os: Google Chrome OS
+    source:
+      kind: third-party
+      entry: Recog
+      detail: tls_jarm.xml, "Chromecast"
+  - id: converted-jarm-hypervisor-tls-server
+    service: tls
+    probe: tls-jarm
+    match: (?m)^(?:21d14d00021d21d21c21d14d21d21d3e9a0dda94718e521eb7d1409c9e3601|2ad2ad0002ad2ad0002ad2ad2ad2ad755a2cec4b52fb1bce1ac7f1e48c8a7d)$
+    product: Hypervisor TLS server
+    os: VMware ESXi Server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: tls_jarm.xml, "VMware ESXi"
+  - id: converted-jarm-merlin
+    service: tls
+    probe: tls-jarm
+    match: (?m)^29d21b20d29d29d21c41d21b21b41d494e0df9532e75299f15ba73156cee38$
+    product: Merlin
+    source:
+      kind: third-party
+      entry: Recog
+      detail: tls_jarm.xml, "Merlin C2"
+  - id: converted-jarm-covenant
+    service: tls
+    probe: tls-jarm
+    match: (?m)^21d14d00000000000021d14d21d21d16c46827964490e6024618c0a3d7d893$
+    product: Covenant
+    source:
+      kind: third-party
+      entry: Recog
+      detail: tls_jarm.xml, "Covenant .NET C2 framework"
+  - id: converted-jarm-hp-printer-tls-server
+    service: tls
+    probe: tls-jarm
+    match: (?m)^16d16d16d14d16d00016d16d16d16da6fda484e06f95db4f56339284c90672$
+    product: HP Printer TLS server
+    source:
+      kind: third-party
+      entry: Recog
+      detail: tls_jarm.xml, "HP Printer"
+  - id: converted-jarm-openhab
+    service: tls
+    probe: tls-jarm
+    match: (?m)^27d27d27d00027d00041d41d00041dea7155aeeb5fe0855bcdf1e51aa692cd$
+    product: openHAB
+    source:
+      kind: third-party
+      entry: Recog
+      detail: tls_jarm.xml, "openHAB - open-source home automation"

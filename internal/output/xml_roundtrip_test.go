@@ -44,10 +44,18 @@ type fullHost struct {
 		Open         int            `xml:"open,attr"`
 		Closed       int            `xml:"closed,attr"`
 		Filtered     int            `xml:"filtered,attr"`
+		Unfinished   bool           `xml:"unfinished,attr"`
+		Wait         *xmlAnswerWait `xml:"answer_wait"`
 		ReverseNames []nameTag      `xml:"reverse_name"`
 		OS           []nameTag      `xml:"stated_os"`
 		OSCPE        []nameTag      `xml:"os_cpe"`
 		Neighbour    *fullNeighbour `xml:"neighbour"`
+		Honeypot     *struct {
+			Confidence string    `xml:"confidence,attr"`
+			Score      float64   `xml:"score,attr"`
+			Programs   []nameTag `xml:"program"`
+			Reasons    []nameTag `xml:"reason"`
+		} `xml:"honeypot"`
 	} `xml:"hostdetail"`
 }
 
@@ -114,13 +122,14 @@ type fullPort struct {
 }
 
 type fullDetail struct {
-	Service         string `xml:"service,attr"`
-	ServiceGuess    string `xml:"service_guess,attr"`
-	Info            string `xml:"info,attr"`
-	Reason          string `xml:"reason,attr"`
-	FingerprintID   string `xml:"fingerprint_id,attr"`
-	StoppedOnBudget bool   `xml:"stopped_on_budget,attr"`
-	Via             *struct {
+	Service           string `xml:"service,attr"`
+	ServiceGuess      string `xml:"service_guess,attr"`
+	Info              string `xml:"info,attr"`
+	Reason            string `xml:"reason,attr"`
+	FingerprintID     string `xml:"fingerprint_id,attr"`
+	StoppedOnBudget   bool   `xml:"stopped_on_budget,attr"`
+	KeptToOwnProtocol bool   `xml:"kept_to_own_protocol,attr"`
+	Via               *struct {
 		Product       string `xml:"product,attr"`
 		Version       string `xml:"version,attr"`
 		FingerprintID string `xml:"fingerprint_id,attr"`
@@ -156,6 +165,7 @@ type fullDetail struct {
 		CipherSuite string `xml:"cipher_suite,attr"`
 		KeyExchange string `xml:"key_exchange,attr"`
 		ALPN        string `xml:"alpn,attr"`
+		JARM        string `xml:"jarm,attr"`
 		Certificate *struct {
 			Subject    string    `xml:"subject,attr"`
 			Issuer     string    `xml:"issuer,attr"`
@@ -213,9 +223,11 @@ type fullEvidence struct {
 	Truncated bool   `xml:"truncated,attr"`
 }
 
-// evidence rebuilds an Evidence.
+// evidence rebuilds an Evidence. A conversion, not a field-by-field copy: it compiles
+// only while the two types hold the same fields, so a field added to Evidence and
+// forgotten in the XML stops this test from building instead of comparing a zero.
 func (e fullEvidence) evidence() Evidence {
-	return Evidence{Label: e.Label, Probe: e.Probe, OverTLS: e.OverTLS, Data: e.Data, Truncated: e.Truncated}
+	return Evidence(e)
 }
 
 // record rebuilds the Record of a port on a host.
@@ -224,7 +236,7 @@ func (p fullPort) record(hostName, ip string) Record {
 	rec := Record{
 		Host: hostName, IP: ip, Port: p.PortID, Protocol: p.Protocol, State: p.State.State,
 		Service: d.Service, Product: p.Service.Product, Version: p.Service.Version, OS: p.Service.OSType,
-		FingerprintID: d.FingerprintID, StoppedOnBudget: d.StoppedOnBudget, Reason: d.Reason,
+		FingerprintID: d.FingerprintID, StoppedOnBudget: d.StoppedOnBudget, KeptToOwnProtocol: d.KeptToOwnProtocol, Reason: d.Reason,
 		ServiceGuess: d.ServiceGuess, Info: d.Info, CPE: names(d.CPE),
 		VulnerabilitiesMatched: d.VulnerabilitiesMatched, VulnerabilitiesScoped: d.VulnerabilitiesScoped,
 		Conditional: d.Conditional, RuledOutTotal: d.RuledOutTotal, RuledOutKnownExploited: d.RuledOutKnownExploited,
@@ -248,7 +260,7 @@ func (p fullPort) record(hostName, ip string) Record {
 		}
 	}
 	if s := d.TLS; s != nil {
-		rec.TLS = &tlsinfo.Info{Version: s.Version, CipherSuite: s.CipherSuite, KeyExchange: s.KeyExchange, ALPN: s.ALPN}
+		rec.TLS = &tlsinfo.Info{Version: s.Version, CipherSuite: s.CipherSuite, KeyExchange: s.KeyExchange, ALPN: s.ALPN, JARM: s.JARM}
 		if c := s.Certificate; c != nil {
 			rec.TLS.Certificate = &tlsinfo.Certificate{Subject: c.Subject, Issuer: c.Issuer, DNSNames: names(c.DNSNames),
 				KeyType: c.KeyType, KeyBits: c.KeyBits, NotBefore: c.NotBefore, NotAfter: c.NotAfter,
@@ -354,7 +366,14 @@ func TestXMLCarriesEverythingTheRecordsHold(t *testing.T) {
 		}
 		host := Host{IP: h.Address.Addr, Name: given, ReverseNames: names(h.Detail.ReverseNames), Up: h.Detail.Up,
 			LatencyMS: h.Detail.LatencyMS, Open: h.Detail.Open, Closed: h.Detail.Closed, Filtered: h.Detail.Filtered,
-			OS: names(h.Detail.OS), OSCPE: names(h.Detail.OSCPE), Neighbour: h.Detail.Neighbour.neighbour()}
+			OS: names(h.Detail.OS), OSCPE: names(h.Detail.OSCPE), Neighbour: h.Detail.Neighbour.neighbour(),
+			Unfinished: h.Detail.Unfinished}
+		if w := h.Detail.Wait; w != nil {
+			host.Wait = &AnswerWait{SmoothedMS: w.SmoothedMS, VarianceMS: w.VarianceMS, TimeoutMS: w.TimeoutMS, Samples: w.Samples}
+		}
+		if hp := h.Detail.Honeypot; hp != nil {
+			host.Honeypot = &Honeypot{Confidence: hp.Confidence, Score: hp.Score, Programs: names(hp.Programs), Reasons: names(hp.Reasons)}
+		}
 		readBackStrings(t, reflect.ValueOf(&host))
 		if !reflect.DeepEqual(host, report.Stats.HostDetails[i]) {
 			t.Errorf("host rebuilt from the XML differs:\n got %+v\nwant %+v", host, report.Stats.HostDetails[i])
@@ -389,7 +408,7 @@ func TestXMLCarriesTheCaveatsOfTheRun(t *testing.T) {
 	}
 	var rebuilt []Caveat
 	for _, c := range run.Caveats {
-		rebuilt = append(rebuilt, Caveat{Kind: c.Kind, UnreadRows: c.UnreadRows, Reason: c.Reason, Text: c.Text})
+		rebuilt = append(rebuilt, Caveat(c))
 	}
 	if len(report.Caveats) == 0 || !reflect.DeepEqual(rebuilt, report.Caveats) {
 		t.Errorf("caveats rebuilt from the XML differ:\n got %+v\nwant %+v", rebuilt, report.Caveats)

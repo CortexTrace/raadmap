@@ -25,11 +25,11 @@ func (c command) update(ctx context.Context, args []string) int {
 	dir := fs.String("dir", "", dirFlagHelp)
 	force := fs.Bool("force", false, "download even if the copy in place is less than a day old")
 	quiet := fs.Bool("q", false, "print no progress")
-	if status, stop := parse(fs, args); stop {
+	if status, stop := c.parse(fs, args); stop {
 		return status
 	}
 	if fs.NArg() > 0 {
-		terminal.WriteLinef(c.stderr, "raadmap vendor update: unexpected argument %s", output.EchoQuoted(fs.Arg(0)))
+		c.errorLine("raadmap vendor update: unexpected argument %s", output.EchoQuoted(fs.Arg(0)))
 		return ExitUsage
 	}
 	copyDir, err := c.copyDir(*dir)
@@ -49,10 +49,10 @@ func (c command) update(ctx context.Context, args []string) int {
 	table, err := Update(ctx, opts)
 	switch {
 	case err != nil && ctx.Err() != nil:
-		terminal.WriteLines(c.stderr, "raadmap vendor: the update was interrupted. Any copy already in place is unchanged.")
+		c.errorLine("raadmap vendor: the update was interrupted. Any copy already in place is unchanged.")
 		return ExitFailed
 	case err != nil:
-		terminal.WriteLinef(c.stderr, "raadmap vendor: %v", err)
+		c.errorLine("raadmap vendor: %v", err)
 		terminal.WriteLines(c.stderr, "Any copy already in place is unchanged.")
 		return ExitFailed
 	}
@@ -78,11 +78,11 @@ and uses no network. The exit status is 1 when there is no copy.`
 func (c command) status(args []string) int {
 	fs := c.newFlags(commandStatus, "[flags]", statusHelp)
 	dir := fs.String("dir", "", dirFlagHelp)
-	if status, stop := parse(fs, args); stop {
+	if status, stop := c.parse(fs, args); stop {
 		return status
 	}
 	if fs.NArg() > 0 {
-		terminal.WriteLinef(c.stderr, "raadmap vendor status: unexpected argument %s", output.EchoQuoted(fs.Arg(0)))
+		c.errorLine("raadmap vendor status: unexpected argument %s", output.EchoQuoted(fs.Arg(0)))
 		return ExitUsage
 	}
 	copyDir, err := c.copyDir(*dir)
@@ -98,9 +98,9 @@ func (c command) status(args []string) int {
 	if err != nil {
 		return c.fail(err)
 	}
-	terminal.WriteLinef(c.stdout, "Directory:   %s", copyDir)
-	terminal.WriteLinef(c.stdout, "Downloaded:  %s", stamp(table.Fetched()))
-	terminal.WriteLinef(c.stdout, "Blocks:      %d", table.Blocks())
+	c.labelled("Directory:", "   "+copyDir)
+	c.labelled("Downloaded:", "  "+stamp(table.Fetched()))
+	c.labelled("Blocks:", fmt.Sprintf("      %d", table.Blocks()))
 	for _, source := range table.Sources() {
 		terminal.WriteLinef(c.stdout, "  %-5s %6d  %s", source.Registry, source.Blocks, source.URL)
 	}
@@ -137,16 +137,16 @@ const (
 func (c command) lookup(args []string) int {
 	fs := c.newFlags(commandLookup, "[flags] ADDRESS [ADDRESS ...]", lookupHelp)
 	dir := fs.String("dir", "", dirFlagHelp)
-	if status, stop := parse(fs, args); stop {
+	if status, stop := c.parse(fs, args); stop {
 		return status
 	}
 	if fs.NArg() == 0 {
-		terminal.WriteLines(c.stderr, "raadmap vendor lookup: give at least one hardware address")
+		c.errorLine("raadmap vendor lookup: give at least one hardware address")
 		return ExitUsage
 	}
 	for _, text := range fs.Args() {
 		if _, ok := Normalise(text); !ok {
-			terminal.WriteLinef(c.stderr, "raadmap vendor lookup: %s is not a hardware address", output.EchoQuoted(text))
+			c.errorLine("raadmap vendor lookup: %s is not a hardware address", output.EchoQuoted(text))
 			return ExitUsage
 		}
 	}

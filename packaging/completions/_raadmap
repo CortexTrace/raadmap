@@ -1,0 +1,201 @@
+#compdef raadmap raad
+# zsh completion for raadmap and raad.
+# Generated from RaadMap's option table by "raadmap completion zsh". Do not edit by hand.
+_raadmap() {
+    local -a options commands kept
+    commands=(
+        'vuln:Keep and query the local vulnerability index'
+        'vendor:Keep and query the local registry of hardware address makers'
+    )
+    kept=(update status lookup)
+    options=(
+        '--targets:Targets, separated by commas\: host names, addresses, ranges (127.0.0.1-4, 127.0.0.1-127.0.0.4) and CIDR blocks, IPv4 or IPv6'
+        '-iL:Read more targets from FILE, separated by spaces, commas or new lines; "#" starts a comment'
+        '--targets-file:Read more targets from FILE, separated by spaces, commas or new lines; "#" starts a comment'
+        '--exclude:Never connect to these addresses, written like targets'
+        '--exclude-file:Read addresses never to connect to from FILE, in the format of -targets-file'
+        '--excludefile:Read addresses never to connect to from FILE, in the format of -targets-file'
+        '--max-targets:Refuse to start when the targets expand to more than N addresses, so a slip such as /8 for /28 stops with a message'
+        '-6:Use only IPv6\: names resolve to their IPv6 addresses and an IPv4 target is refused'
+        '--ipv6:Use only IPv6\: names resolve to their IPv6 addresses and an IPv4 target is refused'
+        '-4:Use only IPv4\: names resolve to their IPv4 addresses and an IPv6 target is refused'
+        '--ipv4:Use only IPv4\: names resolve to their IPv4 addresses and an IPv6 target is refused'
+        '-sL:List the addresses the targets expand to and stop'
+        '--list-targets:List the addresses the targets expand to and stop'
+        '-p:Ports to scan\: numbers, ranges and named sets separated by commas (22,80,8000-8100)'
+        '--ports:Ports to scan\: numbers, ranges and named sets separated by commas (22,80,8000-8100)'
+        '--top-ports:Scan the N most common ports, by RaadMap'\''s own ranking, of each transport scanned'
+        '-F:Scan the fast set\: the 100 most common ports of each transport scanned'
+        '--fast:Scan the fast set\: the 100 most common ports of each transport scanned'
+        '--exclude-ports:Never send to these ports, written like -ports'
+        '-r:Take ports in ascending order'
+        '--in-order:Take ports in ascending order'
+        '-Pn:Scan every target without first checking that it answers'
+        '-P0:Scan every target without first checking that it answers'
+        '-PN:Scan every target without first checking that it answers'
+        '--skip-discovery:Scan every target without first checking that it answers'
+        '-sn:Find which hosts are up and stop\: no port is scanned'
+        '-sP:Find which hosts are up and stop\: no port is scanned'
+        '--discovery-only:Find which hosts are up and stop\: no port is scanned'
+        '--discovery-ports:Ports host discovery connects to'
+        '-PS:The same as -discovery-ports, with the list joined on (-PS22,443); alone it keeps the default ports'
+        '-PA:Find hosts by sending each port a TCP ACK (-PA80,443); alone it uses port 80'
+        '-PU:Find hosts by sending each UDP port a datagram (-PU53,161)\: the request written for the port, or an empty one; alone it uses port 33434, which IANA registers for tracing routes and almost nothing listens on'
+        '-PY:Find hosts by sending each port an SCTP INIT (-PY3868); alone it uses port 80'
+        '-PP:Find hosts by an ICMP timestamp request, which some hosts that filter echo requests still answer'
+        '--discovery-timestamp:Find hosts by an ICMP timestamp request, which some hosts that filter echo requests still answer'
+        '-PM:Find hosts by an ICMP address mask request (RFC 950)'
+        '--discovery-mask:Find hosts by an ICMP address mask request (RFC 950)'
+        '--local-network:Find the devices on the networks this machine is directly attached to and stop\: no port is scanned'
+        '-PR:Find hosts on attached networks through the neighbour table\: each address is sent one empty datagram, and the hardware address the operating system then resolves shows the device'
+        '--discovery-neighbours:Find hosts on attached networks through the neighbour table\: each address is sent one empty datagram, and the hardware address the operating system then resolves shows the device'
+        '-PE:Find hosts by an ICMP echo request'
+        '--discovery-echo:Find hosts by an ICMP echo request'
+        '-e:Keep local network discovery to the network of the interface NAME, as the system names it\: en0 or eth0, say, and lo0 or lo for the loopback interface'
+        '--interface:Keep local network discovery to the network of the interface NAME, as the system names it\: en0 or eth0, say, and lo0 or lo for the loopback interface'
+        '--discovery-passes:How many times local network discovery goes over the addresses that have not answered'
+        '-n:Never look up the names addresses resolve back to'
+        '--no-reverse:Never look up the names addresses resolve back to'
+        '-R:Look up the name of every target address, not only of hosts that are up'
+        '--reverse-always:Look up the name of every target address, not only of hosts that are up'
+        '--system-dns:Resolve names with the operating system'\''s resolver'
+        '--dns-servers:Resolve names through these DNS servers instead of the operating system'\''s resolver\: the host names given as targets and exclusions, and the names addresses resolve back to'
+        '--reverse-timeout:Longest wait for one reverse name lookup'
+        '-sT:Scan TCP ports by opening an ordinary connection to each, which needs no special privileges'
+        '--connect:Scan TCP ports by opening an ordinary connection to each, which needs no special privileges'
+        '-sS:Scan TCP ports half-open\: send each port the first segment of a connection (a SYN) and read the answer, without completing the connection'
+        '--syn:Scan TCP ports half-open\: send each port the first segment of a connection (a SYN) and read the answer, without completing the connection'
+        '-sA:Send each TCP port a segment that acknowledges data no connection sent (an ACK) and read the answer'
+        '--ack:Send each TCP port a segment that acknowledges data no connection sent (an ACK) and read the answer'
+        '-sW:Send the ACK of -sA and read the receive window of the reset that answers'
+        '--window:Send the ACK of -sA and read the receive window of the reset that answers'
+        '-sM:Send each TCP port a segment with FIN and ACK set'
+        '--fin-ack:Send each TCP port a segment with FIN and ACK set'
+        '-sY:Scan SCTP ports by sending each an INIT, the first chunk of an association, and reading the answer (RFC 9260)\: an INIT-ACK means open, an ABORT closed, no answer after the retries or an ICMP unreachable report filtered'
+        '--sctp:Scan SCTP ports by sending each an INIT, the first chunk of an association, and reading the answer (RFC 9260)\: an INIT-ACK means open, an ABORT closed, no answer after the retries or an ICMP unreachable report filtered'
+        '-sO:Find which protocols on top of IP a host speaks, by protocol number'
+        '--ip-protocols:Find which protocols on top of IP a host speaks, by protocol number'
+        '--traceroute:After the scan, trace the route to each host that is up, hop by hop\: a probe leaves with a time to live of one, then two and so on, each router where it runs out answers, and the host itself answers last'
+        '-sU:Scan UDP ports, with ordinary sockets that need no special privileges'
+        '--udp:Scan UDP ports, with ordinary sockets that need no special privileges'
+        '-sV:Identify the service, product and version behind each open port; -identify=false reports open ports only'
+        '--identify:Identify the service, product and version behind each open port; -identify=false reports open ports only'
+        '--depth:How far identification goes on each port\: light (at most 5s a port), standard (stop at the first match) or full (send every probe, so a later answer can add a version an earlier one lacked)'
+        '--version-light:The same as -depth light'
+        '--version-all:The same as -depth full'
+        '--version-intensity:Depth on the 0 to 9 scale other tools use'
+        '-A:Turn on every kind of detail RaadMap has\: identification at full depth and the reason for each port'\''s state'
+        '--all-detail:Turn on every kind of detail RaadMap has\: identification at full depth and the reason for each port'\''s state'
+        '--no-capability-questions:Send nothing on a connection a server opened with a greeting'
+        '--probe-fragile-ports:Send every probe to the ports industrial controllers and raw printers use (Modbus 502, S7 102, DNP3 20000, EtherNet/IP 44818, printing 9100 to 9107, BACnet/IP 47808 over UDP and the others listed in RESPONSIBLE_USE.md)'
+        '--version-trace:Show on standard error, as it happens, every request identification sends to an open port and the answer it reads\: the probe, the number of bytes and the first 64 of them, with every byte that does not print written as an escape'
+        '--user-agent:User-Agent sent with HTTP probes'
+        '--db:Load fingerprints from the directory DIR instead of the database built into the program'
+        '--unprivileged:Run without special privileges'
+        '-T:Timing template\: one number that sets rate, connections in flight, time limits and retries together, from 0 (slowest) to 5 (fastest)'
+        '--timing:Timing template\: one number that sets rate, connections in flight, time limits and retries together, from 0 (slowest) to 5 (fastest)'
+        '--rate:Most new connections a second, service probes included (ceiling 10000)'
+        '--max-rate:Most new connections a second, service probes included (ceiling 10000)'
+        '--min-rate:Never slow below N connections a second, even when connections stop being answered'
+        '--scan-delay:Leave at least TIME between the starts of two connections'
+        '--max-scan-delay:Never let the pace fall below one connection every TIME'
+        '--concurrency:Most connection attempts in flight at once'
+        '--max-parallelism:Most connection attempts in flight at once'
+        '--min-concurrency:Allow at least N connection attempts in flight, raising -concurrency if it is lower'
+        '--min-parallelism:Allow at least N connection attempts in flight, raising -concurrency if it is lower'
+        '--identify-concurrency:Most services identified at once'
+        '--timeout:Longest wait for a port to answer'
+        '--max-rtt-timeout:Longest wait for a port to answer'
+        '--initial-rtt-timeout:Wait TIME for a port of a host that has not answered yet'
+        '--min-rtt-timeout:Never wait less than TIME for a port, however quickly its host answers (see -initial-rtt-timeout)'
+        '--retries:Try a silent port N more times before calling it filtered'
+        '--max-retries:Try a silent port N more times before calling it filtered'
+        '--retry-sample:In each retry round, try N of a host'\''s silent ports first, each waited for the whole -timeout; when none answers, settle the rest without retrying them (a TCP port as filtered), except that one never yet waited for the whole -timeout first gets one try that waits that long'
+        '--host-timeout:Give up on a host TIME after its first connection attempt'
+        '--probe-timeout:Time allowed for each service probe'\''s conversation'
+        '--greeting-wait:How long to wait for a service that speaks first'
+        '--port-budget:Most time spent identifying one port'
+        '--host-group:Scan N hosts side by side, taking each port across all of them before the next port, so consecutive connections go to different hosts'
+        '--max-hostgroup:Scan N hosts side by side, taking each port across all of them before the next port, so consecutive connections go to different hosts'
+        '--min-hostgroup:Scan at least N hosts side by side, raising -host-group if it is lower'
+        '-oN:Write the readable report to FILE ("-" for standard output)'
+        '--output-text:Write the readable report to FILE ("-" for standard output)'
+        '-oX:Write the XML report to FILE ("-" for standard output)'
+        '--output-xml:Write the XML report to FILE ("-" for standard output)'
+        '-oG:Write the line form to FILE ("-" for standard output)\: for each host a status line, then one line with its ports'
+        '--output-grep:Write the line form to FILE ("-" for standard output)\: for each host a status line, then one line with its ports'
+        '-oJ:Write JSON lines to FILE ("-" for standard output)\: one object for each reported port, then one for each host'
+        '-o:Write JSON lines to FILE ("-" for standard output)\: one object for each reported port, then one for each host'
+        '--output-jsonl:Write JSON lines to FILE ("-" for standard output)\: one object for each reported port, then one for each host'
+        '-oH:Write the HTML report to FILE ("-" for standard output)\: one page for a browser, with nothing to fetch, that shows every host, port, service and vulnerability'
+        '--output-html:Write the HTML report to FILE ("-" for standard output)\: one page for a browser, with nothing to fetch, that shows every host, port, service and vulnerability'
+        '-oA:Write every format at once\: BASE.txt, BASE.xml, BASE.grep, BASE.jsonl and BASE.html'
+        '--output-all:Write every format at once\: BASE.txt, BASE.xml, BASE.grep, BASE.jsonl and BASE.html'
+        '--append-output:Add to the results files named instead of replacing them'
+        '--resume:Continue a scan that was stopped, from the JSON lines (-oJ) it wrote'
+        '--stylesheet:Name an XSL stylesheet in the XML report\: a path or a URL from which a reader, a browser for one, loads the rules that show the report as a page'
+        '--webxml:The same as -stylesheet with the address of RaadMap'\''s own stylesheet on the web, in the project'\''s repository (docs/REFERENCE.md gives the address in full)'
+        '--no-stylesheet:Name no stylesheet in the XML report'
+        '--open:Report open ports only'
+        '--show-closed:Report each closed port as well, with the reason'
+        '--show-filtered:Report each filtered port as well, with the reason'
+        '--show-all:Report every port in every state\: -show-closed and -show-filtered together'
+        '--no-vuln:Leave product identifiers and vulnerabilities out of the results'
+        '--vuln-limit:List at most N vulnerabilities for one port, in the readable report, the JSON lines, the XML and the HTML report'
+        '--reason:Add a REASON column to the readable report, saying why each port is in its state, and say what shows that each host is up'
+        '--color:Say when the screen is coloured\: auto, always or never'
+        '--colour:Say when the screen is coloured\: auto, always or never'
+        '--packet-trace:Print a line on standard error for every packet of the scan'
+        '-v:Say more'
+        '--verbose:Say more'
+        '-d:The same as -vvv'
+        '--debug:The same as -vvv'
+        '-q:Print nothing on standard error but errors\: no notes, no progress and no closing remarks'
+        '--quiet:Print nothing on standard error but errors\: no notes, no progress and no closing remarks'
+        '--noninteractive:Read no key from the keyboard while a scan runs'
+        '--stats-every:Print a progress line on standard error every TIME'
+        '--iflist:Print the network interfaces of this machine (name, state, hardware address and addresses) and its routes, and exit'
+        '-V:Print the version and exit'
+        '--version:Print the version and exit'
+        '-h:Print this help and exit'
+        '--help:Print this help and exit'
+    )
+
+    # A command of its own: the value of its colour option, or the word
+    # after it, and nothing more.
+    if (( CURRENT > 2 )); then
+        case $words[2] in
+            vuln|vendor)
+                case $words[CURRENT-1] in
+                    -color|--color|-colour|--colour)
+                        compadd -- auto always never
+                        return ;;
+                esac
+                (( CURRENT == 3 )) && _describe -t commands 'command' kept
+                return ;;
+        esac
+    fi
+
+    # The value of the option before the cursor.
+    case $words[CURRENT-1] in
+        -color|--color|-colour|--colour)
+            compadd -- auto always never
+            return ;;
+        -iL|--targets-file|--exclude-file|--excludefile|-oN|--output-text|-oX|--output-xml|-oG|--output-grep|-oJ|-o|--output-jsonl|-oH|--output-html|-oA|--output-all|--resume)
+            _files
+            return ;;
+        --db)
+            _files -/
+            return ;;
+        --targets|--exclude|--max-targets|-p|--ports|--top-ports|--exclude-ports|--discovery-ports|-e|--interface|--discovery-passes|--dns-servers|--reverse-timeout|--depth|--version-intensity|--user-agent|-T|--timing|--rate|--max-rate|--min-rate|--scan-delay|--max-scan-delay|--concurrency|--max-parallelism|--min-concurrency|--min-parallelism|--identify-concurrency|--timeout|--max-rtt-timeout|--initial-rtt-timeout|--min-rtt-timeout|--retries|--max-retries|--retry-sample|--host-timeout|--probe-timeout|--greeting-wait|--port-budget|--host-group|--max-hostgroup|--min-hostgroup|--stylesheet|--vuln-limit|--stats-every)
+            _message 'value'
+            return ;;
+    esac
+
+    if [[ $words[CURRENT] == -* ]]; then
+        _describe -t options 'option' options
+    elif (( CURRENT == 2 )); then
+        _describe -t commands 'command' commands
+    fi
+}
+_raadmap "$@"

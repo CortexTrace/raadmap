@@ -7,6 +7,8 @@ import (
 	"time"
 
 	"github.com/cortextrace/raadmap/internal/tlsinfo"
+
+	"github.com/cortextrace/raadmap/internal/colour"
 )
 
 // This file writes the lines under a port's row in the text report: what the
@@ -19,8 +21,11 @@ const (
 	// hoursPerDay converts a duration to whole days.
 	hoursPerDay = 24
 	// budgetNote explains a port whose identification was cut short.
-	budgetNote = "Note: Identification stopped when the time allowed for one port ran out (-port-budget), " +
+	budgetNote = NoteLabel + "Identification stopped when the time allowed for one port ran out (-port-budget), " +
 		"so a missing service or version may be the limit's doing, not the service's."
+	// fragileNote explains a fragile port that heard only its own protocol.
+	fragileNote = NoteLabel + "Only this port's own protocol was asked: industrial controllers and printers use it, " +
+		"and may stop or print on a request written for another protocol. --probe-fragile-ports sends every probe."
 )
 
 // portDetail writes everything known about one port beneath its row.
@@ -33,7 +38,10 @@ func (t *textReport) portDetail(rec Record) {
 	t.vulnerabilities(rec)
 	t.notIdentified(rec)
 	if rec.StoppedOnBudget {
-		t.paragraph(portIndent, budgetNote)
+		t.opened(portIndent, colour.Note, NoteOpening, budgetNote)
+	}
+	if rec.KeptToOwnProtocol {
+		t.opened(portIndent, colour.Note, NoteOpening, fragileNote)
 	}
 	t.provenance(rec)
 }
@@ -71,7 +79,7 @@ func (t *textReport) ssh(info *SSHInfo) {
 	if info == nil {
 		return
 	}
-	t.line(portIndent, "SSH")
+	t.styledLine(portIndent, colour.Label, "SSH")
 	t.optional(sectionIndent, "Identification", joinNonEmpty(", ",
 		labelled("protocol", info.Protocol), labelled("software", info.Software), labelled("comment", info.Comment)))
 	t.optional(sectionIndent, "Distribution", joinNonEmpty(", ",
@@ -111,7 +119,7 @@ func (t *textReport) http(info *HTTPInfo) {
 	if info == nil {
 		return
 	}
-	t.line(portIndent, "HTTP")
+	t.styledLine(portIndent, colour.Label, "HTTP")
 	if info.Status != 0 {
 		t.field(sectionIndent, "Status", strconv.Itoa(info.Status))
 	}
@@ -157,10 +165,11 @@ func (t *textReport) tls(info *tlsinfo.Info) {
 	if info == nil {
 		return
 	}
-	t.line(portIndent, "TLS")
+	t.styledLine(portIndent, colour.Label, "TLS")
 	t.optional(sectionIndent, "Protocol", joinNonEmpty(", ", bounded(info.Version, textShortLimit),
 		labelled("cipher suite", info.CipherSuite), labelled("application protocol", info.ALPN)))
 	t.field(sectionIndent, "Key exchange", keyExchangeText(info.KeyExchange))
+	t.optional(sectionIndent, "JARM", bounded(info.JARM, textShortLimit))
 	if info.Certificate != nil {
 		t.certificate(*info.Certificate)
 	}
@@ -201,11 +210,18 @@ func (t *textReport) certificate(c tlsinfo.Certificate) {
 // validity writes a certificate's validity period and how far its end is from
 // the scan, or that it has expired.
 func (t *textReport) validity(c tlsinfo.Certificate) string {
+	return validityText(c, t.scanTime())
+}
+
+// validityText writes a certificate's validity period and how far its end
+// is from now, the moment of the scan, or that it has expired. It returns
+// "" for a certificate that states no period.
+func validityText(c tlsinfo.Certificate, now time.Time) string {
 	if c.NotBefore.IsZero() && c.NotAfter.IsZero() {
 		return ""
 	}
 	period := c.NotBefore.Format(certificateDateLayout) + " to " + c.NotAfter.Format(certificateDateLayout)
-	days, known := daysUntil(c.NotAfter, t.scanTime())
+	days, known := daysUntil(c.NotAfter, now)
 	switch {
 	case c.Expired && known && days < 0:
 		return period + fmt.Sprintf(" (EXPIRED %d %s ago)", -days, plural(-days, "day", "days"))
@@ -219,12 +235,9 @@ func (t *textReport) validity(c tlsinfo.Certificate) string {
 }
 
 // scanTime is the moment the report measures a certificate's remaining life
-// from: when the scan finished, or started when that is not recorded.
+// from (see the function scanTime).
 func (t *textReport) scanTime() time.Time {
-	if !t.report.Finished.IsZero() {
-		return t.report.Finished
-	}
-	return t.report.Started
+	return scanTime(t.report)
 }
 
 // daysUntil returns the whole days from now to end (negative when end has
@@ -244,7 +257,7 @@ func daysUntil(end, now time.Time) (int, bool) {
 // for every port, with the rest.
 func (t *textReport) provenance(rec Record) {
 	full := t.opts.Detail == DetailFull
-	if rec.Reason != "" && !t.opts.Reasons && (full || rec.Reason != stateReason(rec.State)) {
+	if rec.Reason != "" && !t.opts.Reasons && (full || rec.Reason != stateReason(t.report.Scan, rec.State, rec.Protocol)) {
 		t.field(portIndent, "Reason", bounded(rec.Reason, textShortLimit))
 	}
 	if !full {
@@ -256,7 +269,7 @@ func (t *textReport) provenance(rec Record) {
 	}
 	t.optional(portIndent, "Fingerprint", fingerprint)
 	if rec.Evidence != nil && len(rec.Answers) == 0 {
-		t.line(portIndent, "Evidence (the service's own words, untrusted)")
+		t.styledLine(portIndent, colour.Label, "Evidence (the service's own words, untrusted)")
 		t.answer(answerGroup{Probes: []string{rec.Evidence.Probe}, Answer: *rec.Evidence})
 	}
 }

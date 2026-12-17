@@ -1,0 +1,21 @@
+# Observation by RaadMap's collector. Answers are quoted from the service
+# itself (untrusted). A contributor checks each draft before it moves into
+# db/stun.yaml with source {kind: observed, image: coturn/coturn:4.6.3-alpine@sha256:e2bca2f79a4269d7240de5872ab60a9305013ad37296d2acf14f9510874346be}.
+image: coturn/coturn:4.6.3-alpine@sha256:e2bca2f79a4269d7240de5872ab60a9305013ad37296d2acf14f9510874346be
+version: 4.6.3
+date: "2026-12-16"
+collector: tools/observe 0.1.0-dev
+family: stun
+setup:
+  port: 3478
+  udp: true
+answers:
+  - probe: udp-stun-binding
+    bytes: 80
+    data: \x01\x01\x00<!\x12\xa4B\xb6)~\x9d} BA\xe8ad4\x00 \x00\x08\x00\x01\xcer+\xf5\xb0C\x00\x01\x00\x08\x00\x01\xef`\n\xe7\x14\x01\x80+\x00\x08\x00\x01\r\x96\x1b!R\x91\x80"\x00\x14Coturn-4.6.3 'Gorst'
+matches:
+  - probe: udp-stun-binding
+    fingerprint_id: coturn-software-udp
+    product: coturn
+    version: 4.6.3
+drafts: []

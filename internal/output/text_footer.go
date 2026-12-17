@@ -2,7 +2,10 @@ package output
 
 import (
 	"fmt"
+	"strings"
 	"time"
+
+	"github.com/cortextrace/raadmap/internal/colour"
 )
 
 // This file writes the lines that close the text report: the totals of the
@@ -34,10 +37,15 @@ type tally struct {
 	ruledOut int
 }
 
-// count builds the tally for a report's records.
+// count builds the tally for a report's records. Services are identified
+// over TCP and UDP alone, so the records of SCTP ports and IP protocols are
+// left out of it.
 func count(records []Record) tally {
 	var c tally
 	for _, rec := range records {
+		if !identifiable(rec) {
+			continue
+		}
 		if rec.State == StateOpen {
 			c.open++
 			switch {
@@ -85,17 +93,67 @@ func totalCount(matched, scoped int) string {
 // portTotals says how many ports were tried on each address and how they
 // ended, for example "100 ports each: 3 open, 97 closed, 0 filtered". A run
 // that tried none, because it only looked for the hosts that answer, says
-// so instead of counting noughts.
+// so instead of counting noughts. A run that tried UDP or SCTP ports, or IP
+// protocols, names each transport: "2 TCP ports each: ...; 100 UDP ports
+// each: ...".
 func (t *textReport) portTotals(tally hostTally) string {
 	s := t.report.Stats
-	if s.Ports == 0 && s.Open+s.Closed+s.Filtered == 0 && len(t.report.Records) == 0 {
+	others := s.UDPPorts+s.SCTPPorts+s.Protocols > 0 || s.UDP.total()+s.SCTP.total()+s.ProtocolCounts.total() > 0
+	if others {
+		return t.transportTotals(tally)
+	}
+	if s.Ports == 0 && t.tcpCounts().total() == 0 && len(t.report.Records) == 0 {
 		return "no port scanned"
 	}
-	outcomes := fmt.Sprintf("%d open, %d closed, %d filtered", s.Open, s.Closed, s.Filtered)
-	if tally.untested > 0 {
-		outcomes += fmt.Sprintf(", %d not tested", tally.untested)
+	return fmt.Sprintf("%d %s each: %s", s.Ports, plural(s.Ports, "port", "ports"), outcomes(t.tcpCounts(), tally.untested))
+}
+
+// tcpCounts are the scan's TCP totals as counts.
+func (t *textReport) tcpCounts() PortCounts {
+	s := t.report.Stats
+	return PortCounts{Open: s.Open, Closed: s.Closed, Filtered: s.Filtered, OpenFiltered: s.OpenFiltered, Unfiltered: s.Unfiltered}
+}
+
+// outcomes counts how the ports of one transport ended: open, closed and
+// filtered always, and the states only some scans give when any port is in
+// them, then the ports not tested.
+func outcomes(c PortCounts, untested int) string {
+	text := fmt.Sprintf("%d open, %d closed, %d filtered", c.Open, c.Closed, c.Filtered)
+	if c.Unfiltered > 0 {
+		text += fmt.Sprintf(", %d %s", c.Unfiltered, StateUnfiltered)
 	}
-	return fmt.Sprintf("%d %s each: %s", s.Ports, plural(s.Ports, "port", "ports"), outcomes)
+	if c.OpenFiltered > 0 {
+		text += fmt.Sprintf(", %d %s", c.OpenFiltered, StateOpenFiltered)
+	}
+	if untested > 0 {
+		text += fmt.Sprintf(", %d not tested", untested)
+	}
+	return text
+}
+
+// transportTotals is portTotals for a run that tried more than TCP ports:
+// each transport it tried, named. The UDP counts always say how many ports
+// were open|filtered, since every silent UDP port is.
+func (t *textReport) transportTotals(tally hostTally) string {
+	s := t.report.Stats
+	var parts []string
+	if s.Ports > 0 || t.tcpCounts().total() > 0 {
+		parts = append(parts, fmt.Sprintf("%d TCP %s each: %s", s.Ports, plural(s.Ports, "port", "ports"), outcomes(t.tcpCounts(), tally.untested)))
+	}
+	if s.UDPPorts > 0 || s.UDP.total() > 0 {
+		udp := fmt.Sprintf("%d open, %d closed, %d filtered, %d %s", s.UDP.Open, s.UDP.Closed, s.UDP.Filtered, s.UDP.OpenFiltered, StateOpenFiltered)
+		if tally.untestedUDP > 0 {
+			udp += fmt.Sprintf(", %d not tested", tally.untestedUDP)
+		}
+		parts = append(parts, fmt.Sprintf("%d UDP %s each: %s", s.UDPPorts, plural(s.UDPPorts, "port", "ports"), udp))
+	}
+	if s.SCTPPorts > 0 || s.SCTP.total() > 0 {
+		parts = append(parts, fmt.Sprintf("%d SCTP %s each: %s", s.SCTPPorts, plural(s.SCTPPorts, "port", "ports"), outcomes(s.SCTP, tally.untestedSCTP)))
+	}
+	if s.Protocols > 0 || s.ProtocolCounts.total() > 0 {
+		parts = append(parts, fmt.Sprintf("%d IP %s each: %s", s.Protocols, plural(s.Protocols, "protocol", "protocols"), outcomes(s.ProtocolCounts, tally.untestedIP)))
+	}
+	return strings.Join(parts, "; ")
 }
 
 // footer writes the totals of the scan, its closing notes and how long it
@@ -105,27 +163,27 @@ func (t *textReport) footer(hosts []hostReport, unlisted int) {
 	tally := countHosts(t.report, hosts)
 	t.blank()
 	if unlisted > 0 {
-		t.paragraph(0, fmt.Sprintf("Not listed: %d %s that did not answer; the JSON lines and XML reports list every one.",
+		t.opened(0, colour.Label, "Not listed:", fmt.Sprintf("Not listed: %d %s that did not answer; the JSON lines and XML reports list every one.",
 			unlisted, plural(unlisted, "address", "addresses")))
 	}
-	t.paragraph(0, fmt.Sprintf("%s done: %d %s scanned (%s), %s.",
-		programName, tally.scanned, plural(tally.scanned, "address", "addresses"), tally.answered(), t.portTotals(tally)))
+	t.summary(colour.Summary, programName+" done: ", fmt.Sprintf("%d %s scanned (%s), %s.",
+		tally.scanned, plural(tally.scanned, "address", "addresses"), tally.answered(), t.portTotals(tally)))
 	c := count(t.report.Records)
 	if c.open > 0 {
-		t.paragraph(0, fmt.Sprintf("Services: %d open %s listed; %d identified, %d of them with a version; %d not identified.",
+		t.summary(colour.Summary, "Services: ", fmt.Sprintf("%d open %s listed; %d identified, %d of them with a version; %d not identified.",
 			c.open, plural(c.open, "port", "ports"), c.identified, c.versioned, c.unidentified))
 	}
 	if c.vulnerabilities > 0 || c.ruledOut > 0 {
-		t.paragraph(0, fmt.Sprintf("Vulnerabilities: %s.", withRuledOut(fmt.Sprintf("%s, %d known to be exploited; %d not confirmed by a test",
-			totalCount(c.vulnerabilities, c.scoped), c.exploited, c.unconfirmed), c.ruledOut)))
+		t.summary(colour.Summary, "Vulnerabilities: ", withRuledOut(fmt.Sprintf("%s, %d known to be exploited; %d not confirmed by a test",
+			totalCount(c.vulnerabilities, c.scoped), c.exploited, c.unconfirmed), c.ruledOut)+".")
 	}
 	for _, note := range t.report.ClosingNotes() {
-		t.hanging(0, NoteLabel, note)
+		t.hangingIn(0, colour.Note, NoteLabel, note)
 	}
 	if !t.report.Finished.IsZero() {
-		t.line(0, "Finished: "+t.report.Finished.Format(textTimeLayout))
+		t.labelled(0, "Finished: ", t.report.Finished.Format(textTimeLayout))
 	}
 	if took := elapsed(t.report); took > 0 {
-		t.line(0, "Elapsed: "+took.Round(time.Millisecond).String())
+		t.labelled(0, "Elapsed: ", took.Round(time.Millisecond).String())
 	}
 }

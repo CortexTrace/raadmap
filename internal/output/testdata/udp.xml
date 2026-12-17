@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<!-- RaadMap 0.1.0-dev scan report, started Tue Dec 15 07:20:00 2026 -->
+<nmaprun scanner="raadmap" args="raadmap -sU -sT -p T:53,80,U:top100 127.0.0.1 127.0.0.2" start="1797319200" startstr="Tue Dec 15 07:20:00 2026" version="0.1.0-dev" xmloutputversion="1.05" xmlns:raad="https://github.com/CortexTrace/raadmap/xmlns/1">
+  <scaninfo type="connect" protocol="tcp" numservices="2" services="53,80"></scaninfo>
+  <scaninfo type="udp" protocol="udp" numservices="100" services="1-99,500"></scaninfo>
+  <verbose level="0"></verbose>
+  <debugging level="0"></debugging>
+  <host starttime="1797319200" endtime="1797319212">
+    <status state="up" reason="syn-ack" reason_ttl="0"></status>
+    <address addr="127.0.0.1" addrtype="ipv4"></address>
+    <hostnames></hostnames>
+    <ports>
+      <extraports state="closed" count="1">
+        <extrareasons reason="conn-refused" count="1" proto="tcp" ports="80"></extrareasons>
+      </extraports>
+      <extraports state="closed" count="96">
+        <extrareasons reason="port-unreach" count="96" proto="udp"></extrareasons>
+      </extraports>
+      <port protocol="tcp" portid="53">
+        <state state="open" reason="syn-ack" reason_ttl="0"></state>
+        <service name="dns" product="CoreDNS" version="1.12.0" method="probed" conf="10"></service>
+        <raad:portdetail service="dns" reason="connected" fingerprint_id="coredns-version-bind"></raad:portdetail>
+      </port>
+      <port protocol="udp" portid="53">
+        <state state="open" reason="udp-response" reason_ttl="0"></state>
+        <service name="dns" product="CoreDNS" version="1.12.0" method="probed" conf="10">
+          <cpe>cpe:/a:coredns.io:coredns:1.12.0</cpe>
+        </service>
+        <raad:portdetail service="dns" reason="udp-response" fingerprint_id="coredns-version-bind-udp">
+          <raad:cpe23 name="cpe:2.3:a:coredns.io:coredns:1.12.0:*:*:*:*:*:*:*"></raad:cpe23>
+          <raad:evidence label="service response (untrusted, quoted as received)" probe="udp-dns-version-bind" data="TM\x80\x00\x00\x01\x00\x01\x0eCoreDNS-1.12.0" truncated="false"></raad:evidence>
+        </raad:portdetail>
+      </port>
+      <port protocol="udp" portid="69">
+        <state state="closed" reason="port-unreach" reason_ttl="0"></state>
+        <service name="tftp" method="table" conf="3"></service>
+        <raad:portdetail service="unknown" service_guess="tftp" reason="port-unreachable"></raad:portdetail>
+      </port>
+      <port protocol="udp" portid="161">
+        <state state="open|filtered" reason="no-response" reason_ttl="0"></state>
+        <service name="snmp" method="table" conf="3"></service>
+        <raad:portdetail service="unknown" service_guess="snmp" reason="no-answer"></raad:portdetail>
+      </port>
+      <port protocol="udp" portid="500">
+        <state state="filtered" reason="unreachable" reason_ttl="0"></state>
+        <service name="isakmp" method="table" conf="3"></service>
+        <raad:portdetail service="unknown" service_guess="isakmp" reason="unreachable"></raad:portdetail>
+      </port>
+    </ports>
+    <times srtt="310" rttvar="0" to="0"></times>
+    <raad:hostdetail up="true" latency_ms="0.31" open="1" closed="1" filtered="0">
+      <raad:udp ports="100" open="1" closed="97" filtered="1" open_filtered="1"></raad:udp>
+    </raad:hostdetail>
+  </host>
+  <host starttime="1797319200" endtime="1797319212">
+    <status state="down" reason="no-response" reason_ttl="0"></status>
+    <address addr="127.0.0.2" addrtype="ipv4"></address>
+    <hostnames></hostnames>
+    <ports>
+      <extraports state="filtered" count="2">
+        <extrareasons reason="no-response" count="2" proto="tcp" ports="53,80"></extrareasons>
+      </extraports>
+      <extraports state="open|filtered" count="100">
+        <extrareasons reason="no-response" count="100" proto="udp" ports="1-99,500"></extrareasons>
+      </extraports>
+    </ports>
+    <raad:hostdetail up="false" open="0" closed="0" filtered="2">
+      <raad:udp ports="100" open="0" closed="0" filtered="0" open_filtered="100"></raad:udp>
+    </raad:hostdetail>
+  </host>
+  <runstats>
+    <finished time="1797319212" timestr="Tue Dec 15 07:20:12 2026" summary="RaadMap done at Tue Dec 15 07:20:12 2026; 2 addresses (1 up) scanned in 12.34 seconds" elapsed="12.34" exit="success"></finished>
+    <hosts up="1" down="1" total="2"></hosts>
+    <raad:totals hosts="2" ports="2" open="1" closed="1" filtered="2">
+      <raad:udp ports="100" open="1" closed="97" filtered="1" open_filtered="101"></raad:udp>
+    </raad:totals>
+  </runstats>
+</nmaprun>

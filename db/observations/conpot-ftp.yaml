@@ -1,0 +1,299 @@
+# Observation by RaadMap's collector. Answers are quoted from the service
+# itself (untrusted). A contributor checks each draft before it moves into
+# db/honeypots.yaml with source {kind: observed, image: honeynet/conpot:latest@sha256:cd93e88d9e44b020db691fc4c75cb29e76b5e90ddbc408aca26e6c78c5646976}.
+image: honeynet/conpot:latest@sha256:cd93e88d9e44b020db691fc4c75cb29e76b5e90ddbc408aca26e6c78c5646976
+date: "2026-12-17"
+collector: tools/observe 0.1.0-dev
+family: honeypots
+setup:
+  port: 2121
+  platform: linux/amd64
+answers:
+  - probe: greeting
+    bytes: 23
+    data: 200 FTP server ready.\r\n
+  - probe: http-get
+    bytes: 57
+    data: 200 FTP server ready.\r\n500 Command 'GET' not understood\r\n
+  - probe: redis-info
+    bytes: 58
+    data: 200 FTP server ready.\r\n500 Command 'INFO' not understood\r\n
+  - probe: memcached-version
+    bytes: 61
+    data: 200 FTP server ready.\r\n500 Command 'VERSION' not understood\r\n
+  - probe: postgres-startup
+    bytes: 160
+    data: 200 FTP server ready.\r\n500 Command '\\x00\\x00\\x00@\\x00\\x03\\x00\\x00USER\\x00RAADMAP\\x00DATABASE\\x00RAADMAP\\x00APPLICATION_NAME\\x00RAADMAP\\x00\\x00' not understood\r\n
+  - probe: mqtt-connect
+    bytes: 102
+    data: 200 FTP server ready.\r\n500 Command '\\x10\\x13\\x00\\x04MQTT\\x04\\x02\\x00<\\x00\\x07RAADMAP' not understood\r\n
+  - probe: mongodb-hello
+    bytes: 77
+    data: 200 FTP server ready.\r\n501 can't decode command.\r\n501 can't decode command.\r\n
+  - probe: amqp-header
+    bytes: 72
+    data: 200 FTP server ready.\r\n500 Command 'AMQP\\x00\\x00\\t\\x01' not understood\r\n
+  - probe: bolt-handshake
+    bytes: 50
+    data: 200 FTP server ready.\r\n501 can't decode command.\r\n
+  - probe: kafka-apiversions
+    bytes: 105
+    data: 200 FTP server ready.\r\n500 Command '\\x00\\x00\\x00\\x11\\x00\\x12\\x00\\x00TRMP\\x00\\x07RAADMAP' not understood\r\n
+  - probe: zookeeper-srvr
+    bytes: 58
+    data: 200 FTP server ready.\r\n500 Command 'SRVR' not understood\r\n
+  - probe: ldap-rootdse
+    bytes: 50
+    data: 200 FTP server ready.\r\n501 can't decode command.\r\n
+  - probe: dns-version-bind
+    bytes: 143
+    data: 200 FTP server ready.\r\n500 Command '\\x00\\x1eTM\\x00\\x00\\x00\\x01\\x00\\x00\\x00\\x00\\x00\\x00\\x07VERSION\\x04BIND\\x00\\x00\\x10\\x00\\x03' not understood\r\n
+  - probe: smb-negotiate
+    bytes: 50
+    data: 200 FTP server ready.\r\n501 can't decode command.\r\n
+  - probe: rtsp-options
+    bytes: 61
+    data: 200 FTP server ready.\r\n500 Command 'OPTIONS' not understood\r\n
+  - probe: sip-options
+    bytes: 61
+    data: 200 FTP server ready.\r\n500 Command 'OPTIONS' not understood\r\n
+  - probe: rdp-negotiate
+    bytes: 50
+    data: 200 FTP server ready.\r\n501 can't decode command.\r\n
+  - probe: mssql-prelogin
+    bytes: 50
+    data: 200 FTP server ready.\r\n501 can't decode command.\r\n
+  - probe: oracle-tns
+    bytes: 50
+    data: 200 FTP server ready.\r\n501 can't decode command.\r\n
+  - probe: jdwp-handshake
+    bytes: 68
+    data: 200 FTP server ready.\r\n500 Command 'JDWP-HANDSHAKE' not understood\r\n
+  - probe: java-rmi
+    bytes: 67
+    data: 200 FTP server ready.\r\n500 Command 'JRMI\\x00\\x02K' not understood\r\n
+  - probe: cassandra-options
+    bytes: 90
+    data: 200 FTP server ready.\r\n500 Command '\\x04\\x00\\x00\\x01\\x05\\x00\\x00\\x00\\x00' not understood\r\n
+matches: []
+drafts:
+  - id: honeypots-draft-0
+    service: unknown
+    probe: greeting
+    match: ^200 FTP serv
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: honeynet/conpot:latest@sha256:cd93e88d9e44b020db691fc4c75cb29e76b5e90ddbc408aca26e6c78c5646976
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-1
+    service: http
+    probe: http-get
+    match: ^200 FTP serv
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: honeynet/conpot:latest@sha256:cd93e88d9e44b020db691fc4c75cb29e76b5e90ddbc408aca26e6c78c5646976
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-2
+    service: redis
+    probe: redis-info
+    match: ^200 FTP serv
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: honeynet/conpot:latest@sha256:cd93e88d9e44b020db691fc4c75cb29e76b5e90ddbc408aca26e6c78c5646976
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-3
+    service: memcached
+    probe: memcached-version
+    match: ^200 FTP serv
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: honeynet/conpot:latest@sha256:cd93e88d9e44b020db691fc4c75cb29e76b5e90ddbc408aca26e6c78c5646976
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-4
+    service: postgresql
+    probe: postgres-startup
+    match: ^200 FTP serv
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: honeynet/conpot:latest@sha256:cd93e88d9e44b020db691fc4c75cb29e76b5e90ddbc408aca26e6c78c5646976
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-5
+    service: mqtt
+    probe: mqtt-connect
+    match: ^200 FTP serv
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: honeynet/conpot:latest@sha256:cd93e88d9e44b020db691fc4c75cb29e76b5e90ddbc408aca26e6c78c5646976
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-6
+    service: mongodb
+    probe: mongodb-hello
+    match: ^200 FTP serv
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: honeynet/conpot:latest@sha256:cd93e88d9e44b020db691fc4c75cb29e76b5e90ddbc408aca26e6c78c5646976
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-7
+    service: amqp
+    probe: amqp-header
+    match: ^200 FTP serv
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: honeynet/conpot:latest@sha256:cd93e88d9e44b020db691fc4c75cb29e76b5e90ddbc408aca26e6c78c5646976
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-8
+    service: bolt
+    probe: bolt-handshake
+    match: ^200 FTP serv
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: honeynet/conpot:latest@sha256:cd93e88d9e44b020db691fc4c75cb29e76b5e90ddbc408aca26e6c78c5646976
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-9
+    service: kafka
+    probe: kafka-apiversions
+    match: ^200 FTP serv
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: honeynet/conpot:latest@sha256:cd93e88d9e44b020db691fc4c75cb29e76b5e90ddbc408aca26e6c78c5646976
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-10
+    service: zookeeper
+    probe: zookeeper-srvr
+    match: ^200 FTP serv
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: honeynet/conpot:latest@sha256:cd93e88d9e44b020db691fc4c75cb29e76b5e90ddbc408aca26e6c78c5646976
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-11
+    service: ldap
+    probe: ldap-rootdse
+    match: ^200 FTP serv
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: honeynet/conpot:latest@sha256:cd93e88d9e44b020db691fc4c75cb29e76b5e90ddbc408aca26e6c78c5646976
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-12
+    service: dns
+    probe: dns-version-bind
+    match: ^200 FTP serv
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: honeynet/conpot:latest@sha256:cd93e88d9e44b020db691fc4c75cb29e76b5e90ddbc408aca26e6c78c5646976
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-13
+    service: smb
+    probe: smb-negotiate
+    match: ^200 FTP serv
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: honeynet/conpot:latest@sha256:cd93e88d9e44b020db691fc4c75cb29e76b5e90ddbc408aca26e6c78c5646976
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-14
+    service: rtsp
+    probe: rtsp-options
+    match: ^200 FTP serv
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: honeynet/conpot:latest@sha256:cd93e88d9e44b020db691fc4c75cb29e76b5e90ddbc408aca26e6c78c5646976
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-15
+    service: sip
+    probe: sip-options
+    match: ^200 FTP serv
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: honeynet/conpot:latest@sha256:cd93e88d9e44b020db691fc4c75cb29e76b5e90ddbc408aca26e6c78c5646976
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-16
+    service: ms-wbt-server
+    probe: rdp-negotiate
+    match: ^200 FTP serv
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: honeynet/conpot:latest@sha256:cd93e88d9e44b020db691fc4c75cb29e76b5e90ddbc408aca26e6c78c5646976
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-17
+    service: ms-sql-s
+    probe: mssql-prelogin
+    match: ^200 FTP serv
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: honeynet/conpot:latest@sha256:cd93e88d9e44b020db691fc4c75cb29e76b5e90ddbc408aca26e6c78c5646976
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-18
+    service: oracle-tns
+    probe: oracle-tns
+    match: ^200 FTP serv
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: honeynet/conpot:latest@sha256:cd93e88d9e44b020db691fc4c75cb29e76b5e90ddbc408aca26e6c78c5646976
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-19
+    service: jdwp
+    probe: jdwp-handshake
+    match: ^200 FTP serv
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: honeynet/conpot:latest@sha256:cd93e88d9e44b020db691fc4c75cb29e76b5e90ddbc408aca26e6c78c5646976
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-20
+    service: java-rmi
+    probe: java-rmi
+    match: ^200 FTP serv
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: honeynet/conpot:latest@sha256:cd93e88d9e44b020db691fc4c75cb29e76b5e90ddbc408aca26e6c78c5646976
+      detail: draft from tools/observe; review before merging
+  - id: honeypots-draft-21
+    service: cassandra
+    probe: cassandra-options
+    match: ^200 FTP serv
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: honeynet/conpot:latest@sha256:cd93e88d9e44b020db691fc4c75cb29e76b5e90ddbc408aca26e6c78c5646976
+      detail: draft from tools/observe; review before merging

@@ -39,6 +39,14 @@ const (
 	// PortIdle has nothing behind it, for an example that shows a closed
 	// port by name.
 	PortIdle = 20129
+	// PortUDPAnswering is the UDP stand-in that answers whatever it is
+	// sent, and PortUDPSilent the one that listens and never answers. They
+	// are UDP ports of the range the examples scan; the TCP ports of the
+	// same numbers have nothing behind them. Every other UDP port of the
+	// range has nothing behind it either, so a UDP scan of the range shows
+	// an open port, a silent one and closed ones.
+	PortUDPAnswering = 20023
+	PortUDPSilent    = 20027
 )
 
 // Waiting for a port another run holds.
@@ -56,7 +64,10 @@ type Lab struct {
 	// listeners are the stand-ins' listeners, in the order they were
 	// opened.
 	listeners []net.Listener
-	// serving counts the goroutines that accept connections.
+	// packets are the sockets of the UDP stand-ins.
+	packets []net.PacketConn
+	// serving counts the goroutines that accept connections and read
+	// datagrams.
 	serving sync.WaitGroup
 }
 
@@ -111,6 +122,10 @@ func Start(ctx context.Context) (*Lab, error) {
 	// Checked only now: holding the stand-ins' ports means no other run of
 	// the tests is scanning the range, so trying its idle ports for a
 	// moment cannot show up in another run's example.
+	if err := lab.startDatagrams(ctx); err != nil {
+		lab.Close()
+		return nil, err
+	}
 	if err := idlePortsAreFree(); err != nil {
 		lab.Close()
 		return nil, err
@@ -118,11 +133,72 @@ func Start(ctx context.Context) (*Lab, error) {
 	return lab, nil
 }
 
+// udpAnswer is what the answering UDP stand-in sends back: a line no real
+// service sends, so that nothing in the database names it.
+const udpAnswer = "a stand-in of the documentation's laboratory\n"
+
+// udpReadLimit is the size of the buffer a UDP stand-in reads into.
+const udpReadLimit = 2048
+
+// startDatagrams opens the two UDP stand-ins, waiting for a port another
+// run of the tests holds as listen does.
+func (l *Lab) startDatagrams(ctx context.Context) error {
+	for port, answer := range map[int]string{PortUDPAnswering: udpAnswer, PortUDPSilent: ""} {
+		conn, err := listenPacket(ctx, port)
+		if err != nil {
+			return err
+		}
+		l.packets = append(l.packets, conn)
+		l.serving.Add(1)
+		go l.serveDatagrams(conn, answer)
+	}
+	return nil
+}
+
+// serveDatagrams reads every datagram sent to a UDP stand-in and sends
+// answer back when it is not empty.
+func (l *Lab) serveDatagrams(conn net.PacketConn, answer string) {
+	defer l.serving.Done()
+	buf := make([]byte, udpReadLimit)
+	for {
+		_, from, err := conn.ReadFrom(buf)
+		if err != nil {
+			return
+		}
+		if answer != "" {
+			_, _ = conn.WriteTo([]byte(answer), from)
+		}
+	}
+}
+
+// listenPacket opens a UDP port of the laboratory, waiting as listen does.
+func listenPacket(ctx context.Context, port int) (net.PacketConn, error) {
+	deadline := time.Now().Add(portWait)
+	for {
+		conn, err := net.ListenPacket("udp", hostPort(port))
+		if err == nil {
+			return conn, nil
+		}
+		if time.Now().After(deadline) {
+			return nil, fmt.Errorf("UDP port %d of %s, which the documentation's examples need, stayed in use for %s: %w",
+				port, Address, portWait, err)
+		}
+		select {
+		case <-ctx.Done():
+			return nil, ctx.Err()
+		case <-time.After(portRetry):
+		}
+	}
+}
+
 // Close stops the stand-ins and waits until none accepts a connection any
 // more. It is safe to call on a laboratory that was only partly started.
 func (l *Lab) Close() {
 	for _, listener := range l.listeners {
 		_ = listener.Close()
+	}
+	for _, conn := range l.packets {
+		_ = conn.Close()
 	}
 	l.serving.Wait()
 }

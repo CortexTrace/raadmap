@@ -1,0 +1,29 @@
+# Observation by RaadMap's collector. Answers are quoted from the service
+# itself (untrusted). A contributor checks each draft before it moves into
+# db/windows-domain.yaml with source {kind: observed, image: debian:13-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0}.
+image: debian:13-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+version: samba 2:4.22.11+dfsg-0+deb13u2
+date: "2026-12-17"
+collector: tools/observe 0.1.0-dev
+family: windows-domain
+setup:
+  port: 88
+  capabilities:
+    - SYS_ADMIN
+  command:
+    - sh
+    - -c
+    - apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends samba samba-ad-dc samba-ad-provision krb5-user winbind >/dev/null 2>&1; rm -f /etc/samba/smb.conf; samba-tool domain provision --realm=LAB.RAADMAP.TEST --domain=LAB --server-role=dc --dns-backend=SAMBA_INTERNAL --adminpass="$ADMINPASS" >/dev/null 2>&1; exec samba --foreground --no-process-group
+  env_keys:
+    - ADMINPASS
+detail:
+  info: server clock 2026-12-17 04:54:17 UTC; answers KDC_ERR_C_PRINCIPAL_UNKNOWN
+answers:
+  - probe: kerberos-as-req
+    bytes: 149
+    data: \x00\x00\x00\x91~\x81\x8e0\x81\x8b\xa0\x03\x02\x01\x05\xa1\x03\x02\x01\x1e\xa4\x11\x18\x0f20261217045417Z\xa5\x05\x02\x03\x05\x1eO\xa6\x03\x02\x01\x06\xa7\x11\x1b\x0fRAADMAP.INVALID\xa8\x140\x12\xa0\x03\x02\x01\x01\xa1\x0b0\t\x1b\x07raadmap\xa9\x11\x1b\x0fRAADMAP.INVALID\xaa$0"\xa0\x03\x02\x01\x02\xa1\x1b0\x19\x1b\x06krbtgt\x1b\x0fRAADMAP.INVALID
+matches:
+  - probe: kerberos-as-req
+    fingerprint_id: kerberos-kdc-error
+    product: Kerberos KDC
+drafts: []

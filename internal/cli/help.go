@@ -17,8 +17,11 @@ const (
 
 // helpIntro opens the help text.
 const helpIntro = `RaadMap %s
-Finds open TCP ports and identifies the service, product and version behind
-each one, by ordinary connections and requests a normal client would send.
+Scans TCP, UDP and SCTP ports and IP protocols, and identifies the service,
+product and version behind each open port. TCP ports are scanned by ordinary
+connection (-sT) unless a scan of packets RaadMap builds itself is asked
+for (-sS, -sA, -sW, -sM); UDP ports by datagram (-sU), SCTP ports by INIT
+(-sY) and IP protocols by number (-sO).
 With --local-network it finds every device on the networks this machine is
 attached to, with its hardware address, its maker and the names it gives
 itself, even one that filters every port.

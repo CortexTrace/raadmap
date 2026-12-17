@@ -79,7 +79,7 @@ func TestScanMatchesVulnerabilitiesFromTheLocalIndex(t *testing.T) {
 	if got.code != exitOK {
 		t.Fatalf("exit %d: %s", got.code, got.stderr)
 	}
-	wantAll(t, "the report of a scan with an index", got.stdout,
+	wantAll(t, "the report of a scan with an index", flat(got.stdout),
 		"OpenSSH 9.6p1",
 		"Vulnerabilities (4 may apply)",
 		"CVE-2099-10001", "version match, not confirmed",
@@ -159,7 +159,7 @@ func TestMatcherNotes(t *testing.T) {
 		"the scan ruled out 4 record(s): each is published only for an operating system of another family than the address's own services state; "+
 			`1 of them known to be exploited, each listed under its port after "Ruled out:" with the condition and what ruled it out, `+
 			"and counted with no match.",
-		"more than 50 vulnerabilities matched on 1 port(s), so 59 match(es) are not listed in the readable report, the JSON lines or the XML, "+
+		"more than 50 vulnerabilities matched on 1 port(s), so 59 match(es) are not listed in the readable report, the JSON lines, the XML or the HTML report, "+
 			"58 of them client-side or needing a module.",
 		"Every match known to be exploited is listed, then the highest scores.",
 		"Scan with --vuln-limit N for a longer list, or --vuln-limit 0 for every match.",
@@ -278,7 +278,7 @@ func mailServer(t *testing.T) (port string, received func() []string) {
 func TestCapabilityQuestionsAreAskedUnlessSwitchedOff(t *testing.T) {
 	port, received := mailServer(t)
 	asked := scanLoopback("", "-p", port, "127.0.0.1")
-	wantAll(t, "the report of a mail server that was asked what it supports", asked.stdout, "Postfix", "STARTTLS offered")
+	wantAll(t, "the report of a mail server that was asked what it supports", flat(asked.stdout), "Postfix", "STARTTLS offered")
 	if lines := received(); len(lines) != 2 || !strings.HasPrefix(lines[0], "EHLO ") || lines[1] != "QUIT" {
 		t.Errorf("the server received %q, want EHLO then QUIT", lines)
 	}

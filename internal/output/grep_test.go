@@ -42,7 +42,7 @@ func TestGrepReportShape(t *testing.T) {
 	}
 	fields := strings.Split(lines[2], "\t")
 	if len(fields) != 4 || fields[0] != "Host: 127.0.0.1 (localhost)" || !strings.HasPrefix(fields[1], "Ports: ") ||
-		fields[2] != "Ignored State: closed (991)" || fields[3] != "OS: Debian; Linux" {
+		fields[2] != "Ignored State: closed (990)" || fields[3] != "OS: Debian; Linux" {
 		t.Errorf("fields of the first host's second line = %q", fields)
 	}
 	if want := []string{"Host: 127.0.0.2 ()\tStatus: Down", "Host: 127.0.0.2 ()\tIgnored State: filtered (1000)"}; !slices.Equal(lines[5:7], want) {
@@ -113,8 +113,8 @@ func TestGrepHostFieldNamesTheHost(t *testing.T) {
 func TestGrepPortEntries(t *testing.T) {
 	ports := strings.TrimPrefix(strings.Split(grepLines(t, fullReport())[2], "\t")[1], "Ports: ")
 	entries := strings.Split(ports, ", ")
-	if len(entries) != 9 {
-		t.Fatalf("%d port entries, want 9", len(entries))
+	if len(entries) != 10 {
+		t.Fatalf("%d port entries, want 10", len(entries))
 	}
 	want := map[string]bool{
 		"22/open/tcp//ssh//OpenSSH 9.6p1 Debian 4 (protocol 2.0; Linux)/": true,

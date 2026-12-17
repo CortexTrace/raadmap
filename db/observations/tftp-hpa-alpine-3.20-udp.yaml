@@ -1,0 +1,35 @@
+# Observation by RaadMap's collector. Answers are quoted from the service
+# itself (untrusted). A contributor checks each draft before it moves into
+# db/tftp.yaml with source {kind: observed, image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc}.
+image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+version: tftp-hpa 5.2, with remap, without tcpwrappers
+date: "2026-12-16"
+collector: tools/observe 0.1.0-dev
+family: tftp
+setup:
+  port: 69
+  udp: true
+  command:
+    - sh
+    - -c
+    - apk add --no-cache -q tftp-hpa && mkdir -p /srv/tftp && exec in.tftpd -L -s /srv/tftp
+answers:
+  - probe: udp-tftp-read
+    bytes: 19
+    data: \x00\x05\x00\x01File not found\x00
+matches:
+  - probe: udp-tftp-read
+    fingerprint_id: tftp-error-udp
+    product: TFTP server
+    generic: true
+drafts:
+  - id: tftp-draft-0
+    service: tftp
+    probe: udp-tftp-read
+    match: ^\x00\x05\x00\x01File not
+    product: REVIEW
+    version: ""
+    source:
+      kind: observed
+      image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+      detail: draft from tools/observe; review before merging

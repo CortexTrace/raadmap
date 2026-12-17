@@ -123,10 +123,11 @@ func reverseName(ip netip.Addr) string {
 
 // mdnsHostName turns the target of a reverse pointer record into a name
 // to report. Multicast DNS names may hold any text (RFC 6762 section 16),
-// so the name is cleaned and bounded, not held to a host name's
-// characters.
+// so the name is bounded and kept as the device sent it (safetext.Field),
+// not held to a host name's characters; the output formats escape what
+// does not print.
 func mdnsHostName(labels []string) string {
-	return safetext.Clean(strings.Join(labels, labelSeparator), maxHostNameLen)
+	return safetext.Field(strings.Join(labels, labelSeparator), maxHostNameLen)
 }
 
 // addService adds the service type a pointer record names, such as

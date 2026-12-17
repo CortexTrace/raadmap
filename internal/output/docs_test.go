@@ -28,6 +28,9 @@ func readDocumentation(t *testing.T) string {
 // documentedTypes are the types whose JSON keys the page must name.
 var documentedTypes = []reflect.Type{
 	reflect.TypeFor[Record](),
+	reflect.TypeFor[runLine](),
+	reflect.TypeFor[RunInfo](),
+	reflect.TypeFor[AnswerWait](),
 	reflect.TypeFor[hostLine](),
 	reflect.TypeFor[caveatLine](),
 	reflect.TypeFor[Caveat](),

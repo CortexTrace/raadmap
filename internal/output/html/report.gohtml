@@ -1,0 +1,266 @@
+{{define "values"}}{{$code := .Code}}{{range $i, $value := .Values}}{{if $i}}<br>{{end}}{{if $code}}<code>{{$value}}</code>{{else}}{{$value}}{{end}}{{end}}{{end}}
+{{- define "entries"}}
+<table class="entries">
+<thead>
+<tr><th scope="col">Identifier</th><th scope="col">Severity</th><th scope="col" class="number">Score</th><th scope="col">Exploitation</th><th scope="col">Match</th><th scope="col">About</th></tr>
+</thead>
+<tbody>
+{{- range .}}
+<tr{{if .KnownExploited}} class="exploited"{{end}}>
+<th scope="row" class="code">{{if .Link}}<a href="{{.Link}}" rel="noopener noreferrer external">{{.ID}}</a>{{else}}{{.ID}}{{end}}</th>
+<td><span class="sev sev-{{.SeverityClass}}">{{.Severity}}</span></td>
+<td class="number">{{.Score}}</td>
+<td>{{if .KnownExploited}}<span class="kev">Known exploited</span>{{end}}{{if .Likelihood}} <span class="likelihood">{{.Likelihood}}</span>{{end}}</td>
+<td>{{.Match}}{{if .Scope}}<br>{{.Scope}}{{end}}{{if .Product}}<br>{{.Product}}{{end}}</td>
+<td>{{if .Condition}}<p class="condition"><strong>Condition:</strong> {{.Condition}}.</p>{{end}}{{if .Published}}<span class="published">Published {{.Published}}.</span> {{end}}{{.Summary}}</td>
+</tr>
+{{- end}}
+</tbody>
+</table>
+{{- end}}
+{{- /* The page. */ -}}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="{{.Policy}}">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="{{.Program}} {{.Version}}">
+<title>{{.Title}}</title>
+<style>{{.Style}}</style>
+</head>
+<body>
+<header class="masthead">
+<svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="14"/><circle cx="16" cy="16" r="8"/><path d="M16 16 27 7"/><circle class="dot" cx="16" cy="16" r="2.5"/></svg>
+<div>
+<h1>{{.Title}}</h1>
+<p class="byline">{{.Program}}{{if .Version}} {{.Version}}{{end}}{{if .Started.Text}}, started <time datetime="{{.Started.Machine}}">{{.Started.Text}}</time>{{end}}</p>
+</div>
+</header>
+
+<main>
+<section id="run" aria-labelledby="run-title">
+<h2 id="run-title">The scan</h2>
+<dl class="facts wide">
+{{- range .Run}}
+<dt>{{.Label}}</dt>
+<dd>{{template "values" .}}</dd>
+{{- end}}
+{{- if .Started.Text}}
+<dt>Started</dt>
+<dd><time datetime="{{.Started.Machine}}">{{.Started.Text}}</time></dd>
+{{- end}}
+{{- if .Finished.Text}}
+<dt>Finished</dt>
+<dd><time datetime="{{.Finished.Machine}}">{{.Finished.Text}}</time></dd>
+{{- end}}
+</dl>
+</section>
+
+<section id="summary" aria-labelledby="summary-title">
+<h2 id="summary-title">Summary</h2>
+<ul class="figures">
+{{- range .Figures}}
+<li class="figure tone-{{.Tone}}"><span class="value">{{.Value}}</span> <span class="label">{{.Label}}</span>{{if .Detail}} <span class="detail">{{.Detail}}</span>{{end}}</li>
+{{- end}}
+</ul>
+{{- if .Severities}}
+<h3>Listed vulnerabilities by severity</h3>
+<ul class="scale">
+{{- range .Severities}}
+<li class="band sev-{{.Class}}"><span class="value">{{.Count}}</span> <span class="label">{{.Label}}</span>{{if .Exploited}} <span class="detail">{{.Exploited}} known to be exploited</span>{{end}}</li>
+{{- end}}
+</ul>
+{{- if .SeverityNote}}
+<p class="remark">{{.SeverityNote}}</p>
+{{- end}}
+<p class="remark">A match is a lead to check and not a finding, unless its line says a test confirmed it.</p>
+{{- end}}
+</section>
+
+<section id="hosts" aria-labelledby="hosts-title">
+<h2 id="hosts-title">Hosts</h2>
+{{- if .Hosts}}
+<p class="filter" id="filter" hidden><label for="filter-box">Show only the hosts that mention</label> <input id="filter-box" type="search" autocomplete="off" spellcheck="false"> <span id="filter-count" role="status"></span></p>
+<div class="scroll">
+<table class="hosts">
+<thead>
+<tr><th scope="col">Address</th><th scope="col">Names</th><th scope="col">State</th><th scope="col" class="number">Latency</th><th scope="col" class="number">Open</th><th scope="col" class="number">Closed</th><th scope="col" class="number">Filtered</th>{{if $.UDP}}<th scope="col" class="number">Open|filtered</th>{{end}}<th scope="col" class="number">Vulnerabilities</th><th scope="col">Operating system</th></tr>
+</thead>
+<tbody>
+{{- range .Hosts}}
+<tr data-host="{{.Anchor}}">
+<th scope="row"><a href="#{{.Anchor}}">{{.Address}}</a></th>
+<td>{{.Names}}</td>
+<td><span class="state host-{{.State}}">{{.State}}</span></td>
+<td class="number">{{.Latency}}</td>
+<td class="number">{{.Open}}</td>
+<td class="number">{{.Closed}}</td>
+<td class="number">{{.Filtered}}</td>
+{{- if $.UDP}}
+<td class="number">{{.OpenFiltered}}</td>
+{{- end}}
+<td class="number">{{.Matched}}{{if .Exploited}} <span class="kev">{{.Exploited}} known exploited</span>{{end}}</td>
+<td>{{.OS}}</td>
+</tr>
+{{- end}}
+</tbody>
+</table>
+</div>
+{{- else}}
+<p>The report describes no host.</p>
+{{- end}}
+{{- if .NotListed}}
+<p class="remark">{{.NotListed}}</p>
+{{- end}}
+</section>
+
+{{- if .Hosts}}
+<section id="details" aria-labelledby="details-title">
+<h2 id="details-title">Each host in detail</h2>
+{{- range .Hosts}}
+<section class="host" id="{{.Anchor}}">
+<h3><span class="state host-{{.State}}">{{.State}}</span> {{.Title}}</h3>
+<p>{{.Status}}</p>
+<dl class="facts">
+{{- range .Fields}}
+<dt>{{.Label}}</dt>
+<dd>{{template "values" .}}</dd>
+{{- end}}
+</dl>
+{{- range .Remarks}}
+<p class="remark">{{.}}</p>
+{{- end}}
+{{- if .Ports}}
+<div class="scroll">
+<table class="ports">
+<thead>
+<tr><th scope="col" class="number">Port</th><th scope="col">Protocol</th><th scope="col">State</th><th scope="col">Reason</th><th scope="col">Service</th><th scope="col">Product</th><th scope="col">Version</th><th scope="col">TLS</th><th scope="col">Product identifiers</th></tr>
+</thead>
+{{- range .Ports}}
+<tbody class="port" id="{{.Anchor}}">
+<tr>
+<th scope="row" class="number">{{.Port}}</th>
+<td>{{.Protocol}}</td>
+<td><span class="state port-{{.StateClass}}">{{.State}}</span></td>
+<td class="reason">{{.Reason}}</td>
+<td>{{.Service}}</td>
+<td>{{.Product}}</td>
+<td>{{.Version}}</td>
+<td>{{.TLS}}</td>
+<td class="code">{{range $i, $id := .Identifiers}}{{if $i}}<br>{{end}}{{$id}}{{end}}</td>
+</tr>
+{{- if .HasDetail}}
+<tr class="detail">
+<td colspan="9">
+{{- range .Notes}}
+<p class="remark">{{.}}</p>
+{{- end}}
+{{- with .Vulnerabilities}}
+<div class="vulnerabilities">
+<h4>Vulnerabilities <span class="count">{{.Count}}</span></h4>
+{{- range .Groups}}
+{{- if .Heading}}
+<p class="remark">{{.Heading}}</p>
+{{- end}}
+{{template "entries" .Entries}}
+{{- end}}
+{{- if .LeftOut}}
+<p class="remark">{{.LeftOut}}</p>
+{{- end}}
+{{- if .RuledOut}}
+<p class="remark">{{.RuledOutHeading}}</p>
+{{template "entries" .RuledOut}}
+{{- end}}
+{{- if .MatchNote}}
+<p class="remark">{{.MatchNote}}</p>
+{{- end}}
+</div>
+{{- end}}
+{{- range .Unidentified}}
+<p class="remark">{{.}}</p>
+{{- end}}
+{{- if .Sections}}
+<details class="stated">
+<summary>What the service states{{range $i, $section := .Sections}}{{if $i}},{{else}}:{{end}} {{$section.Title}}{{end}}</summary>
+<div class="sections">
+{{- range .Sections}}
+<div class="section">
+<h5>{{.Title}}</h5>
+<dl class="facts">
+{{- range .Fields}}
+<dt>{{.Label}}</dt>
+<dd>{{template "values" .}}</dd>
+{{- end}}
+</dl>
+</div>
+{{- end}}
+</div>
+</details>
+{{- end}}
+{{- if .Evidence}}
+<details class="evidence">
+<summary>Evidence: what the service answered (untrusted)</summary>
+<p class="remark">{{.EvidenceNote}}</p>
+{{- range .Evidence}}
+<p class="probe">{{.Title}}</p>
+<pre>{{.Data}}</pre>
+{{- end}}
+</details>
+{{- end}}
+</td>
+</tr>
+{{- end}}
+</tbody>
+{{- end}}
+</table>
+</div>
+{{- end}}
+</section>
+{{- end}}
+</section>
+{{- end}}
+
+{{- if or .Caveats .Notes}}
+<section id="notes" aria-labelledby="notes-title">
+<h2 id="notes-title">Caveats and notes</h2>
+{{- if .Caveats}}
+<h3>What may have left the results incomplete</h3>
+<ul class="notes caveats">
+{{- range .Caveats}}
+<li>{{.}}</li>
+{{- end}}
+</ul>
+{{- end}}
+{{- if .Notes}}
+<h3>Notes</h3>
+<ul class="notes">
+{{- range .Notes}}
+<li>{{.}}</li>
+{{- end}}
+</ul>
+{{- end}}
+</section>
+{{- end}}
+
+{{- if .Notices}}
+<section id="sources" aria-labelledby="sources-title">
+<h2 id="sources-title">Sources of the vulnerability data</h2>
+<ul class="notes">
+{{- range .Notices}}
+<li>{{.}}</li>
+{{- end}}
+</ul>
+</section>
+{{- end}}
+</main>
+
+<footer>
+<p>{{.Untrusted}}</p>
+<p>{{.Credits}}{{if .Finished.Text}} This report was written on <time datetime="{{.Finished.Machine}}">{{.Finished.Text}}</time>{{if .Version}} by {{.Program}} {{.Version}}{{end}}.{{end}}</p>
+</footer>
+<script>{{.Script}}</script>
+</body>
+</html>

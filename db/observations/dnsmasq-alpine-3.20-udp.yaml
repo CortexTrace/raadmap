@@ -1,0 +1,25 @@
+# Observation by RaadMap's collector. Answers are quoted from the service
+# itself (untrusted). A contributor checks each draft before it moves into
+# db/dns.yaml with source {kind: observed, image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc}.
+image: alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+version: Dnsmasq version 2.90 Copyright (c) 2000-2024 Simon Kelley
+date: "2026-12-16"
+collector: tools/observe 0.1.0-dev
+family: dns
+setup:
+  port: 53
+  udp: true
+  command:
+    - sh
+    - -c
+    - apk add --no-cache -q dnsmasq && exec dnsmasq -k --no-resolv --no-hosts --log-facility=-
+answers:
+  - probe: udp-dns-version-bind
+    bytes: 55
+    data: TM\x84\x80\x00\x01\x00\x01\x00\x00\x00\x00\x07version\x04bind\x00\x00\x10\x00\x03\xc0\x0c\x00\x10\x00\x03\x00\x00\x00\x00\x00\r\x0cdnsmasq-2.90
+matches:
+  - probe: udp-dns-version-bind
+    fingerprint_id: dnsmasq-version-bind-udp
+    product: dnsmasq
+    version: "2.90"
+drafts: []

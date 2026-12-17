@@ -5,13 +5,62 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"time"
 	"unicode"
 	"unicode/utf16"
 	"unicode/utf8"
 )
 
-// This file writes the JSON lines: one object per port, then one per host,
-// then one per caveat of the run.
+// This file writes the JSON lines: one object that names the run, then one
+// per port, then one per host, then one per caveat of the run.
+
+// Values of the first line of a run.
+const (
+	// runRecordKind is the value of the "record" key on the line that
+	// opens a run.
+	runRecordKind = "run"
+	// RunScanner is how that line names the program that wrote it.
+	RunScanner = "raadmap"
+	// RunLayout is the version of the layout of the JSON lines. It changes
+	// only when a reader of the earlier layout could no longer read them.
+	RunLayout = 1
+)
+
+// RunInfo is what the first line of a run says of it: which program wrote
+// the lines, in which layout, and what the scan was asked to do. A file
+// that several runs were added to (--append-output) holds one such line
+// for each, at the start of that run's lines.
+type RunInfo struct {
+	// Scanner is always RunScanner and Layout is RunLayout.
+	Scanner string `json:"scanner"`
+	Layout  int    `json:"layout"`
+	// Version is RaadMap's version.
+	Version string `json:"version"`
+	// Args is the command line of the scan, the program's name first. A
+	// run that continues an earlier one carries the command line of the
+	// scan it continues.
+	Args []string `json:"args"`
+	// Started is when the run started (RFC 3339).
+	Started string `json:"started"`
+	// Plan is Report.Plan.
+	Plan string `json:"plan,omitempty"`
+}
+
+// RunInfoOf returns what the first line of a report's JSON lines says.
+func RunInfoOf(r Report) RunInfo {
+	return RunInfo{
+		Scanner: RunScanner, Layout: RunLayout, Version: r.Version,
+		Args: r.Args, Started: r.Started.UTC().Format(time.RFC3339), Plan: r.Plan,
+	}
+}
+
+// runLine is a RunInfo as its JSON line carries it: the "record" key
+// first, then the RunInfo fields beside it.
+type runLine struct {
+	// Record is always runRecordKind.
+	Record string `json:"record"`
+	RunInfo
+}
 
 // hostRecordKind is the value of the "record" key on a host's line, which
 // tells it apart from a port's line (a port's line has no such key).
@@ -51,7 +100,8 @@ func (w *Writer) WriteHost(h Host) error {
 }
 
 // writeLine encodes one value as a line of JSON and writes it whole, so lines
-// from several goroutines never interleave.
+// from several goroutines never interleave. The line that opens the run is
+// written before it when the Writer has one to write and has not yet.
 func (w *Writer) writeLine(v any) error {
 	line, err := encodeLine(v)
 	if err != nil {
@@ -59,8 +109,45 @@ func (w *Writer) writeLine(v any) error {
 	}
 	w.mu.Lock()
 	defer w.mu.Unlock()
+	if err := w.open(); err != nil {
+		return err
+	}
 	_, err = w.w.Write(line)
 	return err
+}
+
+// open writes the line that opens the run, once. The caller holds the lock.
+func (w *Writer) open() error {
+	if w.run == nil || w.opened {
+		return nil
+	}
+	line, err := encodeLine(runLine{Record: runRecordKind, RunInfo: *w.run})
+	if err != nil {
+		return err
+	}
+	w.opened = true
+	_, err = w.w.Write(line)
+	return err
+}
+
+// Finish closes the JSON lines of a run whose ports were written with
+// Write: one line per host of the report, then one per caveat. A run that
+// reported no port and has no host still gets the line that opens it, so
+// its file says which run left it empty.
+func (w *Writer) Finish(r Report) error {
+	for _, host := range r.Stats.HostDetails {
+		if err := w.WriteHost(host); err != nil {
+			return err
+		}
+	}
+	for _, caveat := range r.Caveats {
+		if err := w.WriteCaveat(caveat); err != nil {
+			return err
+		}
+	}
+	w.mu.Lock()
+	defer w.mu.Unlock()
+	return w.open()
 }
 
 // encodeLine returns v as one line of JSON ending in a line feed, safe to
@@ -148,26 +235,18 @@ func appendUnicodeEscape(out []byte, r rune) []byte {
 	return fmt.Appendf(out, `\u%04x`, r)
 }
 
-// writeJSONLines writes every port record as its own line, in the order the
-// report holds them, then one line per host of Stats.HostDetails, then one
-// line per caveat. A run with no caveat, which is the ordinary case, ends
-// with its last host.
+// writeJSONLines writes the line that opens the run, then every port record
+// as its own line, in the order the report holds them, then one line per
+// host of Stats.HostDetails, then one line per caveat. A run with no
+// caveat, which is the ordinary case, ends with its last host. It writes
+// through the Writer a scan that streams its ports uses, so the two cannot
+// differ.
 func writeJSONLines(w io.Writer, r Report) error {
-	lines := NewWriter(w)
+	lines := NewRunWriter(w, RunInfoOf(r))
 	for _, record := range r.Records {
 		if err := lines.Write(record); err != nil {
 			return err
 		}
 	}
-	for _, host := range r.Stats.HostDetails {
-		if err := lines.WriteHost(host); err != nil {
-			return err
-		}
-	}
-	for _, caveat := range r.Caveats {
-		if err := lines.WriteCaveat(caveat); err != nil {
-			return err
-		}
-	}
-	return nil
+	return lines.Finish(r)
 }

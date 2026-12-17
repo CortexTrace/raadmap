@@ -1,0 +1,40 @@
+RaadMap 0.1.0-dev scan report
+Started: 2026-12-15 07:20:00 UTC
+Command: raadmap -sA -sY -sO --traceroute --show-all -p T:22,80,443,S:2905,3868
+         127.0.0.1 127.0.0.2
+
+Scan report for 127.0.0.1
+Host is up (0.08 ms median latency).
+Not shown: 1 unfiltered tcp port (reset), 249 closed ip protocols
+           (protocol-unreachable), 2 open|filtered ip protocols (no-answer)
+
+PORT       STATE          SERVICE    VERSION
+22/tcp     unfiltered     ssh?
+443/tcp    filtered       https?
+2905/sctp  closed         m3ua?
+3868/sctp  open           diameter?
+1/ip       open           icmp
+6/ip       open           tcp
+17/ip      open           udp
+    Reason:             port-unreachable
+47/ip      closed         gre
+50/ip      open|filtered  esp
+
+Route: 3 hops, traced by TCP ACK to port 22
+HOP  RTT      ADDRESS
+1    0.21 ms  gateway.lab.test (127.0.0.254)
+2             no answer
+3    0.40 ms  127.0.0.1
+
+Scan report for 127.0.0.2
+Host did not answer: none of the 261 ports tried drew an answer from it.
+Not shown: 3 filtered tcp ports (2 admin-prohibited, 1 no-answer), 2 filtered
+           sctp ports (no-answer or unreachable), 256 open|filtered ip protocols
+           (no-answer)
+
+RaadMap done: 2 addresses scanned (1 up), 3 TCP ports each: 0 open, 0 closed, 4
+              filtered, 2 unfiltered; 2 SCTP ports each: 1 open, 1 closed, 2
+              filtered; 256 IP protocols each: 3 open, 250 closed, 0 filtered,
+              259 open|filtered.
+Finished: 2026-12-15 07:20:12 UTC
+Elapsed: 12.34s
