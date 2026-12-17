@@ -122,8 +122,9 @@ Scan the fast set: the 100 most common ports of each transport scanned.
 Example: raadmap \-F 127.0.0.1
 .TP
 .B "\-\-exclude\-ports PORTS"
-Never send to these ports, written like \-ports. Host discovery leaves them
-alone too.
+Never send to these ports, written like \-ports. Host discovery, local
+network discovery and the name lookup of \-sn and \-\-local\-network leave them
+alone too, and so does every probe that chooses a port of its own.
 .br
 Example: raadmap \-p 1\-1024 \-\-exclude\-ports 25,110 127.0.0.1
 .TP
@@ -173,7 +174,8 @@ Find hosts by sending each port a TCP ACK (\-PA80,443); alone it uses port
 80. Every TCP port, open or closed, answers an ACK that belongs to no
 connection with a reset, so this finds a host whose filter drops connection
 attempts and lets such segments through. It needs the right to send packets
-of RaadMap's own making.
+of RaadMap's own making. Ports \-\-exclude\-ports names are left out, and the
+option is refused when none is left.
 .br
 Example: raadmap \-sn \-PA80,443 127.0.0.1
 .TP
@@ -183,14 +185,17 @@ written for the port, or an empty one; alone it uses port 33434, which IANA
 registers for tracing routes and almost nothing listens on. An answer, or a
 report from the host that nothing listens on the port, shows the host. It
 goes through an ordinary socket and needs no special privileges. A UDP scan
-with no method of discovery named adds it by itself.
+with no method of discovery named adds it by itself, unless \-\-exclude\-ports
+names port 33434. Ports \-\-exclude\-ports names are left out, and the option
+is refused when none is left.
 .br
 Example: raadmap \-sn \-PU53,161 127.0.0.1
 .TP
 .B "\-PY[PORTS]"
 Find hosts by sending each port an SCTP INIT (\-PY3868); alone it uses port
 80. An INIT\-ACK or an ABORT shows the host. It needs the right to send
-packets of RaadMap's own making.
+packets of RaadMap's own making. Ports \-\-exclude\-ports names are left out,
+and the option is refused when none is left.
 .br
 Example: raadmap \-sn \-PY 127.0.0.1
 .TP
@@ -713,12 +718,16 @@ Example: raadmap \-\-append\-output \-oN scan.txt 127.0.0.1
 Continue a scan that was stopped, from the JSON lines (\-oJ) it wrote. Every
 address the earlier scan was done with is taken from FILE as it stands and
 is not scanned again; every other address is scanned. Given without targets,
-the option repeats the command line recorded in FILE, so the results go
-where they went before, the complete results in place of the partial ones;
-options given beside it are added to that command line. Given with targets,
-the run brings its own command line, which must describe the same scan: FILE
-is refused when it was written for other targets, other ports or other
-options that shape a result.
+the option repeats the command line recorded in FILE, which it prints on
+standard error before the scan starts, so the results go where they went
+before, the complete results in place of the partial ones; options given
+beside it are added to that command line. Every output that recorded command
+line names must sit beside FILE, in its folder, and its JSON lines must be
+FILE itself; a file that names any other place is refused, and the targets
+and options are then given after \-\-resume. Given with targets, the run
+brings its own command line, which must describe the same scan: FILE is
+refused when it was written for other targets, other ports or other options
+that shape a result.
 .br
 Example: raadmap \-\-resume scan.jsonl
 .TP

@@ -186,6 +186,25 @@ func (h *hostState) routeProbeFor() routeProbe {
 	return routeProbe{proto: packet.ProtoUDP, port: udpProbePort}
 }
 
+// avoidExcluded returns the probe of a route trace moved off a port the
+// run excludes: to the next port of its transport that is not excluded
+// (freePort), the same port the IP protocol scan moves to, or, when every
+// port is excluded, to an echo request, which has no port.
+func (h *prober) avoidExcluded(p routeProbe, dst netip.Addr) routeProbe {
+	t, hasPorts := portsOfProtocol[p.proto]
+	if !hasPorts || !h.excluded.Has(t, int(p.port)) {
+		return p
+	}
+	if port, free := freePort(h.excluded, t, int(p.port)); free {
+		p.port = uint16(port)
+		return p
+	}
+	if dst.Unmap().Is4() {
+		return routeProbe{proto: packet.ProtoICMP, kind: packet.ICMPv4Echo}
+	}
+	return routeProbe{proto: packet.ProtoICMPv6, kind: packet.ICMPv6Echo}
+}
+
 // routeOf describes the probe for the report.
 func (p routeProbe) routeOf() output.Route {
 	switch p.proto {
@@ -257,7 +276,7 @@ func (h *hostState) setRoute(route *output.Route) {
 // the host itself answers or maxHops is reached, then once more for every
 // hop before the host that gave no answer.
 func (r *run) traceRoute(h *hostState) (*output.Route, error) {
-	p := h.routeProbeFor()
+	p := r.s.raw.avoidExcluded(h.routeProbeFor(), h.target.Addr)
 	dst := h.target.Addr
 	answers := make(map[int]hopAnswer)
 	reached := 0

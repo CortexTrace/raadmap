@@ -11,6 +11,7 @@ import (
 
 	"github.com/cortextrace/raadmap/internal/output"
 	"github.com/cortextrace/raadmap/internal/packet"
+	"github.com/cortextrace/raadmap/internal/ports"
 )
 
 // Technique is the way a scan learns the state of a TCP port.
@@ -195,9 +196,14 @@ func insteadOf(cfg Config) string {
 // was sent, and a late answer to a first attempt still fits the retry of
 // the same port.
 type prober struct {
+	// transport sends the packets; it refuses one to a port the run
+	// excludes (guardedTransport).
 	transport packet.Transport
-	exchange  *packet.Exchange
-	secret    maphash.Seed
+	// excluded are the ports the run excludes, from which a probe that
+	// chooses its own port picks another (freePort).
+	excluded ports.Excluded
+	exchange *packet.Exchange
+	secret   maphash.Seed
 	// trace receives one line for each packet sent and received, or is nil.
 	trace func(line string)
 }
@@ -220,7 +226,7 @@ func newProber(cfg Config, what string) (*prober, error) {
 	case err != nil:
 		return nil, fmt.Errorf("%s could not open its sockets: %w. Nothing was sent", what, err)
 	}
-	h.transport = transport
+	h.transport, h.excluded = guardedTransport{Transport: transport, excluded: cfg.Excluded}, cfg.Excluded
 	return h, nil
 }
 

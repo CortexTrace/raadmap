@@ -22,6 +22,7 @@ import (
 	"time"
 
 	"github.com/cortextrace/raadmap/internal/output"
+	"github.com/cortextrace/raadmap/internal/ports"
 )
 
 // VendorLookup names the organisation a hardware address block is assigned
@@ -64,6 +65,10 @@ type Config struct {
 	// device says of itself. Both are optional.
 	Vendors VendorLookup
 	Names   NameLookup
+	// Excluded are the ports the run never sends to (--exclude-ports). The
+	// empty datagram goes to the discard port, and is not sent when that
+	// port is excluded for UDP. The zero value excludes nothing.
+	Excluded ports.Excluded
 	// Logf, when set, receives messages for a person watching the sweep.
 	Logf func(format string, args ...any)
 	// Notef, when set, receives what a person should be told however

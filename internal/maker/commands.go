@@ -6,6 +6,7 @@ import (
 	"fmt"
 
 	"github.com/cortextrace/raadmap/internal/output"
+	"github.com/cortextrace/raadmap/internal/sudo"
 	"github.com/cortextrace/raadmap/internal/terminal"
 )
 
@@ -17,7 +18,10 @@ complete, so a failed or interrupted update changes nothing.
 
 The lists come from the IEEE's own server over HTTPS, one request each.
 The request says nothing about your network or anything you have scanned.
-A copy less than a day old is kept as it is unless -force is given.`
+A copy less than a day old is kept as it is unless -force is given.
+
+An update needs no special privileges: run it as yourself. Under sudo it
+is refused, since it would leave files owned by root in your folders.`
 
 // update runs "vendor update".
 func (c command) update(ctx context.Context, args []string) int {
@@ -31,6 +35,9 @@ func (c command) update(ctx context.Context, args []string) int {
 	if fs.NArg() > 0 {
 		c.errorLine("raadmap vendor update: unexpected argument %s", output.EchoQuoted(fs.Arg(0)))
 		return ExitUsage
+	}
+	if c.underSudo() {
+		return c.fail(sudo.Refusal("raadmap vendor update"))
 	}
 	copyDir, err := c.copyDir(*dir)
 	if err != nil {

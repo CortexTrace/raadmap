@@ -5,7 +5,7 @@ was put on the machine, a person who wants to check a download before running it
 the maintainer who builds a release. [README.md](../README.md) has the short form of the
 install commands.
 
-The latest release is 0.1.0, and the examples on this page use that number. The last
+The latest release is 0.1.1, and the examples on this page use that number. The last
 section records how each install method was tried.
 
 Contents: [What a release holds](#what-a-release-holds) ·
@@ -122,7 +122,7 @@ shasum -a 256 --ignore-missing -c SHA256SUMS
 ```powershell
 irm https://raw.githubusercontent.com/CortexTrace/raadmap/main/packaging/release-key/allowed_signers -OutFile allowed_signers
 cmd /c "ssh-keygen -Y verify -f allowed_signers -I releases@raadmap -n raadmap-release -s SHA256SUMS.sig < SHA256SUMS"
-(Get-FileHash -Algorithm SHA256 raadmap_0.1.0_windows_amd64.zip).Hash -eq (Select-String -Path SHA256SUMS -SimpleMatch raadmap_0.1.0_windows_amd64.zip).Line.Split(' ')[0]
+(Get-FileHash -Algorithm SHA256 raadmap_0.1.1_windows_amd64.zip).Hash -eq (Select-String -Path SHA256SUMS -SimpleMatch raadmap_0.1.1_windows_amd64.zip).Line.Split(' ')[0]
 ```
 
 The second line is run through `cmd` because PowerShell would change the line endings
@@ -206,7 +206,7 @@ on:
      with the name of your own file:
 
      ```sh
-     grep raadmap_0.1.0_linux_amd64.rpm SHA256SUMS | sha256sum -c
+     grep raadmap_0.1.1_linux_amd64.rpm SHA256SUMS | sha256sum -c
      ```
 
      It must print the file's name followed by `OK`. On macOS put `shasum -a 256 -c`
@@ -215,10 +215,10 @@ on:
   5. Install it by hand. A package, with the tool your system has:
 
      ```sh
-     sudo apt install ./raadmap_0.1.0_linux_amd64.deb
-     sudo dnf install ./raadmap_0.1.0_linux_amd64.rpm
-     sudo yum install ./raadmap_0.1.0_linux_amd64.rpm
-     sudo rpm -i raadmap_0.1.0_linux_amd64.rpm
+     sudo apt install ./raadmap_0.1.1_linux_amd64.deb
+     sudo dnf install ./raadmap_0.1.1_linux_amd64.rpm
+     sudo yum install ./raadmap_0.1.1_linux_amd64.rpm
+     sudo rpm -i raadmap_0.1.1_linux_amd64.rpm
      ```
 
      Run the one line that fits: `apt` on Debian and Ubuntu, `dnf` on Fedora and its
@@ -230,7 +230,7 @@ on:
      path,
 
      ```powershell
-     Expand-Archive raadmap_0.1.0_windows_amd64.zip -DestinationPath "$env:LOCALAPPDATA\Programs\RaadMap"
+     Expand-Archive raadmap_0.1.1_windows_amd64.zip -DestinationPath "$env:LOCALAPPDATA\Programs\RaadMap"
      & "$env:LOCALAPPDATA\Programs\RaadMap\raadmap.exe" --version
      ```
 
@@ -261,6 +261,39 @@ script removes what it installed when it is run again with `--uninstall` (`insta
 with the same `--user` or `--prefix` as before) or `-Uninstall` (`install.ps1`). None of
 them touches the vulnerability index or the registry copy you may have built, which are
 in your cache directory.
+
+**What `install.sh` writes and removes.** The script takes a file under the prefix for
+RaadMap's only when it is a plain file, not a link, that carries the line RaadMap writes
+at the top of its manual page and completions, which the program holds too. `--uninstall`
+removes those files and leaves anything else of the same name, such as a package
+manager's link into its own folder or a completion from elsewhere, and names each one it
+left. The install leaves such a manual page or completion alone in the same way, and
+installs nothing at all when the program's own name under the prefix is taken by
+something that is not RaadMap's.
+
+**What `install.ps1` writes into its folder.** The script holds one list of the files
+the release zip installs, and uses it both ways: the install copies those files and
+the licence papers under `licences`, and `-Uninstall` removes those and nothing else,
+then the folder itself when nothing else is left in it. A file of yours in the folder
+stays, and so do the folder and its PATH entry. A folder named with `-InstallDir` that
+already holds files is used only when it holds an earlier install of RaadMap; to
+install beside other files, add `-IntoNonEmptyFolder`, and a file there with the same
+name as one of the release's is then replaced. A folder that already holds a folder
+named `licences` is refused either way, because the release keeps its licence papers
+there and removes them with it. Run as a file, the script takes the switch like this:
+
+```powershell
+& .\install.ps1 -InstallDir C:\Tools -IntoNonEmptyFolder
+```
+
+**Which release is installed.** With no version named, each install script installs the
+latest release; with `--version` (`install.sh`) or `-Version` (`install.ps1`) it installs
+that release and no other. The name of each archive carries its version, and the release
+key signs the names with the checksums, so a script given a version takes only the
+archive of that version from the signed list, and stops without installing when the
+release it was handed, from a mirror named with `--from` or `-From` for example, is
+another one. Either way, the script prints the version it is about to install before it
+installs anything.
 
 **Where `install.sh` puts the fish completions.** Which folders fish reads depends on
 how it was built and on the variable `XDG_DATA_DIRS`. The fish of Debian 13 and of
@@ -582,8 +615,12 @@ sh packaging/test/install_sh_test.sh dist
 pwsh -NoProfile -File packaging/test/install_ps1_test.ps1
 ```
 
-The first takes the folder of a signed snapshot build; without it, it runs only the
-tests that need no release.
+The first takes the folder of a signed snapshot build. Without it, and for the tests
+that need releases of particular versions, it builds a release of its own, with a
+stand-in program, signs it with a key made for the run and thrown away after it, and
+installs and removes it with a copy of `install.sh` that differs only in the release
+key. The second does the same with a copy of `install.ps1`. Those tests need an
+`ssh-keygen` that signs, and are skipped without one.
 
 Tried on Windows, on 17 December 2026, with the Windows Intel and AMD zip of a snapshot
 built from commit `b37b8ff` by GoReleaser 2.20.6 (the release binary from GoReleaser's
@@ -646,10 +683,46 @@ without the system folders; `manpath` in an ordinary terminal lists
 `/usr/local/share/man`, where the page was installed. The signature of that snapshot
 also checked with the README's `ssh-keygen -Y verify` line and `allowed_signers`.
 
+Tried on Windows again, on 18 December 2026, with `install.ps1` as changed for 0.1.1
+(commit `06155db`) and the Windows Intel and AMD zip of a snapshot signed with the release
+key itself, served over HTTP to the same lab machine, now at version 10.0.17763.3650 with
+Windows PowerShell 5.1.17763.2931. Every command ran as LocalSystem in `powershell.exe`,
+with Microsoft's portable OpenSSH 10.4p1 first on that process's PATH. All 50 checks held.
+
+- Into a new folder the script checked the signature against the release key and the zip
+  against its signed checksum, printed `The release is RaadMap 0.0.1-snapshot.` before it
+  installed anything, and `raadmap --version` and `raad --version` then ran. Run again
+  over that install, it installed again.
+- With `-Version 0.0.1-snapshot` it installed. With `-Version 0.1.1` against the same
+  release it refused, saying the release is not version 0.1.1, made no folder, and left an
+  existing install unchanged file by file.
+- A folder holding someone else's files was refused and left as it was; with
+  `-IntoNonEmptyFolder` RaadMap was installed beside them; a folder holding a `licences`
+  folder was refused even with the switch.
+- `-Uninstall` removed the clean install and its folder. From the shared folder it removed
+  RaadMap's files alone and kept the other files, the folder and its PATH entry; run again
+  once those files were gone, it took the entry off the PATH.
+- The user PATH, `REG_EXPAND_SZ` with an entry written with `%USERPROFILE%` and a closing
+  `;`, came back after every removal exactly as before: `reg export` of
+  `HKEY_CURRENT_USER\Environment` gave the same bytes.
+- A junction and a directory symbolic link inside `licences` were left in place, and so
+  was what they led to. A junction put in place of the `man` folder was not passed over:
+  the removal deleted the `raadmap.1` it led to, and left the other file beside it,
+  because a file on the release's list was removed through a link in the folders above
+  it. Fixed the same day: install and uninstall now check every folder between the
+  install folder and each file on the list, an install that would write through a link is
+  refused before anything is copied, and an uninstall leaves such a file and names it
+  (`packaging/test/install_ps1_test.ps1`, "installing through a linked folder is
+  refused").
+- `packaging/test/install_ps1_test.ps1` under Windows PowerShell 5.1 passed its 21 tests
+  of the PATH and then stopped. It is written for a system other than Windows: it calls
+  `chmod`, hands `ssh-keygen` an empty argument that Windows PowerShell 5.1 drops, and
+  installs a stand-in program that Windows will not run; and on Windows its tests of the
+  folder change the real user PATH.
+
 Not tried, and to be tried before the first release:
 
-- On Windows: the fixed removal above; a release signed with the release key itself (on Windows the zip was
-  checked against a throwaway key); the built-in `ssh-keygen` of Windows 10, Windows 11 or Windows Server 2022,
+- On Windows: the built-in `ssh-keygen` of Windows 10, Windows 11 or Windows Server 2022,
   of which only Server 2019's 7.7p1 was seen; the install of an ordinary signed-in user
   and a terminal opened from Explorer after it; `irm | iex` from the published address;
   PowerShell 7 on Windows; Scoop; and the Windows ARM zip.

@@ -113,7 +113,7 @@ func portSpecs() []*spec {
 		},
 		{
 			long: []string{"exclude-ports"}, kind: value, arg: "PORTS", topic: topicPorts,
-			help: "Never send to these ports, written like -ports. Host discovery leaves them alone too.",
+			help: "Never send to these ports, written like -ports. Host discovery, local network discovery and the name lookup of -sn and --local-network leave them alone too, and so does every probe that chooses a port of its own.",
 			apply: func(o *Options, v string) error {
 				if _, err := ports.ParseSelection(v); err != nil {
 					return err
@@ -196,17 +196,17 @@ func packetDiscoverySpecs() []*spec {
 	return []*spec{
 		{
 			short: []string{"PA"}, kind: joined, arg: "PORTS", topic: topicDiscovery,
-			help:  "Find hosts by sending each port a TCP ACK (-PA80,443); alone it uses port 80. Every TCP port, open or closed, answers an ACK that belongs to no connection with a reset, so this finds a host whose filter drops connection attempts and lets such segments through. It needs the right to send packets of RaadMap's own making.",
+			help:  "Find hosts by sending each port a TCP ACK (-PA80,443); alone it uses port 80. Every TCP port, open or closed, answers an ACK that belongs to no connection with a reset, so this finds a host whose filter drops connection attempts and lets such segments through. It needs the right to send packets of RaadMap's own making. Ports --exclude-ports names are left out, and the option is refused when none is left.",
 			apply: portList(func(o *Options) *setting[string] { return &o.ACKDiscovery }),
 		},
 		{
 			short: []string{"PU"}, kind: joined, arg: "PORTS", topic: topicDiscovery,
-			help:  "Find hosts by sending each UDP port a datagram (-PU53,161): the request written for the port, or an empty one; alone it uses port 33434, which IANA registers for tracing routes and almost nothing listens on. An answer, or a report from the host that nothing listens on the port, shows the host. It goes through an ordinary socket and needs no special privileges. A UDP scan with no method of discovery named adds it by itself.",
+			help:  "Find hosts by sending each UDP port a datagram (-PU53,161): the request written for the port, or an empty one; alone it uses port 33434, which IANA registers for tracing routes and almost nothing listens on. An answer, or a report from the host that nothing listens on the port, shows the host. It goes through an ordinary socket and needs no special privileges. A UDP scan with no method of discovery named adds it by itself, unless --exclude-ports names port 33434. Ports --exclude-ports names are left out, and the option is refused when none is left.",
 			apply: portList(func(o *Options) *setting[string] { return &o.UDPDiscovery }),
 		},
 		{
 			short: []string{"PY"}, kind: joined, arg: "PORTS", topic: topicDiscovery,
-			help:  "Find hosts by sending each port an SCTP INIT (-PY3868); alone it uses port 80. An INIT-ACK or an ABORT shows the host. It needs the right to send packets of RaadMap's own making.",
+			help:  "Find hosts by sending each port an SCTP INIT (-PY3868); alone it uses port 80. An INIT-ACK or an ABORT shows the host. It needs the right to send packets of RaadMap's own making. Ports --exclude-ports names are left out, and the option is refused when none is left.",
 			apply: portList(func(o *Options) *setting[string] { return &o.SCTPDiscovery }),
 		},
 		{

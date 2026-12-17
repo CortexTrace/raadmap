@@ -31,7 +31,10 @@
 //
 // So a device is sent at most three datagrams and one HTTP request, and
 // only at the address the caller gave: never to a multicast or broadcast
-// address, and never to any other host a device's answer points at.
+// address, and never to any other host a device's answer points at. A
+// datagram whose port the run excludes is not sent, and a description is
+// not fetched from a port the run excludes or from a fragile port (see
+// probe.Fragile), whatever port the device's answer names.
 //
 // # Every answer is untrusted
 //
@@ -57,6 +60,7 @@ import (
 	"time"
 
 	"github.com/cortextrace/raadmap/internal/output"
+	portset "github.com/cortextrace/raadmap/internal/ports"
 )
 
 // Time allowed, by default.
@@ -132,6 +136,11 @@ type Resolver struct {
 	// UserAgent is sent with the UPnP description request; empty means
 	// RaadMap's own.
 	UserAgent string
+	// Excluded are the ports the run never sends to (--exclude-ports). A
+	// source whose datagram goes to an excluded UDP port is not asked, and
+	// a description on an excluded TCP port is not fetched. The zero value
+	// excludes nothing.
+	Excluded portset.Excluded
 
 	// The tests replace the well-known ports, the network and the time a
 	// description may take.

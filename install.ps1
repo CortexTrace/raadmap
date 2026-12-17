@@ -17,14 +17,27 @@ Install that release, written like 0.1.0. The default is the latest.
 
 .PARAMETER From
 Take the release files from this address or folder instead of the
-project's releases. They are verified all the same.
+project's releases. They are verified all the same, and with -Version they
+must be that release.
 
 .PARAMETER InstallDir
 The folder to install into. The default is Programs\RaadMap under your
-local application data.
+local application data. A folder that already holds files is used only
+when it holds an earlier install of RaadMap, or when -IntoNonEmptyFolder
+is given.
+
+.PARAMETER IntoNonEmptyFolder
+Install into the folder named by -InstallDir even though it already holds
+files that are not an install of RaadMap. A file there with the same name
+as one of the release's files is replaced. A folder that already holds a
+folder named licences is refused all the same, because the release keeps
+its licence papers there and removes them with it.
 
 .PARAMETER Uninstall
-Remove the folder and take it off your PATH.
+Remove the files the release installs from the folder, then the folder
+itself when nothing else is left in it, and take the folder off your PATH.
+A file of yours in the folder is left where it is, and so are the folder
+and its PATH entry.
 #>
 # Everything runs in a scope of its own, the options included. Under
 # "irm | iex" the script runs in the session of the person who typed it,
@@ -41,6 +54,7 @@ Remove the folder and take it off your PATH.
         [string]$Version,
         [string]$From,
         [string]$InstallDir,
+        [switch]$IntoNonEmptyFolder,
         [switch]$Uninstall
     )
 
@@ -61,6 +75,39 @@ Remove the folder and take it off your PATH.
 
     $Checksums = 'SHA256SUMS'
     $Signature = 'SHA256SUMS.sig'
+
+    # Every file the release zip installs, by its path in the zip, which is
+    # its path in the install folder too. The install copies these files and
+    # no others, and -Uninstall removes these and no others, so a file of
+    # someone else's in the same folder is never touched.
+    $ReleaseFiles = @(
+        "$Program.exe"
+        "$ShortName.exe"
+        'LICENSE'
+        'NOTICE'
+        'README.md'
+        'THIRD_PARTY.md'
+        "man/$Program.1"
+        "completions/_$Program"
+        "completions/$Program.bash"
+        "completions/$Program.fish"
+        "completions/$ShortName.fish"
+        "completions/$Program.ps1"
+    )
+    # The zip also holds the licence papers of everything compiled into the
+    # program, one folder to a module under licences. Which modules those are
+    # changes with the source, so the papers are known by the names
+    # packaging/prepare.sh gives them.
+    $LicenceFolder = 'licences'
+    $LicencePapers = @('LICENSE', 'LICENSE.txt', 'LICENSE.md', 'COPYING', 'NOTICE', 'NOTICE.txt', 'PATENTS', 'AUTHORS')
+    # The words at the top of every file RaadMap writes from its option
+    # table: the manual page and the completions. The program holds them in
+    # order to write those files, so a raadmap.exe without them is not
+    # RaadMap.
+    $OwnMark = "Generated from RaadMap's option table by"
+    # The largest a file named as the program is read to find those words.
+    # RaadMap is a small part of this; anything larger is not RaadMap.
+    $MostProgramBytes = 256MB
 
     # Reports whether this is Windows. Windows PowerShell 5.1 runs nowhere
     # else and has no $IsWindows, so its absence means Windows.
@@ -173,15 +220,34 @@ Remove the folder and take it off your PATH.
     }
 
     # Returns the name of the zip for this processor, as the signed checksum
-    # file lists it, with its checksum.
-    function Get-SignedArchive([string]$Folder, [string]$Machine) {
+    # file lists it, with its checksum and the version its name carries.
+    # When a version was asked for, it is the zip of that version and no
+    # other: the name a release gives it carries its version, and the
+    # signature covers the name. A mirror cannot hand over another signed
+    # release in its place.
+    function Get-SignedArchive([string]$Folder, [string]$Machine, [string]$Wanted, [string]$Base) {
         $ending = "_windows_$Machine.zip"
         $found = @(Get-Content -LiteralPath (Join-Path $Folder $Checksums) | ForEach-Object {
                 $sum, $name = $_ -split '\s+', 2
                 if ($name -and $name.EndsWith($ending)) { @{ Name = $name; Sum = $sum } }
             })
-        if ($found.Count -ne 1) { throw "The release has no zip for Windows on $Machine." }
+        if ($Wanted) {
+            $name = "${Program}_$Wanted$ending"
+            $found = @($found | Where-Object { $_.Name -ceq $name })
+            if ($found.Count -eq 0) {
+                throw "REFUSED: the release at $Base is not version $Wanted; its signed checksum file lists no $name. Nothing was installed."
+            }
+        }
+        if ($found.Count -eq 0) { throw "The release has no zip for Windows on $Machine." }
+        if ($found.Count -gt 1) { throw "The release lists more than one zip for Windows on $Machine. Name the one to install with -Version." }
         if ($found[0].Name -notmatch '^[A-Za-z0-9._+-]+$') { throw 'The release lists an archive name that is not a plain file name.' }
+        # The version is what stands between the program's name and the
+        # ending; a name that does not begin with the program's is shown whole.
+        $found[0].Version = $found[0].Name
+        $opening = "${Program}_"
+        if ($found[0].Name.StartsWith($opening) -and $found[0].Name.Length -gt $opening.Length + $ending.Length) {
+            $found[0].Version = $found[0].Name.Substring($opening.Length, $found[0].Name.Length - $opening.Length - $ending.Length)
+        }
         return $found[0]
     }
 
@@ -277,12 +343,147 @@ Remove the folder and take it off your PATH.
         }
     }
 
+    # Joins a path of the release, written with forward slashes, onto a
+    # folder, with the separator of this system.
+    function Join-ReleasePath([string]$Folder, [string]$Name) {
+        $path = $Folder
+        foreach ($part in $Name.Split('/')) { $path = Join-Path $path $part }
+        return $path
+    }
+
+    # Returns the item at a path, or nothing when there is none.
+    function Get-ItemOrNothing([string]$Path) {
+        return Get-Item -LiteralPath $Path -Force -ErrorAction SilentlyContinue
+    }
+
+    # Reports whether an item is a link of any kind, such as a symbolic link
+    # or a junction. The removal never goes through one.
+    function Test-Link($Item) {
+        return [bool]($Item.Attributes -band [System.IO.FileAttributes]::ReparsePoint)
+    }
+
+    # Reports whether a path is RaadMap's program: a plain file, not a link,
+    # that holds the words RaadMap writes at the top of its generated files.
+    function Test-RaadMapProgram([string]$Path) {
+        $item = Get-ItemOrNothing $Path
+        if (-not $item -or $item.PSIsContainer -or (Test-Link $item)) { return $false }
+        if ($item.Length -gt $MostProgramBytes) { return $false }
+        # Latin-1 maps every byte to one character, so the words are found
+        # wherever they lie in the program's bytes.
+        $text = [System.IO.File]::ReadAllText($item.FullName, [System.Text.Encoding]::GetEncoding(28591))
+        return $text.Contains($OwnMark)
+    }
+
+    # Stops the install, before anything is downloaded, when the folder to
+    # install into is a file, or holds files and is not an earlier install
+    # of RaadMap, unless -IntoNonEmptyFolder was given.
+    function Assert-InstallFolder {
+        $item = Get-ItemOrNothing $InstallDir
+        if (-not $item) { return }
+        if (-not $item.PSIsContainer) { throw "$InstallDir is a file, not a folder. Name a folder with -InstallDir." }
+        if (-not (Get-ChildItem -LiteralPath $InstallDir -Force | Select-Object -First 1)) { return }
+        if (Test-RaadMapProgram (Join-Path $InstallDir "$Program.exe")) { return }
+        if ($IntoNonEmptyFolder) {
+            # Everything under licences is the release's and goes with it, so
+            # a folder of that name that is someone else's is never shared.
+            if (Test-Path -LiteralPath (Join-Path $InstallDir $LicenceFolder)) {
+                throw ("$InstallDir already holds a folder named $LicenceFolder, where the release keeps the licence papers it removes again, " +
+                    'so nothing was installed. Name a new or empty folder with -InstallDir.')
+            }
+            Write-Output "$InstallDir already holds other files; -IntoNonEmptyFolder was given, so RaadMap is installed beside them."
+            return
+        }
+        throw ("$InstallDir already holds files, and they are not an install of RaadMap, so nothing was installed. " +
+            'Name a new or empty folder with -InstallDir, or add -IntoNonEmptyFolder to install beside those files; ' +
+            'a file there with the same name as one of the release''s is then replaced.')
+    }
+
+    # Copies the release's files from the unpacked zip into the install
+    # folder: those on the list and the licence papers. A file the zip holds
+    # that is neither is left out, and named.
+    function Copy-ReleaseFiles([string]$Unpacked) {
+        foreach ($name in $ReleaseFiles) {
+            if (Test-ThroughLink $InstallDir $name) {
+                throw ("REFUSED: $name would be written through a link in $InstallDir, so nothing was installed. " +
+                    'Remove the link, or name another folder with -InstallDir.')
+            }
+        }
+        $root = (Get-Item -LiteralPath $Unpacked).FullName
+        $papers = (Join-Path $root $LicenceFolder) + [System.IO.Path]::DirectorySeparatorChar
+        foreach ($file in @(Get-ChildItem -LiteralPath $root -Recurse -File -Force)) {
+            $name = $file.FullName.Substring($root.Length).TrimStart('\', '/').Replace('\', '/')
+            $isListed = $ReleaseFiles -contains $name
+            $isPaper = $file.FullName.StartsWith($papers) -and ($LicencePapers -contains $file.Name)
+            if (-not ($isListed -or $isPaper)) {
+                Write-Output "  left out: $name, which this script does not know"
+                continue
+            }
+            $target = Join-ReleasePath $InstallDir $name
+            New-Item -ItemType Directory -Path (Split-Path -Parent $target) -Force | Out-Null
+            Copy-Item -LiteralPath $file.FullName -Destination $target -Force
+        }
+    }
+
+    # Removes one file the release installs, when it is there and is a file.
+    function Remove-ReleaseFile([string]$Folder, [string]$Name) {
+        if (Test-ThroughLink $Folder $Name) {
+            Write-Output "  left: $Name, whose folder in $Folder is a link"
+            return
+        }
+        $path = Join-ReleasePath $Folder $Name
+        $item = Get-ItemOrNothing $path
+        if ($item -and -not $item.PSIsContainer) { Remove-Item -LiteralPath $path -Force }
+    }
+
+    # Reports whether a release file's path, below the install folder, passes
+    # through a folder that is a link, such as a junction. Install and
+    # uninstall both refuse such a path, so neither writes or deletes
+    # anything the link leads to.
+    function Test-ThroughLink([string]$Folder, [string]$Name) {
+        $path = $Folder
+        $parts = $Name.Split('/')
+        for ($i = 0; $i -lt $parts.Length - 1; $i++) {
+            $path = Join-Path $path $parts[$i]
+            $item = Get-ItemOrNothing $path
+            if ($item -and (Test-Link $item)) { return $true }
+        }
+        return $false
+    }
+
+    # Removes a folder when it is empty and not a link, and reports whether
+    # it did.
+    function Remove-EmptyFolder([string]$Folder) {
+        $item = Get-ItemOrNothing $Folder
+        if (-not $item -or -not $item.PSIsContainer -or (Test-Link $item)) { return $false }
+        if (Get-ChildItem -LiteralPath $Folder -Force | Select-Object -First 1) { return $false }
+        Remove-Item -LiteralPath $Folder -Force
+        return $true
+    }
+
+    # Removes the licence papers under a folder, and every folder below it
+    # that is then empty. It never goes through a link.
+    function Remove-LicencePapers([string]$Folder) {
+        $item = Get-ItemOrNothing $Folder
+        if (-not $item -or -not $item.PSIsContainer -or (Test-Link $item)) { return }
+        foreach ($child in @(Get-ChildItem -LiteralPath $Folder -Force)) {
+            if ($child.PSIsContainer) { Remove-LicencePapers $child.FullName }
+            elseif ($LicencePapers -contains $child.Name) { Remove-Item -LiteralPath $child.FullName -Force }
+        }
+        Remove-EmptyFolder $Folder | Out-Null
+    }
+
     function Install-Release {
         $machine = Get-MachineName
+        $wanted = ''
+        if ($Version) {
+            $wanted = $Version.TrimStart('v')
+            if ($wanted -notmatch '^[A-Za-z0-9._+-]+$') { throw "-Version takes a version written like 0.1.0, not $Version." }
+        }
         $base = "$Repository/releases/latest/download"
         if ($From) { $base = $From.TrimEnd('/', '\') }
-        elseif ($Version) { $base = "$Repository/releases/download/v$($Version.TrimStart('v'))" }
+        elseif ($wanted) { $base = "$Repository/releases/download/v$wanted" }
 
+        Assert-InstallFolder
         $sshKeygen = Get-SignatureChecker
 
         # A release folder on this machine is copied from, not downloaded.
@@ -298,7 +499,8 @@ Remove the folder and take it off your PATH.
             Assert-ReleaseSignature $sshKeygen $work
             Write-Output 'The checksum file is signed by the RaadMap release key.'
 
-            $archive = Get-SignedArchive $work $machine
+            $archive = Get-SignedArchive $work $machine $wanted $base
+            Write-Output "The release is RaadMap $($archive.Version)."
             Write-Output "$verb $($archive.Name)"
             Get-ReleaseFile $base $archive.Name $work
             $actual = (Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $work $archive.Name)).Hash.ToLowerInvariant()
@@ -311,8 +513,9 @@ Remove the folder and take it off your PATH.
             Expand-Archive -LiteralPath (Join-Path $work $archive.Name) -DestinationPath $unpacked
             if (-not (Test-Path -LiteralPath (Join-Path $unpacked "$Program.exe"))) { throw "The zip holds no $Program.exe." }
 
+            Write-Output "Installing RaadMap $($archive.Version) into $InstallDir"
             New-Item -ItemType Directory -Path $InstallDir -Force | Out-Null
-            Copy-Item -Path (Join-Path $unpacked '*') -Destination $InstallDir -Recurse -Force
+            Copy-ReleaseFiles $unpacked
             Write-Output "Installed into $InstallDir"
         } finally {
             Remove-Item -LiteralPath $work -Recurse -Force -ErrorAction SilentlyContinue
@@ -327,24 +530,29 @@ Remove the folder and take it off your PATH.
         Write-Output "For completion with the Tab key, add this line to your PowerShell profile (`$PROFILE):"
         Write-Output "  . `"$(Join-Path (Join-Path $InstallDir 'completions') "$Program.ps1")`""
         Write-Output ''
-        Write-Output 'To remove RaadMap again, run this script with -Uninstall, or delete the folder above and take it off your PATH.'
+        Write-Output 'To remove RaadMap again, run this script with -Uninstall, which removes the files it installed and leaves any others.'
     }
 
     function Uninstall-Release {
-        if (Test-Path -LiteralPath (Join-Path $InstallDir "$Program.exe")) {
-            Remove-Item -LiteralPath $InstallDir -Recurse -Force
-            Write-Output "Removed $InstallDir"
-            # The default folder's parent, Programs, is made by the install
-            # when a profile has none; an empty one is taken away again.
-            if ($DefaultInstall) {
-                $parent = Split-Path -Parent $InstallDir
-                if ((Test-Path -LiteralPath $parent) -and -not (Get-ChildItem -LiteralPath $parent -Force | Select-Object -First 1)) {
-                    Remove-Item -LiteralPath $parent -Force
-                }
-            }
-        } else {
-            Write-Output "$InstallDir holds no $Program.exe, so nothing was deleted."
+        if (-not (Test-RaadMapProgram (Join-Path $InstallDir "$Program.exe"))) {
+            Write-Output "$InstallDir holds no $Program.exe of RaadMap, so nothing was deleted."
+            Remove-FromUserPath $InstallDir
+            return
         }
+        foreach ($name in $ReleaseFiles) { Remove-ReleaseFile $InstallDir $name }
+        Remove-LicencePapers (Join-Path $InstallDir $LicenceFolder)
+        foreach ($folder in @('man', 'completions')) { Remove-EmptyFolder (Join-Path $InstallDir $folder) | Out-Null }
+        if (-not (Remove-EmptyFolder $InstallDir)) {
+            # The folder holds files the release does not install. They and
+            # the folder stay, and so does its PATH entry, which may have been
+            # there before RaadMap was.
+            Write-Output "Removed RaadMap's files from $InstallDir. It holds other files, so it stays, and stays on your PATH."
+            return
+        }
+        Write-Output "Removed $InstallDir"
+        # The default folder's parent, Programs, is made by the install
+        # when a profile has none; an empty one is taken away again.
+        if ($DefaultInstall) { Remove-EmptyFolder (Split-Path -Parent $InstallDir) | Out-Null }
         Remove-FromUserPath $InstallDir
     }
 

@@ -17,8 +17,11 @@ The text report goes to standard output with no option. `-oN FILE`,
 the JSON lines, the XML, the line form and the HTML report to a file,
 `-oA BASE` writes all five,
 and `-` as the file name sends a format to standard output in place of the
-text report ([REFERENCE.md](REFERENCE.md), "Output"). This page describes
-what each format contains.
+text report ([REFERENCE.md](REFERENCE.md), "Output"). A results file
+RaadMap creates is readable by its owner alone, and a file that already
+exists keeps its mode. In a folder other users may write, such as `/tmp`, a
+results file that is a symbolic link is refused: a link in a shared folder
+is not followed. This page describes what each format contains.
 
 Every example on this page is the output of a run of the command shown in
 its report's heading. Nothing on the page is written by hand. The runs are
@@ -1961,7 +1964,16 @@ raadmap --resume scan.jsonl --rate 500 -v
   then. Those now hold the complete scan in place of the partial one, the
   JSON lines file itself included. Run it from the folder the scan was
   started in, since the file names are read as they were typed. Options
-  given beside `--resume` are added to the recorded command line.
+  given beside `--resume` are added to the recorded command line, and the
+  whole command line is printed on standard error before the scan starts,
+  whatever `-q` says.
+- **The outputs sit beside the file.** Every output the recorded command
+  line names must lie in the folder that holds the file, none may be a
+  symbolic link, and its JSON lines must be the file itself, as they are
+  for a scan written with `-oJ scan.jsonl` or `-oA scan` in that folder.
+  A file that names any other place is refused before anything is sent;
+  give the scan's targets and options after `--resume` to continue it
+  with a command line of your own.
 - **With a command line of your own.** When targets are given beside
   `--resume`, the run uses that command line and writes where it says, and
   the file is only read. The command line must describe the same scan: the
@@ -1969,7 +1981,8 @@ raadmap --resume scan.jsonl --rate 500 -v
   The pace, the verbosity and the output files may differ.
 - **What is refused.** A file that is not RaadMap's JSON lines; one written
   by a version that did not yet write the opening line; one written for
-  other targets, ports or options; and one whose scan ran to its end, in
+  other targets, ports or options; one whose recorded outputs lie outside
+  its folder; and one whose scan ran to its end, in
   which there is nothing to continue. Each is refused with its reason,
   before anything is sent and before any file is touched.
 - **One report.** The results of the two sittings are written together, in

@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"path/filepath"
 
 	"github.com/cortextrace/raadmap/internal/cli"
 	"github.com/cortextrace/raadmap/internal/colour"
@@ -98,8 +99,10 @@ func openSinks(outputs []cli.Output, stdout io.Writer, opts sinkOptions) (*sinks
 }
 
 // filePermissions are those of a results file RaadMap creates, before the
-// system's own mask is applied.
-const filePermissions = 0o666
+// system's own mask is applied. Results list the weaknesses of a network,
+// so a new file is readable by its owner alone; a file that already exists
+// keeps its mode.
+const filePermissions = 0o600
 
 // open opens the sink's file: emptied, as a rule; added to, with
 // --append-output; or left as it is until the run first writes to it, when
@@ -117,13 +120,31 @@ func (sk *sink) open(opts sinkOptions) error {
 	case exists && opts.resumed != nil && os.SameFile(held, opts.resumed):
 		flags, sk.kept = os.O_WRONLY, true
 	}
+	shared := inSharedFolder(sk.out.Path)
+	if shared {
+		flags |= noFollow
+	}
 	f, err := os.OpenFile(sk.out.Path, flags, filePermissions)
 	if err != nil {
+		if link, lerr := os.Lstat(sk.out.Path); shared && lerr == nil && link.Mode()&os.ModeSymlink != 0 {
+			return fmt.Errorf("the file %s is a symbolic link in a folder other users may write, and a link in a shared folder is not followed: "+
+				"name a file in a folder of your own", output.EchoQuoted(sk.out.Path))
+		}
 		return output.EchoPathError(err)
 	}
 	sk.w, sk.file = f, f
 	sk.follows = opts.appendTo && exists && held.Size() > 0
 	return nil
+}
+
+// inSharedFolder reports whether the folder that holds a path may be
+// written by other users (sharedFolder). Such a user could plant a link
+// under the name of a results file, so a file there is opened without
+// following one. A folder that cannot be read is not called shared: the
+// open then fails on its own.
+func inSharedFolder(path string) bool {
+	info, err := os.Stat(filepath.Dir(path))
+	return err == nil && sharedFolder(info)
 }
 
 // mayAppend refuses to add to a file that cannot take more. An XML file

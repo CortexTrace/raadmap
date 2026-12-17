@@ -281,7 +281,7 @@ Scan the fast set: the 100 most common ports of each transport scanned.
 
 #### `--exclude-ports PORTS`
 
-Never send to these ports, written like -ports. Host discovery leaves them alone too.
+Never send to these ports, written like -ports. Host discovery, local network discovery and the name lookup of -sn and --local-network leave them alone too, and so does every probe that chooses a port of its own.
 
 - Default: none
 - Example: `raadmap -p 1-1024 --exclude-ports 25,110 127.0.0.1`
@@ -461,7 +461,9 @@ host cannot be reached does not make it up.
   an ACK. These probes are RaadMap's choice, not yours, so a scan of no more ports than
   discovery sends probes (seven, or eight when a scan of UDP ports alone adds its
   datagram) skips discovery and goes straight to its ports, as a run by connection does:
-  a host that answers on a scanned port alone is scanned, never taken to be down. A target
+  a host that answers on a scanned port alone is scanned, never taken to be down. A port
+  `--exclude-ports` names is left out of these probes: no SYN goes to it, and the ACK is
+  left out when port 80 is excluded. A target
   on an attached network is still found through the neighbour table as well. If it
   may not, as for an ordinary user, the run keeps the connections and says nothing.
 - **A UDP scan.** A run that scans UDP ports and no TCP port, and names no method of
@@ -514,21 +516,21 @@ The same as -discovery-ports, with the list joined on (-PS22,443); alone it keep
 
 #### `-PA[PORTS]`
 
-Find hosts by sending each port a TCP ACK (-PA80,443); alone it uses port 80. Every TCP port, open or closed, answers an ACK that belongs to no connection with a reset, so this finds a host whose filter drops connection attempts and lets such segments through. It needs the right to send packets of RaadMap's own making.
+Find hosts by sending each port a TCP ACK (-PA80,443); alone it uses port 80. Every TCP port, open or closed, answers an ACK that belongs to no connection with a reset, so this finds a host whose filter drops connection attempts and lets such segments through. It needs the right to send packets of RaadMap's own making. Ports --exclude-ports names are left out, and the option is refused when none is left.
 
 - Default: none
 - Example: `raadmap -sn -PA80,443 127.0.0.1`
 
 #### `-PU[PORTS]`
 
-Find hosts by sending each UDP port a datagram (-PU53,161): the request written for the port, or an empty one; alone it uses port 33434, which IANA registers for tracing routes and almost nothing listens on. An answer, or a report from the host that nothing listens on the port, shows the host. It goes through an ordinary socket and needs no special privileges. A UDP scan with no method of discovery named adds it by itself.
+Find hosts by sending each UDP port a datagram (-PU53,161): the request written for the port, or an empty one; alone it uses port 33434, which IANA registers for tracing routes and almost nothing listens on. An answer, or a report from the host that nothing listens on the port, shows the host. It goes through an ordinary socket and needs no special privileges. A UDP scan with no method of discovery named adds it by itself, unless --exclude-ports names port 33434. Ports --exclude-ports names are left out, and the option is refused when none is left.
 
 - Default: none
 - Example: `raadmap -sn -PU53,161 127.0.0.1`
 
 #### `-PY[PORTS]`
 
-Find hosts by sending each port an SCTP INIT (-PY3868); alone it uses port 80. An INIT-ACK or an ABORT shows the host. It needs the right to send packets of RaadMap's own making.
+Find hosts by sending each port an SCTP INIT (-PY3868); alone it uses port 80. An INIT-ACK or an ABORT shows the host. It needs the right to send packets of RaadMap's own making. Ports --exclude-ports names are left out, and the option is refused when none is left.
 
 - Default: none
 - Example: `raadmap -sn -PY 127.0.0.1`
@@ -1110,7 +1112,9 @@ marked as a guess: RaadMap does not identify a service over SCTP.
 **The IP protocol scan** (`-sO`, `--ip-protocols`) finds which protocols on top of IP a
 host speaks, by protocol number. ICMP is sent an echo request (ICMPv6 for an IPv6
 target), TCP an ACK, UDP an empty datagram to port 33434 and SCTP an INIT; every other
-protocol is sent a packet with nothing in it.
+protocol is sent a packet with nothing in it. The TCP probe and the SCTP INIT go to port
+80. Where `--exclude-ports` excludes one of these ports, the probe goes to the next port
+above it that is not excluded, and the run says so before it starts.
 
 | The host | State | Reason |
 |---|---|---|
@@ -1163,6 +1167,10 @@ taken in this order, the first the host gave deciding:
    UDP port it reported closed, a timestamp or an address mask request;
 7. otherwise a datagram to port 33434, which IANA registers for tracing routes and a
    host almost never listens on.
+
+A probe whose port `--exclude-ports` excludes goes to the next port above it that is
+not excluded, as the IP protocol scan's probes do, so a trace never sends to an
+excluded port.
 
 Hops are probed ten at a time, up to 30, until the host answers; a hop that gave no
 answer is asked once more. A SYN that a port answers with a SYN-ACK is followed by a
@@ -1548,9 +1556,11 @@ reads those lines and finishes the scan: the addresses the earlier scan was done
 are taken from the file as they stand, the others are scanned, and the two are written
 together as one complete report in every format. Given without targets, it repeats the
 command line recorded in the file, so `raadmap --resume scan.jsonl` is all there is to
-type; options given beside it (a faster `--rate`, a `-v`) are added. A file that is not
-RaadMap's JSON lines, or that was written for other targets, ports or options, is
-refused with the reason. [OUTPUT.md, section 9](OUTPUT.md#9-adding-to-a-file-and-continuing-a-scan), has the detail of both.
+type; options given beside it (a faster `--rate`, a `-v`) are added. The recorded
+command line is printed on standard error before the scan starts, whatever `-q` says,
+and the outputs it names must sit beside the file, in its folder, with the file itself
+as their JSON lines. A file that is not RaadMap's JSON lines, that was written for other
+targets, ports or options, or whose outputs lie elsewhere, is refused with the reason. [OUTPUT.md, section 9](OUTPUT.md#9-adding-to-a-file-and-continuing-a-scan), has the detail of both.
 
 **A stylesheet for the XML report.** `--stylesheet ADDRESS` makes the XML report name
 an XSL stylesheet, a path or a URL, by which a browser or `xsltproc` shows it as a
@@ -1724,7 +1734,7 @@ Add to the results files named instead of replacing them. The readable report, t
 
 #### `--resume FILE`
 
-Continue a scan that was stopped, from the JSON lines (-oJ) it wrote. Every address the earlier scan was done with is taken from FILE as it stands and is not scanned again; every other address is scanned. Given without targets, the option repeats the command line recorded in FILE, so the results go where they went before, the complete results in place of the partial ones; options given beside it are added to that command line. Given with targets, the run brings its own command line, which must describe the same scan: FILE is refused when it was written for other targets, other ports or other options that shape a result.
+Continue a scan that was stopped, from the JSON lines (-oJ) it wrote. Every address the earlier scan was done with is taken from FILE as it stands and is not scanned again; every other address is scanned. Given without targets, the option repeats the command line recorded in FILE, which it prints on standard error before the scan starts, so the results go where they went before, the complete results in place of the partial ones; options given beside it are added to that command line. Every output that recorded command line names must sit beside FILE, in its folder, and its JSON lines must be FILE itself; a file that names any other place is refused, and the targets and options are then given after --resume. Given with targets, the run brings its own command line, which must describe the same scan: FILE is refused when it was written for other targets, other ports or other options that shape a result.
 
 - Default: none
 - Example: `raadmap --resume scan.jsonl`
@@ -2099,7 +2109,9 @@ that matter:
   `--timeout`. A UDP port is waited for the whole `--timeout` unless you give one of
   the two bounds.
 - **`--resume` takes RaadMap's own JSON lines** (`-oJ`), which carry what continuing
-  needs. The readable report and the line form do not, and are refused.
+  needs. The readable report and the line form do not, and are refused. Without
+  targets it writes only beside the file it continues: every output of the recorded
+  command line sits in that file's folder, and the file itself is its JSON lines.
 - **`--append-output` never writes a second XML document** into a file; an XML file
   that already holds one is refused.
 

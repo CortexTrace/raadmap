@@ -335,7 +335,7 @@ func (s *Scanner) dial(ctx context.Context, address string) (net.Conn, error) {
 	}
 	e := s.pacer.begin()
 	begun := time.Now()
-	conn, err := s.dialTCP(ctx, address, s.cfg.ConnectTimeout)
+	conn, err := s.dialChecked(ctx, address, s.cfg.ConnectTimeout)
 	if err == nil {
 		s.trace("%s TCP %s for identification: connected after %s", traceConnect, address, sinceRounded(begun))
 	} else {
@@ -419,7 +419,7 @@ func (s *Scanner) connect(ctx context.Context, j job) outcome {
 	e := s.pacer.begin()
 	begun := time.Now()
 	wait := s.waitFor(j)
-	conn, err := s.dialTCP(ctx, address, wait)
+	conn, err := s.dialChecked(ctx, address, wait)
 	out := classify(err, ctx.Err() != nil)
 	out.latency, out.wait = time.Since(begun), wait
 	out.conn = conn

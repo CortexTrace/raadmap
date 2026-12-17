@@ -68,7 +68,7 @@ func systemNames(plan *cli.Plan) discover.NameLookup {
 // resolverFor returns the resolver of names for the run of a plan, set as
 // systemNames describes.
 func resolverFor(plan *cli.Plan) *names.Resolver {
-	resolver := &names.Resolver{AnyAddress: plan.Local.TargetsNamed}
+	resolver := &names.Resolver{AnyAddress: plan.Local.TargetsNamed, Excluded: plan.Scan.Excluded}
 	if plan.DNS != nil {
 		// The names addresses resolve back to are asked of the DNS servers
 		// the operator named, like every other name of the run.
@@ -178,6 +178,7 @@ func prepareLocal(ctx context.Context, plan *cli.Plan, scr *screen, newFinder fi
 		Named:    local.Interface != "",
 		Vendors:  vendorLookup,
 		Names:    namesFor(plan),
+		Excluded: plan.Scan.Excluded,
 		Logf:     scr.localLogf,
 		Notef:    scr.localNotef,
 	})

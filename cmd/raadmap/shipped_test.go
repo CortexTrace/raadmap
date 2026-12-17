@@ -137,3 +137,44 @@ func TestTheShortNameIsOneNameEverywhere(t *testing.T) {
 		t.Errorf(".goreleaser.yaml builds no Windows program named %q", cli.ShortName)
 	}
 }
+
+// ownMarkLines are the lines that give the install scripts the words by
+// which they know a file is RaadMap's before they remove it.
+var ownMarkLines = map[string]string{
+	"install.sh":  `OWN_MARK="`,
+	"install.ps1": `$OwnMark = "`,
+}
+
+// TestTheInstallScriptsKnowRaadMapsFilesByWordsTheyCarry holds the words
+// the install scripts look for to the files RaadMap writes: the manual page
+// and every completion must carry them. Words that drifted from those files
+// would leave an install that could not be removed again.
+func TestTheInstallScriptsKnowRaadMapsFilesByWordsTheyCarry(t *testing.T) {
+	for name, opening := range ownMarkLines {
+		text := readPaper(t, name)
+		start := strings.Index(text, opening)
+		if start < 0 {
+			t.Errorf("%s has no line beginning %q", name, opening)
+			continue
+		}
+		rest := text[start+len(opening):]
+		end := strings.IndexAny(rest, "\"\n")
+		if end <= 0 {
+			t.Errorf("%s gives no words after %q", name, opening)
+			continue
+		}
+		mark := rest[:end]
+		if !strings.Contains(manual.Page(), mark) {
+			t.Errorf("the manual page does not carry the words %s looks for, %q", name, mark)
+		}
+		for _, shell := range completion.Shells() {
+			script, err := completion.Script(shell)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if !strings.Contains(script, mark) {
+				t.Errorf("the %s completion does not carry the words %s looks for, %q", shell, name, mark)
+			}
+		}
+	}
+}

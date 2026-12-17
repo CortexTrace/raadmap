@@ -9,6 +9,7 @@ import (
 	"strconv"
 	"strings"
 
+	portset "github.com/cortextrace/raadmap/internal/ports"
 	"github.com/cortextrace/raadmap/internal/probe"
 )
 
@@ -64,9 +65,10 @@ func (r *Resolver) upnp(ctx context.Context, ip netip.Addr) finding {
 			return false
 		}
 		checked, err := descriptionURL(location, ip)
-		if err != nil {
+		if err != nil || !r.mayFetch(checked) {
 			// The device pointed somewhere that will not be fetched; it
-			// may yet send an answer that points at itself.
+			// may yet send an answer that points at itself, on a port
+			// that may be asked.
 			return false
 		}
 		target = checked
@@ -155,4 +157,18 @@ func descriptionURL(location string, device netip.Addr) (*url.URL, error) {
 		RawPath:  u.RawPath,
 		RawQuery: u.RawQuery,
 	}, nil
+}
+
+// mayFetch reports whether a checked description address may be fetched:
+// its port is neither one the run excludes for TCP nor a fragile port (see
+// probe.Fragile), where a printer prints what it is sent and a controller
+// may stop on a request in another protocol. The port is the device's
+// choice, so it is held to the rules every port the run sends to is held
+// to. The device is still reported; only its description is not read.
+func (r *Resolver) mayFetch(target *url.URL) bool {
+	port, err := strconv.Atoi(target.Port())
+	if err != nil {
+		return false
+	}
+	return !r.Excluded.Has(portset.TCP, port) && !probe.Fragile(port)
 }

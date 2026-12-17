@@ -207,6 +207,9 @@ with a message; it is never ignored.
 | `-no-epss` | Leave out the exploitation probability scores |
 | `-q` | Print no progress and no notices |
 
+An update needs no special privileges and is run as yourself. Run as root through
+`sudo` it is refused, because it would leave files owned by root in your own folders.
+
 What an update does:
 
 - **It asks the US National Vulnerability Database (NVD) for the records of

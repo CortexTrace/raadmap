@@ -9,6 +9,7 @@ import (
 	"github.com/cortextrace/raadmap/internal/ipproto"
 	"github.com/cortextrace/raadmap/internal/output"
 	"github.com/cortextrace/raadmap/internal/packet"
+	"github.com/cortextrace/raadmap/internal/ports"
 )
 
 // This file holds the two scans of ports that are not TCP or UDP: the SCTP
@@ -87,7 +88,8 @@ func classifySCTP(answer synAnswer, err error, stopped bool) outcome {
 // The ports the IP protocol scan sends its probes of TCP, UDP and SCTP to.
 // A TCP ACK draws a reset from any port; a datagram to a port almost
 // never in use draws "port unreachable" from a host that speaks UDP; an
-// INIT draws an ABORT or an INIT-ACK from a host that speaks SCTP.
+// INIT draws an ABORT or an INIT-ACK from a host that speaks SCTP. A port
+// the run excludes is replaced by the next one it does not (freePort).
 const (
 	protocolTCPPort  = tcpProbePort
 	protocolUDPPort  = udpProbePort
@@ -108,34 +110,49 @@ type protocolProbe struct {
 // it is a whole message that a host speaking the protocol answers. Every
 // other protocol is sent with nothing after the IP header: the scan then
 // learns only whether the host reports the protocol unreachable.
-func (h *prober) protocolPacket(dst netip.Addr, local netip.AddrPort, proto uint8) protocolProbe {
+func (h *prober) protocolPacket(dst netip.Addr, local netip.AddrPort, proto uint8) (protocolProbe, bool) {
 	me := local.Port()
 	anyReply := func(packet.Reply) bool { return true }
 	switch {
 	case proto == packet.ProtoTCP:
-		seq := h.keyed(keyProtocol, dst, protocolTCPPort)
+		port, free := freePort(h.excluded, ports.TCP, protocolTCPPort)
+		if !free {
+			return protocolProbe{}, false
+		}
+		to := uint16(port)
+		seq := h.keyed(keyProtocol, dst, to)
 		ack := seq ^ 0x5a5a5a5a
-		segment := packet.TCPHeader{SrcPort: me, DstPort: protocolTCPPort, Seq: seq, Ack: ack, Flags: packet.FlagACK, Window: ackWindow}
-		return protocolProbe{segment.Marshal(local.Addr(), dst), packet.NewFlow(proto, dst, protocolTCPPort, me), answersACK(seq, ack),
-			fmt.Sprintf("TCP %s > %s %s", local, netip.AddrPortFrom(dst, protocolTCPPort), segment)}
+		segment := packet.TCPHeader{SrcPort: me, DstPort: to, Seq: seq, Ack: ack, Flags: packet.FlagACK, Window: ackWindow}
+		return protocolProbe{segment.Marshal(local.Addr(), dst), packet.NewFlow(proto, dst, to, me), answersACK(seq, ack),
+			fmt.Sprintf("TCP %s > %s %s", local, netip.AddrPortFrom(dst, to), segment)}, true
 	case proto == packet.ProtoUDP:
-		datagram := packet.UDPHeader{SrcPort: me, DstPort: protocolUDPPort}.Marshal(local.Addr(), dst, nil)
-		return protocolProbe{datagram, packet.NewFlow(proto, dst, protocolUDPPort, me), anyReply,
-			fmt.Sprintf("UDP %s > %s length=%d", local, netip.AddrPortFrom(dst, protocolUDPPort), len(datagram))}
+		port, free := freePort(h.excluded, ports.UDP, protocolUDPPort)
+		if !free {
+			return protocolProbe{}, false
+		}
+		to := uint16(port)
+		datagram := packet.UDPHeader{SrcPort: me, DstPort: to}.Marshal(local.Addr(), dst, nil)
+		return protocolProbe{datagram, packet.NewFlow(proto, dst, to, me), anyReply,
+			fmt.Sprintf("UDP %s > %s length=%d", local, netip.AddrPortFrom(dst, to), len(datagram))}, true
 	case proto == packet.ProtoSCTP:
-		tag := h.keyed(keyProtocol, dst, protocolSCTPPort) | 1
-		return protocolProbe{packet.SCTPInit(me, protocolSCTPPort, tag), packet.NewFlow(proto, dst, protocolSCTPPort, me), anyReply,
-			fmt.Sprintf("SCTP %s > %s INIT tag=%d", local, netip.AddrPortFrom(dst, protocolSCTPPort), tag)}
+		port, free := freePort(h.excluded, ports.SCTP, protocolSCTPPort)
+		if !free {
+			return protocolProbe{}, false
+		}
+		to := uint16(port)
+		tag := h.keyed(keyProtocol, dst, to) | 1
+		return protocolProbe{packet.SCTPInit(me, to, tag), packet.NewFlow(proto, dst, to, me), anyReply,
+			fmt.Sprintf("SCTP %s > %s INIT tag=%d", local, netip.AddrPortFrom(dst, to), tag)}, true
 	case proto == packet.ProtoICMP && dst.Unmap().Is4():
 		q := packet.NewICMPQuery(packet.ICMPv4Echo, me, uint16(keyProtocol), time.Now())
 		return protocolProbe{q.Marshal(), packet.NewFlow(proto, dst, 0, me), anyReply,
-			fmt.Sprintf("ICMP %s > %s echo request id=%d", local.Addr(), dst, me)}
+			fmt.Sprintf("ICMP %s > %s echo request id=%d", local.Addr(), dst, me)}, true
 	case proto == packet.ProtoICMPv6 && !dst.Unmap().Is4():
 		q := packet.NewICMPQuery(packet.ICMPv6Echo, me, uint16(keyProtocol), time.Now())
 		return protocolProbe{q.MarshalV6(local.Addr(), dst), packet.NewFlow(proto, dst, 0, me), anyReply,
-			fmt.Sprintf("ICMPv6 %s > %s echo request id=%d", local.Addr(), dst, me)}
+			fmt.Sprintf("ICMPv6 %s > %s echo request id=%d", local.Addr(), dst, me)}, true
 	}
-	return protocolProbe{nil, packet.NewFlow(proto, dst, 0, 0), anyReply, fmt.Sprintf("%s %s > %s", packet.ProtoName(proto), local.Addr(), dst)}
+	return protocolProbe{nil, packet.NewFlow(proto, dst, 0, 0), anyReply, fmt.Sprintf("%s %s > %s", packet.ProtoName(proto), local.Addr(), dst)}, true
 }
 
 // protocolAttempt makes one attempt of the IP protocol scan for a protocol
@@ -150,7 +167,11 @@ func (s *Scanner) protocolAttempt(ctx context.Context, j job) outcome {
 	if err != nil {
 		return outcome{unsent: true}
 	}
-	pp := h.protocolPacket(dst, local, proto)
+	pp, sendable := h.protocolPacket(dst, local, proto)
+	if !sendable {
+		// Every port of the protocol is excluded (--exclude-ports).
+		return outcome{unsent: true}
+	}
 	answer, done := h.exchange.Expect(pp.flow, pp.accept)
 	defer done()
 	e := s.pacer.begin()

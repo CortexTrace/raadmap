@@ -23,6 +23,7 @@ import (
 	"github.com/cortextrace/raadmap/internal/colour"
 	"github.com/cortextrace/raadmap/internal/cpe"
 	"github.com/cortextrace/raadmap/internal/output"
+	"github.com/cortextrace/raadmap/internal/sudo"
 	"github.com/cortextrace/raadmap/internal/terminal"
 	"github.com/cortextrace/raadmap/internal/vuln"
 )
@@ -74,6 +75,8 @@ type env struct {
 	now func() time.Time
 	// endpoints are the addresses an update downloads from.
 	endpoints vuln.Endpoints
+	// euid returns the effective user id; nil means the process's own.
+	euid func() int
 	// colours decides when what is printed is coloured, as for the scan;
 	// run sets it from the command line when it is nil.
 	colours *terminal.Colours
@@ -99,7 +102,17 @@ func (e env) labelled(label, rest string) {
 // an update stops at once, leaves the index in place untouched and keeps
 // what it had downloaded, so the next update continues from there.
 func Run(ctx context.Context, args []string, stdout, stderr io.Writer) int {
-	return runInterruptible(ctx, args, env{stdout: stdout, stderr: stderr, getenv: os.Getenv, now: time.Now})
+	return runInterruptible(ctx, args, env{stdout: stdout, stderr: stderr, getenv: os.Getenv, now: time.Now, euid: os.Geteuid})
+}
+
+// underSudo reports whether the command runs as root on behalf of a user
+// who ran it through sudo (see internal/sudo).
+func (e env) underSudo() bool {
+	euid := os.Geteuid
+	if e.euid != nil {
+		euid = e.euid
+	}
+	return sudo.Elevated(euid(), e.getenv)
 }
 
 // runInterruptible is run with an interrupt or a request to terminate

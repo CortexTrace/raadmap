@@ -7,9 +7,55 @@ Removed, Fixed and Security.
 
 ## [Unreleased]
 
+Nothing yet.
+
+## [0.1.1] - 2026-12-18
+
+A security release: every fix below came from our own review of 0.1.0, each proved
+before it was fixed and held by a test. Upgrading is recommended.
+
 ### Changed
 
 - An option RaadMap does not support is refused with a shorter message.
+
+### Security
+
+- `--resume` without targets writes only beside the file it continues: every output of
+  the recorded command line must lie in that file's folder, none may be a symbolic link,
+  and its JSON lines must be the file itself. The recorded command line is printed on
+  standard error before the scan starts, whatever `-q` says.
+- A results file RaadMap creates is readable by its owner alone, and a results file
+  named in a folder other users may write is never opened through a symbolic link.
+- `--exclude-ports` holds for the name lookup and local network discovery of `-sn` and
+  `--local-network`: a lookup whose port is excluded is not sent, and a device's UPnP
+  description is fetched only from a port that is neither excluded nor fragile.
+- A device's UPnP description is read within 64 KiB and a bounded depth of nesting, one
+  element at a time, so a hostile description costs little memory to read.
+- The host discovery RaadMap chooses for a packet run that names none leaves the ports
+  `--exclude-ports` names alone.
+- `-PA`, `-PU` and `-PY` leave the ports `--exclude-ports` names out, their default port
+  included, and a method left with no port is refused before anything is sent; a UDP
+  scan adds its own discovery datagram only when its port is not excluded.
+- The IP protocol scan and the route trace never send to a port `--exclude-ports`
+  names: a fixed port that is excluded is replaced by the next one that is not, and the
+  run says so. Every segment, datagram and connection a scan makes is checked against
+  the excluded ports where it leaves.
+- A greeting is read for a mail, news or file transfer banner only when it opens with
+  the reply code such a server sends, so a port that sends a run of digits or other
+  noise is not named a product and gives its host no operating system.
+- `raadmap vuln update` and `raadmap vendor update` are refused when run as root through
+  `sudo`, so they never leave files owned by root in a user's own folders.
+- `install.ps1 -Uninstall` removes only the files a release installs, and the install
+  folder only when nothing else is left in it; the install writes into a folder that
+  holds other files only with `-IntoNonEmptyFolder`. Neither install nor uninstall goes
+  through a folder that is a link, such as a junction, inside the install folder.
+- `install.sh --uninstall` removes a file only when it is RaadMap's, and leaves and names
+  anything else of the same name, such as a package manager's link or another program's
+  completion; the install never writes over a program of the same name that is not
+  RaadMap's.
+- With a version named, both install scripts install that version only, and stop when the
+  release they are given, from a mirror for example, is another; both print the version
+  before installing.
 
 ## [0.1.0] - 2026-12-17
 
@@ -508,5 +554,6 @@ RaadMap release key; the README shows how to check it.
 - **The readable report heads a table of IP protocols alone `PROTOCOL`**, and the
   closing line of each host in the detailed log names every transport the scan tried.
 
-[Unreleased]: https://github.com/CortexTrace/raadmap/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/CortexTrace/raadmap/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/CortexTrace/raadmap/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/CortexTrace/raadmap/releases/tag/v0.1.0

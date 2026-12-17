@@ -18,15 +18,16 @@ func TestBanner(t *testing.T) {
 		"+OK Dovecot ready.\r\n":                             "Dovecot ready.",
 		"* OK [CAPABILITY IMAP4rev1 STARTTLS] Dovecot ready": "Dovecot ready",
 		"200 news.example InterNetNews server INN 2.7\r\n":   "news.example InterNetNews server INN 2.7",
-		"Welcome\r\n": "Welcome",
 	}
 	for in, want := range cases {
 		if got, ok := Banner([]byte(in)); !ok || got != want {
 			t.Errorf("Banner(%q) = %q, %v; want %q", in, got, ok, want)
 		}
 	}
-	if _, ok := Banner(nil); ok {
-		t.Error("an empty answer has no banner")
+	for _, in := range []string{"", "Welcome\r\n", "22222222222222222222", "2220000 ****\r\n"} {
+		if got, ok := Banner([]byte(in)); ok {
+			t.Errorf("Banner(%q) = %q; a line with no reply code has no banner", in, got)
+		}
 	}
 }
 

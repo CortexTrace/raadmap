@@ -13,6 +13,7 @@ import (
 
 	"github.com/cortextrace/raadmap/internal/colour"
 	"github.com/cortextrace/raadmap/internal/output"
+	"github.com/cortextrace/raadmap/internal/sudo"
 	"github.com/cortextrace/raadmap/internal/terminal"
 )
 
@@ -73,6 +74,8 @@ type command struct {
 	registries []Registry
 	// sleep replaces an update's waits in tests; nil means real waits.
 	sleep func(ctx context.Context, d time.Duration) error
+	// euid returns the effective user id; nil means the process's own.
+	euid func() int
 	// colours decides when what is printed is coloured, as for the scan;
 	// run sets it from the command line when it is nil.
 	colours *terminal.Colours
@@ -104,7 +107,17 @@ func (c command) labelled(label, rest string) {
 func Run(ctx context.Context, args []string, stdout, stderr io.Writer) int {
 	ctx, stop := signal.NotifyContext(ctx, os.Interrupt, syscall.SIGTERM)
 	defer stop()
-	return command{stdout: stdout, stderr: stderr, getenv: os.Getenv, now: time.Now}.run(ctx, args)
+	return command{stdout: stdout, stderr: stderr, getenv: os.Getenv, now: time.Now, euid: os.Geteuid}.run(ctx, args)
+}
+
+// underSudo reports whether the command runs as root on behalf of a user
+// who ran it through sudo (see internal/sudo).
+func (c command) underSudo() bool {
+	euid := os.Geteuid
+	if c.euid != nil {
+		euid = c.euid
+	}
+	return sudo.Elevated(euid(), c.getenv)
 }
 
 // run is Run with its surroundings given.

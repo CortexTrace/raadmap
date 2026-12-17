@@ -111,6 +111,9 @@ it is never ignored.
 | `-force` | Download even if the copy in place is less than a day old |
 | `-q` | Print no progress |
 
+An update needs no special privileges and is run as yourself. Run as root through
+`sudo` it is refused, because it would leave files owned by root in your own folders.
+
 What an update does:
 
 - **It downloads four lists from the IEEE's own server**, one request each:

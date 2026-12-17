@@ -51,7 +51,11 @@ func (s *Scanner) askUDP(ctx context.Context, addr netip.Addr, port int, d probe
 	to := netip.AddrPortFrom(addr, uint16(port))
 	begun := time.Now()
 	payload := d.Build(to)
-	data, err := s.exchangeUDP(ctx, exchange{to: to, payload: payload, anyPort: d.AnyPort, timeout: timeout})
+	var data []byte
+	err := errExcludedPort
+	if !s.cfg.Excluded.Has(ports.UDP, port) {
+		data, err = s.exchangeUDP(ctx, exchange{to: to, payload: payload, anyPort: d.AnyPort, timeout: timeout})
+	}
 	out := udpAnswer{outcome: classifyUDP(err, ctx.Err() != nil)}
 	out.latency = time.Since(begun)
 	if out.state == stateOpen && !out.aborted && !out.local {
@@ -117,6 +121,10 @@ func (r *run) attemptUDP(j job) {
 		return
 	case res.local:
 		r.postponeLocal(j)
+		return
+	case res.unsent:
+		r.s.logf(LogDebug, "%s port %d/udp: nothing was sent, so it is left untested", h.ip, j.port)
+		r.abandon(j)
 		return
 	}
 	if r.s.wants(LogDebug) {

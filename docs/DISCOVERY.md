@@ -143,6 +143,13 @@ network: a device with a public address is asked them only when you named it, or
 range, as a target. Every answer is the device's own choice of words, and is cleaned
 and bounded before it is reported.
 
+`--exclude-ports` holds here as everywhere else. A source whose datagram goes to a UDP
+port you excluded is not asked, the empty datagram of the passes is not sent when the
+discard port is excluded, and a UPnP description is fetched only from a TCP port that
+is neither excluded nor fragile (see [RESPONSIBLE_USE.md](RESPONSIBLE_USE.md)): the
+port the device's answer names is held to the same rules as every port RaadMap
+chooses. The device is still reported; only that question is left out.
+
 An ordinary scan of ports asks none of this: it reports the hardware address and its
 maker, which cost the network nothing, and sends a device nothing more for the sake of
 its name.

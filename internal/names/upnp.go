@@ -22,22 +22,34 @@ const (
 	// maxDescriptionBytes is the most bytes of a description that are
 	// read. A description is a few kilobytes; one larger than this is
 	// refused whole, never read in part.
-	maxDescriptionBytes = 512 << 10
+	maxDescriptionBytes = 64 << 10
+	// maxDescriptionDepth is the deepest nesting of elements read. The
+	// fields read sit three deep (root, device, field) and a real
+	// description nests a few levels more; a deeper one is refused, so a
+	// device cannot make the reader hold a long chain of open elements.
+	maxDescriptionDepth = 32
 	// maxHeaderBytes bounds the HTTP headers of the answer.
 	maxHeaderBytes = 16 << 10
 )
 
-// description is the part of a UPnP device description that is read: the
-// root device's own statements (UPnP Device Architecture 1.1, section
-// 2.3). Devices nested inside the root device are not read.
-type description struct {
-	Device struct {
-		FriendlyName string `xml:"friendlyName"`
-		Manufacturer string `xml:"manufacturer"`
-		ModelName    string `xml:"modelName"`
-		ModelNumber  string `xml:"modelNumber"`
-	} `xml:"device"`
-}
+// The elements of a UPnP device description that are read: the root
+// device's own statements (UPnP Device Architecture 1.1, section 2.3).
+// Devices nested inside the root device are not read.
+const (
+	// deviceElement is the root device, a child of the root element.
+	deviceElement = "device"
+	// The fields read, each a child of the root device.
+	friendlyNameElement = "friendlyName"
+	manufacturerElement = "manufacturer"
+	modelNameElement    = "modelName"
+	modelNumberElement  = "modelNumber"
+)
+
+// Depths of the elements read, the root element being at depth 1.
+const (
+	deviceDepth = 2
+	fieldDepth  = 3
+)
 
 // describe fetches the description at target, an address descriptionURL
 // has checked, and reports the friendly name, maker and model it states.
@@ -52,7 +64,7 @@ func (r *Resolver) describe(ctx context.Context, target *url.URL) finding {
 	// the real network: a test may send it to a loopback address only (see
 	// internal/realnet).
 	peer, err := netip.ParseAddrPort(target.Host)
-	if err != nil {
+	if err != nil || !r.mayFetch(target) {
 		return finding{}
 	}
 	realnet.MayReach("names: an HTTP request", peer.Addr())
@@ -117,6 +129,11 @@ func descriptionClient(address string) *http.Client {
 // description. Everything in it is untrusted: the reader resolves no
 // external entity and fetches nothing, and each value is cleaned and
 // bounded.
+//
+// The description is read one token at a time and the reading stops at
+// the end of the root device, so what follows is never parsed. Nesting
+// deeper than maxDescriptionDepth refuses the description, as does any
+// error before the root device ends.
 func readDescription(body []byte) finding {
 	decoder := xml.NewDecoder(bytes.NewReader(body))
 	// Devices write their descriptions carelessly; a stray character
@@ -124,14 +141,52 @@ func readDescription(body []byte) finding {
 	// no value is trusted in any case.
 	decoder.Strict = false
 	decoder.CharsetReader = charsetReader
-	var d description
-	if err := decoder.Decode(&d); err != nil {
-		return finding{}
+	fields := map[string]*strings.Builder{
+		friendlyNameElement: {}, manufacturerElement: {}, modelNameElement: {}, modelNumberElement: {},
 	}
+	// open is the element whose text is being read, or nil.
+	var open *strings.Builder
+	depth, inDevice, seen := 0, false, map[string]bool{}
+	for {
+		token, err := decoder.Token()
+		if err != nil {
+			return finding{}
+		}
+		switch t := token.(type) {
+		case xml.StartElement:
+			depth++
+			if depth > maxDescriptionDepth {
+				return finding{}
+			}
+			switch {
+			case depth == deviceDepth && t.Name.Local == deviceElement:
+				inDevice = true
+			case depth == fieldDepth && inDevice && fields[t.Name.Local] != nil && !seen[t.Name.Local]:
+				seen[t.Name.Local] = true
+				open = fields[t.Name.Local]
+			}
+		case xml.EndElement:
+			if depth == fieldDepth {
+				open = nil
+			}
+			if depth == deviceDepth && inDevice {
+				return descriptionFinding(fields)
+			}
+			depth--
+		case xml.CharData:
+			if open != nil && depth == fieldDepth {
+				open.Write(t)
+			}
+		}
+	}
+}
+
+// descriptionFinding cleans and bounds the fields of the root device.
+func descriptionFinding(fields map[string]*strings.Builder) finding {
 	var found finding
-	found.names = distinct(found.names, cleanText(d.Device.FriendlyName))
-	found.details.Maker = cleanText(d.Device.Manufacturer)
-	found.details.Model = modelText(cleanText(d.Device.ModelName), cleanText(d.Device.ModelNumber))
+	found.names = distinct(found.names, cleanText(fields[friendlyNameElement].String()))
+	found.details.Maker = cleanText(fields[manufacturerElement].String())
+	found.details.Model = modelText(cleanText(fields[modelNameElement].String()), cleanText(fields[modelNumberElement].String()))
 	return found
 }
 

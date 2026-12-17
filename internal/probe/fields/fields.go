@@ -27,8 +27,12 @@ const maxValueBytes = 1024
 // or "220-" (SMTP, RFC 5321 s4.2; FTP, RFC 959 s4.2; NNTP, RFC 3977 s3.2),
 // "+OK " (POP3, RFC 1939 s3) or "* OK ", "* PREAUTH " or "* BYE " (IMAP,
 // RFC 9051 s7.1), followed in IMAP by an optional bracketed response code
-// such as "[CAPABILITY ...]". A first line with none of these is returned
-// whole. The line ending is not part of the banner.
+// such as "[CAPABILITY ...]". The line ending is not part of the banner.
+//
+// A first line with none of these is no greeting of those protocols, and
+// has no banner: every such server opens with its reply code, so an entry
+// written for a banner is never matched against the answer of a service
+// that speaks none of them, however its characters happen to fall.
 func Banner(data []byte) (string, bool) {
 	line := firstLine(data)
 	if len(line) == 0 {
@@ -40,6 +44,8 @@ func Banner(data []byte) (string, bool) {
 		line = rest
 	} else if rest, ok := cutPrefixAny(line, "* OK ", "* PREAUTH ", "* BYE "); ok {
 		line = skipResponseCode(rest)
+	} else {
+		return "", false
 	}
 	line = bytes.TrimSpace(line)
 	return bounded(line), len(line) > 0

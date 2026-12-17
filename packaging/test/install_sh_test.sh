@@ -1,15 +1,20 @@
 #!/bin/sh
 # Tests install.sh: what it says when ssh-keygen is too old to check a
-# signature, and what it does when another program is already called by
-# the short name.
+# signature, what it does when another program is already called by the
+# short name, that its removal takes RaadMap's files alone, and that a
+# version asked for is the version installed.
 #
 #   sh packaging/test/install_sh_test.sh [RELEASE]
 #
 # RELEASE is a folder that holds a signed release: the archives, SHA256SUMS
 # and SHA256SUMS.sig, as "goreleaser release --snapshot" leaves them in
-# dist/ when it signs. Without it only the tests that need no release run.
-# Everything is installed under a temporary folder, with no administrator
-# rights, and removed at the end.
+# dist/ when it signs. Without it the tests build a release of their own,
+# with a stand-in program, sign it with a key made for the run and thrown
+# away after it, and install it with a copy of install.sh that differs only
+# in the release key. That needs an ssh-keygen that signs (OpenSSH 8.1 or
+# later); without one, and with no RELEASE, only the tests that need no
+# release run. Everything is installed under a temporary folder, with no
+# administrator rights, and removed at the end.
 #
 # It ends with status 0 when every test passed and 1 otherwise.
 set -eu
@@ -95,13 +100,84 @@ expect "the fingerprint is given" says "$said" "SHA256:9mGM2gNaMl9aB2G2IvtOfx0ky
 refuse "the release is not called unsigned" says "$said" "REFUSED"
 refuse "nothing was installed" there "$work/never"
 
-if [ -z "$release" ]; then
-    echo "skip  the tests of the short name need a signed release: name its folder"
+# The release's words for this system and processor, as install.sh has
+# them.
+case "$(uname -s)" in
+    Linux) system=linux ;;
+    Darwin) system=darwin ;;
+    FreeBSD) system=freebsd ;;
+    *) system=unknown ;;
+esac
+case "$(uname -m)" in
+    x86_64 | amd64) machine=amd64 ;;
+    aarch64 | arm64) machine=arm64 ;;
+    *) machine=unknown ;;
+esac
+
+# sha256_of FILE prints the SHA-256 checksum of FILE in hexadecimal.
+sha256_of() {
+    if command -v sha256sum >/dev/null 2>&1; then
+        sha256sum "$1" | cut -d' ' -f1
+    elif command -v shasum >/dev/null 2>&1; then
+        shasum -a 256 "$1" | cut -d' ' -f1
+    else
+        sha256 -q "$1"
+    fi
+}
+
+# A key made for this run signs the test releases, and a copy of the
+# script that trusts that key alone installs them. It is made only when
+# this ssh-keygen can sign.
+key=$work/key
+tested=$work/install.sh
+signs=no
+if ssh-keygen -q -t ed25519 -N '' -C 'raadmap test' -f "$key" >/dev/null 2>&1; then
+    echo probe > "$work/probe"
+    if ssh-keygen -Y sign -q -f "$key" -n raadmap-release "$work/probe" >/dev/null 2>&1; then
+        signs=yes
+        test_key=$(cut -d' ' -f1,2 "$key.pub")
+        sed "s|^RELEASE_KEY=.*|RELEASE_KEY=\"$test_key\"|" "$script" > "$tested"
+        expect "the copy under test differs from install.sh in the release key alone" \
+            [ "$(diff "$script" "$tested" | grep -c '^[<>]')" -eq 2 ]
+    fi
+fi
+
+# fake_release DIR VERSION writes into DIR a release of that version for
+# this system, signed with the key of this run: an archive with a stand-in
+# program that carries the words RaadMap's files carry, the manual page and
+# the completions, and the signed checksum file. A second version written
+# into the same DIR is added to the checksum file, which is signed again.
+fake_release() {
+    stage=$work/stage-$2
+    rm -rf "$stage"
+    mkdir -p "$stage/man" "$stage/completions" "$1"
+    {
+        echo '#!/bin/sh'
+        echo "# Generated from RaadMap's option table by \"raadmap man\" (a stand-in)."
+        echo "echo 'raadmap $2'"
+    } > "$stage/raadmap"
+    chmod 755 "$stage/raadmap"
+    cp "$root/packaging/man/raadmap.1" "$stage/man/"
+    cp "$root/packaging/completions/"* "$stage/completions/"
+    archive=raadmap_$2_${system}_$machine.tar.gz
+    (cd "$stage" && tar -czf "$1/$archive" .)
+    printf '%s  %s\n' "$(sha256_of "$1/$archive")" "$archive" >> "$1/SHA256SUMS"
+    rm -f "$1/SHA256SUMS.sig"
+    ssh-keygen -Y sign -q -f "$key" -n raadmap-release "$1/SHA256SUMS" >/dev/null 2>&1
+}
+
+if [ -n "$release" ]; then
+    release=$(cd "$release" && pwd)
+    tested=$script
+elif [ "$signs" = yes ]; then
+    release=$work/release
+    fake_release "$release" 0.1.0
+else
+    echo "skip  the tests that install need a signed release, or an ssh-keygen that signs"
     [ "$failures" -eq 0 ] || { echo "$failures failed"; exit 1; }
     echo "every test that ran passed"
     exit 0
 fi
-release=$(cd "$release" && pwd)
 
 # short_name_files PREFIX prints every file under PREFIX that the short
 # name would be found by.
@@ -111,12 +187,12 @@ short_name_files() {
 
 # install_into PREFIX PATH runs the script with that PATH.
 install_into() {
-    env PATH="$2" sh "$script" --prefix "$1" --from "file://$release" > "$said" 2>&1
+    env PATH="$2" sh "$tested" --prefix "$1" --from "file://$release" > "$said" 2>&1
 }
 
 # uninstall_from PREFIX runs the script to remove what it installed.
 uninstall_from() {
-    sh "$script" --prefix "$1" --uninstall > "$said" 2>&1
+    sh "$tested" --prefix "$1" --uninstall > "$said" 2>&1
 }
 
 # With no other program of that name, the short name is installed whole.
@@ -211,12 +287,12 @@ stand_in_fish() {
 # install_as_user HOME PATH installs with --user for a user whose home is
 # HOME.
 install_as_user() {
-    env HOME="$1" PATH="$2" sh "$script" --user --from "file://$release" > "$said" 2>&1
+    env HOME="$1" PATH="$2" sh "$tested" --user --from "file://$release" > "$said" 2>&1
 }
 
 # uninstall_as_user HOME PATH removes what --user installed.
 uninstall_as_user() {
-    env HOME="$1" PATH="$2" sh "$script" --user --uninstall > "$said" 2>&1
+    env HOME="$1" PATH="$2" sh "$tested" --user --uninstall > "$said" 2>&1
 }
 
 # A fish that reads the user's share folder gets its completions there.
@@ -251,7 +327,7 @@ expect "the foreign completion was left alone" says "$work/fish-reads-not/own/co
 # the way, so it never chooses a folder only a desktop session's fish
 # reads.
 install_from_desktop() {
-    env HOME="$1" PATH="$2" XDG_DATA_DIRS="$1/.local/share:/usr/share" sh "$script" --user --from "file://$release" > "$said" 2>&1
+    env HOME="$1" PATH="$2" XDG_DATA_DIRS="$1/.local/share:/usr/share" sh "$tested" --user --from "file://$release" > "$said" 2>&1
 }
 desktop=$work/desktop
 mkdir "$desktop"
@@ -276,6 +352,84 @@ expect "the completions under ~/.local are gone all the same" [ -z "$(find "$mov
 named=$work/named
 expect "an install under a named prefix succeeds" install_into "$named" "$work/fish-reads-not:$PATH"
 expect "its fish completions stay under the prefix" there "$named/share/fish/vendor_completions.d/raadmap.fish"
+
+# The removal takes RaadMap's files alone. A package manager's links into
+# its own folder, and a completion of the same name from elsewhere, are
+# left where they are, and named.
+packaged=$work/packaged
+cellar=$packaged/Cellar/raadmap/0.1.0
+mkdir -p "$cellar/bin" "$cellar/share/man/man1" "$packaged/bin" "$packaged/share/man/man1" \
+    "$packaged/share/zsh/site-functions"
+printf '#!/bin/sh\n# Generated from RaadMap'"'"'s option table by a package.\necho "raadmap from a package"\n' > "$cellar/bin/raadmap"
+chmod 755 "$cellar/bin/raadmap"
+cp "$root/packaging/man/raadmap.1" "$cellar/share/man/man1/"
+ln -s ../Cellar/raadmap/0.1.0/bin/raadmap "$packaged/bin/raadmap"
+ln -s ../../../Cellar/raadmap/0.1.0/share/man/man1/raadmap.1 "$packaged/share/man/man1/raadmap.1"
+echo "#compdef raadmap" > "$packaged/share/zsh/site-functions/_raadmap"
+# what_is_there PREFIX lists every file and link under PREFIX, with what
+# each link points at.
+what_is_there() {
+    find "$1" \( -type f -o -type l \) -print | sort | while read -r found; do
+        if [ -L "$found" ]; then printf '%s -> %s\n' "$found" "$(readlink "$found")"; else printf '%s\n' "$found"; fi
+    done
+}
+before=$(what_is_there "$packaged")
+expect "uninstalling beside a package's links succeeds" uninstall_from "$packaged"
+expect "the package's links and the other completion are left as they were" [ "$(what_is_there "$packaged")" = "$before" ]
+expect "it names what it left alone" says "$said" "left alone: $packaged/bin/raadmap is not RaadMap's"
+expect "and the other completion" says "$said" "left alone: $packaged/share/zsh/site-functions/_raadmap is not RaadMap's"
+
+# Installing there is refused before anything is downloaded, since the
+# program's name is the package's.
+refuse "installing over a package's link to the program is refused" install_into "$packaged" "$PATH"
+expect "it says why" says "$said" "$packaged/bin/raadmap already exists and is not RaadMap"
+expect "the package's files are as they were" [ "$(what_is_there "$packaged")" = "$before" ]
+
+# A completion of the same name from elsewhere is left alone by the
+# install too, and RaadMap's other files go in beside it and come out again.
+beside=$work/beside
+mkdir -p "$beside/share/zsh/site-functions"
+echo "#compdef raadmap" > "$beside/share/zsh/site-functions/_raadmap"
+expect "installing beside another _raadmap succeeds" install_into "$beside" "$PATH"
+expect "it says it left the other completion alone" says "$said" "left alone: $beside/share/zsh/site-functions/_raadmap already exists"
+expect "the program is installed" there "$beside/bin/raadmap"
+expect "uninstalling it succeeds" uninstall_from "$beside"
+expect "only the other completion is left" [ "$(find "$beside" -type f -o -type l)" = "$beside/share/zsh/site-functions/_raadmap" ]
+
+# A version asked for is the version installed. These tests need releases
+# of particular versions, so they run with releases of this run's own.
+if [ "$signs" = yes ]; then
+    # install_version PREFIX FROM VERSION installs the release of that
+    # version from the folder FROM with the copy that trusts this run's key.
+    install_version() {
+        sh "$work/install.sh" --prefix "$1" --from "file://$2" ${3:+--version "$3"} > "$said" 2>&1
+    }
+    older=$work/older
+    fake_release "$older" 0.0.9
+    refuse "a mirror that serves an older signed release for --version 0.1.0 is refused" \
+        install_version "$work/pinned" "$older" 0.1.0
+    expect "it says the release is not the version asked for" says "$said" "is not version 0.1.0"
+    refuse "nothing was installed" there "$work/pinned"
+    expect "asking for the version the mirror holds installs it" install_version "$work/pinned" "$older" 0.0.9
+    expect "the version is printed before the install" \
+        awk '/^The release is RaadMap 0[.]0[.]9[.]$/ { named = NR } /^Installing RaadMap 0[.]0[.]9 under/ { began = NR }
+            END { exit !(named && began && named < began) }' "$said"
+    expect "the program installed is that version" sh -c "\"$work/pinned/bin/raadmap\" | grep -qx 'raadmap 0.0.9'"
+    expect "with no version asked for, the version is printed all the same" install_version "$work/latest" "$older"
+    expect "it names the version found" says "$said" "The release is RaadMap 0.0.9."
+
+    # A checksum file that lists two versions for this system names the
+    # one asked for, and with none asked for the script does not guess.
+    both=$work/both
+    fake_release "$both" 0.0.9
+    fake_release "$both" 0.1.0
+    refuse "a release that lists two versions is refused with no --version" install_version "$work/unasked" "$both"
+    expect "it asks for --version" says "$said" "name the one to install with --version"
+    expect "with --version it installs that one" install_version "$work/asked" "$both" 0.0.9
+    expect "and that one is installed" sh -c "\"$work/asked/bin/raadmap\" | grep -qx 'raadmap 0.0.9'"
+    refuse "a version that is not a plain version is refused" install_version "$work/odd" "$both" "0.1.0/../0.0.9"
+    refuse "and nothing was installed" there "$work/odd"
+fi
 
 [ "$failures" -eq 0 ] || { echo "$failures failed"; exit 1; }
 echo "every test passed"

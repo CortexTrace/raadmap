@@ -70,6 +70,8 @@ func classify(err error, stopped bool) outcome {
 		return outcome{state: stateOpen, reason: output.ReasonConnected}
 	case stopped:
 		return outcome{aborted: true}
+	case errors.Is(err, errExcludedPort):
+		return outcome{unsent: true}
 	case isAny(err, refusedErrnos):
 		return outcome{state: stateClosed, reason: output.ReasonRefused}
 	case isAny(err, unreachableErrnos):
@@ -97,6 +99,8 @@ func classifyUDP(err error, stopped bool) outcome {
 		return outcome{state: stateOpen, reason: output.ReasonUDPResponse}
 	case stopped:
 		return outcome{aborted: true}
+	case errors.Is(err, errExcludedPort):
+		return outcome{unsent: true}
 	case isTimeout(err):
 		return outcome{state: stateOpenFiltered, reason: output.ReasonNoAnswer}
 	case isAny(err, refusedErrnos):

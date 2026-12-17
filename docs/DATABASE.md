@@ -106,7 +106,7 @@ fingerprints:
 
   | Part | The field | Probes |
   |---|---|---|
-  | `banner` | The first line of a greeting with its reply code (`220 `, `+OK `, `* OK ` and an IMAP response code) taken off | `greeting` |
+  | `banner` | The first line of a greeting with its reply code (`220 `, `+OK `, `* OK ` and an IMAP response code) taken off. A first line without such a code has no banner, so a banner entry never matches a service that is not a mail, news or file transfer server | `greeting` |
   | `ssh-software` | What follows `SSH-2.0-` in the identification string: the software version and the comment | `greeting` |
   | `telnet-text` | A telnet server's first answer with its option negotiation taken out | `greeting` |
   | `mysql-version` | The server version a MySQL or MariaDB handshake states | `greeting` |

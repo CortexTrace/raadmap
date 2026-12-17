@@ -35,6 +35,7 @@ import (
 	"github.com/cortextrace/raadmap/internal/discover"
 	"github.com/cortextrace/raadmap/internal/ifaces"
 	"github.com/cortextrace/raadmap/internal/maker"
+	"github.com/cortextrace/raadmap/internal/output"
 	"github.com/cortextrace/raadmap/internal/probe"
 	"github.com/cortextrace/raadmap/internal/terminal"
 	"github.com/cortextrace/raadmap/internal/vulncli"
@@ -189,11 +190,17 @@ func runOn(m machine, args []string, stdin io.Reader, stdout, stderr io.Writer) 
 	}
 	var earlier *earlierScan
 	if opts.Resume != "" {
+		fromFile := !namesTargets(opts)
 		if earlier, opts, args, err = resumed(opts); err != nil {
 			return fail(streams, err)
 		}
 		// The command line of the earlier scan may say when to colour.
 		streams.colour = opts.Colour
+		if fromFile {
+			// A command line read from a file is shown whatever -q
+			// says: the person who runs it should see what it does.
+			terminal.WriteLinef(streams.err, recordedLineShown, output.EchoQuoted(earlier.path), earlier.recordedLine())
+		}
 	}
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()

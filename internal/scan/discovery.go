@@ -5,6 +5,8 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+
+	"github.com/cortextrace/raadmap/internal/ports"
 )
 
 // Ports host discovery connects to by default: the services a host is most
@@ -37,15 +39,19 @@ func DefaultDiscoveryPorts() []int {
 // fewer ports than they send probes still goes straight to its ports, as a
 // connection run does (see Discovers): a host that answers on a scanned
 // port alone is scanned, never taken to be down.
+//
+// A port the run excludes (Config.Excluded) is left out of the SYNs, and
+// the ACK is left out when its port is excluded.
 func (c *Config) UsePacketDefault() {
-	c.DiscoveryPorts = DefaultDiscoveryPorts()
+	c.DiscoveryPorts = c.Excluded.Filter(ports.TCP, DefaultDiscoveryPorts())
 	c.SkipPortDiscovery = false
 	c.packetDefault = true
-	c.Probes = append([]Probe{
-		{Kind: ProbeEcho},
-		{Kind: ProbeACK, Ports: []int{discoveryHTTP}},
-		{Kind: ProbeTimestamp},
-	}, c.Probes...)
+	chosen := []Probe{{Kind: ProbeEcho}}
+	if !c.Excluded.Has(ports.TCP, discoveryHTTP) {
+		chosen = append(chosen, Probe{Kind: ProbeACK, Ports: []int{discoveryHTTP}})
+	}
+	chosen = append(chosen, Probe{Kind: ProbeTimestamp})
+	c.Probes = append(chosen, c.Probes...)
 }
 
 // Discovers reports whether a scan of portCount ports under this

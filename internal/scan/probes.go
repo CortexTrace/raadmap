@@ -233,7 +233,7 @@ func (s *Scanner) sendProbe(ctx context.Context, j job, wait time.Duration) (lat
 	switch j.probe.Kind {
 	case ProbeUDP:
 		answer := s.askUDP(ctx, addr, j.port, probe.DatagramsFor(j.port)[0], wait)
-		if answer.local {
+		if answer.local || answer.unsent {
 			return answer.latency, false, "", "", errUnsent
 		}
 		return answer.latency, answer.fromHost(), fmt.Sprintf("port %d/udp %s", j.port, answerWord(answer.reason)), answer.reason, nil

@@ -22,6 +22,9 @@ type harness struct {
 	now time.Time
 	// registries are the listings an update downloads.
 	registries []Registry
+	// euid is the effective user id the command sees; nil means the
+	// process's own.
+	euid func() int
 }
 
 // run executes the command with args and returns its exit status.
@@ -34,6 +37,7 @@ func (h *harness) run(args ...string) int {
 		now:        func() time.Time { return h.now },
 		registries: h.registries,
 		sleep:      (&noWait{}).sleep,
+		euid:       h.euid,
 	}
 	return c.run(context.Background(), args)
 }

@@ -31,6 +31,11 @@ const (
 	// capabilityQuestionsIdleNote is for a run that switched the
 	// capability questions off and identifies no service anyway.
 	capabilityQuestionsIdleNote = "The option --no-capability-questions has no effect with --identify=false: no service is asked anything."
+	// fixedPortsMovedNote is for an IP protocol scan or a route trace whose
+	// usual ports --exclude-ports excludes. It takes the TCP, UDP and SCTP
+	// ports they send to instead.
+	fixedPortsMovedNote = "The IP protocol scan and the route trace send to TCP port %d, UDP port %d and SCTP port %d, " +
+		"the first ports above their usual 80 and 33434 that --exclude-ports leaves in."
 	// fragilePortsIdleNote is printed when --probe-fragile-ports is given
 	// with identification off, where no probe is sent to any port.
 	fragilePortsIdleNote = "The option --probe-fragile-ports has no effect with --identify=false: no service is asked anything."

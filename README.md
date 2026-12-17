@@ -10,8 +10,8 @@ from scratch and released under the Apache License 2.0.
 RaadMap is made by Hassan A., Security Engineer, CortexTrace, and the
 CortexTrace team. The name is from the Somali *raad*: a trace, a footprint.
 
-**Released:** version 0.1.0, 17 December 2026. Downloads, signed checksums and
-install steps are on the [release page](https://github.com/CortexTrace/raadmap/releases/tag/v0.1.0).
+**Released:** version 0.1.1, 18 December 2026. Downloads, signed checksums and
+install steps are on the [release page](https://github.com/CortexTrace/raadmap/releases/tag/v0.1.1).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/release/html-report-dark.png">
@@ -99,10 +99,6 @@ you the short name `raad` for the same program, the manual page (`man raadmap`) 
 completion of options with the Tab key. On Windows you get both names and the completion
 script. The plain download at the end of this section says what its own steps install.
 
-The first release will be 0.1.0. Until it is published the commands of this section
-have nothing to download, and [building from source](#build-from-source) is the way to
-get the program.
-
 **macOS and Linux, with Homebrew:**
 
 ```sh
@@ -114,14 +110,14 @@ brew install cortextrace/tap/raadmap
 was saved to (the `./` tells `apt` that this is a file and not the name of a package):
 
 ```sh
-sudo apt install ./raadmap_0.1.0_linux_amd64.deb
+sudo apt install ./raadmap_0.1.1_linux_amd64.deb
 ```
 
 **Fedora and its relatives.** Download the `.rpm` for your processor, then, in the
 folder it was saved to:
 
 ```sh
-sudo dnf install ./raadmap_0.1.0_linux_amd64.rpm
+sudo dnf install ./raadmap_0.1.1_linux_amd64.rpm
 ```
 
 **Windows, with Scoop:**
@@ -178,15 +174,15 @@ archive for each system, a file of SHA-256 checksums and a signature over that f
 with the RaadMap release key. The signature is checked with `ssh-keygen`, which is part
 of OpenSSH and so of macOS and of nearly every Linux system. The commands below are for Linux on Intel and AMD; for
 another system put its archive's name in their place, such as
-`raadmap_0.1.0_darwin_arm64.tar.gz` for macOS on Apple silicon.
+`raadmap_0.1.1_darwin_arm64.tar.gz` for macOS on Apple silicon.
 
 Download the archive, the checksums, their signature and the public half of the release
 key, and check that the checksum file was signed by that key:
 
 ```sh
-curl -fsSLO https://github.com/CortexTrace/raadmap/releases/download/v0.1.0/raadmap_0.1.0_linux_amd64.tar.gz
-curl -fsSLO https://github.com/CortexTrace/raadmap/releases/download/v0.1.0/SHA256SUMS
-curl -fsSLO https://github.com/CortexTrace/raadmap/releases/download/v0.1.0/SHA256SUMS.sig
+curl -fsSLO https://github.com/CortexTrace/raadmap/releases/download/v0.1.1/raadmap_0.1.1_linux_amd64.tar.gz
+curl -fsSLO https://github.com/CortexTrace/raadmap/releases/download/v0.1.1/SHA256SUMS
+curl -fsSLO https://github.com/CortexTrace/raadmap/releases/download/v0.1.1/SHA256SUMS.sig
 curl -fsSLO https://raw.githubusercontent.com/CortexTrace/raadmap/main/packaging/release-key/allowed_signers
 
 ssh-keygen -Y verify -f allowed_signers -I releases@raadmap -n raadmap-release -s SHA256SUMS.sig < SHA256SUMS
@@ -210,7 +206,7 @@ Then unpack the archive and install the program and its manual page. The steps a
 same on Linux and macOS:
 
 ```sh
-tar -xzf raadmap_0.1.0_linux_amd64.tar.gz
+tar -xzf raadmap_0.1.1_linux_amd64.tar.gz
 sudo install -d /usr/local/bin /usr/local/share/man/man1
 sudo install -m 755 raadmap /usr/local/bin/raadmap
 sudo install -m 644 man/raadmap.1 /usr/local/share/man/man1/raadmap.1

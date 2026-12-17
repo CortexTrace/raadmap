@@ -32,6 +32,13 @@ func (p *Plan) planScan(o *Options, env Env) error {
 		OpenOnly:            o.OpenOnly,
 		LogLevel:            o.Verbosity,
 	}
+	// Host discovery, local network discovery and name lookup choose ports
+	// of their own, so the exclusions go with the scan whatever it is.
+	excluded, err := excludedPorts(o)
+	if err != nil {
+		return err
+	}
+	p.Scan.Excluded = excluded.Excluded()
 	if o.UserAgent.Set {
 		p.Scan.UserAgent = o.UserAgent.Value
 	}
@@ -50,7 +57,22 @@ func (p *Plan) planScan(o *Options, env Env) error {
 		return err
 	}
 	p.planConcurrency(o, t, env)
+	p.noteFixedPorts()
 	return nil
+}
+
+// noteFixedPorts tells the operator when the IP protocol scan or the route
+// trace sends to other ports than its usual ones because --exclude-ports
+// excludes those (scan.Config.ProtocolPorts).
+func (p *Plan) noteFixedPorts() {
+	if !p.Scan.ProtocolScan && !p.Scan.Traceroute {
+		return
+	}
+	usualTCP, usualUDP := scan.DefaultProbePort(scan.ProbeACK), scan.DefaultProbePort(scan.ProbeUDP)
+	tcp, udp, sctp := p.Scan.ProtocolPorts()
+	if tcp != usualTCP || udp != usualUDP || sctp != usualTCP {
+		p.Notef(fixedPortsMovedNote, tcp, udp, sctp)
+	}
 }
 
 // systemWindows is how runtime.GOOS spells Windows.
@@ -297,20 +319,40 @@ func probeOptions(o *Options) []string {
 // too. A run that scans UDP ports alone and names no method at all is given
 // a UDP datagram among them, since a host that serves UDP behind a filter
 // that drops TCP would otherwise look down.
+//
+// The ports --exclude-ports names for a method's transport are left out of
+// its ports, its default port included, and a method left with none is
+// refused; the datagram a UDP scan adds is not added when its port is
+// excluded.
 func (p *Plan) planProbes(o *Options) error {
 	for _, named := range []struct {
-		given setting[string]
-		kind  scan.ProbeKind
-	}{{o.ACKDiscovery, scan.ProbeACK}, {o.UDPDiscovery, scan.ProbeUDP}, {o.SCTPDiscovery, scan.ProbeSCTP}} {
+		option    string
+		given     setting[string]
+		kind      scan.ProbeKind
+		transport ports.Transport
+	}{
+		{"-PA", o.ACKDiscovery, scan.ProbeACK, ports.TCP},
+		{"-PU", o.UDPDiscovery, scan.ProbeUDP, ports.UDP},
+		{"-PY", o.SCTPDiscovery, scan.ProbeSCTP, ports.SCTP},
+	} {
 		if !named.given.Set {
 			continue
 		}
 		probe := scan.Probe{Kind: named.kind}
+		list := []int{scan.DefaultProbePort(named.kind)}
 		if named.given.Value != "" {
 			var err error
-			if probe.Ports, err = ports.Parse(named.given.Value); err != nil {
+			if list, err = ports.Parse(named.given.Value); err != nil {
 				return err
 			}
+			probe.Ports = list
+		}
+		kept := p.Scan.Excluded.Filter(named.transport, list)
+		switch {
+		case len(kept) == 0:
+			return usagef("every port %s would be sent to is excluded by --exclude-ports; name others after %s, or leave it out", named.option, named.option)
+		case len(kept) < len(list):
+			probe.Ports = kept
 		}
 		p.Scan.Probes = append(p.Scan.Probes, probe)
 	}
@@ -329,7 +371,8 @@ func (p *Plan) planProbes(o *Options) error {
 	if len(p.Scan.Probes) > 0 && !o.ConnectionDiscovery {
 		p.Scan.SkipPortDiscovery = true
 	}
-	if namesDiscoveryMethod(o) || p.Scan.DiscoveryOnly || !o.UDP || scansTCP(o) || o.SCTP || o.Protocols {
+	if namesDiscoveryMethod(o) || p.Scan.DiscoveryOnly || !o.UDP || scansTCP(o) || o.SCTP || o.Protocols ||
+		p.Scan.Excluded.Has(ports.UDP, scan.DefaultProbePort(scan.ProbeUDP)) {
 		return nil
 	}
 	p.Scan.Probes = append(p.Scan.Probes, scan.Probe{Kind: scan.ProbeUDP})

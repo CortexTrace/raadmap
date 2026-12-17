@@ -7,6 +7,7 @@ import (
 	"time"
 
 	"github.com/cortextrace/raadmap/internal/output"
+	"github.com/cortextrace/raadmap/internal/sudo"
 	"github.com/cortextrace/raadmap/internal/terminal"
 	"github.com/cortextrace/raadmap/internal/vuln"
 )
@@ -23,7 +24,10 @@ exploitation probability scores published by FIRST.
 
 Requests to the NVD are paced as it asks: one every six seconds, or one
 every two seconds when the NVD_API_KEY environment variable holds an API
-key. The key is sent only to the NVD and is never printed or stored.`
+key. The key is sent only to the NVD and is never printed or stored.
+
+An update needs no special privileges: run it as yourself. Under sudo it
+is refused, since it would leave files owned by root in your folders.`
 
 // update runs "vuln update".
 func (e env) update(ctx context.Context, args []string) int {
@@ -40,6 +44,9 @@ func (e env) update(ctx context.Context, args []string) int {
 	if fs.NArg() > 0 {
 		e.errorLine("raadmap vuln update: unexpected argument %s", output.EchoQuoted(fs.Arg(0)))
 		return ExitUsage
+	}
+	if e.underSudo() {
+		return e.fail(sudo.Refusal("raadmap vuln update"))
 	}
 	indexDir, err := e.indexDir(*dir)
 	if err != nil {

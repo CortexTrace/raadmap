@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 	"os"
+	"path/filepath"
 	"slices"
 	"strings"
 
@@ -16,6 +17,11 @@ import (
 // is read back from the JSON lines it wrote. Every address it was done with
 // is taken as it stands, with its ports; every other address is scanned,
 // and the two are written together as one complete report.
+
+// recordedLineShown is printed on standard error, whatever -q says, before
+// a run that repeats the command line recorded in the file it continues. It
+// takes the file and the command line, each escaped for the terminal.
+const recordedLineShown = "Continuing with the command line recorded in %s: %s"
 
 // earlierScan is the scan a run continues.
 type earlierScan struct {
@@ -96,7 +102,88 @@ func (e *earlierScan) recordedArgs() ([]string, error) {
 	case opts.Resume != "" || !namesTargets(opts):
 		return nil, fmt.Errorf("cannot continue from %s: it records no command line of a scan; give the targets and options of the scan after --resume", output.EchoQuoted(e.path))
 	}
+	if err := e.checkRecordedOutputs(opts.Outputs); err != nil {
+		return nil, err
+	}
 	return slices.Clone(args), nil
+}
+
+// checkRecordedOutputs holds the outputs of a command line read from the
+// file to the folder that holds the file. The file may have been written by
+// someone else, and the run writes as the person who runs it, so the
+// command line it records may only write beside it: every output must lie
+// inside that folder, none may be a symbolic link, and its JSON lines must
+// be the file itself. A run that names its own targets brings its own
+// command line and is not held to this.
+func (e *earlierScan) checkRecordedOutputs(outputs []cli.Output) error {
+	folder, err := filepath.Abs(filepath.Dir(e.path))
+	if err != nil {
+		return e.outputRefused(e.path, "its folder cannot be settled")
+	}
+	realFolder, err := filepath.EvalSymlinks(folder)
+	if err != nil {
+		return e.outputRefused(e.path, "its folder cannot be settled")
+	}
+	writesHere := false
+	for _, o := range outputs {
+		if o.Path == cli.StdoutPath {
+			continue
+		}
+		path, err := filepath.Abs(filepath.Clean(o.Path))
+		if err != nil || !inside(folder, path) {
+			return e.outputRefused(o.Path, "it lies outside the folder that holds the file")
+		}
+		// A folder on the way that is a link may lead out of the folder
+		// although the path reads as inside it.
+		if parent, err := filepath.EvalSymlinks(filepath.Dir(path)); err == nil && parent != realFolder && !inside(realFolder, parent) {
+			return e.outputRefused(o.Path, "a folder on its way is a link that leads outside the folder that holds the file")
+		}
+		held, err := os.Lstat(path)
+		if err == nil && held.Mode()&os.ModeSymlink != 0 {
+			return e.outputRefused(o.Path, "it is a symbolic link")
+		}
+		if o.Format == output.FormatJSONLines {
+			if err != nil || !os.SameFile(held, e.file) {
+				return e.outputRefused(o.Path, "the JSON lines it names are not the file being continued")
+			}
+			writesHere = true
+		}
+	}
+	if !writesHere {
+		return fmt.Errorf("cannot continue from %s with the command line recorded in it: that command line writes its JSON lines to no file, or to another file than this one. "+
+			"Give the targets and options of the scan after --resume yourself", output.EchoQuoted(e.path))
+	}
+	return nil
+}
+
+// outputRefused is the error for an output of the recorded command line
+// that the run will not write.
+func (e *earlierScan) outputRefused(path, reason string) error {
+	return fmt.Errorf("cannot continue from %s with the command line recorded in it: it names the output %s, and %s. "+
+		"Outputs recorded in the file must sit beside it. Give the targets and options of the scan after --resume yourself",
+		output.EchoQuoted(e.path), output.EchoQuoted(path), reason)
+}
+
+// inside reports whether path lies below folder. Both are absolute and
+// clean; the folder itself is not inside.
+func inside(folder, path string) bool {
+	rel, err := filepath.Rel(folder, path)
+	return err == nil && rel != "." && rel != ".." && !strings.HasPrefix(rel, ".."+string(filepath.Separator)) && !filepath.IsAbs(rel)
+}
+
+// recordedLine is the command line recorded in the file as the run shows
+// it: each word escaped for the terminal, and a word that holds a space,
+// or none at all, in quotes so that it reads as one.
+func (e *earlierScan) recordedLine() string {
+	words := make([]string, len(e.run.Args))
+	for i, w := range e.run.Args {
+		if w == "" || strings.ContainsAny(w, " \t") {
+			words[i] = output.EchoQuoted(w)
+		} else {
+			words[i] = output.Echo(w)
+		}
+	}
+	return strings.Join(words, " ")
 }
 
 // check refuses a plan that is not the scan the file holds, and a file

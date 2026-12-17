@@ -8,6 +8,7 @@ import (
 
 	"github.com/cortextrace/raadmap/internal/fingerprint"
 	"github.com/cortextrace/raadmap/internal/packet"
+	"github.com/cortextrace/raadmap/internal/ports"
 	"github.com/cortextrace/raadmap/internal/probe"
 )
 
@@ -186,6 +187,12 @@ type Config struct {
 	// DiscoveryPorts are the ports discovery connects to; nil means
 	// DefaultDiscoveryPorts.
 	DiscoveryPorts []int
+	// Excluded are the ports the run never sends to (--exclude-ports), by
+	// transport. The plan leaves them out of every list it builds, and the
+	// scan checks them again where a segment, a datagram or a connection
+	// leaves, so a port a method chose for itself is left alone too. The
+	// zero value excludes nothing.
+	Excluded ports.Excluded
 	// Local adds, for targets on a network this machine is directly
 	// attached to, the methods that need no port to answer: the system's
 	// neighbour table, an echo request and an ordinary datagram. The zero

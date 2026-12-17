@@ -14,8 +14,10 @@
 #   --prefix DIR     install under DIR (default /usr/local)
 #   --version X.Y.Z  install that release (default: the latest)
 #   --from URL       take the release files from URL: a mirror, or a folder
-#                    written as file:///path (they are verified all the same)
-#   --uninstall      remove what this script installed under the prefix
+#                    written as file:///path (they are verified all the same);
+#                    with --version, they must be that release
+#   --uninstall      remove what this script installed under the prefix;
+#                    a file there that is not RaadMap's is left alone
 #   -h, --help       print this text
 set -eu
 
@@ -57,8 +59,10 @@ signature and the archive's checksum.
   --prefix DIR     install under DIR (default /usr/local)
   --version X.Y.Z  install that release (default: the latest)
   --from URL       take the release files from URL: a mirror, or a folder
-                   written as file:///path (they are verified all the same)
-  --uninstall      remove what this script installed under the prefix
+                   written as file:///path (they are verified all the same);
+                   with --version, they must be that release
+  --uninstall      remove what this script installed under the prefix;
+                   a file there that is not RaadMap's is left alone
   -h, --help       print this text
 USAGE
 }
@@ -219,6 +223,16 @@ put() {
     say "  $3"
 }
 
+# put_ours MODE FROM TO installs one file, and leaves alone a file of that
+# name that is not RaadMap's.
+put_ours() {
+    if ! is_free "$3"; then
+        say "  left alone: $3 already exists and is not RaadMap's"
+        return
+    fi
+    put "$@"
+}
+
 # The folders everything goes to, under the prefix. The folder of the
 # fish completions is the one exception: see set_fish_folder.
 set_folders() {
@@ -326,10 +340,22 @@ in_fish_folder() {
     SUDO=$prefix_sudo
 }
 
-# is_ours FILE reports whether FILE is a completion this script
-# installed: a file that names the program.
+# OWN_MARK is the words at the top of every file RaadMap writes from its
+# option table: the manual page and the completions. The program holds
+# them in order to write those files.
+OWN_MARK="Generated from RaadMap's option table by"
+
+# is_ours FILE reports whether FILE is one this script installs: a plain
+# file, not a link, that carries OWN_MARK. A package manager's link into
+# its own folder, or a file of the same name from elsewhere, is not.
 is_ours() {
-    [ -f "$1" ] && grep -q "$PROGRAM" "$1"
+    [ ! -L "$1" ] && [ -f "$1" ] && LC_ALL=C grep -q "$OWN_MARK" "$1"
+}
+
+# is_free FILE reports whether FILE may be written: nothing is there yet,
+# or what is there is RaadMap's.
+is_free() {
+    { [ ! -e "$1" ] && [ ! -L "$1" ]; } || is_ours "$1"
 }
 
 # install_fish FROM NAME... installs the fish completion of each name
@@ -350,11 +376,7 @@ install_fish_files() {
     shift
     $SUDO install -d "$FISH_DIR"
     for name in "$@"; do
-        if [ -e "$FISH_DIR/$name.fish" ] && ! is_ours "$FISH_DIR/$name.fish"; then
-            say "  left alone: $FISH_DIR/$name.fish already exists and is not RaadMap's"
-            continue
-        fi
-        put 644 "$completions/$name.fish" "$FISH_DIR/$name.fish"
+        put_ours 644 "$completions/$name.fish" "$FISH_DIR/$name.fish"
     done
 }
 
@@ -367,7 +389,10 @@ remove_fish() {
     for folder in $FISH_DIRS; do
         IFS=$old_ifs
         for name in "$@"; do
-            is_ours "$folder/$name.fish" || continue
+            if ! is_ours "$folder/$name.fish"; then
+                is_free "$folder/$name.fish" || say "  left alone: $folder/$name.fish is not RaadMap's"
+                continue
+            fi
             FISH_SUDO=
             if ! can_write "$folder"; then
                 have sudo || continue
@@ -430,14 +455,36 @@ verify_release() {
 }
 
 # archive_name DIR SYSTEM MACHINE prints the name of the archive for this
-# system, as the signed checksum file lists it.
+# system, as the signed checksum file lists it. When a version was asked
+# for, it is the archive of that version and no other: the name a release
+# gives it carries its version, and the signature covers the name. A
+# mirror cannot hand over another signed release in its place.
 archive_name() {
-    names=$(awk -v ending="_$2_$3.tar.gz" 'length($2) > length(ending) && substr($2, length($2) - length(ending) + 1) == ending { print $2 }' "$1/$CHECKSUMS")
+    ending="_$2_$3.tar.gz"
+    if [ -n "$WANTED_VERSION" ]; then
+        wanted=${PROGRAM}_$WANTED_VERSION$ending
+        if ! awk -v name="$wanted" '$2 == name { found = 1 } END { exit !found }' "$1/$CHECKSUMS"; then
+            die "REFUSED: the release at $BASE is not version $WANTED_VERSION; its signed checksum file lists no $wanted. Nothing was installed."
+        fi
+        say "$wanted"
+        return
+    fi
+    names=$(awk -v ending="$ending" 'length($2) > length(ending) && substr($2, length($2) - length(ending) + 1) == ending { print $2 }' "$1/$CHECKSUMS")
     case "$names" in
         "") die "the release has no archive for $2 on $3" ;;
-        *[!A-Za-z0-9._+-]*) die "the release lists an archive name that is not a plain file name" ;;
+        *[!A-Za-z0-9._+-]*)
+            [ "$(printf '%s\n' "$names" | wc -l)" -eq 1 ] ||
+                die "the release lists more than one archive for $2 on $3; name the one to install with --version"
+            die "the release lists an archive name that is not a plain file name" ;;
     esac
     say "$names"
+}
+
+# version_of NAME SYSTEM MACHINE prints the version an archive's name
+# carries.
+version_of() {
+    named=${1#"${PROGRAM}_"}
+    say "${named%"_$2_$3.tar.gz"}"
 }
 
 # verify_archive DIR NAME checks the archive against the signed checksums.
@@ -454,6 +501,10 @@ install_release() {
     machine=$(machine_name)
     have tar || die "tar is needed to unpack the release"
     need_signature_check
+    # A program of that name that is not RaadMap's, such as a package
+    # manager's link into its own folder, is never written over.
+    is_free "$BIN_DIR/$PROGRAM" ||
+        die "$BIN_DIR/$PROGRAM already exists and is not RaadMap as this script installs it (a package manager's link, for example). Nothing was downloaded and nothing was installed. Remove it the way it was installed, or choose another folder with --prefix."
 
     work=$(mktemp -d)
     trap 'rm -rf "$work"' EXIT INT TERM
@@ -470,6 +521,8 @@ install_release() {
     say "The checksum file is signed by the RaadMap release key."
 
     archive=$(archive_name "$work" "$system" "$machine")
+    release_version=$(version_of "$archive" "$system" "$machine")
+    say "The release is RaadMap $release_version."
     say "$verb $archive"
     fetch "$BASE/$archive" "$work/$archive"
     verify_archive "$work" "$archive"
@@ -481,12 +534,12 @@ install_release() {
     [ -f "$from/$PROGRAM" ] || die "the archive holds no $PROGRAM"
 
     choose_sudo
-    say "Installing under $PREFIX:"
+    say "Installing RaadMap $release_version under $PREFIX:"
     $SUDO install -d "$BIN_DIR" "$MAN_DIR" "$BASH_DIR" "$ZSH_DIR"
     put 755 "$from/$PROGRAM" "$BIN_DIR/$PROGRAM"
-    put 644 "$from/man/$PROGRAM.1" "$MAN_DIR/$PROGRAM.1"
-    put 644 "$from/completions/$PROGRAM.bash" "$BASH_DIR/$PROGRAM"
-    put 644 "$from/completions/_$PROGRAM" "$ZSH_DIR/_$PROGRAM"
+    put_ours 644 "$from/man/$PROGRAM.1" "$MAN_DIR/$PROGRAM.1"
+    put_ours 644 "$from/completions/$PROGRAM.bash" "$BASH_DIR/$PROGRAM"
+    put_ours 644 "$from/completions/_$PROGRAM" "$ZSH_DIR/_$PROGRAM"
     install_fish "$from/completions" "$PROGRAM"
 
     # The short name is installed whole or not at all: the program's link,
@@ -528,6 +581,16 @@ remove_file() {
     fi
 }
 
+# remove_ours FILE removes FILE when it is RaadMap's, and leaves and names
+# anything else of that name.
+remove_ours() {
+    if is_ours "$1"; then
+        remove_file "$1"
+    elif ! is_free "$1"; then
+        say "  left alone: $1 is not RaadMap's"
+    fi
+}
+
 # remove_short_name DIR TARGET NAME removes DIR/NAME only when it is the
 # link this script made.
 remove_short_name() {
@@ -549,10 +612,10 @@ uninstall_release() {
     choose_sudo
     say "Removing RaadMap from $PREFIX:"
     remove_short_names
-    remove_file "$BIN_DIR/$PROGRAM"
-    remove_file "$MAN_DIR/$PROGRAM.1"
-    remove_file "$BASH_DIR/$PROGRAM"
-    remove_file "$ZSH_DIR/_$PROGRAM"
+    remove_ours "$BIN_DIR/$PROGRAM"
+    remove_ours "$MAN_DIR/$PROGRAM.1"
+    remove_ours "$BASH_DIR/$PROGRAM"
+    remove_ours "$ZSH_DIR/_$PROGRAM"
     remove_fish "$PROGRAM"
     say "Done. Folders are left in place."
 }
@@ -563,7 +626,9 @@ main() {
     # WHERE says how the prefix was chosen: "system" for the default,
     # "user" for --user and "named" for --prefix.
     WHERE=system
-    version=
+    # WANTED_VERSION is the release asked for with --version, or nothing
+    # for the latest.
+    WANTED_VERSION=
     from=
     action=install
     while [ $# -gt 0 ]; do
@@ -580,7 +645,10 @@ main() {
                 shift ;;
             --version)
                 [ $# -ge 2 ] || die "--version needs a version, such as 0.1.0"
-                version=${2#v}
+                WANTED_VERSION=${2#v}
+                case "$WANTED_VERSION" in
+                    "" | *[!A-Za-z0-9._+-]*) die "--version takes a version written like 0.1.0, not $2" ;;
+                esac
                 shift ;;
             --from)
                 [ $# -ge 2 ] || die "--from needs an address"
@@ -607,8 +675,8 @@ main() {
 
     if [ -n "$from" ]; then
         BASE=$from
-    elif [ -n "$version" ]; then
-        BASE=$REPOSITORY/releases/download/v$version
+    elif [ -n "$WANTED_VERSION" ]; then
+        BASE=$REPOSITORY/releases/download/v$WANTED_VERSION
     else
         BASE=$REPOSITORY/releases/latest/download
     fi

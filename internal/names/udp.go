@@ -6,6 +6,7 @@ import (
 	"net/netip"
 	"time"
 
+	portset "github.com/cortextrace/raadmap/internal/ports"
 	"github.com/cortextrace/raadmap/internal/realnet"
 )
 
@@ -107,7 +108,13 @@ func ask(ctx context.Context, q question, accept func(answer []byte) bool) error
 
 // put sends a question with the resolver's network, which the tests
 // replace.
+//
+// Every datagram of a name lookup goes through here, so a port the run
+// excludes is checked once, at this point: a question to one is not put.
 func (r *Resolver) put(ctx context.Context, q question, accept func(answer []byte) bool) {
+	if r.Excluded.Has(portset.UDP, int(q.peer.Port())) {
+		return
+	}
 	send := r.send
 	if send == nil {
 		send = ask

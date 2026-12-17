@@ -13,7 +13,8 @@ made on `main` and ships in the next release.
 
 | Version | Supported |
 |---|---|
-| 0.1.0, the latest release | Yes |
+| 0.1.1, the latest release | Yes |
+| 0.1.0 | No. Update to 0.1.1, which fixes security faults found in it |
 | Latest commit on `main` | Yes |
 | Anything earlier | No. Update to the latest release and check again |
 

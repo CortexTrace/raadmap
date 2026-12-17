@@ -6,6 +6,7 @@ import (
 	"time"
 
 	"github.com/cortextrace/raadmap/internal/output"
+	"github.com/cortextrace/raadmap/internal/ports"
 )
 
 // This file runs one pass of a sweep: at most one datagram or one
@@ -22,7 +23,8 @@ type probe struct {
 // nothing. A pass of connection attempts tries every device. Any other
 // pass sends only to a device on an attached network: an echo request
 // where the caller asks for it and the system allows it, or else an empty
-// datagram where the caller asks for that.
+// datagram where the caller asks for that and the run does not exclude its
+// port.
 func (e *Engine) probeFor(req Request, d *device, pass int) (probe, bool) {
 	addr := d.target.Addr
 	switch {
@@ -36,7 +38,7 @@ func (e *Engine) probeFor(req Request, d *device, pass int) (probe, bool) {
 		return probe{method: output.MethodEcho, send: func(ctx context.Context) (time.Duration, bool) {
 			return e.echo.ping(ctx, addr, req.Wait)
 		}}, true
-	case req.Datagram:
+	case req.Datagram && !e.cfg.Excluded.Has(ports.UDP, int(e.knockPort)):
 		return probe{method: output.MethodDatagram, send: func(ctx context.Context) (time.Duration, bool) {
 			return e.knock(ctx, addr, e.knockPort, req.Wait)
 		}}, true
