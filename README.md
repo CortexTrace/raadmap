@@ -10,7 +10,16 @@ from scratch and released under the Apache License 2.0.
 RaadMap is made by Hassan A., Security Engineer, CortexTrace, and the
 CortexTrace team. The name is from the Somali *raad*: a trace, a footprint.
 
-**Status:** in development. Not yet released.
+**Released:** version 0.1.0, 17 December 2026. Downloads, signed checksums and
+install steps are on the [release page](https://github.com/CortexTrace/raadmap/releases/tag/v0.1.0).
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/release/html-report-dark.png">
+  <img src="docs/images/release/html-report-light.png" width="860" alt="The top of a RaadMap HTML report from version 0.1.0. A header names the report and the time the scan started. A panel titled The scan lists the command, elapsed time, targets, ports tried, method and start and finish times. A Summary panel shows cards for 1 host up, 0 hosts down, 3 open ports, 2 services identified, 10 vulnerabilities matched and 3 known to be exploited, then the listed vulnerabilities by severity: 3 critical, 3 high, 2 medium and 0 low. A closing line says that a match is a lead to check and not a finding.">
+</picture>
+
+The HTML report of a scan of the documentation's laboratory. Its vulnerability records
+are invented examples, numbered CVE-2099, and the report says so.
 
 **Scan only systems you own or are authorised in writing to test.** Every example on
 this page scans the machine it is run on, `127.0.0.1`, but for the local network
@@ -49,6 +58,17 @@ discovery, which looks at the networks the machine is attached to.
   a Windows domain are named too: Kerberos, the password change service, the RPC endpoint
   mapper, the directory, file sharing with the computer, domain and Windows build its
   challenge states, Remote Desktop and WinRM.
+- **Takes care with industrial controllers and printers.** On the ports they use, it
+  waits for a greeting and asks only in that port's own protocol, read-only, because a
+  controller may stop and a printer may print on a request written for another
+  protocol. The report says what it held back and why; `--probe-fragile-ports` sends
+  every probe for devices known to tolerate it
+  ([docs/RESPONSIBLE_USE.md](docs/RESPONSIBLE_USE.md)).
+
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/release/industrial-dark.png">
+    <img src="docs/images/release/industrial-light.png" width="706" alt="A terminal after the command raadmap -sV -n -p 22,502 127.0.0.1, run with RaadMap 0.1.0. Port 502/tcp is open and listed as mbap with a question mark, not identified: no fingerprint matched, the name is a guess from the port number, and the service sent nothing to quote. A yellow Note says that only this port's own protocol was asked, because industrial controllers and printers use it and may stop or print on a request written for another protocol, and that --probe-fragile-ports sends every probe.">
+  </picture>
 - **Flags a likely honeypot.** A host whose answers carry the defaults of known decoys,
   or that does what no real host does (every port open, one protocol on every port, an
   SSH release its own algorithms contradict), is reported as a likely honeypot with each
