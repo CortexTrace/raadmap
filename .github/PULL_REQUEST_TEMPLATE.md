@@ -36,8 +36,7 @@ feature: say "not applicable". -->
 - [ ] Every probe I added or changed is a request an ordinary client sends: it
       offers no credential, changes nothing on the server and is not built to
       stress or crash a service.
-- [ ] Nothing here helps a scan hide, and no default is less gentle than it
-      was.
+- [ ] No default is less gentle than it was.
 - [ ] Text taken from a scanned service is bounded and cleaned before it is
       stored or printed.
 

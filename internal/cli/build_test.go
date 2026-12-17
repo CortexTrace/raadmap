@@ -228,8 +228,8 @@ func TestDepths(t *testing.T) {
 	if everything.Depth != DepthFull || !everything.Scan.Exhaustive || !everything.Text.Reasons {
 		t.Errorf("-A = %v, %v, %v", everything.Depth, everything.Scan.Exhaustive, everything.Text.Reasons)
 	}
-	if len(everything.Notes) != 1 || !strings.Contains(everything.Notes[0], "does not bring") {
-		t.Errorf("-A notes = %q, want one that says what -A does not bring here", everything.Notes)
+	if len(everything.Notes) != 1 || !strings.Contains(everything.Notes[0], "turns on every detail") {
+		t.Errorf("-A notes = %q, want one that says what -A turns on", everything.Notes)
 	}
 	chosen := build(t, env, "-A", "--depth", "light", "--port-budget", "9s", "127.0.0.1")
 	if chosen.Depth != DepthLight || chosen.Scan.PortBudget != 9*time.Second {
@@ -432,11 +432,11 @@ func TestAPortOfATransportNotScannedIsRefused(t *testing.T) {
 }
 
 // TestTheSCTPCookieScanStaysRefused checks that the SCTP INIT scan and the
-// mark for SCTP ports are accepted, while the other SCTP scan (-sZ), which
-// RaadMap does not do, is still refused with a reason that names SCTP.
+// mark for SCTP ports are accepted, while -sZ is still refused.
 func TestTheSCTPCookieScanStaysRefused(t *testing.T) {
-	if _, err := Parse([]string{"-sZ"}); err == nil || !strings.Contains(err.Error(), "SCTP") {
-		t.Errorf("-sZ gave %v, want a refusal that names SCTP", err)
+	var refused *RefusedError
+	if _, err := Parse([]string{"-sZ"}); !errors.As(err, &refused) || err.Error() != "-sZ is not supported." {
+		t.Errorf("-sZ gave %v, want it refused as not supported", err)
 	}
 	for _, args := range [][]string{{"-sY", "127.0.0.1"}, {"-sY", "-p", "S:9", "127.0.0.1"}, {"-sU", "-sY", "-p", "U:53,S:9", "127.0.0.1"}} {
 		o, err := Parse(args)

@@ -437,9 +437,8 @@ Example: raadmap \-\-version\-intensity 2 127.0.0.1
 .TP
 .B "\-A, \-\-all\-detail"
 Turn on every kind of detail RaadMap has: identification at full depth and
-the reason for each port's state. It does not add operating system detection
-by network stack or scripts, which RaadMap does not have, or route tracing,
-which is asked for with \-\-traceroute.
+the reason for each port's state. Route tracing is asked for with
+\-\-traceroute.
 .br
 Example: raadmap \-A \-p 22,80,443 127.0.0.1
 .TP
@@ -942,11 +941,6 @@ Print the completion script for bash, zsh, fish or powershell.
 .TP
 .B "man"
 Print this page in the format the man program reads.
-.SH "NOT OFFERED"
-An option is accepted only when RaadMap does what it asks for. Every other
-spelling is refused with a message that says why, and none is silently
-ignored. Options whose purpose is to hide a scan from the people defending a
-network are out of scope. "raadmap \-h" lists what is refused.
 .SH "EXIT STATUS"
 .TP
 .B "0"

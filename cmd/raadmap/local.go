@@ -213,7 +213,7 @@ func settleLocal(ctx context.Context, plan *cli.Plan, finder localFinder) error 
 			option = "--local-network"
 		}
 		if !finder.TableSupported() {
-			return refusedf(option, "is not implemented on this system yet: RaadMap cannot read its neighbour table here. Host discovery by connection (-PS) works on every system")
+			return refusedf(option, "is not supported on this system: RaadMap cannot read its neighbour table here. Host discovery by connection (-PS) works on every system")
 		}
 		if err := finder.TableError(ctx); err != nil {
 			return refusedf(option, "cannot be used: %v", err)

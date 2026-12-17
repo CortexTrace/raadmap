@@ -82,19 +82,14 @@ func TestEveryOptionIsDescribed(t *testing.T) {
 	}
 }
 
-// refusalPhrases are the words each kind of refusal must use, so a person
-// can tell "not yet" from "never".
-var refusalPhrases = map[refusalClass]string{
-	planned: "not implemented yet",
-	absent:  "not available",
-	hiding:  "out of scope",
-}
+// refusedMessage is the words every refusal uses.
+const refusedMessage = "is not supported."
 
-func TestEveryRefusedSpellingIsRefusedWithItsReason(t *testing.T) {
+func TestEveryRefusedSpellingIsRefusedAndNeverAccepted(t *testing.T) {
 	for i := range refusals {
 		r := &refusals[i]
-		if r.what == "" || len(r.short)+len(r.long) == 0 {
-			t.Errorf("refusal %d is incomplete: %+v", i, r)
+		if len(r.short)+len(r.long) == 0 {
+			t.Errorf("refusal %d names no spelling: %+v", i, r)
 		}
 		var typed []string
 		for _, name := range r.short {
@@ -110,24 +105,31 @@ func TestEveryRefusedSpellingIsRefusedWithItsReason(t *testing.T) {
 				t.Errorf("%s gave %v, want a refusal", arg, err)
 				continue
 			}
-			if !strings.Contains(refused.Msg, refusalPhrases[r.class]) || !strings.Contains(refused.Msg, arg) {
-				t.Errorf("%s was refused with %q, want its spelling and %q", arg, refused.Msg, refusalPhrases[r.class])
+			if !strings.HasPrefix(refused.Msg, arg+" "+refusedMessage) || refused.Option != arg {
+				t.Errorf("%s was refused with %q, want it to begin %q", arg, refused.Msg, arg+" "+refusedMessage)
+			}
+			if r.instead != "" && !strings.Contains(refused.Msg, r.instead) {
+				t.Errorf("%s was refused with %q, want it to point to %q", arg, refused.Msg, r.instead)
+			}
+			var usage *UsageError
+			if errors.As(err, &usage) {
+				t.Errorf("%s gave a plain usage error, want a refusal", arg)
 			}
 		}
 	}
 }
 
-func TestTheNamedGapsSayNotImplementedYet(t *testing.T) {
-	for _, arg := range []string{"-O", "-sC", "--script"} {
-		_, err := Parse([]string{arg})
-		if err == nil || !strings.Contains(err.Error(), "not implemented yet") {
-			t.Errorf("%s gave %v, want a refusal that says it is not implemented yet", arg, err)
-		}
+func TestARefusalIsShortAndPointsOnlyToWhatIsSupported(t *testing.T) {
+	cases := map[string]string{
+		"-O":       "-O is not supported. " + insteadStated + ".",
+		"--script": "--script is not supported.",
+		"-D":       "-D is not supported.",
+		"-PO":      "-PO is not supported. " + insteadDiscovery + ".",
 	}
-	for _, arg := range []string{"-D", "-S", "-f", "--spoof-mac", "--data-length", "-g"} {
+	for arg, want := range cases {
 		_, err := Parse([]string{arg})
-		if err == nil || !strings.Contains(err.Error(), "out of scope") || !strings.Contains(err.Error(), "hide") {
-			t.Errorf("%s gave %v, want a refusal that says hiding a scan is out of scope", arg, err)
+		if err == nil || err.Error() != want {
+			t.Errorf("%s gave %v, want %q", arg, err, want)
 		}
 	}
 	if _, err := Parse([]string{"-sVC"}); err == nil {
@@ -155,21 +157,60 @@ func TestHelpCoversTheWholeTable(t *testing.T) {
 			}
 		}
 	}
-	for i := range refusals {
-		for _, name := range refusals[i].long {
-			if !strings.Contains(help, "--"+name) {
-				t.Errorf("the help does not say --%s is refused", name)
-			}
-		}
-		for _, name := range refusals[i].short {
-			if !strings.Contains(help, "-"+name) {
-				t.Errorf("the help does not say -%s is refused", name)
-			}
-		}
-	}
-	for _, heading := range []string{"TARGETS", "PORTS", "HOST DISCOVERY", "TIMING AND SPEED", "OUTPUT", "NOT OFFERED", "EXAMPLES"} {
+	for _, heading := range []string{"TARGETS", "PORTS", "HOST DISCOVERY", "TIMING AND SPEED", "OUTPUT", "EXAMPLES"} {
 		if !strings.Contains(help, "\n"+heading+"\n") {
 			t.Errorf("the help lacks the heading %s", heading)
+		}
+	}
+}
+
+// helpSpellings returns every spelling the help text offers as an option:
+// the names on each line that starts an option, with any value they take.
+func helpSpellings(help string) map[string]bool {
+	offered := make(map[string]bool)
+	for _, line := range strings.Split(help, "\n") {
+		rest, isName := strings.CutPrefix(line, nameIndent+"-")
+		if !isName {
+			continue
+		}
+		for _, spelling := range strings.Split("-"+rest, ", ") {
+			offered[spelling] = true
+		}
+	}
+	return offered
+}
+
+// TestTheHelpOffersNoRefusedSpelling holds the help to the table: every
+// spelling it offers is an option, and none is one RaadMap refuses.
+func TestTheHelpOffersNoRefusedSpelling(t *testing.T) {
+	offered := helpSpellings(Help("0.0.0"))
+	if len(offered) == 0 {
+		t.Fatal("the help offers no option at all, so this test checks nothing")
+	}
+	for spelling := range offered {
+		word, _, _ := strings.Cut(spelling, " ")
+		word, _, _ = strings.Cut(word, "[")
+		if long, isLong := strings.CutPrefix(word, "--"); isLong {
+			if lookup.refuseLong[long] != nil || lookup.long[long] == nil {
+				t.Errorf("the help offers %s, which is not an accepted option", spelling)
+			}
+			continue
+		}
+		short := strings.TrimPrefix(word, "-")
+		if lookup.refuseShort[short] != nil || lookup.short[short] == nil {
+			t.Errorf("the help offers %s, which is not an accepted option", spelling)
+		}
+	}
+	for i := range refusals {
+		for _, name := range refusals[i].short {
+			if offered["-"+name] {
+				t.Errorf("the help offers -%s, which RaadMap refuses", name)
+			}
+		}
+		for _, name := range refusals[i].long {
+			if offered["--"+name] {
+				t.Errorf("the help offers --%s, which RaadMap refuses", name)
+			}
 		}
 	}
 }

@@ -1,7 +1,7 @@
 # Using RaadMap responsibly
 
 RaadMap is a tool for assessing systems you are entitled to assess. This page says what
-that means, what RaadMap sends when you run it, what it refuses to do, the safeguards it
+that means, what RaadMap sends when you run it, what it never does, the safeguards it
 has against a slip, and what data it keeps.
 
 **This page is not legal advice.** The law on scanning differs from country to country,
@@ -48,9 +48,8 @@ for a scan lies with the person who runs it.
 
 3. **Exclude what must not be touched** with `--exclude`, `--exclude-file` and
    `--exclude-ports`.
-4. **Tell the people who watch the network**, if the authorisation asks for it. An
-   authorised scan has no need to hide, and a scan nobody expected costs someone an
-   evening.
+4. **Tell the people who watch the network**, if the authorisation asks for it. A scan
+   nobody expected costs someone an evening.
 5. **Choose the pace for what you are scanning** (see
    [Safeguards on pace and range](#safeguards-on-pace-and-range)).
 
@@ -201,21 +200,13 @@ equipment.
 
 ## What RaadMap never does
 
-- **It never hides a scan.** Every option whose purpose is to keep a scan from being
-  seen or traced by the people defending a network is refused, with a message that says
-  so. That covers the whole category: disguising where a scan comes from, making it
-  appear to come from someone else, altering its packets so that a filter or a monitor
-  misreads them, and passing it through machines that belong to third parties. These are
-  out of scope and will not be added. The exact spellings refused are listed in
-  [REFERENCE.md](REFERENCE.md), "What RaadMap refuses, and why", and the rule is stated
-  in [GOVERNANCE.md](../GOVERNANCE.md), "The scope rules".
-- **It never scans what you did not name.** It will not pick addresses at random, and a
-  redirect to another host is reported but not followed. An address you excluded is
-  never connected to, whatever the targets say.
+- **It never scans what you did not name.** A redirect to another host is reported but
+  not followed. An address you excluded is never connected to, whatever the targets
+  say.
 - **It never offers or guesses a credential, and never sends a test payload.** It does
   not try to prove that a vulnerability is present. Vulnerability matching is made from
   the version a service states and sends nothing at all.
-- **It never silently does something else.** An option RaadMap does not implement is
+- **It never silently does something else.** An option RaadMap does not support is
   refused, not quietly turned into a different scan, so you always know what was sent in
   your name.
 - **It never reports to anyone.** No command sends anything to RaadMap's authors.

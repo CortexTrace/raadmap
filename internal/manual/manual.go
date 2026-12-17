@@ -232,11 +232,6 @@ func Page() string {
 	p.text("When the first word of the command line is one of these, the rest is read by that command and no scan is run.")
 	p.list(commands)
 
-	p.macro("SH", "NOT OFFERED")
-	p.text("An option is accepted only when RaadMap does what it asks for. Every other spelling is refused with a message that says why, " +
-		"and none is silently ignored. Options whose purpose is to hide a scan from the people defending a network are out of scope. " +
-		"\"raadmap -h\" lists what is refused.")
-
 	p.macro("SH", "EXIT STATUS")
 	p.list(exitStatuses)
 

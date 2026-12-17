@@ -34,12 +34,10 @@ const (
 	// fragilePortsIdleNote is printed when --probe-fragile-ports is given
 	// with identification off, where no probe is sent to any port.
 	fragilePortsIdleNote = "The option --probe-fragile-ports has no effect with --identify=false: no service is asked anything."
-	// everythingNote is printed when -A is given. People who know the
-	// option from another tool expect it to bring features RaadMap does
-	// not have, so the run says what it brings here rather than leave them
-	// to assume.
+	// everythingNote is printed when -A is given, so the run says what the
+	// option turns on rather than leave people to assume.
 	everythingNote = "The option -A turns on every detail RaadMap has: identification at full depth and the reason for each state. " +
-		"It does not bring operating system detection by network stack or scripts, which RaadMap does not have, or route tracing, which --traceroute asks for."
+		"Route tracing is asked for with --traceroute."
 	// protocolsAllNote is for a run that gave -p beside -sO and another
 	// kind of scan: -p names the ports, and the protocol scan tries every
 	// number.

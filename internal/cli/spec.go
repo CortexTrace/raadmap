@@ -7,8 +7,8 @@
 // Every option lives in one table. The parser, the help text and the tests
 // that hold the reference documentation to account all read that table, so
 // the three cannot drift apart. An option is in the table only if RaadMap
-// does what it asks; spellings RaadMap does not serve are in a second table
-// of refusals, each with the reason it is refused.
+// does what it asks; spellings RaadMap recognises and does not support are
+// in a second table, and each is refused with a message.
 package cli
 
 import (
@@ -81,29 +81,12 @@ type spec struct {
 	apply func(o *Options, v string) error
 }
 
-// refusalClass says why a spelling is refused.
-type refusalClass int
-
-const (
-	// planned marks a feature RaadMap means to have and does not yet.
-	planned refusalClass = iota
-	// absent marks a feature RaadMap does not have and makes no promise of.
-	absent
-	// hiding marks an option whose purpose is to hide a scan from the
-	// people defending the network. RaadMap will not offer these.
-	hiding
-)
-
-// refusal describes a spelling RaadMap recognises and will not serve.
+// refusal describes spellings RaadMap recognises and does not support.
 type refusal struct {
 	// long and short are the spellings, as in spec.
 	long  []string
 	short []string
-	// class and what say why and what: "what" completes the sentence
-	// "RaadMap does not offer ...".
-	class refusalClass
-	what  string
-	// instead, when set, points to what RaadMap offers in its place.
+	// instead, when set, points to what RaadMap supports in its place.
 	instead string
 }
 
@@ -121,33 +104,25 @@ func usagef(format string, args ...any) error {
 	return &UsageError{Msg: fmt.Sprintf(format, args...)}
 }
 
-// RefusedError is returned for an option RaadMap recognises and will not
-// serve. It is a kind of usage error with a fuller explanation.
+// RefusedError is returned for an option RaadMap recognises and does not
+// support. It is a kind of usage error.
 type RefusedError struct {
 	// Option is the spelling as typed.
 	Option string
-	// Msg is the full explanation.
+	// Msg is the full message.
 	Msg string
 }
 
-// Error returns the explanation.
+// Error returns the message.
 func (e *RefusedError) Error() string { return e.Msg }
 
 // refuse builds the error for a refused spelling.
 func (r *refusal) refuse(typed string) error {
-	var msg string
-	switch r.class {
-	case planned:
-		msg = fmt.Sprintf("%s is not implemented yet: RaadMap does not offer %s", typed, r.what)
-	case hiding:
-		msg = fmt.Sprintf("%s is out of scope: %s exists to hide a scan from the people defending a network, and RaadMap will not do that", typed, r.what)
-	default:
-		msg = fmt.Sprintf("%s is not available: RaadMap does not offer %s", typed, r.what)
-	}
+	msg := typed + " is not supported."
 	if r.instead != "" {
-		msg += ". " + r.instead
+		msg += " " + r.instead + "."
 	}
-	return &RefusedError{Option: typed, Msg: msg + "."}
+	return &RefusedError{Option: typed, Msg: msg}
 }
 
 // table is the lookup built from the option and refusal lists.

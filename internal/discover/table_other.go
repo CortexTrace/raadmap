@@ -4,8 +4,7 @@ package discover
 
 import "context"
 
-// tableSupported reports that this system has no neighbour table reader
-// yet.
+// tableSupported reports that this system has no neighbour table reader.
 const tableSupported = false
 
 // systemTable has no neighbour table to read on this system.

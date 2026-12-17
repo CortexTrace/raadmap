@@ -1,9 +1,9 @@
 # RaadMap command reference
 
 This page describes every option of the `raadmap` command: what it does, its default
-and an example. The option lists, the table of spellings, the timing templates and the
-list of what is refused are generated from the program's own option table and checked by
-its tests, so this page cannot describe something the program does not do.
+and an example. The option lists, the table of spellings and the timing templates are
+generated from the program's own option table and checked by its tests, so this page
+cannot describe something the program does not do.
 
 **Scan only systems you own or are authorised in writing to test.** Every example on
 this page scans the machine it is run on, `127.0.0.1`, but for the local network
@@ -14,7 +14,6 @@ Contents: [Synopsis](#synopsis) · [How options are written](#how-options-are-wr
 [Scanning and service identification](#scanning-and-service-identification) ·
 [Timing and speed](#timing-and-speed) · [Output](#output) · [Other](#other) ·
 [Exit codes](#exit-codes) · [Accepted spellings](#accepted-spellings) ·
-[What RaadMap refuses, and why](#what-raadmap-refuses-and-why) ·
 [Moving from another scanner](#moving-from-another-scanner) · [Recipes](#recipes)
 
 ## Synopsis
@@ -237,7 +236,7 @@ A mark names ports for one transport, and the run must scan that transport: `-p 
 without `-sU` is refused, and so is `-sU -p T:22` without `-sT`, each with a message
 that names the item and the option to add. A port is never scanned over a transport
 you did not ask for, and never dropped without a word. An item marked as an SCTP port
-(`S:9`) is refused: RaadMap does not scan SCTP.
+(`S:9`) needs `-sY`, the SCTP INIT scan, in the same way.
 
 **Which ports are "most common"** is RaadMap's own judgement. The first hundred are
 ranked by how widely each service is deployed, beginning with the web, remote access,
@@ -406,8 +405,8 @@ answer during it, is reported as held from earlier (`neighbour-cache`) and does 
 make the address up: the device was on the network recently and may have left.
 
 Nothing in this section needs root, and nothing in it builds a packet by hand, but for
-the echo request `-PE` sends a target elsewhere (next section). Sending address
-resolution requests directly, which does need privileges, is not implemented. [DISCOVERY.md](DISCOVERY.md) explains the methods, what each
+the echo request `-PE` sends a target elsewhere (next section).
+[DISCOVERY.md](DISCOVERY.md) explains the methods, what each
 operating system allows, and where they fall short.
 
 **Reverse names.** For each host that is up, RaadMap asks the operating system's
@@ -924,7 +923,7 @@ Depth on the 0 to 9 scale other tools use. RaadMap has three depths: 0 to 2 is l
 
 #### `-A`, `--all-detail`
 
-Turn on every kind of detail RaadMap has: identification at full depth and the reason for each port's state. It does not add operating system detection by network stack or scripts, which RaadMap does not have, or route tracing, which is asked for with --traceroute.
+Turn on every kind of detail RaadMap has: identification at full depth and the reason for each port's state. Route tracing is asked for with --traceroute.
 
 - Default: off
 - Example: `raadmap -A -p 22,80,443 127.0.0.1`
@@ -1026,8 +1025,8 @@ run as root afterwards. On macOS and the BSD family, run the scan itself as root
 The half-open scan has been run on Linux, against the machine's own addresses and
 across a network of containers, where it agreed port for port with the scan by
 connection. On macOS its parts are tested (the segments it builds, the reading of the
-packet filter device's buffers) and the scan as a whole awaits a run as root; on the
-BSD family it is compiled and has not yet been run.
+packet filter device's buffers) and the scan as a whole has not been run as root; on
+the BSD family it is compiled and has not been run.
 
 **When the two kinds of scan can differ.** They read the same facts and agree almost
 always. One case differs by design: a filter that answers a SYN with the ICMP message
@@ -1897,8 +1896,8 @@ Print this help and exit.
 RaadMap's own options are the long names in the first column. Beside them it accepts
 the spellings people already type for a port scanner, so a person or a script can move
 to RaadMap without relearning or rewriting. A spelling is accepted only when RaadMap
-does what it asks for. Everything else is refused with a message (next section), never
-silently ignored.
+does what it asks for. Everything else is refused with a message, never silently
+ignored.
 
 <!-- generated: spellings. Do not edit by hand: see internal/cli/reference_test.go -->
 | RaadMap's option | Letter forms | Other names | Value |
@@ -2017,59 +2016,6 @@ a contradiction, which is refused and never settled quietly in favour of one. Be
 `-sU`, `-sT` adds TCP ports scanned by connection to the UDP scan, and `-sS` adds TCP
 ports scanned half-open.
 
-## What RaadMap refuses, and why
-
-Some spellings are recognised and refused. The refusal names the option and gives the
-reason, and the exit code is 2. There are three kinds:
-
-- **Not implemented yet.** Features RaadMap means to have. Until one exists its option
-  is refused, so a script never believes it ran a scan it did not run.
-- **Not available.** Things RaadMap does not do and makes no promise of, mostly because
-  they need kinds of packet RaadMap does not build.
-- **Out of scope.** Every option whose purpose is to keep a scan from being seen or
-  traced by the people defending a network: decoys, forged sources, fragmented or
-  hand-altered packets, relays through other machines. RaadMap is for assessing systems
-  you are authorised to assess, and an authorised scan has no need to hide. These will
-  not be added.
-
-<!-- generated: refused. Do not edit by hand: see internal/cli/reference_test.go -->
-**Not implemented yet**
-
-| Spellings | What they ask for | What RaadMap offers |
-|---|---|---|
-| `-O`, `--osscan-guess`, `--osscan-limit`, `--fuzzy`, `--max-os-tries` | operating system detection by network stack | RaadMap reports the operating system a service itself states, in each record's "os" field and each host's "os" list |
-| `-sC`, `--script`, `--script-args`, `--script-args-file`, `--script-help`, `--script-trace`, `--script-updatedb` | scripts |  |
-
-**Not available**
-
-| Spellings | What they ask for | What RaadMap offers |
-|---|---|---|
-| `-sZ` | an SCTP scan by COOKIE ECHO; SCTP ports are scanned by INIT with -sY |  |
-| `-sR` | a separate RPC scan; services are identified with -sV |  |
-| `-PO`, `--send-eth`, `--send-ip`, `--discovery-ignore-rst` | this way of host discovery | Host discovery uses TCP connections or SYNs (-PS, -discovery-ports), ACKs (-PA), UDP datagrams (-PU), SCTP INITs (-PY), ICMP echo, timestamp and address mask requests (-PE, -PP, -PM) and, on attached networks, the neighbour table (-PR); -Pn skips it |
-| `--disable-arp-ping` | a switch for the neighbour table alone; name the methods you want with -PS, -PE and -PR, or skip host discovery with -Pn |  |
-| `--defeat-rst-ratelimit`, `--defeat-icmp-ratelimit`, `--nsock-engine`, `--script-timeout` | this pacing control | Use -rate, -min-rate, -max-scan-delay, -timeout and -retries, or a timing template (-T0 to -T5) |
-| `-oS`, `-oM` | this output format; it writes -oN, -oX, -oG, -oJ and -oH |  |
-| `--privileged` | a way to be told it has privileges; a scan that sends packets of RaadMap's own making (-sS, say) finds out by opening the sockets it needs, and says what is missing when it cannot |  |
-| `--datadir`, `--servicedb`, `--versiondb`, `--port-ratio`, `--allports` | this option |  |
-| `-iR` | scanning addresses picked at random; it scans only the targets you name |  |
-
-**Out of scope, their purpose being to hide a scan from defenders**
-
-| Spellings | What they ask for | What RaadMap offers |
-|---|---|---|
-| `-D` | sending decoy scans from other addresses |  |
-| `-S`, `--spoof-mac` | forging the source of a scan |  |
-| `-g`, `--source-port` | forging the source port to slip past a filter |  |
-| `-f`, `--mtu` | splitting packets into fragments |  |
-| `--data`, `--data-string`, `--data-length`, `--ip-options`, `--ttl`, `--badsum`, `--adler32`, `--scanflags` | altering packets by hand |  |
-| `-sN`, `-sF`, `-sX` | sending packets no ordinary client sends |  |
-| `-sI` | scanning through an unwitting third machine |  |
-| `-b` | bouncing a scan through someone else's FTP server |  |
-| `--proxies`, `--proxy` | relaying a scan through other machines |  |
-| `--randomize-hosts` | shuffling the order of hosts |  |
-<!-- end generated: refused -->
-
 ## Moving from another scanner
 
 Command lines written for another port scanner mostly run unchanged. The differences
@@ -2103,9 +2049,8 @@ that matter:
   `-p U:53,161,T:22,80`. A port marked for a transport the run does not scan is
   refused with a message, where you may be used to it being passed over. `S:` marks the
   ports of the SCTP INIT scan (`-sY`).
-- **The pace of a UDP scan sets itself.** There is no option to defeat a host's limit
-  on error messages, because there is no such thing: RaadMap slows down to the limit
-  it observes, and `--min-rate` is how you tell it not to.
+- **The pace of a UDP scan sets itself.** RaadMap slows down to the limit a host puts
+  on its error messages, as it observes it, and `--min-rate` is how you tell it not to.
 - **`open|filtered` ports are counted, and the telling ones listed.** The few silent
   ports of a host that reports its closed ones are listed without `--show-filtered`.
 - **Host discovery uses the right you give it.** Without the right to send packets of
@@ -2140,8 +2085,7 @@ that matter:
 - **Three depths of identification.** `--version-intensity` is accepted and mapped onto
   them: 0 to 2 light, 3 to 8 standard, 9 full.
 - **`-A` means every detail RaadMap has.** That is full-depth identification and the
-  reason for each state. It does not include operating system detection by network
-  stack, scripts or route tracing.
+  reason for each state. Route tracing is asked for with `--traceroute`.
 - **The operating system** shown is what the host's services state about themselves (a
   banner that names a distribution, for example), not a measurement of its network
   stack.
@@ -2158,8 +2102,6 @@ that matter:
   needs. The readable report and the line form do not, and are refused.
 - **`--append-output` never writes a second XML document** into a file; an XML file
   that already holds one is refused.
-- **`-iR` is refused.** RaadMap scans the targets you name and never addresses picked
-  at random.
 
 ## Recipes
 

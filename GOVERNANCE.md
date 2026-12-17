@@ -97,14 +97,9 @@ from any software whose licence is not compatible with the Apache License 2.0.
 
 ### The scope rules
 
-RaadMap is for assessing systems its user is authorised to assess. Three rules follow,
+RaadMap is for assessing systems its user is authorised to assess. Two rules follow,
 and [docs/RESPONSIBLE_USE.md](docs/RESPONSIBLE_USE.md) explains them to users.
 
-- **No evasion options.** An option whose purpose is to keep a scan from being seen or
-  traced by the people defending a network is out of scope and will not be added. Those
-  spellings are recognised and refused with the reason, from one table in the code
-  (`internal/cli/refusals.go`), and the list in [docs/REFERENCE.md](docs/REFERENCE.md)
-  is generated from that table and checked by the tests.
 - **Ordinary questions only.** Every probe is a request an ordinary client of its
   protocol sends when it connects. None offers a credential, none changes data on the
   server, and none is built to stress or crash a service. Each probe records the

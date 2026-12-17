@@ -11,7 +11,7 @@ import (
 func TestCheckFormatPassesASentenceThatBeginsWithAWord(t *testing.T) {
 	for _, format := range []string{
 		"The address %s is this machine's own and left out: a machine is not its own neighbour.",
-		"The option -A turns on every detail. It does not bring scripts.",
+		"The option -A turns on every detail. Route tracing is asked for apart.",
 		"the vulnerability index was built on %s, more than %d days ago.",
 		"vulnerabilities were not matched: %s",
 		"left out: %d more matching record(s).",

@@ -285,8 +285,8 @@ earlier.
 |---|---|---|
 | macOS | Read from the routing information base (route(4)), IPv4 and IPv6 | Always allowed. The socket names the interface each IPv6 answer arrived on (run on macOS 15) |
 | Linux | Read over netlink (rtnetlink(7)), IPv4 and IPv6, with `/proc/net/arp` as the fallback for IPv4 where netlink is forbidden. The tests have run on Linux 6.12 against the machine's own addresses, and the parsers against recorded answers; a discovery of other devices from a Linux machine has not been run yet | Allowed for the groups named in `net.ipv4.ping_group_range`. Many distributions name every group; the kernel's own default names none. An answer to the request to the all-nodes group is delivered to the unprivileged socket, and the socket names the interface it arrived on (both checked with the machine's own answer on Linux 6.12; see [For developers](#for-developers)) |
-| FreeBSD, NetBSD, OpenBSD, DragonFly BSD | The same interface as macOS. It is compiled for these systems and has not yet been run on one | Where the system offers the unprivileged socket. Whether it names the arrival interface there has not been run |
-| Windows | Not implemented yet | Not implemented yet |
+| FreeBSD, NetBSD, OpenBSD, DragonFly BSD | The same interface as macOS. It is compiled for these systems and has not been run on one | Where the system offers the unprivileged socket. Whether it names the arrival interface there has not been run |
+| Windows | Not supported | Not supported |
 
 **What the Linux evidence is.** Every Linux run so far was made in a container with no
 network at all: on its loopback interface, and on a dummy interface made for the test,
@@ -294,8 +294,8 @@ which leads nowhere and on which only the machine itself can answer. Those runs 
 how the kernel and the socket behave: the table is read over netlink, an echo request is
 sent and its answer read, an answer to the all-nodes group is delivered, and the socket
 names the interface an answer came in on. None of them is a discovery of other devices
-from a Linux machine, which has not been run yet. The project accepts the dummy
-interface run as its evidence for Linux until one is.
+from a Linux machine. The project accepts the dummy interface run as its evidence for
+Linux.
 
 Where echo requests are not allowed, RaadMap sends the empty datagram instead and
 says nothing: the discovery is as complete, only without a latency for devices that

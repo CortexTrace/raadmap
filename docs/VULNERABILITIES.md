@@ -744,7 +744,7 @@ What to know about it:
   may be loaded everywhere, so the match stays in the main list. A
   description of a fault in `mod_md` and `mod_ssl` therefore reads as one
   that may apply to the service, and one of a fault in `mod_ssl` alone as
-  `module:mod_ssl`. The list is not used for nginx yet, and a module the
+  `module:mod_ssl`. The list is not used for nginx, and a module the
   table does not know changes nothing.
 - **What the scan saw lifts a module scope.** A port that answered over TLS
   has shown the server's TLS module at work, and one that chose HTTP/2 when
@@ -804,8 +804,7 @@ they matter:
   ([Records published under a condition](#records-published-under-a-condition)).
   An empty answer therefore means "no record in the index matches", not "no
   vulnerability exists".
-- **No version, no match.** Many services hide their version (see
-  `docs/DATABASE.md`, "What is not identified yet"). A port with a product
+- **No version, no match.** Many services hide their version. A port with a product
   and no version is given its product identifiers and nothing else: a list
   of every fault a product ever had would say nothing about the service
   scanned.

@@ -501,9 +501,9 @@ func noTableReader() discover.Script {
 // run goes on, the note says that devices are found by their answers
 // alone, the report carries the caveat, and no host is said to have given
 // no answer to the table. A run that asks for the table by name is
-// refused, as not implemented on this system.
+// refused, as not supported on this system.
 func TestABuildWithNoTableReaderDoesNotAnnounceTheTable(t *testing.T) {
-	const reason = "reading the neighbour table is not implemented on this system yet"
+	const reason = "reading the neighbour table is not supported on this system"
 	const answersAlone = "an echo request, on attached networks"
 	files := newReportFiles(t)
 	args := append(append(slices.Clone(echoOnly), "-v"), files.options()...)
@@ -538,8 +538,8 @@ func TestABuildWithNoTableReaderDoesNotAnnounceTheTable(t *testing.T) {
 	for _, option := range []string{"-PR", "--local-network"} {
 		refused := wholeRun(context.Background(), t, siteNetworks(), noTableReader(), option, "192.168.1.1")
 		var refusal *cli.RefusedError
-		if !errors.As(refused.err, &refusal) || !strings.Contains(refused.err.Error(), option+" is not implemented on this system yet") {
-			t.Errorf("%s on a build with no table reader: err = %v, want it refused as not implemented here", option, refused.err)
+		if !errors.As(refused.err, &refusal) || !strings.Contains(refused.err.Error(), option+" is not supported on this system") {
+			t.Errorf("%s on a build with no table reader: err = %v, want it refused as not supported here", option, refused.err)
 		}
 		if sent := refused.run.wire.Sent(); len(sent) != 0 {
 			t.Errorf("%s was refused, yet the run sent to %v", option, sent)

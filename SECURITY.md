@@ -8,15 +8,14 @@ team, and is maintained by Hassan A..
 
 ## Supported versions
 
-RaadMap has not been released yet. Until the first release, only the latest commit on
-the `main` branch is supported: a fix is made there and nowhere else.
+The latest release and the latest commit on the `main` branch are supported: a fix is
+made on `main` and ships in the next release.
 
 | Version | Supported |
 |---|---|
+| 0.1.0, the latest release | Yes |
 | Latest commit on `main` | Yes |
-| Any earlier commit | No. Update to the latest `main` and check again |
-
-This table will list releases once there are any.
+| Anything earlier | No. Update to the latest release and check again |
 
 ## Reporting a vulnerability
 

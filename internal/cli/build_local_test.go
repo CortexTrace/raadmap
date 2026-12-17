@@ -281,17 +281,11 @@ func TestParseLocalDiscoveryOptions(t *testing.T) {
 }
 
 func TestWhatStaysRefusedAroundDiscovery(t *testing.T) {
-	for option, want := range map[string]string{
-		"--privileged":       "is not available",
-		"-PO":                "is not available",
-		"--send-eth":         "is not available",
-		"--disable-arp-ping": "is not available",
-		"--spoof-mac":        "is out of scope",
-	} {
+	for _, option := range []string{"--privileged", "-PO", "--send-eth", "--disable-arp-ping", "--spoof-mac"} {
 		_, err := Parse([]string{option, "127.0.0.1"})
 		var refused *RefusedError
-		if !errors.As(err, &refused) || !strings.Contains(err.Error(), want) {
-			t.Errorf("%s: %v, want a refusal that says it %s", option, err, want)
+		if !errors.As(err, &refused) || !strings.HasPrefix(err.Error(), option+" is not supported.") {
+			t.Errorf("%s: %v, want a refusal that says it is not supported", option, err)
 		}
 	}
 	for _, letters := range []string{"PR", "PE", "PA", "PU", "PY", "PP", "PM", "e"} {
@@ -299,10 +293,10 @@ func TestWhatStaysRefusedAroundDiscovery(t *testing.T) {
 			t.Errorf("-%s should be an option and no longer a refusal", letters)
 		}
 	}
-	offered, _, _ := strings.Cut(Help("0.0.0"), "NOT OFFERED")
-	for _, spelling := range []string{"-PR, --discovery-neighbours", "-PE, --discovery-echo", "-e NAME, --interface NAME", "--local-network"} {
-		if !strings.Contains(offered, spelling) {
-			t.Errorf("the help does not offer %q above the list of what is not offered", spelling)
+	offered := helpSpellings(Help("0.0.0"))
+	for _, spelling := range []string{"-PR", "--discovery-neighbours", "-PE", "--discovery-echo", "-e NAME", "--interface NAME", "--local-network"} {
+		if !offered[spelling] {
+			t.Errorf("the help does not offer %q", spelling)
 		}
 	}
 }

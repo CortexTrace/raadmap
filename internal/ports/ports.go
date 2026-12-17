@@ -9,11 +9,11 @@
 //   - a named set: top100, top1000, any topN (the N most common ports by
 //     RaadMap's own ranking) or all
 //
-// An item may carry the prefix "T:" to say it is a TCP port or "U:" to say
-// it is a UDP port. A prefix holds for its own item and for the items after
-// it, until another prefix: "U:53,161,T:22" is UDP ports 53 and 161 and TCP
-// port 22. An item before any prefix is for every transport the run scans.
-// The prefix "S:" (SCTP) is refused: RaadMap does not scan SCTP.
+// An item may carry the prefix "T:" to say it is a TCP port, "U:" to say it
+// is a UDP port or "S:" to say it is an SCTP port. A prefix holds for its
+// own item and for the items after it, until another prefix: "U:53,161,T:22"
+// is UDP ports 53 and 161 and TCP port 22. An item before any prefix is for
+// every transport the run scans.
 //
 // Parse reads an expression for an option that takes TCP ports only;
 // ParseSelection reads one that may name both transports (see udp.go for

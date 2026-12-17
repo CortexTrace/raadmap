@@ -225,32 +225,17 @@ func TestOptionsThatStateWhatRaadMapDoesAnyway(t *testing.T) {
 // options above to their refusals: a spelling is accepted only when RaadMap
 // does what it asks.
 func TestWhatStaysRefusedBesideTheNewOptions(t *testing.T) {
-	stays := map[string]string{
-		"-iR":                     "picked at random",
-		"-oS":                     "this output format",
-		"-oM":                     "this output format",
-		"-O":                      "not implemented yet",
-		"--privileged":            "not available",
-		"--defeat-rst-ratelimit":  "this pacing control",
-		"-D":                      "out of scope",
-		"-S":                      "out of scope",
-		"--spoof-mac":             "out of scope",
-		"--source-port":           "out of scope",
-		"-f":                      "out of scope",
-		"--data-length":           "out of scope",
-		"--proxies":               "out of scope",
-		"--randomize-hosts":       "out of scope",
-		"-sI":                     "out of scope",
-		"--ttl":                   "out of scope",
-		"--badsum":                "out of scope",
-		"--scanflags":             "out of scope",
-		"--defeat-icmp-ratelimit": "this pacing control",
+	stays := []string{
+		"-iR", "-oS", "-oM", "-O", "--privileged", "--defeat-rst-ratelimit", "-D", "-S", "--spoof-mac",
+		"--source-port", "-f", "--data-length", "--proxies", "--randomize-hosts", "-sI", "--ttl", "--badsum",
+		"--scanflags", "--defeat-icmp-ratelimit",
 	}
-	for option, want := range stays {
+	for _, option := range stays {
+		want := option + " is not supported."
 		_, err := Parse([]string{option, "127.0.0.1"})
 		var refused *RefusedError
-		if !errors.As(err, &refused) || !strings.Contains(err.Error(), want) {
-			t.Errorf("%s: got %v, want a refusal that says %q", option, err, want)
+		if !errors.As(err, &refused) || !strings.HasPrefix(err.Error(), want) {
+			t.Errorf("%s: got %v, want a refusal that begins %q", option, err, want)
 		}
 	}
 	for _, name := range []string{

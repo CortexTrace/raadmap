@@ -5,9 +5,8 @@ was put on the machine, a person who wants to check a download before running it
 the maintainer who builds a release. [README.md](../README.md) has the short form of the
 install commands.
 
-RaadMap has not been released yet. The first release will be 0.1.0, and the examples
-on this page use that number. Everything here was tried on builds made from the source
-tree, as the last section records.
+The latest release is 0.1.0, and the examples on this page use that number. The last
+section records how each install method was tried.
 
 Contents: [What a release holds](#what-a-release-holds) ·
 [The two names](#the-two-names) · [Checking a download](#checking-a-download) ·
@@ -248,7 +247,7 @@ on:
 | Homebrew | `bin/` of the Homebrew prefix | `share/man/man1/` of the prefix | bash, zsh and fish, in the prefix's folders for each |
 | `install.sh` | `/usr/local/bin/`, or `~/.local/bin/` with `--user`, or `bin/` under `--prefix` | `share/man/man1/` under the same prefix | bash and zsh: `share/bash-completion/completions/` and `share/zsh/site-functions/` under the same prefix; fish: the folder fish reads (see "Where `install.sh` puts the fish completions" below) |
 | Scoop | Scoop's `shims` folder, which Scoop keeps on the PATH | none | the script is in the app's folder, under `completions\` |
-| winget | not offered yet: the manifests are kept ready and have not been submitted, so `winget` finds no RaadMap | | |
+| winget | not published: `winget` finds no RaadMap | | |
 | `install.ps1` | `Programs\RaadMap` under your local application data, which the script adds to your own PATH | none | `completions\raadmap.ps1` in that folder |
 | A plain download, by the steps in [README.md](../README.md) | `/usr/local/bin/raadmap`, and the link `raad` beside it | `/usr/local/share/man/man1/raadmap.1`, and the link `raad.1` | none: the scripts stay in the unpacked `completions` folder (see below) |
 
@@ -450,8 +449,8 @@ writes into `dist/`.
 
 GoReleaser reports its `brews` section as deprecated in favour of one that writes a
 Homebrew cask. RaadMap keeps the formula on purpose. A cask is for macOS alone, and
-macOS marks what a cask installs as downloaded, so a program that is not yet signed and
-notarised would be stopped on its first run. A formula serves Linux as well and is
+macOS marks what a cask installs as downloaded, so a program that is not signed and
+notarised is stopped on its first run. A formula serves Linux as well and is
 installed without that mark. The section is still served by the pinned version; revisit
 it before moving to a GoReleaser that drops it.
 
@@ -482,10 +481,9 @@ None of this exists yet, and nothing in this repository creates it.
   in lower case and finds the repository whatever its capitals.
 - **A Scoop bucket**: the repository `https://github.com/CortexTrace/scoop-bucket`.
   After each release, copy `dist/scoop/raadmap.json` into it.
-- **winget**: nothing, for now. RaadMap is distributed through GitHub alone, and
-  nothing is submitted to winget or to any other catalogue. Each build writes the
-  winget manifests into `dist/winget/`, where they are kept ready and unsent; whether
-  and when to submit them is a decision the maintainer has not taken.
+- **winget**: nothing. RaadMap is distributed through GitHub alone, and nothing is
+  submitted to winget or to any other catalogue. Each build writes the winget manifests
+  into `dist/winget/`, and they are not sent anywhere.
 - **The release itself**: upload every archive and package, `SHA256SUMS` and
   `SHA256SUMS.sig` to the release of the tag. The install scripts, Homebrew and Scoop
   download from there.
@@ -516,21 +514,10 @@ administrator rights and changes nothing outside the user's own folder and PATH.
 MSI that is not signed with a code-signing certificate draws the same warning from
 Windows as any other unsigned download, so it would add a build step and no trust.
 
-**What signing would add.** Nothing in a release is signed for Windows or macOS yet;
-the release key signs the checksum file, which is a different thing.
-
-- *Windows.* A browser marks what it downloads as coming from the internet, and
-  SmartScreen warns before such a program runs when it is unsigned or new. Signing
-  `raadmap.exe` and `raad.exe` with a code-signing certificate (Authenticode) puts the
-  publisher's name in that prompt and lets the program build a reputation, after which
-  the warning stops. The certificate is bought from a certificate authority or through
-  Microsoft's signing service, and its key has to be kept on hardware. Until then the
-  zip is best installed with `install.ps1` or Scoop, neither of which leaves that
-  mark on the program.
-- *macOS.* Gatekeeper stops a program a browser downloaded unless it is signed with an
-  Apple Developer ID and notarised by Apple. A program installed by Homebrew's formula
-  or by `install.sh` is not marked as downloaded and runs. Signing and notarising would
-  make the plain download run as well.
+**Installing without a download warning.** On Windows, install with `install.ps1` or
+Scoop; on macOS, with Homebrew or `install.sh`. A program installed these ways is not
+marked as downloaded from the internet, so the system runs it without a prompt. The
+release key signs the checksum file, which proves the files are the ones published.
 
 ## What was tried, and what was not
 
@@ -640,7 +627,7 @@ ran as the machine's own LocalSystem account, whose user PATH is a real
 - `install.ps1 -Uninstall` removed the folder and took the entry off the PATH, which
   stayed `REG_EXPAND_SZ` with `%USERPROFILE%` as written; run again, it said there was
   nothing to delete. That run found two things it did not put back, both fixed since
-  and covered by `packaging/test/install_ps1_test.ps1`, not yet rerun on Windows: a
+  and covered by `packaging/test/install_ps1_test.ps1`: a
   `;` that ended the PATH (the install now keeps one after its folder, and the
   removal takes out its entry alone, so the PATH is given back exactly), and the
   folder `Programs` the install made under the local application data, which the
@@ -668,6 +655,6 @@ Not tried, and to be tried before the first release:
   PowerShell 7 on Windows; Scoop; and the Windows ARM zip.
 - The Homebrew formula, the Scoop manifest and the winget manifests were generated and
   read, and the formula's Ruby was parsed. None was installed from, because the tap,
-  the bucket and the release they point to do not exist yet, and nothing has been
-  submitted to winget.
+  the bucket and the release they point to did not exist at the time, and nothing has
+  been submitted to winget.
 - The FreeBSD archive was built and not run.

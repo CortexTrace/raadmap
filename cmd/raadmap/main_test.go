@@ -194,15 +194,12 @@ func TestMistakesAreUsageErrors(t *testing.T) {
 	}
 }
 
-func TestRefusedOptionsSayWhy(t *testing.T) {
-	cases := map[string]string{
-		"-O":       "not implemented yet",
-		"--script": "not implemented yet", "-D": "out of scope", "-f": "out of scope", "--spoof-mac": "out of scope",
-	}
-	for flag, phrase := range cases {
+func TestRefusedOptionsAreRefusedAsUsageErrors(t *testing.T) {
+	for _, flag := range []string{"-O", "--script", "-D", "-f", "--spoof-mac"} {
 		got := raadmap("", flag, "127.0.0.1")
-		if got.code != exitUsage || !strings.Contains(got.stderr, phrase) || got.stdout != "" {
-			t.Errorf("%s: code %d, stderr %q; want a refusal that says %q", flag, got.code, got.stderr, phrase)
+		want := programName + ": " + flag + " is not supported."
+		if got.code != exitUsage || !strings.HasPrefix(got.stderr, want) || got.stdout != "" {
+			t.Errorf("%s: code %d, stderr %q; want a refusal that begins %q", flag, got.code, got.stderr, want)
 		}
 	}
 }

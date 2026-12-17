@@ -86,7 +86,6 @@ func Help(version string) string {
 			writeTemplates(&b)
 		}
 	}
-	writeRefusals(&b)
 	b.WriteString(helpExamples)
 	return b.String()
 }
@@ -132,38 +131,6 @@ func writeTemplates(b *strings.Builder) {
 	fmt.Fprintf(b, "%s%-4s %-8s %-11s %6s  %-8s %s\n", helpIndent, "-T", "name", "also", "rate/s", "timeout", "retries")
 	for _, t := range templates {
 		fmt.Fprintf(b, "%s%-4d %-8s %-11s %6d  %-8s %d\n", helpIndent, t.Number, t.Name, t.Alias, t.Rate, t.ConnectTimeout, t.MaxRetries)
-	}
-}
-
-// refusalHeadings introduce each kind of refusal in the help text.
-var refusalHeadings = []struct {
-	class   refusalClass
-	heading string
-}{
-	{planned, "Not implemented yet"},
-	{absent, "Not available"},
-	{hiding, "Out of scope, their purpose being to hide a scan from defenders"},
-}
-
-// writeRefusals prints what RaadMap refuses, by kind.
-func writeRefusals(b *strings.Builder) {
-	b.WriteString("\nNOT OFFERED\n")
-	b.WriteString(nameIndent + "These are refused with a message; none is silently ignored.\n")
-	for _, h := range refusalHeadings {
-		fmt.Fprintf(b, "%s%s:\n", nameIndent, h.heading)
-		for i := range refusals {
-			r := &refusals[i]
-			if r.class != h.class {
-				continue
-			}
-			line := r.what + " (" + strings.Join(spellings(r.short, r.long, flag, ""), ", ") + ")"
-			for n, l := range wrap(line, helpWidth-len(helpIndent)-len(nameIndent)) {
-				if n > 0 {
-					l = nameIndent + l
-				}
-				fmt.Fprintf(b, "%s%s\n", helpIndent, l)
-			}
-		}
 	}
 }
 

@@ -85,8 +85,7 @@ discovery, which looks at the networks the machine is attached to.
   them the spellings people use for a port scanner (`-p`, `-sV`, `-Pn`, `-T4`, `-oX`),
   each accepted only when RaadMap does what it asks for.
 - **Is safe by default.** Every probe is a request an ordinary client sends. None signs
-  in, none changes data, none is built to stress or crash a service. Options whose
-  purpose is to hide a scan from a network's defenders are refused.
+  in, none changes data, none is built to stress or crash a service.
 
 ## Install
 
@@ -288,8 +287,8 @@ raadmap -q -p 1-1024 -oJ - 127.0.0.1 | jq -r 'select(.port) | .port'
 
 `raadmap -h` prints every option, grouped by topic.
 **[docs/REFERENCE.md](docs/REFERENCE.md) is the full reference:** each option with what
-it does, its default and an example, every accepted spelling, the exact values of the
-timing templates, and what is refused and why.
+it does, its default and an example, every accepted spelling and the exact values of the
+timing templates.
 
 ## The report
 
@@ -548,14 +547,6 @@ unless you give one of those two bounds.
 [docs/PERFORMANCE.md](docs/PERFORMANCE.md) says what sets the speed of a scan and how to
 tune it.
 
-**What RaadMap refuses.** An option is accepted only when RaadMap does what it asks
-for; anything else is refused with a message, never silently ignored.
-
-- *Not implemented yet:* operating system detection by network stack (`-O`) and
-  scripts (`-sC`, `--script`).
-- *Out of scope:* every option whose purpose is to hide a scan from a network's
-  defenders, such as decoys, forged source addresses and packet fragmentation.
-
 ## How a host is scanned
 
 1. **Discovery.** RaadMap opens an ordinary TCP connection to ports 22, 80, 443 and 445
@@ -692,7 +683,7 @@ probe, and the service its port number is registered for, marked as a guess.
 
 | Page | What it covers |
 |---|---|
-| [docs/REFERENCE.md](docs/REFERENCE.md) | Every option, every accepted spelling, the timing templates, what is refused and why |
+| [docs/REFERENCE.md](docs/REFERENCE.md) | Every option, every accepted spelling and the timing templates |
 | [docs/OUTPUT.md](docs/OUTPUT.md) | The five output formats, line by line and field by field |
 | [docs/DISCOVERY.md](docs/DISCOVERY.md) | Finding the devices on the local network: the methods, what each system allows, what is sent and where it falls short |
 | [docs/VENDORS.md](docs/VENDORS.md) | Naming the maker of a device from its hardware address: the commands, the registry and why it is not built in |

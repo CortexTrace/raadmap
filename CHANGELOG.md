@@ -7,7 +7,9 @@ Removed, Fixed and Security.
 
 ## [Unreleased]
 
-Nothing yet.
+### Changed
+
+- An option RaadMap does not support is refused with a shorter message.
 
 ## [0.1.0] - 2026-12-17
 
@@ -148,7 +150,7 @@ RaadMap release key; the README shows how to check it.
 - Caveats: when the neighbour table could be read only in part, or not at all, the run
   says so in a note while it runs and in the report itself, in the JSON lines and the
   XML document as well, because a device may then have been missed.
-- Readers of the neighbour table for macOS and Linux (and, compiled but not yet run, the
+- Readers of the neighbour table for macOS and Linux (and, compiled but not run, the
   BSDs). On a system RaadMap has no reader for, a discovery that asks for the table is
   refused with the reason.
 
@@ -348,12 +350,10 @@ RaadMap release key; the README shows how to check it.
 - RaadMap's own long options, and beside them the spellings people already type for a
   port scanner (`-p`, `-sV`, `-Pn`, `-T4`, `-oX`), each accepted only when RaadMap does
   what it asks for.
-- Refusal, with the reason, of every recognised option RaadMap does not serve, in
-  three kinds: not implemented yet, not available, and out of scope. Options whose
-  purpose is to hide a scan from a network's defenders are out of scope and will not be
-  added.
+- A message for every recognised option RaadMap does not support, so none is silently
+  ignored.
 - `-A` with RaadMap's own meaning, and a note at the start of the run that says what
-  it does not bring.
+  it turns on.
 - No guessing: an unknown option stops the run with the nearest known name, a wrong
   value stops it with a working example, and options that cannot both be honoured are
   reported as a mistake.
@@ -380,8 +380,8 @@ RaadMap release key; the README shows how to check it.
 #### Documentation
 
 - [README.md](README.md), the front door.
-- [docs/REFERENCE.md](docs/REFERENCE.md): every option, spelling, timing template and
-  refusal, generated from the program's own table.
+- [docs/REFERENCE.md](docs/REFERENCE.md): every option, spelling and timing template,
+  generated from the program's own table.
 - [docs/OUTPUT.md](docs/OUTPUT.md): the five formats, field by field, with examples the
   tests keep current.
 - [docs/DATABASE.md](docs/DATABASE.md): the schema, the probes, the source rules and
@@ -507,13 +507,6 @@ RaadMap release key; the README shows how to check it.
   holds every fingerprint to matching no UDP request sent back as it went out.
 - **The readable report heads a table of IP protocols alone `PROTOCOL`**, and the
   closing line of each host in the detailed log names every transport the scan tried.
-
-### Not in RaadMap yet
-
-These are asked for often enough to say so here. Each is refused with a message, never
-silently turned into something else: operating system detection by network stack, and
-scripts. Scanning addresses picked at random (`-iR`) and every option whose purpose is
-to hide a scan are refused and will stay so.
 
 [Unreleased]: https://github.com/CortexTrace/raadmap/compare/v0.1.0...HEAD
 [0.1.0]: https://github.com/CortexTrace/raadmap/releases/tag/v0.1.0

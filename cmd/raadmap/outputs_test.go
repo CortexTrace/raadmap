@@ -39,7 +39,7 @@ func TestEveryFormatIsWrittenOrRefusedBeforeTheScan(t *testing.T) {
 func TestOutputAllWritesOneFilePerFormat(t *testing.T) {
 	for _, format := range []string{output.FormatText, output.FormatXML, output.FormatGrep} {
 		if !formatWritten(format) {
-			t.Skipf("this build does not write the %s format yet", format)
+			t.Skipf("this build does not write the %s format", format)
 		}
 	}
 	base := filepath.Join(t.TempDir(), "scan")

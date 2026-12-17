@@ -126,14 +126,11 @@ func TestWhatWasRefusedAndIsNowOffered(t *testing.T) {
 	if lookup.long["packet-trace"] == nil || lookup.refuseLong["packet-trace"] != nil {
 		t.Error("--packet-trace should be an option and no longer a refusal")
 	}
-	offered, refusedPart, _ := strings.Cut(Help("0.0.0"), "NOT OFFERED")
+	offered := helpSpellings(Help("0.0.0"))
 	for _, name := range []string{"--syn", "-sS", "--packet-trace"} {
-		if !strings.Contains(offered, name) {
+		if !offered[name] {
 			t.Errorf("the help does not offer %s", name)
 		}
-	}
-	if strings.Contains(refusedPart, "-sS") && strings.Contains(refusedPart, "half-open (SYN) scanning") {
-		t.Error("the help still lists half-open scanning as not offered")
 	}
 }
 

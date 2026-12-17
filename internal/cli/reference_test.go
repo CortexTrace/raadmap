@@ -13,8 +13,8 @@ import (
 )
 
 // The reference documentation, docs/REFERENCE.md, is written by hand around
-// blocks that are generated here from the option table, the timing
-// templates and the refusals. This file generates the blocks and fails
+// blocks that are generated here from the option table and the timing
+// templates. This file generates the blocks and fails
 // when the page on disk no longer matches, so the page cannot describe an
 // option, a default or a value that the program does not have. Rewrite the
 // blocks with:
@@ -45,7 +45,6 @@ func referenceBlocks() map[string]string {
 	blocks := map[string]string{
 		"timing-templates": templatesBlock(),
 		"spellings":        spellingsBlock(),
-		"refused":          refusedBlock(),
 	}
 	for t, name := range topicBlocks {
 		blocks[name] = optionsBlock(t)
@@ -149,25 +148,6 @@ func spellingsBlock() string {
 			val = "may be repeated"
 		}
 		fmt.Fprintf(&b, "| %s | %s | %s | %s |\n", own, letters, others, val)
-	}
-	return strings.TrimRight(b.String(), "\n")
-}
-
-// refusedBlock lists what RaadMap refuses, by kind, with the reason and
-// what to use in its place.
-func refusedBlock() string {
-	var b strings.Builder
-	for _, h := range refusalHeadings {
-		fmt.Fprintf(&b, "**%s**\n\n| Spellings | What they ask for | What RaadMap offers |\n|---|---|---|\n", h.heading)
-		for i := range refusals {
-			r := &refusals[i]
-			if r.class != h.class {
-				continue
-			}
-			all := append(dashed(r.short, "-"), dashed(r.long, "--")...)
-			fmt.Fprintf(&b, "| %s | %s | %s |\n", codeAll(all), r.what, r.instead)
-		}
-		b.WriteString("\n")
 	}
 	return strings.TrimRight(b.String(), "\n")
 }
@@ -311,11 +291,6 @@ func TestDescriptionsAreSafeInsideMarkdown(t *testing.T) {
 	for _, s := range allSpecs() {
 		if strings.ContainsAny(insideAName.ReplaceAllString(s.help, "$1$2"), "*_|<>`") {
 			t.Errorf("%s: the description holds a character Markdown would read as markup: %q", s.primary(), s.help)
-		}
-	}
-	for i := range refusals {
-		if strings.ContainsAny(refusals[i].what+refusals[i].instead, "*_|<>`") {
-			t.Errorf("refusal %d holds a character Markdown would read as markup", i)
 		}
 	}
 }

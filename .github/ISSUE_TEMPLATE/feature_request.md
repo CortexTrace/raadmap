@@ -1,19 +1,14 @@
 ---
 name: Feature request
-about: Something RaadMap does not do yet, or could do better
+about: Something you would like RaadMap to do, or to do better
 title: ''
 labels: enhancement
 assignees: ''
 ---
 
 <!--
-Two things are never added, so please do not ask for them:
-
-- an option whose purpose is to hide a scan from the people defending a
-  network;
-- a change that makes RaadMap's defaults less gentle.
-
-GOVERNANCE.md and docs/RESPONSIBLE_USE.md explain why. Describe what you want
+A change that makes RaadMap's defaults less gentle is never added, so please
+do not ask for one; GOVERNANCE.md explains why. Describe what you want
 RaadMap to do in your own words: do not paste another tool's help text,
 manual or source (CONTRIBUTING.md, "The clean-room rule").
 -->
@@ -34,6 +29,5 @@ manual or source (CONTRIBUTING.md, "The clean-room rule").
 
 ## Checklist
 
-- [ ] This is not an option for hiding a scan.
 - [ ] Nothing here is copied from another scanner's code, data, help or manual.
 - [ ] I searched the open issues for the same request.

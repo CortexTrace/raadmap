@@ -120,7 +120,7 @@ func identifySpecs() []*spec {
 		},
 		{
 			long: []string{"all-detail"}, short: []string{"A"}, topic: topicIdentify,
-			help:  "Turn on every kind of detail RaadMap has: identification at full depth and the reason for each port's state. It does not add operating system detection by network stack or scripts, which RaadMap does not have, or route tracing, which is asked for with --traceroute.",
+			help:  "Turn on every kind of detail RaadMap has: identification at full depth and the reason for each port's state. Route tracing is asked for with --traceroute.",
 			apply: on(func(o *Options) *bool { return &o.Everything }),
 		},
 		{

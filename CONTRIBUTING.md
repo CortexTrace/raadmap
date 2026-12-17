@@ -31,8 +31,7 @@ Talk first, in an issue, before you write a large change or a new feature. Two k
 change are never accepted, whatever their quality:
 
 - anything that breaks the clean-room rule below;
-- an option whose purpose is to hide a scan from the people defending a network, or a
-  change that makes RaadMap's defaults less gentle. [GOVERNANCE.md](GOVERNANCE.md)
+- a change that makes RaadMap's defaults less gentle. [GOVERNANCE.md](GOVERNANCE.md)
   explains why these are fixed.
 
 ## The clean-room rule
@@ -126,7 +125,7 @@ disagree with it:
 
 | When you change | Run | It rewrites |
 |---|---|---|
-| An option, a spelling, a timing template or a refusal | `RAADMAP_UPDATE_REFERENCE=1 go test -run TestReferenceIsCurrent ./internal/cli/` | The generated blocks of `docs/REFERENCE.md` |
+| An option, a spelling or a timing template | `RAADMAP_UPDATE_REFERENCE=1 go test -run TestReferenceIsCurrent ./internal/cli/` | The generated blocks of `docs/REFERENCE.md` |
 | A report format | `go test ./internal/output -run 'Golden\|Documentation' -update` | The golden files in `internal/output/testdata` and the examples in `docs/OUTPUT.md` |
 
 | The look of the readable report on a terminal: a colour, the layout of a line | `tools/screenshots/make.sh` | The pictures of a terminal in `docs/images`, each from a fresh run, on a dark and a light theme. It needs Node.js and a Chromium browser, which the script's first lines describe. It also writes `docs/images/transcripts.sha256`, the record of the runs the pictures show, and `TestThePicturedRunsAreColouredAndNameNoOne` fails while a picture is older than the output it shows |
@@ -229,8 +228,8 @@ digest, because a local build cannot be cited.
    trap.
 
 9. **Update the documentation**: the coverage table in `README.md` and, where the
-   service does not state its version or cannot be told from another, "What is not
-   identified yet" in [docs/DATABASE.md](docs/DATABASE.md).
+   service does not state its version or cannot be told from another, "Where
+   identification stops" in [docs/DATABASE.md](docs/DATABASE.md).
 
 **A fingerprint from a standard or from vendor documentation** needs no observation. Its
 `source` is `kind: rfc` with the RFC number, or `kind: vendor-docs` with the `https`
@@ -286,7 +285,7 @@ pull request:
 
 | Change | Page |
 |---|---|
-| An option, a default, a refusal | `docs/REFERENCE.md` (generated blocks, see above) and `README.md` where it is mentioned |
+| An option or a default | `docs/REFERENCE.md` (generated blocks, see above) and `README.md` where it is mentioned |
 | An option added, renamed or described anew | The kept manual page and completion scripts as well, rewritten with `RAADMAP_UPDATE_PACKAGING=1 go test ./internal/manual ./internal/completion` (`docs/PACKAGING.md`) |
 | What a release holds, or how one is built or installed | `docs/PACKAGING.md`, and the install section of `README.md` |
 | A report format or a field | `docs/OUTPUT.md` |
@@ -370,13 +369,13 @@ manual, or from any tool whose licence the clean-room rule excludes.
    confirm the checks, the documentation, the clean-room attestation in words, and the
    sign-off.
 2. **The maintainer reviews it.** RaadMap has one maintainer today, so allow some days.
-   There are no hosted checks on the repository yet: the maintainer runs `gofmt`,
+   There are no hosted checks on the repository: the maintainer runs `gofmt`,
    `go vet` and the tests, plain and with `-race`, on your branch.
 3. **What the review looks at**, in this order:
    - the clean-room rule: where the knowledge came from, and a `source` on every
      fingerprint;
-   - scope: every probe is something an ordinary client sends, the defaults stay gentle,
-     nothing helps a scan hide;
+   - scope: every probe is something an ordinary client sends and the defaults stay
+     gentle;
    - safety: text from a service is bounded and cleaned, with a test;
    - correctness, with tests that would fail without the change;
    - readability, by the code style above;

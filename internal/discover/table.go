@@ -78,7 +78,7 @@ func devicesOnly(entries []Entry) []Entry {
 
 // errNoTableReader is what a reading of the neighbour table returns on a
 // system this build has no reader for.
-var errNoTableReader = errors.New("reading the neighbour table is not implemented on this system yet")
+var errNoTableReader = errors.New("reading the neighbour table is not supported on this system")
 
 // tableReader reads the neighbour table. unread counts the rows the system
 // handed over that the reader could not make sense of: they are passed
